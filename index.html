@@ -534,6 +534,8 @@ input[type=range].rng{-webkit-appearance:none;appearance:none;background:transpa
 .rng::-moz-range-progress{height:6px;border-radius:3px;background:var(--accent)}
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--accent);margin-top:-6px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .rng::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sheet tr.ltk td{opacity:.55}.sheet tr.ltk textarea[data-f=title]{text-decoration:line-through}
+.ltn{font-size:11px;line-height:1.3;padding:0 5px;margin-left:3px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);cursor:pointer}
 </style>
 </head>
 <body>
@@ -620,7 +622,11 @@ en: {
   nt_title:"Notifications", nt_empty:"No notifications yet.", nt_readall:"Mark all read", nt_clear:"Clear", nt_someone:"Someone", nt_list_unknown:"a list", nt_shared:"{a} shared the list “{l}” with you.", nt_assigned:"{a} assigned you a task in “{l}”.", nt_done:"{a} completed an assigned task in “{l}”.", nt_set_shared:"When a list is shared with me", nt_set_assigned:"When a task is assigned to me", nt_set_done:"When someone completes a task in my list that is assigned to them", nt_browser:"Browser notifications (while the page is open)", nt_browser_denied:"The browser did not allow notifications.", ty_person:"Person", pe_none:"—", pe_mine:"Only my tasks", bell:"Notifications",
   nt_due:"“{t}” in “{l}” is due today.", nt_overdue:"“{t}” in “{l}” was due on {d}.", nt_set_due:"When a task of mine is due or overdue (checked on this device)",
   ml_btn:"Multilingual list", ml_title:"Multilingual list", ml_src:"Language of this list", ml_targets:"Also available in", ml_auto:"Translate new and changed tasks automatically", ml_manual:"Enable the beta “Built-in translator” to translate automatically. Until then you can type the translations yourself.", ml_remove:"Remove", ml_translate:"Save & translate now", ml_need_lang:"Pick at least one more language.", ml_view:"View language", ml_new:"Multilingual list (beta)", ml_missing:"Translate missing", tr_warn:"Machine translations can contain mistakes and misunderstandings. Please check them if you can.", tr_progress:"Translating … {n} / {m}", tr_done:"Translation finished.", tr_ext_q:"Your browser has no built-in translator for this language pair. The text of this list would be sent to the service MyMemory (mymemory.translated.net) – it leaves the end-to-end encryption. Translate anyway?", tr_ext_ok:"Send & translate", tr_btn:"Translate", tr_local_title:"Translate this list for me", tr_local_note:"Only for you, only on this device – nothing is saved.", tr_from:"From", tr_to:"To", tr_auto:"detect automatically", tr_start:"Translate", tr_dl:"Downloading the language pack …", tr_need_from:"Please choose the source language.", tr_same:"Source and target language are the same.", tr_banner:"Translated view ({f} → {t}, automatic, read-only). May contain mistakes.", tr_orig:"Show original", beta_multi:"Multilingual lists", beta_multi_d:"Lists with several languages (button at the bottom right of a list).", beta_trans:"Built-in translator", beta_trans_d:"Translates lists in the browser; also lets you translate shared lists locally.",
-  tr_engine_ok:"Browser translator: available.", tr_engine_no:"Browser translator: not available here. Only Chromium browsers with the Translator API (Chrome, Edge) offer it to web pages; Brave, Firefox and Safari have their own page translation but do not expose it to websites.", ml_ext:"If the browser has no translator, use the external service MyMemory automatically (the text leaves this device)", tr_auto_none:"Automatic translation needs the browser translator or the external-service option in the multilingual-list menu."
+  tr_engine_ok:"Browser translator: available.", tr_engine_no:"Browser translator: not available here. Only Chromium browsers with the Translator API (Chrome, Edge) offer it to web pages; Brave, Firefox and Safari have their own page translation but do not expose it to websites.", ml_ext:"If the browser has no translator, use the external service MyMemory automatically (the text leaves this device)", tr_auto_none:"Automatic translation needs the browser translator or the external-service option in the multilingual-list menu.",
+  tr_quota:"The free online translator has reached its daily limit (and the backup service did not answer). Try again tomorrow, or enter an e-mail address in the multilingual dialog – that raises the limit about tenfold.", ml_email:"E-mail for the online translator (optional)", ml_email_h:"Only sent to the online translator (MyMemory) to raise its daily free limit. Translations are also cached in your browser, so repeated text costs nothing.",
+  vol_adv:"Advanced volume (per sound)", vol_intro:"Intro sound", vol_tick:"Ticking a task", vol_notif:"Notification",
+  lt_allow:"Let people tick tasks for themselves (local ticking)", lt_hint:"Viewers can tick tasks without changing the list – e.g. a weekly list for a class. People with an account: saved to the account. Without an account: saved in their browser.", lt_reset_all:"Reset all ticks", lt_reset_q:"Reset everyone’s ticks on this list? Ticks saved in browsers without an account are cleared the next time the page is opened.", lt_done:"Ticks reset.", lt_title:"Ticked by", lt_none:"Nobody with an account has ticked this task.", lt_anon:"People without an account tick in their own browser and are not listed here; “Reset for everyone” clears those too.", lt_reset_task:"Reset for everyone", lt_reset_user:"Reset",
+  oa_or:"or", oa_with:"Continue with {p}", oa_off:"This sign-in method is not enabled on this server yet.", oa_setup_title:"Choose an encryption password", oa_setup_text:"GitHub and Discord have no password for TPC2Do, but your lists are encrypted end-to-end. Choose an encryption password (at least 8 characters) – you will need it on every new device. A recovery code follows next.", oa_key_text:"Enter your encryption password (or recovery code) to unlock your lists.", oa_enc_title:"Encryption password", oa_enc_hint:"Your sign-in has no password; this password unlocks your encrypted lists on new devices.", oa_enc_cur:"Current encryption password", oa_acc_title:"Linked sign-ins", oa_acc_intro:"Link GitHub or Discord to this account to sign in with them as well. Linked sign-ins use the same encryption password and recovery code.", oa_link:"Link {p}", oa_unlink:"Unlink", oa_last:"At least one sign-in method must remain.", oa_unlink_q:"Unlink {p} from this account?", oa_unlinked:"Unlinked.", oa_link_off:"Linking is not enabled on this server (Supabase: Authentication → Sign In / Providers → allow manual linking)."
 },
 de: {
   loading:"Lade …", cancel:"Abbrechen", create:"Erstellen", save:"Speichern", delete:"Löschen", undo:"Rückgängig", done:"Fertig", add:"Hinzufügen", back:"Zurück", copy:"Kopieren", you:"Du",
@@ -667,7 +673,11 @@ de: {
   nt_title:"Benachrichtigungen", nt_empty:"Noch keine Benachrichtigungen.", nt_readall:"Alle gelesen", nt_clear:"Leeren", nt_someone:"Jemand", nt_list_unknown:"eine Liste", nt_shared:"{a} hat die Liste „{l}“ mit dir geteilt.", nt_assigned:"{a} hat dir in „{l}“ eine Aufgabe zugewiesen.", nt_done:"{a} hat in „{l}“ eine zugewiesene Aufgabe erledigt.", nt_set_shared:"Wenn eine Liste mit mir geteilt wird", nt_set_assigned:"Wenn mir eine Aufgabe zugewiesen wird", nt_set_done:"Wenn jemand in meiner Liste eine ihm zugewiesene Aufgabe erledigt", nt_browser:"Browser-Benachrichtigungen (solange die Seite offen ist)", nt_browser_denied:"Der Browser hat Benachrichtigungen nicht erlaubt.", ty_person:"Person", pe_none:"—", pe_mine:"Nur meine Aufgaben", bell:"Benachrichtigungen",
   nt_due:"„{t}“ in „{l}“ ist heute fällig.", nt_overdue:"„{t}“ in „{l}“ war fällig am {d}.", nt_set_due:"Wenn eine Aufgabe von mir fällig oder überfällig ist (auf diesem Gerät geprüft)",
   ml_btn:"Mehrsprachige Liste", ml_title:"Mehrsprachige Liste", ml_src:"Sprache dieser Liste", ml_targets:"Zusätzlich verfügbar in", ml_auto:"Neue und geänderte Aufgaben automatisch übersetzen", ml_manual:"Aktiviere die Beta „Integrierter Übersetzer“, um automatisch zu übersetzen. Bis dahin kannst du die Übersetzungen selbst eintippen.", ml_remove:"Entfernen", ml_translate:"Speichern & jetzt übersetzen", ml_need_lang:"Bitte mindestens eine weitere Sprache wählen.", ml_view:"Anzeigesprache", ml_new:"Mehrsprachige Liste (Beta)", ml_missing:"Fehlende übersetzen", tr_warn:"Maschinelle Übersetzungen können Fehler und Missverständnisse enthalten. Bitte prüfe sie, wenn möglich.", tr_progress:"Übersetze … {n} / {m}", tr_done:"Übersetzung abgeschlossen.", tr_ext_q:"Dein Browser hat für dieses Sprachpaar keinen eingebauten Übersetzer. Der Text dieser Liste würde an den Dienst MyMemory (mymemory.translated.net) gesendet – er verlässt dabei die Ende-zu-Ende-Verschlüsselung. Trotzdem übersetzen?", tr_ext_ok:"Senden & übersetzen", tr_btn:"Übersetzen", tr_local_title:"Liste für mich übersetzen", tr_local_note:"Nur für dich, nur auf diesem Gerät – es wird nichts gespeichert.", tr_from:"Von", tr_to:"Nach", tr_auto:"automatisch erkennen", tr_start:"Übersetzen", tr_dl:"Sprachpaket wird heruntergeladen …", tr_need_from:"Bitte die Ausgangssprache wählen.", tr_same:"Ausgangs- und Zielsprache sind gleich.", tr_banner:"Übersetzte Ansicht ({f} → {t}, automatisch, nur lesbar). Kann Fehler enthalten.", tr_orig:"Original anzeigen", beta_multi:"Mehrsprachige Listen", beta_multi_d:"Listen mit mehreren Sprachen (Button unten rechts in einer Liste).", beta_trans:"Integrierter Übersetzer", beta_trans_d:"Übersetzt Listen im Browser; übersetzt auch geteilte Listen lokal für dich.",
-  tr_engine_ok:"Browser-Übersetzer: verfügbar.", tr_engine_no:"Browser-Übersetzer: hier nicht verfügbar. Nur Chromium-Browser mit Translator-API (Chrome, Edge) stellen ihn Webseiten zur Verfügung; Brave, Firefox und Safari haben zwar eine eigene Seitenübersetzung, geben sie aber nicht an Webseiten weiter.", ml_ext:"Wenn der Browser keinen Übersetzer hat, automatisch den externen Dienst MyMemory nutzen (der Text verlässt dieses Gerät)", tr_auto_none:"Automatisches Übersetzen braucht den Browser-Übersetzer oder die Option „externer Dienst“ im Menü der mehrsprachigen Liste."
+  tr_engine_ok:"Browser-Übersetzer: verfügbar.", tr_engine_no:"Browser-Übersetzer: hier nicht verfügbar. Nur Chromium-Browser mit Translator-API (Chrome, Edge) stellen ihn Webseiten zur Verfügung; Brave, Firefox und Safari haben zwar eine eigene Seitenübersetzung, geben sie aber nicht an Webseiten weiter.", ml_ext:"Wenn der Browser keinen Übersetzer hat, automatisch den externen Dienst MyMemory nutzen (der Text verlässt dieses Gerät)", tr_auto_none:"Automatisches Übersetzen braucht den Browser-Übersetzer oder die Option „externer Dienst“ im Menü der mehrsprachigen Liste.",
+  tr_quota:"Der kostenlose Online-Übersetzer hat sein Tageslimit erreicht (und der Ersatzdienst hat nicht geantwortet). Versuche es morgen erneut oder trage im Mehrsprachig-Dialog eine E-Mail-Adresse ein – das erhöht das Limit etwa um das Zehnfache.", ml_email:"E-Mail für den Online-Übersetzer (optional)", ml_email_h:"Wird nur an den Online-Übersetzer (MyMemory) gesendet, um das tägliche Gratis-Limit zu erhöhen. Übersetzungen werden zusätzlich im Browser zwischengespeichert, wiederholte Texte kosten also nichts.",
+  vol_adv:"Erweiterte Lautstärke (pro Sound)", vol_intro:"Intro-Sound", vol_tick:"Aufgabe abhaken", vol_notif:"Benachrichtigung",
+  lt_allow:"Personen dürfen für sich selbst abhaken (lokales Abhaken)", lt_hint:"Betrachter können Aufgaben abhaken, ohne die Liste zu verändern – z. B. eine Wochenliste für eine Klasse. Mit Konto: im Konto gespeichert. Ohne Konto: im Browser gespeichert.", lt_reset_all:"Alle Haken zurücksetzen", lt_reset_q:"Haken aller Personen in dieser Liste zurücksetzen? Haken im Browser (ohne Konto) werden beim nächsten Öffnen der Seite gelöscht.", lt_done:"Haken zurückgesetzt.", lt_title:"Abgehakt von", lt_none:"Niemand mit Konto hat diese Aufgabe abgehakt.", lt_anon:"Personen ohne Konto haken in ihrem eigenen Browser ab und erscheinen hier nicht; „Für alle zurücksetzen“ löscht auch diese Haken.", lt_reset_task:"Für alle zurücksetzen", lt_reset_user:"Zurücksetzen",
+  oa_or:"oder", oa_with:"Mit {p} fortfahren", oa_off:"Diese Anmeldeart ist auf diesem Server noch nicht aktiviert.", oa_setup_title:"Verschlüsselungs-Passwort wählen", oa_setup_text:"GitHub und Discord haben kein Passwort für TPC2Do, deine Listen sind aber Ende-zu-Ende-verschlüsselt. Wähle ein Verschlüsselungs-Passwort (mind. 8 Zeichen) – du brauchst es auf jedem neuen Gerät. Danach bekommst du einen Wiederherstellungscode.", oa_key_text:"Gib dein Verschlüsselungs-Passwort (oder den Wiederherstellungscode) ein, um deine Listen zu entsperren.", oa_enc_title:"Verschlüsselungs-Passwort", oa_enc_hint:"Deine Anmeldung hat kein Passwort; dieses Passwort entsperrt deine verschlüsselten Listen auf neuen Geräten.", oa_enc_cur:"Aktuelles Verschlüsselungs-Passwort", oa_acc_title:"Verknüpfte Anmeldungen", oa_acc_intro:"Verknüpfe GitHub oder Discord mit diesem Konto, um dich auch damit anzumelden. Verknüpfte Anmeldungen nutzen dasselbe Verschlüsselungs-Passwort und denselben Wiederherstellungscode.", oa_link:"{p} verknüpfen", oa_unlink:"Trennen", oa_last:"Mindestens eine Anmeldeart muss bleiben.", oa_unlink_q:"{p} von diesem Konto trennen?", oa_unlinked:"Getrennt.", oa_link_off:"Verknüpfen ist auf diesem Server nicht aktiviert (Supabase: Authentication → Sign In / Providers → manuelles Verknüpfen erlauben)."
 },
 es: {
   loading:"Cargando …", cancel:"Cancelar", create:"Crear", save:"Guardar", delete:"Eliminar", undo:"Deshacer", done:"Listo", add:"Añadir", back:"Volver", copy:"Copiar", you:"Tú",
@@ -714,7 +724,11 @@ es: {
   nt_title:"Notificaciones", nt_empty:"Aún no hay notificaciones.", nt_readall:"Marcar todo leído", nt_clear:"Borrar", nt_someone:"Alguien", nt_list_unknown:"una lista", nt_shared:"{a} compartió la lista «{l}» contigo.", nt_assigned:"{a} te asignó una tarea en «{l}».", nt_done:"{a} completó una tarea asignada en «{l}».", nt_set_shared:"Cuando se comparte una lista conmigo", nt_set_assigned:"Cuando se me asigna una tarea", nt_set_done:"Cuando alguien completa en mi lista una tarea que tiene asignada", nt_browser:"Notificaciones del navegador (con la página abierta)", nt_browser_denied:"El navegador no permitió las notificaciones.", ty_person:"Persona", pe_none:"—", pe_mine:"Solo mis tareas", bell:"Notificaciones",
   nt_due:"«{t}» en «{l}» vence hoy.", nt_overdue:"«{t}» en «{l}» venció el {d}.", nt_set_due:"Cuando una tarea mía vence o está vencida (se comprueba en este dispositivo)",
   ml_btn:"Lista multilingüe", ml_title:"Lista multilingüe", ml_src:"Idioma de esta lista", ml_targets:"También disponible en", ml_auto:"Traducir automáticamente tareas nuevas y modificadas", ml_manual:"Activa la beta «Traductor integrado» para traducir automáticamente. Mientras tanto puedes escribir las traducciones tú mismo.", ml_remove:"Quitar", ml_translate:"Guardar y traducir ahora", ml_need_lang:"Elige al menos otro idioma.", ml_view:"Idioma de vista", ml_new:"Lista multilingüe (beta)", ml_missing:"Traducir pendientes", tr_warn:"Las traducciones automáticas pueden contener errores y malentendidos. Revísalas si puedes.", tr_progress:"Traduciendo … {n} / {m}", tr_done:"Traducción terminada.", tr_ext_q:"Tu navegador no tiene traductor integrado para este par de idiomas. El texto de la lista se enviaría al servicio MyMemory (mymemory.translated.net) y saldría del cifrado de extremo a extremo. ¿Traducir de todos modos?", tr_ext_ok:"Enviar y traducir", tr_btn:"Traducir", tr_local_title:"Traducir esta lista para mí", tr_local_note:"Solo para ti, solo en este dispositivo: no se guarda nada.", tr_from:"De", tr_to:"A", tr_auto:"detectar automáticamente", tr_start:"Traducir", tr_dl:"Descargando el paquete de idioma …", tr_need_from:"Elige el idioma de origen.", tr_same:"El idioma de origen y de destino son iguales.", tr_banner:"Vista traducida ({f} → {t}, automática, solo lectura). Puede contener errores.", tr_orig:"Mostrar original", beta_multi:"Listas multilingües", beta_multi_d:"Listas con varios idiomas (botón abajo a la derecha en una lista).", beta_trans:"Traductor integrado", beta_trans_d:"Traduce listas en el navegador; también traduce localmente las listas compartidas.",
-  tr_engine_ok:"Traductor del navegador: disponible.", tr_engine_no:"Traductor del navegador: no disponible aquí. Solo los navegadores Chromium con la API Translator (Chrome, Edge) lo ofrecen a las páginas web; Brave, Firefox y Safari tienen su propia traducción de páginas pero no la exponen a los sitios.", ml_ext:"Si el navegador no tiene traductor, usar automáticamente el servicio externo MyMemory (el texto sale de este dispositivo)", tr_auto_none:"La traducción automática necesita el traductor del navegador o la opción de servicio externo en el menú de la lista multilingüe."
+  tr_engine_ok:"Traductor del navegador: disponible.", tr_engine_no:"Traductor del navegador: no disponible aquí. Solo los navegadores Chromium con la API Translator (Chrome, Edge) lo ofrecen a las páginas web; Brave, Firefox y Safari tienen su propia traducción de páginas pero no la exponen a los sitios.", ml_ext:"Si el navegador no tiene traductor, usar automáticamente el servicio externo MyMemory (el texto sale de este dispositivo)", tr_auto_none:"La traducción automática necesita el traductor del navegador o la opción de servicio externo en el menú de la lista multilingüe.",
+  tr_quota:"El traductor en línea gratuito alcanzó su límite diario (y el servicio de respaldo no respondió). Inténtalo mañana o introduce un correo en el diálogo multilingüe: eleva el límite unas diez veces.", ml_email:"Correo para el traductor en línea (opcional)", ml_email_h:"Solo se envía al traductor en línea (MyMemory) para aumentar su límite diario gratuito. Las traducciones también se guardan en caché en tu navegador.",
+  vol_adv:"Volumen avanzado (por sonido)", vol_intro:"Sonido de intro", vol_tick:"Marcar una tarea", vol_notif:"Notificación",
+  lt_allow:"Permitir que cada persona marque tareas para sí (marcado local)", lt_hint:"Los lectores pueden marcar tareas sin modificar la lista, p. ej. una lista semanal para una clase. Con cuenta: se guarda en la cuenta. Sin cuenta: en el navegador.", lt_reset_all:"Restablecer todas las marcas", lt_reset_q:"¿Restablecer las marcas de todos en esta lista? Las marcas guardadas en navegadores sin cuenta se borran la próxima vez que abran la página.", lt_done:"Marcas restablecidas.", lt_title:"Marcado por", lt_none:"Nadie con cuenta ha marcado esta tarea.", lt_anon:"Quienes no tienen cuenta marcan en su navegador y no aparecen aquí; «Restablecer para todos» también las borra.", lt_reset_task:"Restablecer para todos", lt_reset_user:"Restablecer",
+  oa_or:"o", oa_with:"Continuar con {p}", oa_off:"Este método de inicio de sesión aún no está activado en este servidor.", oa_setup_title:"Elige una contraseña de cifrado", oa_setup_text:"GitHub y Discord no tienen contraseña para TPC2Do, pero tus listas están cifradas de extremo a extremo. Elige una contraseña de cifrado (mín. 8 caracteres): la necesitarás en cada dispositivo nuevo. Después recibirás un código de recuperación.", oa_key_text:"Introduce tu contraseña de cifrado (o el código de recuperación) para desbloquear tus listas.", oa_enc_title:"Contraseña de cifrado", oa_enc_hint:"Tu inicio de sesión no tiene contraseña; esta contraseña desbloquea tus listas cifradas en dispositivos nuevos.", oa_enc_cur:"Contraseña de cifrado actual", oa_acc_title:"Inicios de sesión vinculados", oa_acc_intro:"Vincula GitHub o Discord a esta cuenta para entrar también con ellos. Comparten la misma contraseña de cifrado y el mismo código de recuperación.", oa_link:"Vincular {p}", oa_unlink:"Desvincular", oa_last:"Debe quedar al menos un método de inicio de sesión.", oa_unlink_q:"¿Desvincular {p} de esta cuenta?", oa_unlinked:"Desvinculado.", oa_link_off:"La vinculación no está activada en este servidor (Supabase: Authentication → Sign In / Providers → permitir vinculación manual)."
 },
 it: {
   loading:"Caricamento …", cancel:"Annulla", create:"Crea", save:"Salva", delete:"Elimina", undo:"Annulla azione", done:"Fine", add:"Aggiungi", back:"Indietro", copy:"Copia", you:"Tu",
@@ -761,7 +775,11 @@ it: {
   nt_title:"Notifiche", nt_empty:"Ancora nessuna notifica.", nt_readall:"Segna tutto come letto", nt_clear:"Svuota", nt_someone:"Qualcuno", nt_list_unknown:"una lista", nt_shared:"{a} ha condiviso la lista «{l}» con te.", nt_assigned:"{a} ti ha assegnato un'attività in «{l}».", nt_done:"{a} ha completato un'attività assegnata in «{l}».", nt_set_shared:"Quando una lista viene condivisa con me", nt_set_assigned:"Quando mi viene assegnata un'attività", nt_set_done:"Quando qualcuno completa nella mia lista un'attività a lui assegnata", nt_browser:"Notifiche del browser (a pagina aperta)", nt_browser_denied:"Il browser non ha consentito le notifiche.", ty_person:"Persona", pe_none:"—", pe_mine:"Solo le mie attività", bell:"Notifiche",
   nt_due:"«{t}» in «{l}» scade oggi.", nt_overdue:"«{t}» in «{l}» era in scadenza il {d}.", nt_set_due:"Quando un'attività mia è in scadenza o scaduta (verificato su questo dispositivo)",
   ml_btn:"Lista multilingue", ml_title:"Lista multilingue", ml_src:"Lingua di questa lista", ml_targets:"Disponibile anche in", ml_auto:"Traduci automaticamente attività nuove e modificate", ml_manual:"Attiva la beta «Traduttore integrato» per tradurre automaticamente. Nel frattempo puoi scrivere tu le traduzioni.", ml_remove:"Rimuovi", ml_translate:"Salva e traduci ora", ml_need_lang:"Scegli almeno un'altra lingua.", ml_view:"Lingua di visualizzazione", ml_new:"Lista multilingue (beta)", ml_missing:"Traduci mancanti", tr_warn:"Le traduzioni automatiche possono contenere errori e malintesi. Controllale se puoi.", tr_progress:"Traduzione … {n} / {m}", tr_done:"Traduzione completata.", tr_ext_q:"Il tuo browser non ha un traduttore integrato per questa coppia di lingue. Il testo della lista verrebbe inviato al servizio MyMemory (mymemory.translated.net) uscendo dalla cifratura end-to-end. Tradurre comunque?", tr_ext_ok:"Invia e traduci", tr_btn:"Traduci", tr_local_title:"Traduci questa lista per me", tr_local_note:"Solo per te, solo su questo dispositivo: non viene salvato nulla.", tr_from:"Da", tr_to:"A", tr_auto:"rileva automaticamente", tr_start:"Traduci", tr_dl:"Download del pacchetto linguistico …", tr_need_from:"Scegli la lingua di partenza.", tr_same:"La lingua di partenza e di arrivo coincidono.", tr_banner:"Vista tradotta ({f} → {t}, automatica, sola lettura). Può contenere errori.", tr_orig:"Mostra originale", beta_multi:"Liste multilingue", beta_multi_d:"Liste con più lingue (pulsante in basso a destra in una lista).", beta_trans:"Traduttore integrato", beta_trans_d:"Traduce le liste nel browser; traduce anche in locale le liste condivise.",
-  tr_engine_ok:"Traduttore del browser: disponibile.", tr_engine_no:"Traduttore del browser: non disponibile qui. Solo i browser Chromium con l'API Translator (Chrome, Edge) lo offrono alle pagine web; Brave, Firefox e Safari hanno una traduzione di pagina propria ma non la espongono ai siti.", ml_ext:"Se il browser non ha un traduttore, usa automaticamente il servizio esterno MyMemory (il testo lascia questo dispositivo)", tr_auto_none:"La traduzione automatica richiede il traduttore del browser o l'opzione del servizio esterno nel menu della lista multilingue."
+  tr_engine_ok:"Traduttore del browser: disponibile.", tr_engine_no:"Traduttore del browser: non disponibile qui. Solo i browser Chromium con l'API Translator (Chrome, Edge) lo offrono alle pagine web; Brave, Firefox e Safari hanno una traduzione di pagina propria ma non la espongono ai siti.", ml_ext:"Se il browser non ha un traduttore, usa automaticamente il servizio esterno MyMemory (il testo lascia questo dispositivo)", tr_auto_none:"La traduzione automatica richiede il traduttore del browser o l'opzione del servizio esterno nel menu della lista multilingue.",
+  tr_quota:"Il traduttore online gratuito ha raggiunto il limite giornaliero (e il servizio di riserva non ha risposto). Riprova domani o inserisci un indirizzo e-mail nella finestra multilingue: il limite sale di circa dieci volte.", ml_email:"E-mail per il traduttore online (facoltativa)", ml_email_h:"Viene inviata solo al traduttore online (MyMemory) per aumentare il limite giornaliero gratuito. Le traduzioni sono anche memorizzate nella cache del browser.",
+  vol_adv:"Volume avanzato (per suono)", vol_intro:"Suono dell’intro", vol_tick:"Spuntare un’attività", vol_notif:"Notifica",
+  lt_allow:"Consenti a ciascuno di spuntare per sé (spunta locale)", lt_hint:"I lettori possono spuntare le attività senza modificare la lista, ad es. una lista settimanale per una classe. Con account: salvato nell’account. Senza account: nel browser.", lt_reset_all:"Azzera tutte le spunte", lt_reset_q:"Azzerare le spunte di tutti in questa lista? Le spunte salvate nei browser senza account vengono cancellate alla prossima apertura della pagina.", lt_done:"Spunte azzerate.", lt_title:"Spuntato da", lt_none:"Nessuno con account ha spuntato questa attività.", lt_anon:"Chi non ha un account spunta nel proprio browser e non compare qui; «Azzera per tutti» cancella anche quelle.", lt_reset_task:"Azzera per tutti", lt_reset_user:"Azzera",
+  oa_or:"oppure", oa_with:"Continua con {p}", oa_off:"Questo metodo di accesso non è ancora attivo su questo server.", oa_setup_title:"Scegli una password di cifratura", oa_setup_text:"GitHub e Discord non hanno una password per TPC2Do, ma le tue liste sono cifrate end-to-end. Scegli una password di cifratura (almeno 8 caratteri): servirà su ogni nuovo dispositivo. Poi riceverai un codice di recupero.", oa_key_text:"Inserisci la password di cifratura (o il codice di recupero) per sbloccare le tue liste.", oa_enc_title:"Password di cifratura", oa_enc_hint:"Il tuo accesso non ha una password; questa password sblocca le liste cifrate sui nuovi dispositivi.", oa_enc_cur:"Password di cifratura attuale", oa_acc_title:"Accessi collegati", oa_acc_intro:"Collega GitHub o Discord a questo account per accedere anche con essi. Usano la stessa password di cifratura e lo stesso codice di recupero.", oa_link:"Collega {p}", oa_unlink:"Scollega", oa_last:"Deve restare almeno un metodo di accesso.", oa_unlink_q:"Scollegare {p} da questo account?", oa_unlinked:"Scollegato.", oa_link_off:"Il collegamento non è attivo su questo server (Supabase: Authentication → Sign In / Providers → consenti collegamento manuale)."
 },
 fr: {
   loading:"Chargement …", cancel:"Annuler", create:"Créer", save:"Enregistrer", delete:"Supprimer", undo:"Annuler", done:"Terminé", add:"Ajouter", back:"Retour", copy:"Copier", you:"Vous",
@@ -808,13 +826,17 @@ fr: {
   nt_title:"Notifications", nt_empty:"Aucune notification pour l'instant.", nt_readall:"Tout marquer comme lu", nt_clear:"Vider", nt_someone:"Quelqu'un", nt_list_unknown:"une liste", nt_shared:"{a} a partagé la liste « {l} » avec vous.", nt_assigned:"{a} vous a assigné une tâche dans « {l} ».", nt_done:"{a} a terminé une tâche assignée dans « {l} ».", nt_set_shared:"Quand une liste est partagée avec moi", nt_set_assigned:"Quand une tâche m'est assignée", nt_set_done:"Quand quelqu'un termine, dans ma liste, une tâche qui lui est assignée", nt_browser:"Notifications du navigateur (page ouverte)", nt_browser_denied:"Le navigateur n'a pas autorisé les notifications.", ty_person:"Personne", pe_none:"—", pe_mine:"Seulement mes tâches", bell:"Notifications",
   nt_due:"« {t} » dans « {l} » est à faire aujourd'hui.", nt_overdue:"« {t} » dans « {l} » était à faire le {d}.", nt_set_due:"Quand une de mes tâches arrive à échéance ou est en retard (vérifié sur cet appareil)",
   ml_btn:"Liste multilingue", ml_title:"Liste multilingue", ml_src:"Langue de cette liste", ml_targets:"Aussi disponible en", ml_auto:"Traduire automatiquement les tâches nouvelles et modifiées", ml_manual:"Activez la bêta « Traducteur intégré » pour traduire automatiquement. D'ici là, vous pouvez saisir les traductions vous-même.", ml_remove:"Retirer", ml_translate:"Enregistrer et traduire maintenant", ml_need_lang:"Choisissez au moins une autre langue.", ml_view:"Langue d'affichage", ml_new:"Liste multilingue (bêta)", ml_missing:"Traduire les manquantes", tr_warn:"Les traductions automatiques peuvent contenir des erreurs et des malentendus. Vérifiez-les si possible.", tr_progress:"Traduction … {n} / {m}", tr_done:"Traduction terminée.", tr_ext_q:"Votre navigateur n'a pas de traducteur intégré pour cette paire de langues. Le texte de la liste serait envoyé au service MyMemory (mymemory.translated.net) et quitterait le chiffrement de bout en bout. Traduire quand même ?", tr_ext_ok:"Envoyer et traduire", tr_btn:"Traduire", tr_local_title:"Traduire cette liste pour moi", tr_local_note:"Rien que pour vous, sur cet appareil : rien n'est enregistré.", tr_from:"De", tr_to:"Vers", tr_auto:"détecter automatiquement", tr_start:"Traduire", tr_dl:"Téléchargement du pack de langue …", tr_need_from:"Choisissez la langue source.", tr_same:"La langue source et la langue cible sont identiques.", tr_banner:"Vue traduite ({f} → {t}, automatique, lecture seule). Peut contenir des erreurs.", tr_orig:"Afficher l'original", beta_multi:"Listes multilingues", beta_multi_d:"Listes en plusieurs langues (bouton en bas à droite d'une liste).", beta_trans:"Traducteur intégré", beta_trans_d:"Traduit les listes dans le navigateur ; traduit aussi localement les listes partagées.",
-  tr_engine_ok:"Traducteur du navigateur : disponible.", tr_engine_no:"Traducteur du navigateur : indisponible ici. Seuls les navigateurs Chromium avec l'API Translator (Chrome, Edge) l'offrent aux pages web ; Brave, Firefox et Safari ont leur propre traduction de page mais ne l'exposent pas aux sites.", ml_ext:"Si le navigateur n'a pas de traducteur, utiliser automatiquement le service externe MyMemory (le texte quitte cet appareil)", tr_auto_none:"La traduction automatique nécessite le traducteur du navigateur ou l'option de service externe dans le menu de la liste multilingue."
+  tr_engine_ok:"Traducteur du navigateur : disponible.", tr_engine_no:"Traducteur du navigateur : indisponible ici. Seuls les navigateurs Chromium avec l'API Translator (Chrome, Edge) l'offrent aux pages web ; Brave, Firefox et Safari ont leur propre traduction de page mais ne l'exposent pas aux sites.", ml_ext:"Si le navigateur n'a pas de traducteur, utiliser automatiquement le service externe MyMemory (le texte quitte cet appareil)", tr_auto_none:"La traduction automatique nécessite le traducteur du navigateur ou l'option de service externe dans le menu de la liste multilingue.",
+  tr_quota:"Le traducteur en ligne gratuit a atteint sa limite quotidienne (et le service de secours n’a pas répondu). Réessayez demain ou saisissez une adresse e-mail dans la fenêtre multilingue : la limite est multipliée par dix environ.", ml_email:"E-mail pour le traducteur en ligne (facultatif)", ml_email_h:"Envoyé uniquement au traducteur en ligne (MyMemory) pour relever sa limite quotidienne gratuite. Les traductions sont aussi mises en cache dans le navigateur.",
+  vol_adv:"Volume avancé (par son)", vol_intro:"Son d’intro", vol_tick:"Cocher une tâche", vol_notif:"Notification",
+  lt_allow:"Permettre à chacun de cocher pour soi (cochage local)", lt_hint:"Les lecteurs peuvent cocher des tâches sans modifier la liste, p. ex. une liste hebdomadaire pour une classe. Avec compte : enregistré dans le compte. Sans compte : dans le navigateur.", lt_reset_all:"Réinitialiser toutes les coches", lt_reset_q:"Réinitialiser les coches de tout le monde dans cette liste ? Les coches enregistrées dans les navigateurs sans compte sont effacées à la prochaine ouverture de la page.", lt_done:"Coches réinitialisées.", lt_title:"Coché par", lt_none:"Personne avec un compte n’a coché cette tâche.", lt_anon:"Les personnes sans compte cochent dans leur navigateur et ne figurent pas ici ; « Réinitialiser pour tous » les efface aussi.", lt_reset_task:"Réinitialiser pour tous", lt_reset_user:"Réinitialiser",
+  oa_or:"ou", oa_with:"Continuer avec {p}", oa_off:"Cette méthode de connexion n’est pas encore activée sur ce serveur.", oa_setup_title:"Choisissez un mot de passe de chiffrement", oa_setup_text:"GitHub et Discord n’ont pas de mot de passe pour TPC2Do, mais vos listes sont chiffrées de bout en bout. Choisissez un mot de passe de chiffrement (8 caractères min.) : il sera nécessaire sur chaque nouvel appareil. Un code de récupération suivra.", oa_key_text:"Saisissez votre mot de passe de chiffrement (ou le code de récupération) pour déverrouiller vos listes.", oa_enc_title:"Mot de passe de chiffrement", oa_enc_hint:"Votre connexion n’a pas de mot de passe ; celui-ci déverrouille vos listes chiffrées sur les nouveaux appareils.", oa_enc_cur:"Mot de passe de chiffrement actuel", oa_acc_title:"Connexions liées", oa_acc_intro:"Liez GitHub ou Discord à ce compte pour vous connecter aussi avec eux. Ils partagent le même mot de passe de chiffrement et le même code de récupération.", oa_link:"Lier {p}", oa_unlink:"Dissocier", oa_last:"Au moins une méthode de connexion doit rester.", oa_unlink_q:"Dissocier {p} de ce compte ?", oa_unlinked:"Dissocié.", oa_link_off:"La liaison n’est pas activée sur ce serveur (Supabase : Authentication → Sign In / Providers → autoriser la liaison manuelle)."
 }};
 
 /* ---------- Preferences (language etc.) ---------- */
 const PREF_KEY = 'tpc2do_prefs';
 const prefs = { lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', lowfx: false, skipIntro: false, collapseDone: false,
-  contrast: false, betaPublic: false, betaMulti: false, betaTrans: false, mlExt: {}, fmtMode: 'wys', volume: 100, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, browser: false } };
+  contrast: false, betaPublic: false, betaMulti: false, betaTrans: false, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, browser: false } };
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
 function adoptPrefs(src) {
   if (!src || typeof src !== 'object') return;
@@ -830,11 +852,13 @@ function adoptPrefs(src) {
   if (typeof src.collapseDone === 'boolean') prefs.collapseDone = src.collapseDone;
   ['contrast', 'betaPublic', 'betaMulti', 'betaTrans'].forEach(k => { if (typeof src[k] === 'boolean') prefs[k] = src[k]; });
   if (Number.isFinite(Number(src.volume))) prefs.volume = Math.max(0, Math.min(100, Math.round(Number(src.volume))));
+  if (src.vols && typeof src.vols === 'object') ['intro', 'tick', 'notif'].forEach(k => { if (Number.isFinite(Number(src.vols[k]))) prefs.vols[k] = Math.max(0, Math.min(100, Math.round(Number(src.vols[k])))); });
   if (Array.isArray(src.recent)) prefs.recent = src.recent.filter(x => typeof x === 'string' && x.length <= 24).slice(0, 8);
   if (['auto', 'on', 'off'].includes(src.mobile)) prefs.mobile = src.mobile;
   if (['wys', 'md'].includes(src.fmtMode)) prefs.fmtMode = src.fmtMode;
   if (['alpha', 'created', 'prio', 'custom'].includes(src.ovSort)) prefs.ovSort = src.ovSort;
   if (src.ovDir === 'asc' || src.ovDir === 'desc') prefs.ovDir = src.ovDir;
+  if (typeof src.mmEmail === 'string') prefs.mmEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(src.mmEmail) ? src.mmEmail.slice(0, 120) : '';
   if (src.mlExt && typeof src.mlExt === 'object') { prefs.mlExt = {}; Object.keys(src.mlExt).slice(0, 200).forEach(k => { if (/^[\w-]{1,64}$/.test(k) && src.mlExt[k] === true) prefs.mlExt[k] = true; }); }
   if (src.notif && typeof src.notif === 'object') prefs.notif = { shared: src.notif.shared !== false, assigned: src.notif.assigned !== false, done: src.notif.done !== false, due: src.notif.due !== false, browser: src.notif.browser === true };
   if (src.hotkeys && typeof src.hotkeys === 'object') {
@@ -878,7 +902,7 @@ try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () =
 /* ---------- Basics ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
-const LIST_COLS = 'id,owner_id,title,columns,link_role,link_subs,public_view,enc,created_at';
+const LIST_COLS = 'id,owner_id,title,columns,link_role,link_subs,public_view,enc,local_tick,tick_reset,created_at';
 
 /* ---------- End-to-end encryption of single lists (AES-256-GCM, key from a passphrase via PBKDF2; the server never sees the key) ---------- */
 const E2E = (() => {
@@ -966,6 +990,8 @@ const unb64u = t => E2E.unb64(String(t).replace(/-/g, '+').replace(/_/g, '/') + 
      password and, separately, from a recovery code – the server can't open it. The real password is never sent to the server (see authPw).
    • every list has a random AES-256 key; it is stored once per member, wrapped for that member's public key (ECIES: ephemeral ECDH + AES-GCM).
    • links for people without an account (join / public view) carry the key behind the # – browsers never send that part to a server. */
+const OAUTH = { github: 'GitHub', discord: 'Discord' };
+const oauthOnlyUser = u => !!(u && Array.isArray(u.identities) && u.identities.length && !u.identities.some(i => i.provider === 'email'));   // signed up with GitHub/Discord only → no password
 const KEYS = (() => {
   const ECP = { name: 'ECDH', namedCurve: 'P-256' }, te = new TextEncoder();
   let priv = null, pub = null, uid = null, pending = null;
@@ -1018,6 +1044,20 @@ const KEYS = (() => {
         }, () => { if (!done) res(null); });
       });
     },
+    async oauthSetup() {                                          // OAuth main login: own encryption password (the login itself has none)
+      try { hideSplash(); } catch (e) {}
+      return new Promise(res => {
+        let done = false;
+        modal(`<h3>🔐 ${TE('oa_setup_title')}</h3><p class="muted">${TE('oa_setup_text')}</p><form id="oaF">
+          <label>${TE('pw_new')}<input type="password" id="oaP" required minlength="8" autocomplete="new-password"></label>
+          <label>${TE('pw_confirm')}<input type="password" id="oaP2" required minlength="8" autocomplete="new-password"></label><small>${TE('pw_hint')}</small><div class="msg" id="oaM"></div>
+          <div class="actions"><button type="button" class="btn" id="oaOut">${TE('key_logout')}</button><span class="spacer"></span><button class="btn primary" type="submit">${TE('key_go')}</button></div></form>`,
+        (m, close) => {
+          $('#oaOut', m).onclick = close;
+          $('#oaF', m).onsubmit = e => { e.preventDefault(); const a = $('#oaP', m).value, b = $('#oaP2', m).value, out = $('#oaM', m); out.textContent = ''; if (a.length < 8) return out.textContent = T('err_pw_short'); if (a !== b) return out.textContent = T('err_pw_mismatch'); done = true; close(); res(a); };
+        }, () => { if (!done) res(null); });
+      });
+    },
     async recoveryModal(code) {
       return new Promise(res => {
         let done = false;
@@ -1061,10 +1101,14 @@ const KEYS = (() => {
         if (pending && await tryOpen('pw', pending)) { pending = null; return true; }
         pending = null;
         for (;;) {
-          const r = await K.askSecret({ title: T('key_title'), text: T('key_text'), allowCode: true, check: x => tryOpen(x.kind, x.secret) });
+          const r = await K.askSecret({ title: T('key_title'), text: T(oauthOnlyUser(user) ? 'oa_key_text' : 'key_text'), allowCode: true, check: x => tryOpen(x.kind, x.secret) });
           if (!r) { await sb.auth.signOut(); return false; }
           return true;
         }
+      }
+      if (oauthOnlyUser(user)) {                                  // GitHub/Discord only: choose an encryption password, then show the recovery code
+        const npw = await K.oauthSetup(); if (!npw) { await sb.auth.signOut(); return false; }
+        const code0 = await K.createFor(npw); await K.recoveryModal(code0); return true;
       }
       // no keys yet → create them (needs the real password once)
       let pw = pending; pending = null;
@@ -1259,8 +1303,19 @@ function getAudio() {
   return audioCtx;
 }
 const vol = () => Math.max(0, Math.min(100, Number(prefs.volume))) / 100;
+const volOf = k => vol() * Math.max(0, Math.min(100, Number((prefs.vols || {})[k]))) / 100;
+// short synthesised cues for ticking a task and for new notifications (no audio files)
+function blip(kind) {
+  if (!prefs.sound) return; const v = volOf(kind); if (v <= 0) return; const ctx = getAudio(); if (!ctx) return;
+  const go = () => {
+    if (ctx.state !== 'running') return; const t0 = ctx.currentTime;
+    const seq = kind === 'tick' ? [[660, 0, .09], [990, .07, .16]] : [[880, 0, .16], [1318, .13, .3]];
+    seq.forEach(([f, d, e]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.35 * v, t0 + d + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + e); o.connect(g); g.connect(ctx.destination); o.start(t0 + d); o.stop(t0 + d + e + .02); });
+  };
+  try { const pr = ctx.resume(); if (pr && pr.then) pr.then(go).catch(() => {}); else go(); } catch (e) {}
+}
 function bam(ctx, when) {
-  const out = ctx.createGain(); out.gain.value = 0.68 * vol();
+  const out = ctx.createGain(); out.gain.value = 0.68 * volOf('intro');
   const comp = ctx.createDynamicsCompressor(); out.connect(comp); comp.connect(ctx.destination);
   // short metallic "room"
   const len = Math.floor(ctx.sampleRate * 0.7), ir = ctx.createBuffer(2, len, ctx.sampleRate);
@@ -1296,9 +1351,9 @@ function synthBam(delaySec) {
 }
 // plays introsound.mp3 (next to index.html); if the file is missing, the synthesized BAM is used instead
 function playSoundNow() {
-  if (vol() <= 0) return;
+  if (volOf('intro') <= 0) return;
   if (introFileOk && introAudio) {
-    try { introAudio.currentTime = 0; introAudio.volume = vol(); } catch (e) {}
+    try { introAudio.currentTime = 0; introAudio.volume = volOf('intro'); } catch (e) {}
     const pr = introAudio.play();
     if (pr && pr.catch) pr.catch(e => { if (e && e.name !== 'NotAllowedError') { introFileOk = false; synthBam(0.03); } });
   } else synthBam(0.03);
@@ -1472,11 +1527,19 @@ async function renderPublic(arg0, seq) {
   const val = (t, c) => c.type === 'task' ? t.title : c.type === 'notes' ? t.notes : (t.data || {})[c.id];
   const nm = c => c.name || T(c.type === 'task' ? 'c_task' : c.type === 'notes' ? 'c_notes' : 'c_task');
   const showCols = cols.some(c => c.type === 'task') ? cols : [{ id: 'task', type: 'task' }, ...cols];
+  const lt = !!d.local_tick, lsK = 'tpc2do_pt_' + tok; let pt = {}; try { pt = JSON.parse(localStorage.getItem(lsK) || '{}') || {}; } catch (e) {}
+  const rv = id => ((d.tick_reset || {})['*'] || '') + '|' + ((d.tick_reset || {})[id] || ''), ptOn = id => pt[id] === rv(id);
   const cell = (t, c) => { const v = val(t, c); if (v == null || v === '') return ''; if (c.type === 'checkbox') return `<input type="checkbox" disabled ${v ? 'checked' : ''}>`; return rtHTML(v); };
   app.innerHTML = head() + `<main class="wrap wide"><h2>📋 ${esc(d.title)}</h2><p class="muted small">${TE('pub_title')}</p>${copyBtn}
     <div class="sheetwrap"><table class="sheet" style="width:100%"><thead><tr><th class="c-chk" style="width:46px">✓</th>${showCols.map(c => `<th>${esc(nm(c))}</th>`).join('')}</tr></thead>
-    <tbody>${(d.tasks || []).map(t => `<tr class="${t.done ? 'done' : ''}"><td class="c-chk"><input type="checkbox" disabled ${t.done ? 'checked' : ''}></td>${showCols.map(c => `<td style="padding:8px 10px;vertical-align:top;white-space:pre-wrap">${cell(t, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></main>`;
+    <tbody>${(d.tasks || []).map(t => `<tr class="${t.done ? 'done' : ''}${lt && ptOn(t.id) ? ' ltk' : ''}"><td class="c-chk"><input type="checkbox" ${lt && !t.done ? `data-lt="${t.id}"` : 'disabled'} ${t.done || (lt && ptOn(t.id)) ? 'checked' : ''}></td>${showCols.map(c => `<td style="padding:8px 10px;vertical-align:top;white-space:pre-wrap">${cell(t, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></main>`;
   bindLang();
+  document.querySelectorAll('input[data-lt]').forEach(cb => cb.onchange = () => {
+    const id = cb.dataset.lt; if (cb.checked) { pt[id] = rv(id); blip('tick'); } else delete pt[id];
+    const live = new Set((d.tasks || []).map(t => t.id)); Object.keys(pt).forEach(k => { if (!live.has(k)) delete pt[k]; });
+    try { localStorage.setItem(lsK, JSON.stringify(pt)); } catch (e) {}
+    cb.closest('tr').classList.toggle('ltk', cb.checked);
+  });
   const pc = $('#pubCopy');
   if (pc) pc.onclick = async () => {
     pc.disabled = true;
@@ -1528,7 +1591,12 @@ function renderAuth(msg = '') {
         <div id="authMsg" class="msg"></div>
         ${mode === 'login' ? `<button type="button" class="linkbtn" id="toForgot">${TE('forgot')}</button>` : ''}
         ${forgot ? `<button type="button" class="linkbtn" id="toLogin">${TE('back_login')}</button>` : ''}
-      </form></div>`;
+      </form>
+      ${forgot ? '' : `<div class="oauthrow"><div class="muted small" style="text-align:center;margin:14px 0 8px">${TE('oa_or')}</div>${Object.entries(OAUTH).map(([k, v]) => `<button type="button" class="btn oabtn" data-oa="${k}" style="width:100%;margin-bottom:8px">${k === 'github' ? '🐙' : '💬'} ${TE('oa_with', { p: v })}</button>`).join('')}</div>`}</div>`;
+    app.querySelectorAll('[data-oa]').forEach(b => b.onclick = async () => {
+      const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.oa, options: { redirectTo: pageUrl() } });
+      if (error) { const o = $('#authMsg'); if (o) { o.className = 'msg'; o.textContent = /not enabled|unsupported/i.test(error.message || '') ? T('oa_off') : errText(error); } }
+    });
     $('#langSel').onchange = e => { prefs.lang = e.target.value; applyLang(); savePrefs(); draw(); };
     app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
     const tf = $('#toForgot'); if (tf) tf.onclick = () => { mode = 'forgot'; draw(); };
@@ -2057,7 +2125,7 @@ async function renderList(id, seq) {
   if (!state.cur || state.cur.id !== list.id) { state.onlyMine = false; state.people = null; state.peopleFor = null; state.ov = null; state.ovInfo = null; state.roleReal = null; state.viewLang = null; }
   state.cur = list; state.role = roleOf(list); if (mlCfg(list)) { const c = mlCfg(list); state.viewLang = state.viewLang || ([c.src, ...c.langs].includes(prefs.lang) ? prefs.lang : c.src); } state.tasks = list.enc ? await E2E.decRows(id, data) : (data || []);
   document.title = list.title + ' – TPC2Do';
-  drawList(); startPolling(); loadParents(list, seq);
+  drawList(); startPolling(); loadParents(list, seq); LT.mine = new Set(); LT.all = {}; if (list.local_tick) LT.load();
 }
 async function loadParents(l, seq) {            // "Sub-list of …"
   const r = await sb.from('tasks').select('list_id').eq('sub_list_id', l.id);
@@ -2442,7 +2510,7 @@ function mrowHTML(t) {
     else if (c.type === 'sub' && t.sub_list_id) { const sl = state.lists.find(l => l.id === t.sub_list_id); chips.push(`<span class="mchip">📋 ${esc(sl ? sl.title : '🔒')}</span>`); }
     else if (c.type === 'notes' && NN(t)) { const pl = rtStrip(NN(t)); chips.push(`<span class="mchip note">${esc(pl.length > 40 ? pl.slice(0, 40) + '…' : pl)}</span>`); }
   });
-  return `<tr data-id="${t.id}" class="${t.done ? 'done' : ''}${isSched(t) ? ' sched' : ''}"><td class="c-chk"><input type="checkbox" data-f="done" ${t.done ? 'checked' : ''} ${ro ? 'disabled' : ''} aria-label="${TE('done')}">${t.data && t.data._rec ? '<span class="rep">🔁</span>' : ''}</td>
+  return `<tr data-id="${t.id}" class="${t.done ? 'done' : ''}${LT.on() && LT.mine.has(t.id) ? ' ltk' : ''}${isSched(t) ? ' sched' : ''}"><td class="c-chk"><input type="checkbox" ${ltChk(t, ro)} aria-label="${TE('done')}">${LT.mgr() ? ltBadge(t) : ''}${t.data && t.data._rec ? '<span class="rep">🔁</span>' : ''}</td>
     <td class="c-mtask" tabindex="0" role="button"><div class="mt">${TT(t) ? rtHTML(TT(t)) : `<span class="muted">${TE('task_ph')}</span>`}</div>${chips.length ? `<div class="mm">${chips.join('')}</div>` : ''}</td></tr>`;
 }
 function tableHTML() {
@@ -2474,6 +2542,49 @@ function mTableHTML() {
   if (dn.length) body += `<tr class="sep tog" tabindex="0" role="button" aria-expanded="${!dc}"><td colspan="2"><span class="car">${dc ? '▸' : '▾'}</span> ${TE('done_hdr', { n: dn.length })}</td></tr>` + (dc ? '' : dn.map(mrowHTML).join(''));
   return `<table class="sheet msheet"><colgroup><col style="width:46px"><col></colgroup><thead><tr><th class="c-chk">✓</th><th>${TE('c_task')}</th></tr></thead><tbody>${body}</tbody></table>`;
 }
+/* ---------- Local ticking in shared lists (viewers tick for themselves; owner/admin can see and reset) ---------- */
+const LT = {
+  mine: new Set(), all: {}, names: {},
+  on() { return !!(state.cur && state.cur.local_tick && state.role === 'view' && !state.ov); },
+  mgr() { return !!(state.cur && state.cur.local_tick && canManage(state.role) && !state.ov); },
+  async load() {
+    const l = state.cur; this.mine = new Set(); this.all = {};
+    if (!l || !l.local_tick || !state.user) return;
+    const r = await sb.from('member_ticks').select('task_id,user_id').eq('list_id', l.id); if (r.error || !state.cur || state.cur.id !== l.id) return;
+    const ids = new Set();
+    (r.data || []).forEach(x => { if (x.user_id === state.user.id) this.mine.add(x.task_id); (this.all[x.task_id] = this.all[x.task_id] || []).push(x.user_id); ids.add(x.user_id); });
+    const need = [...ids].filter(x => !this.names[x]);
+    if (this.mgr() && need.length) { const p = await sb.from('profiles').select('id,username').in('id', need); (p.data || []).forEach(x => { this.names[x.id] = x.username; }); }
+    if ($('#sheetWrap')) drawTable();
+  },
+  async set(id, val) {
+    const had = this.mine.has(id); if (val) this.mine.add(id); else this.mine.delete(id);
+    const tr = document.querySelector('#sheetWrap tr[data-id="' + id + '"]'); if (tr) tr.classList.toggle('ltk', val);
+    const r = await sb.rpc('set_member_tick', { tid: id, val });
+    if (r.error) { if (had) this.mine.add(id); else this.mine.delete(id); if (tr) { tr.classList.toggle('ltk', had); const c = tr.querySelector('input[data-f=lt]'); if (c) c.checked = had; } toast(errText(r.error), true); }
+    else if (val) blip('tick');
+  },
+  async reset(tid, uid) {
+    const a = { lid: state.cur.id }; if (tid) a.tid = tid; if (uid) a.uid = uid;
+    const r = await sb.rpc('reset_member_ticks', a); if (r.error) return toast(errText(r.error), true);
+    const { data } = await sb.from('lists').select('tick_reset').eq('id', state.cur.id).single(); if (data) state.cur.tick_reset = data.tick_reset;
+    await this.load(); toast(T('lt_done'));
+  },
+  popup(tid) {
+    const t = taskById(tid); if (!t) return; const us = this.all[tid] || [];
+    modal(`<h3>👥 ${TE('lt_title')}</h3><p class="muted small">${esc(TT(t) || '')}</p>
+      ${us.length ? us.map(u => `<div class="member" data-u="${u}"><span class="nm">${esc(this.names[u] || '…')}</span><button class="btn small" data-ru>${TE('lt_reset_user')}</button></div>`).join('') : `<p class="muted">${TE('lt_none')}</p>`}
+      <p class="muted small">${TE('lt_anon')}</p>
+      <div class="actions"><button class="btn" data-x>${TE('done')}</button><span class="spacer"></span><button class="btn danger" id="ltRt">${TE('lt_reset_task')}</button></div>`,
+      (m, close) => {
+        $('[data-x]', m).onclick = close;
+        $('#ltRt', m).onclick = async () => { close(); await this.reset(tid); };
+        m.querySelectorAll('[data-ru]').forEach(b => b.onclick = async () => { const u = b.closest('[data-u]').dataset.u; close(); await this.reset(tid, u); });
+      });
+  }
+};
+const ltChk = (t, ro) => LT.on() ? `data-f="lt" ${(t.done || LT.mine.has(t.id)) ? 'checked' : ''} ${t.done ? 'disabled' : ''}` : `data-f="done" ${t.done ? 'checked' : ''} ${ro ? 'disabled' : ''}`;
+const ltBadge = t => { const n = (LT.all[t.id] || []).length; return n ? `<button class="ltn" data-ltn="${t.id}" title="${TE('lt_title')}">👥${n}</button>` : ''; };
 function rowHTML(t) {
   const cols = visibleCols(), ro = state.role === 'view', dis = ro ? 'readonly' : '';
   const cell = c => {
@@ -2483,8 +2594,8 @@ function rowHTML(t) {
     if (c.type === 'formula') { const r = calcDisplay(t, c); return `<td class="c-calc ${r.err ? 'err' : ''}" data-calc="${c.id}">${esc(r.text)}</td>`; }
     return customCell(t, c, ro);
   };
-  return `<tr data-id="${t.id}" class="${t.done ? 'done' : ''}${isSched(t) ? ' sched' : ''}">
-    <td class="c-chk">${ro || t.done ? '' : `<span class="grip" title="${TE('grip_tip')}">⋮⋮</span>`}<input type="checkbox" data-f="done" ${t.done ? 'checked' : ''} ${ro ? 'disabled' : ''} aria-label="${TE('done')}">${t.data && t.data._rec ? `<span class="rep" title="${esc(recLabel(t.data._rec))}">🔁</span>` : ''}</td>
+  return `<tr data-id="${t.id}" class="${t.done ? 'done' : ''}${LT.on() && LT.mine.has(t.id) ? ' ltk' : ''}${isSched(t) ? ' sched' : ''}">
+    <td class="c-chk">${ro || t.done ? '' : `<span class="grip" title="${TE('grip_tip')}">⋮⋮</span>`}<input type="checkbox" ${ltChk(t, ro)} aria-label="${TE('done')}">${LT.mgr() ? ltBadge(t) : ''}${t.data && t.data._rec ? `<span class="rep" title="${esc(recLabel(t.data._rec))}">🔁</span>` : ''}</td>
     ${cols.map(cell).join('')}
     ${ro ? '' : '<td class="c-add"></td>'}</tr>`;
 }
@@ -2892,10 +3003,12 @@ function bindSheet(wrap) {
   });
   wrap.addEventListener('change', e => {
     const el = e.target;
+    if (el.dataset.f === 'lt') { LT.set(el.closest('tr').dataset.id, el.checked); return; }
     if (el.dataset.f !== 'done') return;
     const t = taskById(el.closest('tr').dataset.id); if (!t) return;
     setDone(t, el.checked);
   });
+  wrap.addEventListener('click', e => { const b = e.target.closest('[data-ltn]'); if (b) { e.preventDefault(); LT.popup(b.dataset.ltn); } });
   wrap.addEventListener('keydown', e => {
     const el = e.target;
     if (e.target.classList && e.target.classList.contains('c-mtask') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDetail(e.target.closest('tr').dataset.id); return; }
@@ -2953,10 +3066,13 @@ function bindSheet(wrap) {
     const th = e.target.closest('thead th[data-col]'); if (!th || state.role === 'view') return;
     e.preventDefault(); colMenu(effCols().find(c => c.id === th.dataset.col), e.clientX, e.clientY);
   });
+  // remember the pointer type: a mouse right-click opens the row menu even in the narrow layout; touch long-press selects
+  let lastPtr = '';
+  wrap.addEventListener('pointerdown', e => { lastPtr = e.pointerType; }, true);
   // right-click (desktop, Android long-press)
   wrap.addEventListener('contextmenu', e => {
     const tr = e.target.closest('tr[data-id]'); if (!tr) return;
-    if (isMobile() && state.role !== 'view') { e.preventDefault(); return; }
+    if (isMobile() && state.role !== 'view' && lastPtr !== 'mouse') { e.preventDefault(); return; }
     const el = e.target;
     try { if ((el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') && el.selectionStart != null && el.selectionStart !== el.selectionEnd) return; } catch (x) {}
     const t = taskById(tr.dataset.id); if (!t) return;
@@ -2985,7 +3101,7 @@ function openSub(id) {
 function unlinkSub(t) { t.sub_list_id = null; queueSave(t.id, { sub_list_id: null }, 0); drawTable(); }
 function setDone(t, val) {
   const rec = val && t.data && t.data._rec;
-  t.done = val; t.done_at = val ? new Date().toISOString() : null; doneNotice(t);
+  t.done = val; t.done_at = val ? new Date().toISOString() : null; doneNotice(t); if (val) blip('tick');
   const patch = { done: t.done, done_at: t.done_at };
   if (rec) {                                   // recurring: the finished task stays as history, a fresh copy gets the next due date
     const dc = dueCol(), next = nextDue(rec, (dc && t.data[dc.id]) || rec.start || '');
@@ -3690,6 +3806,8 @@ async function shareModal(l = state.cur) {
     </select>
     <div id="linkBox"></div>
     ${true ? `<label class="check small" style="margin-top:10px"><input type="checkbox" id="pubView" ${l.public_view ? 'checked' : ''}>${TE('share_public')}</label><div id="pubBox"></div>` : ''}
+    <label class="check small" style="margin-top:10px"><input type="checkbox" id="ltOn" ${l.local_tick ? 'checked' : ''}>${TE('lt_allow')}</label><p class="muted small" style="margin:0 0 4px">${TE('lt_hint')}</p>
+    <button class="btn small" id="ltAll" ${l.local_tick ? '' : 'hidden'}>${TE('lt_reset_all')}</button>
     <h4>${TE('by_user')}</h4>
     <div class="row"><input id="shUser" placeholder="${TE('user_ph')}" style="flex:1;min-width:0" autocomplete="off">
       <select id="shRole"><option value="edit">${TE('r_edit')}</option><option value="view">${TE('r_view')}</option><option value="admin">${TE('r_admin')}</option></select>
@@ -3754,6 +3872,16 @@ async function shareModal(l = state.cur) {
         if (!want) { toast(T('pub_plain_off')); migrateLists(); }
       };
       drawPub();
+    }
+    {
+      const lo = $('#ltOn', m), la = $('#ltAll', m);
+      lo.onchange = async () => {
+        const want = lo.checked, { error } = await sb.from('lists').update({ local_tick: want }).eq('id', l.id);
+        if (error) { lo.checked = !want; return toast(errText(error), true); }
+        l.local_tick = want; if (state.cur && state.cur.id === l.id) { state.cur.local_tick = want; LT.load(); }
+        la.hidden = !want;
+      };
+      la.onclick = async () => { if (!(await confirmBox(T('lt_reset_q'), T('lt_reset_all')))) return; if (state.cur && state.cur.id === l.id) await LT.reset(); else { const r = await sb.rpc('reset_member_ticks', { lid: l.id }); toast(r.error ? errText(r.error) : T('lt_done'), !!r.error); } };
     }
 
     const drawMembers = () => {
@@ -3839,7 +3967,13 @@ function renderAccount() {
       <div class="actions"><button class="btn primary" id="unameSave">${TE('save')}</button><span id="unameMsg" class="msg inline"></span></div>
     </section>
 
-    <section class="panel"><h3>${TE('acc_password')}</h3>
+    ${oauthOnlyUser(state.user) ? `<section class="panel"><h3>${TE('oa_enc_title')}</h3><p class="muted small">${TE('oa_enc_hint')}</p>
+      <form id="epForm">
+        <label>${TE('oa_enc_cur')}<input type="password" name="cur" required autocomplete="current-password"></label>
+        <label>${TE('pw_new')}<input type="password" name="pw" required minlength="8" autocomplete="new-password"></label>
+        <label>${TE('pw_confirm')}<input type="password" name="pw2" required minlength="8" autocomplete="new-password"></label>
+        <div class="actions"><button class="btn primary" type="submit">${TE('pw_change')}</button><span id="epMsg" class="msg inline"></span></div>
+      </form></section>` : `    <section class="panel"><h3>${TE('acc_password')}</h3>
       <form id="pwForm">
         <label>${TE('pw_current')}<input type="password" name="cur" required autocomplete="current-password"></label>
         <label>${TE('pw_new')}<input type="password" name="pw" required minlength="8" autocomplete="new-password"></label>
@@ -3848,7 +3982,9 @@ function renderAccount() {
         <div class="actions"><button class="btn primary" type="submit">${TE('pw_change')}</button><span id="pwMsg" class="msg inline"></span></div>
       </form>
       <p style="margin:16px 0 0"><button class="linkbtn" id="pwMail">${TE('pw_forgot', { email })}</button></p>
-    </section>
+    </section>`}
+
+    <section class="panel" id="oaPanel"><h3>${TE('oa_acc_title')}</h3><p class="muted small">${TE('oa_acc_intro')}</p><div id="oaList"><p class="muted small">…</p></div></section>
 
     <section class="panel" id="lkPanel"><h3>${TE('lk_title')}</h3>
       <p class="muted small">${TE('lk_intro')}</p><p class="muted small">${TE('lk_store_note')}</p>
@@ -3898,8 +4034,27 @@ function renderAccount() {
     state.profile.username = v; renderAccount(); toast(T('acc_saved'));
   };
 
+  const epForm = $('#epForm');
+  if (epForm) epForm.onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(epForm), cur = f.get('cur'), pw = f.get('pw'), pw2 = f.get('pw2'), out = $('#epMsg'); out.className = 'msg inline'; out.textContent = '';
+    if (pw.length < 8) { out.textContent = T('err_pw_short'); return; } if (pw !== pw2) { out.textContent = T('err_pw_mismatch'); return; }
+    try { await KEYS.rewrapPassword(cur, pw); } catch (er) { out.textContent = T('err_pw_current'); return; }
+    epForm.reset(); out.className = 'msg inline ok'; out.textContent = T('pw_changed');
+  };
+  (async () => {                                                  // linked GitHub / Discord sign-ins
+    const box = $('#oaList'); if (!box) return;
+    const r = await sb.auth.getUserIdentities(); const ids = (r.data && r.data.identities) || [];
+    const has = k => ids.find(i => i.provider === k);
+    box.innerHTML = Object.entries(OAUTH).map(([k, v]) => { const id = has(k); return `<div class="row between lkrow" style="margin:6px 0"><span><b>${k === 'github' ? '🐙' : '💬'} ${v}</b> <span class="muted small">${id ? esc((id.identity_data && (id.identity_data.user_name || id.identity_data.preferred_username || id.identity_data.name || id.identity_data.email)) || '') : ''}</span></span>
+      ${id ? `<button class="btn small" data-oun="${k}" ${ids.length < 2 ? 'disabled title="' + TE('oa_last') + '"' : ''}>${TE('oa_unlink')}</button>` : `<button class="btn small" data-oln="${k}">${TE('oa_link', { p: v })}</button>`}</span></div>`; }).join('');
+    box.querySelectorAll('[data-oln]').forEach(b => b.onclick = async () => { const { error } = await sb.auth.linkIdentity({ provider: b.dataset.oln, options: { redirectTo: pageUrl() } }); if (error) toast(/manual linking|not enabled|disabled/i.test(error.message || '') ? T('oa_link_off') : errText(error), true); });
+    box.querySelectorAll('[data-oun]').forEach(b => b.onclick = async () => {
+      const id = has(b.dataset.oun); if (!id || !(await confirmBox(T('oa_unlink_q', { p: OAUTH[b.dataset.oun] })))) return;
+      const { error } = await sb.auth.unlinkIdentity(id); if (error) return toast(errText(error), true); toast(T('oa_unlinked')); renderAccount();
+    });
+  })();
   const pwForm = $('#pwForm'), pwMsg = $('#pwMsg');
-  pwForm.onsubmit = async e => {
+  if (pwForm) pwForm.onsubmit = async e => {
     e.preventDefault();
     const f = new FormData(pwForm), cur = f.get('cur'), pw = f.get('pw'), pw2 = f.get('pw2');
     pwMsg.className = 'msg inline'; pwMsg.textContent = '';
@@ -3911,7 +4066,7 @@ function renderAccount() {
     if (KEYS.ok) { try { await KEYS.rewrapPassword(cur, pw); } catch (er) { pwMsg.textContent = T('sec_fail', { msg: errText(er) }); return; } }
     pwForm.reset(); pwMsg.className = 'msg inline ok'; pwMsg.textContent = T('pw_changed');
   };
-  $('#pwMail').onclick = async () => {
+  const pwMailB = $('#pwMail'); if (pwMailB) pwMailB.onclick = async () => {
     const { error } = await sb.auth.resetPasswordForEmail(state.user.email, { redirectTo: pageUrl() });
     if (error) return toast(errText(error), true);
     toast(T('pw_mail_sent', { email: state.user.email }));
@@ -3962,6 +4117,9 @@ function renderSettings() {
       <div class="row wrapx"><label class="check" style="margin:0"><input type="checkbox" id="prefSound" ${prefs.sound ? 'checked' : ''}>${TE('pref_sound')}</label>
         <button class="btn" id="soundTest">🔊 ${TE('pref_sound_test')}</button></div>
       <div class="setrow"><span>${TE('pref_volume')}</span><span class="row"><input type="range" class="rng" id="prefVol" min="0" max="100" step="5" value="${prefs.volume}" aria-label="${TE('pref_volume')}" style="width:160px"><output id="prefVolOut" style="min-width:3.2em;text-align:right">${prefs.volume}%</output></span></div>
+      <details class="advvol" style="margin:2px 0 8px"><summary class="small muted" style="cursor:pointer">${TE('vol_adv')}</summary>
+        ${[['intro', 'vol_intro'], ['tick', 'vol_tick'], ['notif', 'vol_notif']].map(([k, l]) => `<div class="setrow"><span>${TE(l)}</span><span class="row"><input type="range" class="rng" data-vol="${k}" min="0" max="100" step="5" value="${prefs.vols[k]}" aria-label="${TE(l)}" style="width:140px"><output style="min-width:3.2em;text-align:right">${prefs.vols[k]}%</output></span></div>`).join('')}
+      </details>
     </section>
     ${KEYS.ok ? `<section class="panel" id="secPanel"><h3>🔐 ${TE('sec_title')}</h3><p class="muted small">${TE('sec_text')}</p>
       <button class="btn" id="rcNew">${TE('rc_new')}</button><p class="muted small" style="margin-top:6px">${TE('rc_new_d')}</p></section>` : ''}
@@ -4000,6 +4158,7 @@ function renderSettings() {
   $('#prefSkip').onchange = e => { prefs.skipIntro = e.target.checked; savePrefs(); };
   $('#prefSound').onchange = e => { prefs.sound = e.target.checked; savePrefs(); };
   $('#soundTest').onclick = playSoundNow;
+  document.querySelectorAll('input[data-vol]').forEach(r => { const k = r.dataset.vol, fill = () => r.style.setProperty('--f', (r.value / 100).toFixed(3)); fill(); r.oninput = () => { fill(); prefs.vols[k] = +r.value; r.nextElementSibling.textContent = r.value + '%'; }; r.onchange = () => { savePrefs(); if (k === 'intro') playSoundNow(); else blip(k); }; });
   const pv = $('#prefVol'); const pvFill = () => pv.style.setProperty('--f', (pv.value / 100).toFixed(3)); pvFill(); pv.oninput = () => { pvFill(); prefs.volume = +pv.value; $('#prefVolOut').textContent = pv.value + '%'; }; pv.onchange = () => { savePrefs(); playSoundNow(); };
   bindBackup(); bindHotkeys(); bindNtPanel();
   document.querySelectorAll('[data-beta]').forEach(b => b.onchange = () => { prefs['beta' + b.dataset.beta] = b.checked; savePrefs(); });
@@ -4025,7 +4184,7 @@ const NT = {
     const need = [...new Set(this.items.map(x => x.actor_id).filter(x => x && !this.names[x]))];
     if (need.length) { const p = await sb.from('profiles').select('id,username').in('id', need); (p.data || []).forEach(x => { this.names[x.id] = x.username; }); }
     this.paint(); if (this.panelEl) this.drawPanel();
-    if (notify && !first) this.items.filter(x => !old.has(x.id) && !x.read_at && ntPref(x.kind)).forEach(x => this.browserNotice(x));
+    if (notify && !first) { const nw = this.items.filter(x => !old.has(x.id) && !x.read_at && ntPref(x.kind)); if (nw.length) blip('notif'); nw.forEach(x => this.browserNotice(x)); }
   },
   due: [],
   dueRead() { try { return JSON.parse(localStorage.getItem('tpc2do_due_read') || '{}'); } catch (e) { return {}; } },
@@ -4136,12 +4295,36 @@ const TR = {
     const out = (!ext && 'Translator' in self) ? await (await this.get(from, to)).translate(text) : await this.ext(text, from, to);
     this.cache.set(k, out); return out;
   },
-  async ext(text, from, to) {                                      // MyMemory (free, max. 500 characters per request)
+  /* online fallback chain: persistent cache -> MyMemory (optionally with an e-mail = ~10x daily quota) -> Lingva mirrors.
+     A reached quota is remembered until the next UTC midnight so no further requests are wasted. */
+  pc: null,
+  pcGet(k) { try { this.pc = this.pc || JSON.parse(localStorage.getItem('tpc2do_trc') || '{}'); } catch (e) { this.pc = {}; } return this.pc[k]; },
+  pcSet(k, v) { this.pcGet(k); this.pc[k] = v; const ks = Object.keys(this.pc); if (ks.length > 1500) ks.slice(0, 300).forEach(x => delete this.pc[x]); try { localStorage.setItem('tpc2do_trc', JSON.stringify(this.pc)); } catch (e) {} },
+  blocked(svc) { try { return Date.now() < +(localStorage.getItem('tpc2do_blk_' + svc) || 0); } catch (e) { return false; } },
+  block(svc) { const d = new Date(); try { localStorage.setItem('tpc2do_blk_' + svc, String(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1))); } catch (e) {} },
+  async mm(p, from, to) {
+    const em = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(prefs.mmEmail || '') ? '&de=' + encodeURIComponent(prefs.mmEmail) : '';
+    const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(p) + '&langpair=' + encodeURIComponent(from + '|' + to) + em);
+    let j = null; try { j = await r.json(); } catch (e) {}
+    const txt = j && j.responseData && j.responseData.translatedText || '';
+    if (r.status === 429 || (j && +j.responseStatus === 429) || /MYMEMORY WARNING|USED ALL AVAILABLE/i.test(txt) || /USED ALL AVAILABLE/i.test(j && j.responseDetails || '')) { this.block('mm'); const e = new Error('quota'); e.quota = true; throw e; }
+    if (!j || !j.responseData || (j.responseStatus && +j.responseStatus !== 200)) throw new Error((j && j.responseDetails) || 'translation failed');
+    return txt;
+  },
+  async lingva(p, from, to) {
+    let last; for (const h of ['https://lingva.ml', 'https://lingva.thedaviddelta.com']) {
+      try { const r = await fetch(h + '/api/v1/' + from + '/' + to + '/' + encodeURIComponent(p)); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j && typeof j.translation === 'string' && j.translation) return j.translation; } catch (e) { last = e; }
+    } throw last || new Error('lingva failed');
+  },
+  async ext(text, from, to) {
     const parts = text.match(/[\s\S]{1,450}(?:\s|$)|[\s\S]+/g) || [text]; let out = '';
     for (const p of parts) {
-      const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(p) + '&langpair=' + encodeURIComponent(from + '|' + to)); const j = await r.json();
-      if (!j.responseData || (j.responseStatus && +j.responseStatus !== 200)) throw new Error(j.responseDetails || 'translation failed');
-      out += j.responseData.translatedText;
+      const ck = from + '>' + to + '>' + p, hit = this.pcGet(ck); if (hit) { out += hit; continue; }
+      let r, err;
+      if (!this.blocked('mm')) { try { r = await this.mm(p, from, to); } catch (e) { err = e; } }
+      if (r == null) { try { r = await this.lingva(p, from, to); } catch (e) { err = err || e; } }
+      if (r == null) { const q = new Error(T('tr_quota')); q.quota = true; throw q; }
+      this.pcSet(ck, r); out += r;
     }
     return out;
   },
@@ -4205,11 +4388,13 @@ function mlModal(l) {
     <div class="mf"><span>${TE('ml_targets')}</span><div class="mlgrid" id="mlLangs"></div></div>
     ${canTr ? `<label class="check"><input type="checkbox" id="mlAuto" ${cfg.auto ? 'checked' : ''}>${TE('ml_auto')}</label>` : `<p class="muted small">${TE('ml_manual')}</p>`}
     ${canTr ? `<label class="check small"><input type="checkbox" id="mlExt" ${prefs.mlExt && prefs.mlExt[l.id] ? 'checked' : ''}>${TE('ml_ext')}</label>` : ''}
+    ${canTr ? `<label class="small">${TE('ml_email')}<input type="email" id="mlMail" value="${esc(prefs.mmEmail || '')}" placeholder="name@example.com" autocomplete="email"></label><p class="muted small">${TE('ml_email_h')}</p>` : ''}
     <p class="muted small" id="mlEng"></p><p class="muted small">⚠️ ${TE('tr_warn')}</p><p class="small" id="mlProg" role="status"></p>
     <div class="actions wrapx">${mlCfg(l) ? `<button class="btn danger" id="mlRm">${TE('ml_remove')}</button>` : ''}<span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn ${canTr ? '' : 'primary'}" id="mlSave">${TE('save')}</button>${canTr ? `<button class="btn primary" id="mlGo">${TE('ml_translate')}</button>` : ''}</div>`,
   (m, close) => {
     const drawLangs = () => { $('#mlLangs', m).innerHTML = ML_LANGS.filter(c => c !== cfg.src).map(c => `<label class="check small"><input type="checkbox" data-l="${c}" ${cfg.langs.includes(c) ? 'checked' : ''}>${esc(langName(c))}</label>`).join(''); m.querySelectorAll('[data-l]').forEach(cb => cb.onchange = () => { cfg.langs = cfg.langs.filter(x => x !== cb.dataset.l).concat(cb.checked ? [cb.dataset.l] : []); }); };
     drawLangs(); TR.engineInfo().then(x => { $('#mlEng', m).textContent = x; });
+    const mm = $('#mlMail', m); if (mm) mm.onchange = () => { prefs.mmEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mm.value.trim()) ? mm.value.trim().slice(0, 120) : ''; savePrefs(); };
     const ex = $('#mlExt', m); if (ex) ex.onchange = () => { prefs.mlExt = prefs.mlExt || {}; if (ex.checked) prefs.mlExt[l.id] = true; else delete prefs.mlExt[l.id]; savePrefs(); };
     $('#mlSrc', m).onchange = e => { cfg.src = e.target.value; cfg.langs = cfg.langs.filter(x => x !== cfg.src); drawLangs(); };
     const au = $('#mlAuto', m); if (au) au.onchange = () => { cfg.auto = au.checked; };
@@ -4302,7 +4487,7 @@ function hkRun(a, e) {
     case 'first': go(rows[0]); return true;
     case 'last': go(rows[rows.length - 1]); return true;
     case 'rowup': case 'rowdown': if (ro || !t || t.done) return true; moveRow(t, a === 'rowup' ? -1 : 1); setTimeout(() => { const r = document.querySelector('#sheetWrap tbody tr[data-id="' + t.id + '"]'); if (r) go(r); }, 30); return true;
-    case 'done': if (!ro && t) toggleDone(t); return true;
+    case 'done': if (t && LT.on()) { if (!t.done) LT.set(t.id, !LT.mine.has(t.id)); } else if (!ro && t) toggleDone(t); return true;
     case 'dup': if (!ro && t && !t.done) duplicateTask(t); return true;
     case 'del': if (!ro && t) askDeleteTask(t); return true;
     case 'search': { const q = $('#gsearch'); if (q) { q.focus(); q.select(); return true; } if (!state.user) return false; location.hash = '#/'; let n = 0; const iv = setInterval(() => { const q2 = $('#gsearch'); if (q2 || ++n > 20) { clearInterval(iv); if (q2) { q2.focus(); q2.select(); } } }, 150); return true; }

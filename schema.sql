@@ -797,3 +797,85 @@ do $$ begin
   alter publication supabase_realtime add table public.notifications;
 exception when duplicate_object then null; when undefined_object then null;
 end $$;
+
+-- Runde 13d (siehe migration_round13d.sql)
+
+-- ---------- Lokales Abhaken ------------------------------------------
+-- Besitzer/Verwalter erlauben es pro Liste; Betrachter ("Ansicht") dürfen dann für sich selbst abhaken,
+-- ohne die Liste zu verändern. tick_reset merkt sich Zurücksetzungen ('*' = alles, sonst je Aufgaben-ID).
+alter table public.lists add column if not exists local_tick boolean not null default false;
+alter table public.lists add column if not exists tick_reset jsonb not null default '{}'::jsonb;
+
+create table if not exists public.member_ticks (
+  list_id uuid not null references public.lists(id) on delete cascade,
+  task_id uuid not null references public.tasks(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  done_at timestamptz not null default now(),
+  primary key (task_id, user_id)
+);
+create index if not exists member_ticks_list_idx on public.member_ticks (list_id);
+alter table public.member_ticks enable row level security;
+drop policy if exists mt_select on public.member_ticks;
+create policy mt_select on public.member_ticks for select to authenticated
+  using (user_id = auth.uid() or public.can_manage_list(list_id));
+revoke all on public.member_ticks from anon, authenticated;
+grant select on public.member_ticks to authenticated;      -- Schreiben nur über die Funktionen unten
+
+create or replace function public.set_member_tick(tid uuid, val boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare lid uuid;
+begin
+  select t.list_id into lid from public.tasks t join public.lists l on l.id = t.list_id where t.id = tid and l.local_tick;
+  if lid is null or not public.can_view_list(lid) then raise exception 'Lokales Abhaken ist für diese Liste nicht erlaubt.'; end if;
+  if val then
+    insert into public.member_ticks (list_id, task_id, user_id) values (lid, tid, auth.uid()) on conflict do nothing;
+  else
+    delete from public.member_ticks where task_id = tid and user_id = auth.uid();
+  end if;
+end $$;
+
+-- Zurücksetzen: tid/uid optional (null = alle Aufgaben / alle Personen)
+create or replace function public.reset_member_ticks(lid uuid, tid uuid default null, uid uuid default null) returns void
+language plpgsql security definer set search_path = public as $$
+declare k text := coalesce(tid::text, '*');
+begin
+  if not public.can_manage_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  delete from public.member_ticks where list_id = lid and (tid is null or task_id = tid) and (uid is null or user_id = uid);
+  if uid is null then                                      -- für Personen ohne Konto (Browser-Speicher) gilt die Zurücksetzung über tick_reset
+    update public.lists set tick_reset = tick_reset || jsonb_build_object(k, extract(epoch from clock_timestamp())::bigint::text || substr(md5(random()::text), 1, 4)) where id = lid;
+  end if;
+end $$;
+
+revoke all on function public.set_member_tick(uuid, boolean), public.reset_member_ticks(uuid, uuid, uuid) from public, anon;
+grant execute on function public.set_member_tick(uuid, boolean), public.reset_member_ticks(uuid, uuid, uuid) to authenticated;
+
+create or replace function public.get_public_list(tok uuid) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('title', l.title, 'columns', l.columns, 'enc', l.enc, 'local_tick', l.local_tick, 'tick_reset', l.tick_reset,
+    'tasks', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'done', t.done, 'title', t.title, 'notes', t.notes, 'data', t.data)
+                       order by t.done, t.position) from public.tasks t where t.list_id = l.id), '[]'::jsonb))
+  from public.lists l where l.share_token = tok and l.public_view;
+$$;
+revoke all on function public.get_public_list(uuid) from public;
+grant execute on function public.get_public_list(uuid) to anon, authenticated;
+
+-- ---------- Anmeldung per GitHub / Discord ---------------------------
+-- Profil automatisch anlegen, mit eindeutigem Benutzernamen aus dem OAuth-Profil.
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare base text; cand text; n int := 0;
+begin
+  base := new.raw_user_meta_data->>'username';
+  if base is null then
+    base := coalesce(new.raw_user_meta_data->>'user_name', new.raw_user_meta_data->>'preferred_username', new.raw_user_meta_data->>'name', new.raw_user_meta_data->>'full_name', 'user');
+  end if;
+  base := regexp_replace(base, '[^A-Za-z0-9_.-]', '', 'g');
+  if length(base) < 3 then base := 'user_' || substr(new.id::text, 1, 6); end if;
+  base := substr(base, 1, 20); cand := base;
+  while exists (select 1 from public.profiles where lower(username) = lower(cand)) loop
+    n := n + 1; cand := base || n::text;
+    if n > 50 then cand := 'user_' || substr(replace(new.id::text, '-', ''), 1, 12); exit; end if;
+  end loop;
+  insert into public.profiles (id, username) values (new.id, cand);
+  return new;
+end $$;
