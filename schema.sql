@@ -720,3 +720,80 @@ end $$;
 
 revoke all on function public.disable_list_enc(uuid, text, jsonb), public.convert_list_enc(uuid, jsonb, text) from public, anon;
 grant execute on function public.disable_list_enc(uuid, text, jsonb), public.convert_list_enc(uuid, jsonb, text) to authenticated;
+
+-- Runde 13b (siehe migration_round13b.sql)
+
+create table if not exists public.notifications (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  kind       text not null check (kind in ('shared','assigned','done')),
+  list_id    uuid references public.lists(id) on delete cascade,
+  task_id    uuid,
+  actor_id   uuid references public.profiles(id) on delete set null,
+  created_at timestamptz not null default now(),
+  read_at    timestamptz
+);
+create index if not exists notifications_user_idx on public.notifications (user_id, created_at desc);
+
+alter table public.notifications enable row level security;
+drop policy if exists notif_select on public.notifications;
+drop policy if exists notif_update on public.notifications;
+drop policy if exists notif_delete on public.notifications;
+create policy notif_select on public.notifications for select to authenticated using (user_id = auth.uid());
+create policy notif_update on public.notifications for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy notif_delete on public.notifications for delete to authenticated using (user_id = auth.uid());
+revoke all on public.notifications from anon, authenticated;
+grant select, delete on public.notifications to authenticated;
+grant update (read_at) on public.notifications to authenticated;
+
+-- Liste mit mir geteilt -> Benachrichtigung (nicht beim Beitritt per Link, nicht zwischen verknüpften Konten)
+create or replace function public.notify_member_added() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or new.user_id = auth.uid() then return new; end if;
+  if exists (select 1 from public.account_links a where a.user_id = auth.uid() and a.linked_id = new.user_id) then return new; end if;
+  if exists (select 1 from public.notifications n where n.user_id = new.user_id and n.kind = 'shared'
+             and n.actor_id is not distinct from auth.uid() and n.created_at > now() - interval '30 seconds') then return new; end if;
+  insert into public.notifications (user_id, kind, list_id, actor_id) values (new.user_id, 'shared', new.list_id, auth.uid());
+  return new;
+end $$;
+drop trigger if exists trg_notify_member_added on public.list_members;
+create trigger trg_notify_member_added after insert on public.list_members
+  for each row execute function public.notify_member_added();
+
+-- Aufgabe zugewiesen (der Client ruft das auf, weil der Server die verschlüsselten Daten nicht lesen kann)
+create or replace function public.notify_assign(lid uuid, tid uuid, uid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.can_edit_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  if uid is null or uid = auth.uid() then return; end if;
+  if not (exists (select 1 from public.lists l where l.id = lid and l.owner_id = uid)
+          or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = uid)) then
+    raise exception 'Diese Person hat keinen Zugriff auf die Liste.';
+  end if;
+  if exists (select 1 from public.notifications n where n.user_id = uid and n.kind = 'assigned' and n.task_id = tid
+             and n.actor_id is not distinct from auth.uid() and n.read_at is null) then return; end if;
+  insert into public.notifications (user_id, kind, list_id, task_id, actor_id) values (uid, 'assigned', lid, tid, auth.uid());
+  delete from public.notifications where user_id = uid and created_at < now() - interval '90 days';
+end $$;
+
+-- Zugewiesene Aufgabe erledigt -> Besitzer der Liste benachrichtigen
+create or replace function public.notify_done(lid uuid, tid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare o uuid;
+begin
+  if not public.can_edit_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  select owner_id into o from public.lists where id = lid;
+  if o is null or o = auth.uid() then return; end if;
+  if exists (select 1 from public.notifications n where n.user_id = o and n.kind = 'done' and n.task_id = tid and n.read_at is null) then return; end if;
+  insert into public.notifications (user_id, kind, list_id, task_id, actor_id) values (o, 'done', lid, tid, auth.uid());
+end $$;
+
+revoke all on function public.notify_assign(uuid, uuid, uuid), public.notify_done(uuid, uuid), public.notify_member_added() from public, anon;
+grant execute on function public.notify_assign(uuid, uuid, uuid), public.notify_done(uuid, uuid) to authenticated;
+
+-- Live (Realtime) nur für die eigene Zeile (RLS gilt auch für Realtime)
+do $$ begin
+  alter publication supabase_realtime add table public.notifications;
+exception when duplicate_object then null; when undefined_object then null;
+end $$;

@@ -489,6 +489,11 @@ body.picking .sheet th[data-col]:hover,body.picking .sheet tbody td:hover{outlin
 .sheet td.hasrt:not(:focus-within) textarea{position:absolute;opacity:0;height:0!important;min-height:0;padding:0;pointer-events:none}
 .sheet td.hasrt{position:relative}
 .sheet td.wys{position:relative}
+.bellbtn{position:relative}.bellN{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--danger,#e03131);color:#fff;font-size:11px;line-height:17px;padding:0 4px;text-align:center}
+.notifpanel{position:fixed;z-index:60;width:min(380px,calc(100vw - 16px));max-height:70vh;overflow:auto;background:var(--panel,#fff);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.np-head{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:inherit}
+.np-item{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;color:inherit;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.np-item:hover{background:var(--hover,rgba(127,127,127,.12))}.np-item.unread{font-weight:600;background:rgba(66,133,244,.08)}.np-tx small{display:block;font-weight:400;color:var(--muted)}
 .hkh{margin:14px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .kbdbtn{min-width:120px;font-family:ui-monospace,monospace;font-size:13px}
 .hkhelp kbd{font-family:ui-monospace,monospace;background:var(--hover,rgba(127,127,127,.15));border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px}
@@ -606,7 +611,8 @@ en: {
   rename_denied:"Renaming was not saved (the server refused it). Reload the page; if it keeps happening, run the latest SQL migration.",
   hk_a_left:"Cell to the left", hk_a_right:"Cell to the right", hk_a_up:"Cell above", hk_a_down:"Cell below", hk_a_first:"First row", hk_a_last:"Last row", hk_a_rowup:"Move row up", hk_a_rowdown:"Move row down", hk_a_done:"Tick / untick task", hk_a_dup:"Duplicate row", hk_a_del:"Delete row", hk_a_search:"Search", hk_a_newlist:"New list", hk_a_share:"Share dialog", hk_a_full:"Full screen", hk_a_settings:"Settings", hk_a_help:"Show shortcuts", hk_g_nav:"Cell navigation", hk_g_task:"Tasks", hk_g_app:"List & app", hk_title:"Hotkeys", hk_hint:"Click a shortcut and press the new keys. Esc cancels.", hk_mod:"Modifier key", hk_mod_ctrl:"Ctrl", hk_mod_alt:"Alt", hk_mod_ctrlalt:"Ctrl + Alt", hk_reset:"Reset", hk_reset_all:"Reset all hotkeys", hk_press:"Press keys …", hk_taken:"Already used for “{a}”.", hk_need_mod:"Please use Ctrl or Alt (or a function key).", hk_reserved:"This combination is reserved by the browser or the editor.", hk_clash:"That modifier would make two shortcuts identical, so it was not changed.", hk_settings:"Edit in settings",
   md_new:"New task at the end",
-  pub_cols:"Columns visible in the public view"
+  pub_cols:"Columns visible in the public view",
+  nt_title:"Notifications", nt_empty:"No notifications yet.", nt_readall:"Mark all read", nt_clear:"Clear", nt_someone:"Someone", nt_list_unknown:"a list", nt_shared:"{a} shared the list “{l}” with you.", nt_assigned:"{a} assigned you a task in “{l}”.", nt_done:"{a} completed an assigned task in “{l}”.", nt_set_shared:"When a list is shared with me", nt_set_assigned:"When a task is assigned to me", nt_set_done:"When someone completes a task in my list that is assigned to them", nt_browser:"Browser notifications (while the page is open)", nt_browser_denied:"The browser did not allow notifications.", ty_person:"Person", pe_none:"—", pe_mine:"Only my tasks", bell:"Notifications"
 },
 de: {
   loading:"Lade …", cancel:"Abbrechen", create:"Erstellen", save:"Speichern", delete:"Löschen", undo:"Rückgängig", done:"Fertig", add:"Hinzufügen", back:"Zurück", copy:"Kopieren", you:"Du",
@@ -649,7 +655,8 @@ de: {
   rename_denied:"Umbenennen wurde nicht gespeichert (der Server hat es abgelehnt). Seite neu laden; falls es bleibt, die neueste SQL-Migration ausführen.",
   hk_a_left:"Zelle links", hk_a_right:"Zelle rechts", hk_a_up:"Zelle darüber", hk_a_down:"Zelle darunter", hk_a_first:"Erste Zeile", hk_a_last:"Letzte Zeile", hk_a_rowup:"Zeile nach oben", hk_a_rowdown:"Zeile nach unten", hk_a_done:"Aufgabe abhaken / Haken entfernen", hk_a_dup:"Zeile duplizieren", hk_a_del:"Zeile löschen", hk_a_search:"Suche", hk_a_newlist:"Neue Liste", hk_a_share:"Teilen-Dialog", hk_a_full:"Vollbild", hk_a_settings:"Einstellungen", hk_a_help:"Kürzel anzeigen", hk_g_nav:"Zellen-Navigation", hk_g_task:"Aufgaben", hk_g_app:"Liste & App", hk_title:"Hotkeys", hk_hint:"Auf ein Kürzel klicken und die neuen Tasten drücken. Esc bricht ab.", hk_mod:"Modifier-Taste", hk_mod_ctrl:"Strg", hk_mod_alt:"Alt", hk_mod_ctrlalt:"Strg + Alt", hk_reset:"Zurücksetzen", hk_reset_all:"Alle Hotkeys zurücksetzen", hk_press:"Tasten drücken …", hk_taken:"Schon belegt für „{a}“.", hk_need_mod:"Bitte Strg oder Alt (oder eine Funktionstaste) verwenden.", hk_reserved:"Diese Kombination ist vom Browser oder Editor belegt.", hk_clash:"Mit diesem Modifier wären zwei Kürzel identisch, deshalb nicht geändert.", hk_settings:"In den Einstellungen ändern",
   md_new:"Neue Aufgabe am Ende",
-  pub_cols:"Sichtbare Spalten in der öffentlichen Ansicht"
+  pub_cols:"Sichtbare Spalten in der öffentlichen Ansicht",
+  nt_title:"Benachrichtigungen", nt_empty:"Noch keine Benachrichtigungen.", nt_readall:"Alle gelesen", nt_clear:"Leeren", nt_someone:"Jemand", nt_list_unknown:"eine Liste", nt_shared:"{a} hat die Liste „{l}“ mit dir geteilt.", nt_assigned:"{a} hat dir in „{l}“ eine Aufgabe zugewiesen.", nt_done:"{a} hat in „{l}“ eine zugewiesene Aufgabe erledigt.", nt_set_shared:"Wenn eine Liste mit mir geteilt wird", nt_set_assigned:"Wenn mir eine Aufgabe zugewiesen wird", nt_set_done:"Wenn jemand in meiner Liste eine ihm zugewiesene Aufgabe erledigt", nt_browser:"Browser-Benachrichtigungen (solange die Seite offen ist)", nt_browser_denied:"Der Browser hat Benachrichtigungen nicht erlaubt.", ty_person:"Person", pe_none:"—", pe_mine:"Nur meine Aufgaben", bell:"Benachrichtigungen"
 },
 es: {
   loading:"Cargando …", cancel:"Cancelar", create:"Crear", save:"Guardar", delete:"Eliminar", undo:"Deshacer", done:"Listo", add:"Añadir", back:"Volver", copy:"Copiar", you:"Tú",
@@ -692,7 +699,8 @@ es: {
   rename_denied:"El cambio de nombre no se guardó (el servidor lo rechazó). Recarga la página; si persiste, ejecuta la última migración SQL.",
   hk_a_left:"Celda a la izquierda", hk_a_right:"Celda a la derecha", hk_a_up:"Celda superior", hk_a_down:"Celda inferior", hk_a_first:"Primera fila", hk_a_last:"Última fila", hk_a_rowup:"Subir fila", hk_a_rowdown:"Bajar fila", hk_a_done:"Marcar / desmarcar tarea", hk_a_dup:"Duplicar fila", hk_a_del:"Eliminar fila", hk_a_search:"Buscar", hk_a_newlist:"Nueva lista", hk_a_share:"Diálogo de compartir", hk_a_full:"Pantalla completa", hk_a_settings:"Ajustes", hk_a_help:"Mostrar atajos", hk_g_nav:"Navegación de celdas", hk_g_task:"Tareas", hk_g_app:"Lista y app", hk_title:"Atajos de teclado", hk_hint:"Haz clic en un atajo y pulsa las nuevas teclas. Esc cancela.", hk_mod:"Tecla modificadora", hk_mod_ctrl:"Ctrl", hk_mod_alt:"Alt", hk_mod_ctrlalt:"Ctrl + Alt", hk_reset:"Restablecer", hk_reset_all:"Restablecer todos los atajos", hk_press:"Pulsa las teclas …", hk_taken:"Ya se usa para «{a}».", hk_need_mod:"Usa Ctrl o Alt (o una tecla de función).", hk_reserved:"Esta combinación está reservada por el navegador o el editor.", hk_clash:"Ese modificador haría idénticos dos atajos, no se cambió.", hk_settings:"Editar en ajustes",
   md_new:"Nueva tarea al final",
-  pub_cols:"Columnas visibles en la vista pública"
+  pub_cols:"Columnas visibles en la vista pública",
+  nt_title:"Notificaciones", nt_empty:"Aún no hay notificaciones.", nt_readall:"Marcar todo leído", nt_clear:"Borrar", nt_someone:"Alguien", nt_list_unknown:"una lista", nt_shared:"{a} compartió la lista «{l}» contigo.", nt_assigned:"{a} te asignó una tarea en «{l}».", nt_done:"{a} completó una tarea asignada en «{l}».", nt_set_shared:"Cuando se comparte una lista conmigo", nt_set_assigned:"Cuando se me asigna una tarea", nt_set_done:"Cuando alguien completa en mi lista una tarea que tiene asignada", nt_browser:"Notificaciones del navegador (con la página abierta)", nt_browser_denied:"El navegador no permitió las notificaciones.", ty_person:"Persona", pe_none:"—", pe_mine:"Solo mis tareas", bell:"Notificaciones"
 },
 it: {
   loading:"Caricamento …", cancel:"Annulla", create:"Crea", save:"Salva", delete:"Elimina", undo:"Annulla azione", done:"Fine", add:"Aggiungi", back:"Indietro", copy:"Copia", you:"Tu",
@@ -735,7 +743,8 @@ it: {
   rename_denied:"La rinomina non è stata salvata (il server l'ha rifiutata). Ricarica la pagina; se persiste, esegui l'ultima migrazione SQL.",
   hk_a_left:"Cella a sinistra", hk_a_right:"Cella a destra", hk_a_up:"Cella sopra", hk_a_down:"Cella sotto", hk_a_first:"Prima riga", hk_a_last:"Ultima riga", hk_a_rowup:"Sposta riga su", hk_a_rowdown:"Sposta riga giù", hk_a_done:"Spunta / rimuovi spunta", hk_a_dup:"Duplica riga", hk_a_del:"Elimina riga", hk_a_search:"Cerca", hk_a_newlist:"Nuova lista", hk_a_share:"Finestra di condivisione", hk_a_full:"Schermo intero", hk_a_settings:"Impostazioni", hk_a_help:"Mostra scorciatoie", hk_g_nav:"Navigazione celle", hk_g_task:"Attività", hk_g_app:"Lista e app", hk_title:"Scorciatoie", hk_hint:"Clicca su una scorciatoia e premi i nuovi tasti. Esc annulla.", hk_mod:"Tasto modificatore", hk_mod_ctrl:"Ctrl", hk_mod_alt:"Alt", hk_mod_ctrlalt:"Ctrl + Alt", hk_reset:"Ripristina", hk_reset_all:"Ripristina tutte le scorciatoie", hk_press:"Premi i tasti …", hk_taken:"Già usata per «{a}».", hk_need_mod:"Usa Ctrl o Alt (o un tasto funzione).", hk_reserved:"Questa combinazione è riservata dal browser o dall'editor.", hk_clash:"Con questo modificatore due scorciatoie sarebbero identiche, non modificato.", hk_settings:"Modifica nelle impostazioni",
   md_new:"Nuova attività in fondo",
-  pub_cols:"Colonne visibili nella vista pubblica"
+  pub_cols:"Colonne visibili nella vista pubblica",
+  nt_title:"Notifiche", nt_empty:"Ancora nessuna notifica.", nt_readall:"Segna tutto come letto", nt_clear:"Svuota", nt_someone:"Qualcuno", nt_list_unknown:"una lista", nt_shared:"{a} ha condiviso la lista «{l}» con te.", nt_assigned:"{a} ti ha assegnato un'attività in «{l}».", nt_done:"{a} ha completato un'attività assegnata in «{l}».", nt_set_shared:"Quando una lista viene condivisa con me", nt_set_assigned:"Quando mi viene assegnata un'attività", nt_set_done:"Quando qualcuno completa nella mia lista un'attività a lui assegnata", nt_browser:"Notifiche del browser (a pagina aperta)", nt_browser_denied:"Il browser non ha consentito le notifiche.", ty_person:"Persona", pe_none:"—", pe_mine:"Solo le mie attività", bell:"Notifiche"
 },
 fr: {
   loading:"Chargement …", cancel:"Annuler", create:"Créer", save:"Enregistrer", delete:"Supprimer", undo:"Annuler", done:"Terminé", add:"Ajouter", back:"Retour", copy:"Copier", you:"Vous",
@@ -778,13 +787,14 @@ fr: {
   rename_denied:"Le renommage n'a pas été enregistré (le serveur l'a refusé). Rechargez la page ; si cela continue, exécutez la dernière migration SQL.",
   hk_a_left:"Cellule de gauche", hk_a_right:"Cellule de droite", hk_a_up:"Cellule au-dessus", hk_a_down:"Cellule en dessous", hk_a_first:"Première ligne", hk_a_last:"Dernière ligne", hk_a_rowup:"Monter la ligne", hk_a_rowdown:"Descendre la ligne", hk_a_done:"Cocher / décocher la tâche", hk_a_dup:"Dupliquer la ligne", hk_a_del:"Supprimer la ligne", hk_a_search:"Rechercher", hk_a_newlist:"Nouvelle liste", hk_a_share:"Fenêtre de partage", hk_a_full:"Plein écran", hk_a_settings:"Paramètres", hk_a_help:"Afficher les raccourcis", hk_g_nav:"Navigation entre cellules", hk_g_task:"Tâches", hk_g_app:"Liste et appli", hk_title:"Raccourcis clavier", hk_hint:"Cliquez sur un raccourci et appuyez sur les nouvelles touches. Échap annule.", hk_mod:"Touche modificatrice", hk_mod_ctrl:"Ctrl", hk_mod_alt:"Alt", hk_mod_ctrlalt:"Ctrl + Alt", hk_reset:"Réinitialiser", hk_reset_all:"Réinitialiser tous les raccourcis", hk_press:"Appuyez sur les touches …", hk_taken:"Déjà utilisé pour « {a} ».", hk_need_mod:"Utilisez Ctrl ou Alt (ou une touche de fonction).", hk_reserved:"Cette combinaison est réservée par le navigateur ou l'éditeur.", hk_clash:"Ce modificateur rendrait deux raccourcis identiques, non modifié.", hk_settings:"Modifier dans les paramètres",
   md_new:"Nouvelle tâche à la fin",
-  pub_cols:"Colonnes visibles dans la vue publique"
+  pub_cols:"Colonnes visibles dans la vue publique",
+  nt_title:"Notifications", nt_empty:"Aucune notification pour l'instant.", nt_readall:"Tout marquer comme lu", nt_clear:"Vider", nt_someone:"Quelqu'un", nt_list_unknown:"une liste", nt_shared:"{a} a partagé la liste « {l} » avec vous.", nt_assigned:"{a} vous a assigné une tâche dans « {l} ».", nt_done:"{a} a terminé une tâche assignée dans « {l} ».", nt_set_shared:"Quand une liste est partagée avec moi", nt_set_assigned:"Quand une tâche m'est assignée", nt_set_done:"Quand quelqu'un termine, dans ma liste, une tâche qui lui est assignée", nt_browser:"Notifications du navigateur (page ouverte)", nt_browser_denied:"Le navigateur n'a pas autorisé les notifications.", ty_person:"Personne", pe_none:"—", pe_mine:"Seulement mes tâches", bell:"Notifications"
 }};
 
 /* ---------- Preferences (language etc.) ---------- */
 const PREF_KEY = 'tpc2do_prefs';
 const prefs = { lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', lowfx: false, skipIntro: false, collapseDone: false,
-  contrast: false, betaPublic: false, fmtMode: 'wys', volume: 100, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} } };
+  contrast: false, betaPublic: false, fmtMode: 'wys', volume: 100, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, browser: false } };
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
 function adoptPrefs(src) {
   if (!src || typeof src !== 'object') return;
@@ -805,6 +815,7 @@ function adoptPrefs(src) {
   if (['wys', 'md'].includes(src.fmtMode)) prefs.fmtMode = src.fmtMode;
   if (['alpha', 'created', 'prio', 'custom'].includes(src.ovSort)) prefs.ovSort = src.ovSort;
   if (src.ovDir === 'asc' || src.ovDir === 'desc') prefs.ovDir = src.ovDir;
+  if (src.notif && typeof src.notif === 'object') prefs.notif = { shared: src.notif.shared !== false, assigned: src.notif.assigned !== false, done: src.notif.done !== false, browser: src.notif.browser === true };
   if (src.hotkeys && typeof src.hotkeys === 'object') {
     const h = { mod: HK_MODS[src.hotkeys.mod] ? src.hotkeys.mod : 'ctrl', custom: {} }, cu = src.hotkeys.custom || {};
     Object.keys(HK_DEF).forEach(a => { if (typeof cu[a] === 'string' && cu[a].length <= 40 && /^[\w+,?.\/-]+$/.test(cu[a])) h.custom[a] = hkNorm(cu[a]); });
@@ -1436,7 +1447,7 @@ async function renderPublic(arg0, seq) {
     } catch (e) { console.error('public view', why, e); app.innerHTML = head() + `<main class="wrap wide"><p class="muted">${TE(why)}</p><p class="muted small">${esc(fpInfo + ' · ' + (e && (e.name + ': ' + e.message)))}</p></main>`; bindLang(); return; }
   }
   const copyBtn = me ? `<button class="btn" id="pubCopy" style="margin:6px 0 12px">${TE('pub_copy')}</button>` : '';
-  const cols = (d.columns || []).filter(c => c && !c.hidden && c.pub !== false && c.type !== 'formula' && c.type !== 'sub');
+  const cols = (d.columns || []).filter(c => c && !c.hidden && c.pub !== false && c.type !== 'formula' && c.type !== 'sub' && c.type !== 'person');
   const val = (t, c) => c.type === 'task' ? t.title : c.type === 'notes' ? t.notes : (t.data || {})[c.id];
   const nm = c => c.name || T(c.type === 'task' ? 'c_task' : c.type === 'notes' ? 'c_notes' : 'c_task');
   const showCols = cols.some(c => c.type === 'task') ? cols : [{ id: 'task', type: 'task' }, ...cols];
@@ -1575,6 +1586,7 @@ function renderRecovery() {
 
 /* ---------- Top bar ---------- */
 const topbar = () => `<header class="top"><a class="brand" href="#/" aria-label="TPC2Do"><span class="tile">${birdSVG('')}</span><span>2DO</span></a><span class="spacer"></span>
+  <button class="btn iconbtn bellbtn" id="bell" title="${TE('bell')}" aria-label="${TE('bell')}">🔔<span class="bellN" id="bellN" hidden></span></button>
   <a class="btn iconbtn" href="#/settings" title="${TE('set_title')}" aria-label="${TE('set_title')}">⚙</a>
   ${(state.links || []).length ? `<button class="btn iconbtn" id="swAcc" title="${TE('sw_title')}" aria-label="${TE('sw_title')}">⇄</button>` : ''}<a class="me" href="#/account" title="${TE('account')}">${avatarHTML(state.profile, 30)}<span>${esc(state.profile ? state.profile.username : '')}</span></a>
   <button class="btn" id="logout">${TE('logout')}</button></header>`;
@@ -1608,8 +1620,9 @@ async function switchAccount(target) {
   });
 }
 function bindTop() {
+  const bl = $('#bell'); if (bl) { bl.onclick = () => NT.toggle(); NT.start(); NT.paint(); }
   const sw = $('#swAcc'); if (sw) sw.onclick = () => { const r = sw.getBoundingClientRect(); showMenu(Math.min(r.left, innerWidth - 220), r.bottom + 4, state.links.map(x => ({ ic: '👤', av: avatarHTML(x, 22), label: x.username, fn: () => switchAccount(x) }))); };
-  const b = $('#logout'); if (b) b.onclick = async () => { await flushAllWait(); E2E.clearAll(); writeSess({}); await sb.auth.signOut(); };
+  const b = $('#logout'); if (b) b.onclick = async () => { await flushAllWait(); NT.stop(); E2E.clearAll(); writeSess({}); await sb.auth.signOut(); };
 }
 
 /* ---------- Home ---------- */
@@ -2014,6 +2027,7 @@ async function renderList(id, seq) {
   const { data, error } = await sb.from('tasks').select('*').eq('list_id', id).order('position');
   if (seq !== state.routeSeq) return;
   if (error) { toast(errText(error), true); return; }
+  if (!state.cur || state.cur.id !== list.id) { state.onlyMine = false; state.people = null; state.peopleFor = null; }
   state.cur = list; state.role = roleOf(list); state.tasks = list.enc ? await E2E.decRows(id, data) : (data || []);
   document.title = list.title + ' – TPC2Do';
   drawList(); startPolling(); loadParents(list, seq);
@@ -2036,7 +2050,7 @@ function effCols() {
 }
 const visibleCols = () => effCols().filter(c => !c.hidden);
 const colName = c => c.name || T(c.type === 'task' ? 'c_task' : c.type === 'notes' ? 'c_notes' : 'c_sub');
-const TYPE_ICON = { text: 'T', number: '#', date: '📅', checkbox: '☑', priority: '❗', due: '⏰', formula: 'ƒ' };
+const TYPE_ICON = { text: 'T', number: '#', date: '📅', checkbox: '☑', priority: '❗', due: '⏰', person: '👤', formula: 'ƒ' };
 
 /* ---------- Formulas (own small parser, no eval) ---------- */
 const fmMemo = new Map(), fmStack = new Set(), fmAst = new Map();
@@ -2189,9 +2203,9 @@ const dueClass = (t, c) => { const v = t.data && t.data[c.id]; if (!v || t.done)
 const isSched = t => !t.done && !!t.data && typeof t.data._show === 'string' && t.data._show > todayStr();
 const undoneTasks = () => {
   const pc = sortPc();
-  return state.tasks.filter(t => !t.done && (state.showSched || !isSched(t))).sort((a, b) => (pc ? prioOf(b, pc) - prioOf(a, pc) : 0) || a.position - b.position);
+  return state.tasks.filter(t => !t.done && (state.showSched || !isSched(t)) && (!state.onlyMine || isMine(t))).sort((a, b) => (pc ? prioOf(b, pc) - prioOf(a, pc) : 0) || a.position - b.position);
 };
-const doneTasks = () => state.tasks.filter(t => t.done)
+const doneTasks = () => state.tasks.filter(t => t.done && (!state.onlyMine || isMine(t)))
   .sort((a, b) => new Date(b.done_at || b.created_at).getTime() - new Date(a.done_at || a.created_at).getTime());
 const taskById = id => state.tasks.find(t => t.id === id);
 const colById = id => (state.cur.columns || []).find(c => c.id === id);
@@ -2210,7 +2224,7 @@ function drawList() {
         ${state.role !== 'view' ? `<button class="btn" id="colsBtn">${TE('columns_btn')}</button>` : ''}
         ${owner ? `<button class="btn" id="shareBtn">${TE('share')}</button>` : ''}</div>
     </div>
-    <div class="row between toolrow"><span class="muted small" id="counter"></span>${state.role !== 'view' ? `<button class="btn small" id="addTop">${TE('add_task')}</button>` : ''}</div>
+    <div class="row between toolrow"><span class="muted small" id="counter"></span>${personCols().length ? `<label class="check small" style="margin:0 0 0 auto"><input type="checkbox" id="onlyMine" ${state.onlyMine ? 'checked' : ''}>${TE('pe_mine')}</label>` : ''}${state.role !== 'view' ? `<button class="btn small" id="addTop">${TE('add_task')}</button>` : ''}</div>
     <div class="sheet-wrap" id="sheetWrap"></div>
     ${state.role !== 'view' ? `<p class="muted small tip">${TE('hint_ctx')}</p><p class="muted small tip">${TE('hint_cols')}</p>` : ''}
     ${owner ? '' : `<p class="muted small">${TE('owner_is', { name: ownerName(l) })}</p>`}
@@ -2235,6 +2249,7 @@ function drawList() {
   const cb = $('#csvBtn'); if (cb) cb.onclick = () => { const r = cb.getBoundingClientRect(); showMenu(r.left, r.bottom + 4, csvItems()); };
   const cl = $('#colsBtn'); if (cl) cl.onclick = columnsModal;
   const at = $('#addTop'); if (at) at.onclick = () => addTask();
+  const om = $('#onlyMine'); if (om) om.onchange = () => { state.onlyMine = om.checked; drawTable(); };
   bindSheet($('#sheetWrap'));
   loadWidths(l.id); bindResize($('#sheetWrap')); bindDrag($('#sheetWrap'));
   $('#sheetWrap').addEventListener('click', e => { if (e.target.closest('tr.sep.tog')) toggleDoneSection(); });
@@ -2390,6 +2405,7 @@ function mrowHTML(t) {
     const v = t.data ? t.data[c.id] : undefined;
     if (c.type === 'due' && v) chips.push(`<span class="mchip ${c.mark === false ? '' : dueClass(t, c)}">📅 ${esc(v)}</span>`);
     else if (c.type === 'priority' && Number(v)) chips.push(`<span class="mchip p${Number(v)}">${esc(T('prio_' + Number(v)))}</span>`);
+    else if (c.type === 'person' && v) chips.push(`<span class="mchip">👤 ${esc(personName(v))}</span>`);
     else if (c.type === 'sub' && t.sub_list_id) { const sl = state.lists.find(l => l.id === t.sub_list_id); chips.push(`<span class="mchip">📋 ${esc(sl ? sl.title : '🔒')}</span>`); }
     else if (c.type === 'notes' && t.notes) { const pl = rtStrip(t.notes); chips.push(`<span class="mchip note">${esc(pl.length > 40 ? pl.slice(0, 40) + '…' : pl)}</span>`); }
   });
@@ -2483,6 +2499,10 @@ function customCell(t, c, ro) {
     const dc = c.mark === false ? '' : dueClass(t, c), tip = dc === 'over' ? T('due_over') : dc === 'today' ? T('due_today') : '';
     return `<td class="c-due ${dc}" ${tip ? `title="${esc(tip)}"` : ''}><input type="date" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}></td>`;
   }
+  if (c.type === 'person') {
+    const ps = state.people || [], known = !v || ps.some(x => x.id === v);
+    return `<td class="c-person"><select data-cf="${c.id}" ${ro ? 'disabled' : ''} aria-label="${esc(c.name)}"><option value="">${TE('pe_none')}</option>${ps.map(x => `<option value="${x.id}" ${v === x.id ? 'selected' : ''}>${esc(x.username)}</option>`).join('')}${known ? '' : `<option value="${esc(v)}" selected>?</option>`}</select></td>`;
+  }
   if (c.type === 'checkbox') return `<td class="c-bool"><input type="checkbox" data-cf="${c.id}" ${v ? 'checked' : ''} ${ro ? 'disabled' : ''}></td>`;
   if (c.type === 'number') return `<td><input type="number" step="any" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}></td>`;
   if (c.type === 'date') return `<td><input type="date" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}></td>`;
@@ -2492,6 +2512,7 @@ function customCell(t, c, ro) {
 function fit(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
 function drawTable() {
   const wrap = $('#sheetWrap'); if (!wrap) return;
+  if (state.cur && personCols().length && state.peopleFor !== state.cur.id) loadPeople(state.cur);
   const sl = wrap.scrollLeft, st = wrap.scrollTop;
   const ae = document.activeElement; let keep = null;       // remember focus + caret so live updates don't interrupt typing
   if (ae && wrap.contains(ae) && ae.closest('tr[data-id]')) {
@@ -2646,6 +2667,7 @@ function fieldInput(el, t, inDetail) {          // shared by the table and the p
     if (el.tagName === 'TEXTAREA') { fit(el); rtUpdate(el); }
     updateCalc();
     const cdef = colById(el.dataset.cf);
+    if (cdef && cdef.type === 'person') personChanged(t, v);
     if (cdef && cdef.type === 'priority' && !inDetail) drawTable();
     if (cdef && cdef.type === 'due') { const td = el.closest('td'); if (td) { td.classList.remove('over', 'today'); const dc = cdef.mark === false ? '' : dueClass(t, cdef); if (dc) td.classList.add(dc); } }
   }
@@ -2924,7 +2946,7 @@ function openSub(id) {
 function unlinkSub(t) { t.sub_list_id = null; queueSave(t.id, { sub_list_id: null }, 0); drawTable(); }
 function setDone(t, val) {
   const rec = val && t.data && t.data._rec;
-  t.done = val; t.done_at = val ? new Date().toISOString() : null;
+  t.done = val; t.done_at = val ? new Date().toISOString() : null; doneNotice(t);
   const patch = { done: t.done, done_at: t.done_at };
   if (rec) {                                   // recurring: the finished task stays as history, a fresh copy gets the next due date
     const dc = dueCol(), next = nextDue(rec, (dc && t.data[dc.id]) || rec.start || '');
@@ -3078,7 +3100,7 @@ function subModal(t0) {
 }
 
 /* ---------- Custom columns ---------- */
-const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', formula: 'ty_formula' };
+const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', formula: 'ty_formula' };
 const typesFor = cur => Object.keys(COL_TYPES);
 const AGGS = ['sum', 'avg', 'min', 'max', 'count'];
 const newColId = () => 'c' + Math.random().toString(36).slice(2, 8);
@@ -3444,6 +3466,7 @@ function exportCsv() {
     if (c.type === 'checkbox') return v ? 'TRUE' : 'FALSE';
     if (c.type === 'number') return v == null || v === '' ? '' : dec(v);
     if (c.type === 'priority') return v == null ? '' : v;
+    if (c.type === 'person') return v ? csvSafe(personName(v)) : '';
     if (c.type === 'date' || c.type === 'due') return v || '';
     return csvSafe(v);
   };
@@ -3480,6 +3503,7 @@ function coerceCell(c, v) {
   if (c.type === 'checkbox') return TRUTHY.has(norm(v));
   if (c.type === 'date' || c.type === 'due') return toIsoDate(v);
   if (c.type === 'priority') { const n = Number(v); return (Number.isInteger(n) && n >= 1 && n <= 5) ? n : PRIO_ALIAS[norm(v)]; }
+  if (c.type === 'person') { const q = (state.people || []).find(x => x.username.toLowerCase() === v.toLowerCase()); return q ? q.id : undefined; }
   return csvUnsafe(v);
 }
 function importCsvPick() {
@@ -3670,7 +3694,7 @@ async function shareModal(l = state.cur) {
     drawLink();
     const pv = $('#pubView', m);
     if (pv) {
-      const pubCols = () => { const c = l.columns || []; return (c.some(isBuiltin) ? c : [{ id: 'task', type: 'task' }, { id: 'notes', type: 'notes' }, ...c]).filter(x => x && x.type !== 'formula' && x.type !== 'sub'); };
+      const pubCols = () => { const c = l.columns || []; return (c.some(isBuiltin) ? c : [{ id: 'task', type: 'task' }, { id: 'notes', type: 'notes' }, ...c]).filter(x => x && x.type !== 'formula' && x.type !== 'sub' && x.type !== 'person'); };
       const pubColsHTML = () => `<div class="pubcols"><div class="muted small" style="margin:10px 0 4px">${TE('pub_cols')}</div>${pubCols().map(c => `<label class="check small"><input type="checkbox" data-pc="${esc(c.id)}" ${c.pub === false ? '' : 'checked'}>${esc(c.name || T(c.type === 'task' ? 'c_task' : c.type === 'notes' ? 'c_notes' : 'c_task'))}</label>`).join('')}</div>`;
       const bindPubCols = () => m.querySelectorAll('[data-pc]').forEach(cb => cb.onchange = async () => {
         const all = l.columns && l.columns.some(isBuiltin) ? l.columns : [{ id: 'task', type: 'task' }, { id: 'notes', type: 'notes' }, { id: 'sub', type: 'sub' }, ...(l.columns || [])];
@@ -3902,6 +3926,7 @@ function renderSettings() {
     </section>
     ${KEYS.ok ? `<section class="panel" id="secPanel"><h3>🔐 ${TE('sec_title')}</h3><p class="muted small">${TE('sec_text')}</p>
       <button class="btn" id="rcNew">${TE('rc_new')}</button><p class="muted small" style="margin-top:6px">${TE('rc_new_d')}</p></section>` : ''}
+    ${ntPanel()}
     ${hkPanel()}
     <section class="panel" id="bkPanel"><h3>💾 ${TE('bk_title')}</h3>
       <p class="muted small">${TE('bk_intro')}</p><p class="muted small">${TE('bk_intro2')}</p>
@@ -3937,8 +3962,92 @@ function renderSettings() {
   $('#prefSound').onchange = e => { prefs.sound = e.target.checked; savePrefs(); };
   $('#soundTest').onclick = playSoundNow;
   const pv = $('#prefVol'); const pvFill = () => pv.style.setProperty('--f', (pv.value / 100).toFixed(3)); pvFill(); pv.oninput = () => { pvFill(); prefs.volume = +pv.value; $('#prefVolOut').textContent = pv.value + '%'; }; pv.onchange = () => { savePrefs(); playSoundNow(); };
-  bindBackup(); bindHotkeys();
+  bindBackup(); bindHotkeys(); bindNtPanel();
   document.querySelectorAll('[data-beta]').forEach(b => b.onchange = () => { prefs['beta' + b.dataset.beta] = b.checked; savePrefs(); });
+}
+
+/* ---------- Notifications (bell) + people for the "person" column ---------- */
+const ntPref = k => !prefs.notif || prefs.notif[k] !== false;
+const NT = {
+  items: [], names: {}, uid: null, ch: null, iv: null, panelEl: null,
+  start() {
+    if (!state.user || !sb) return; if (this.uid === state.user.id && this.ch) return;
+    this.stop(); this.uid = state.user.id; this.load(true);
+    try {
+      this.ch = sb.channel('notif-' + this.uid).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + this.uid }, () => this.load(false, true)).subscribe();
+    } catch (e) {}
+    this.iv = setInterval(() => this.load(), 90000);
+  },
+  stop() { try { if (this.ch) sb.removeChannel(this.ch); } catch (e) {} this.ch = null; clearInterval(this.iv); this.iv = null; this.items = []; this.uid = null; this.paint(); },
+  async load(first, notify) {
+    if (!state.user) return;
+    const r = await sb.from('notifications').select('id,kind,list_id,task_id,actor_id,created_at,read_at').order('created_at', { ascending: false }).limit(60);
+    if (r.error) return; const old = new Set(this.items.map(x => x.id)); this.items = r.data || [];
+    const need = [...new Set(this.items.map(x => x.actor_id).filter(x => x && !this.names[x]))];
+    if (need.length) { const p = await sb.from('profiles').select('id,username').in('id', need); (p.data || []).forEach(x => { this.names[x.id] = x.username; }); }
+    this.paint(); if (this.panelEl) this.drawPanel();
+    if (notify && !first) this.items.filter(x => !old.has(x.id) && !x.read_at && ntPref(x.kind)).forEach(x => this.browserNotice(x));
+  },
+  vis() { return this.items.filter(x => ntPref(x.kind)); },
+  unread() { return this.vis().filter(x => !x.read_at).length; },
+  paint() { const b = $('#bellN'); if (!b) return; const n = this.unread(); b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; },
+  text(x) {
+    const l = state.lists.find(y => y.id === x.list_id), a = this.names[x.actor_id] || T('nt_someone');
+    return T('nt_' + x.kind, { a, l: l ? l.title : T('nt_list_unknown') });
+  },
+  browserNotice(x) {
+    try { if (prefs.notif && prefs.notif.browser && 'Notification' in window && Notification.permission === 'granted') { const n = new Notification('TPC2Do', { body: this.text(x), tag: x.id }); n.onclick = () => { window.focus(); location.hash = '#/list/' + x.list_id; n.close(); }; } } catch (e) {}
+  },
+  async markRead(ids) { ids = ids.filter(Boolean); if (!ids.length) return; const now = new Date().toISOString(); this.items.forEach(x => { if (ids.includes(x.id)) x.read_at = now; }); this.paint(); await sb.from('notifications').update({ read_at: now }).in('id', ids); },
+  async clearAll() { const ids = this.items.map(x => x.id); this.items = []; this.paint(); this.drawPanel(); if (ids.length) await sb.from('notifications').delete().in('id', ids); },
+  ago(iso) { const s = (new Date(iso).getTime() - Date.now()) / 1000, f = new Intl.RelativeTimeFormat(prefs.lang || 'en', { numeric: 'auto' }), a = Math.abs(s);
+    return a < 3600 ? f.format(Math.round(s / 60), 'minute') : a < 86400 ? f.format(Math.round(s / 3600), 'hour') : f.format(Math.round(s / 86400), 'day'); },
+  toggle() { if (this.panelEl) return this.close(); this.load();
+    const el = document.createElement('div'); el.className = 'notifpanel'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('nt_title')); document.body.appendChild(el); this.panelEl = el; this.drawPanel();
+    setTimeout(() => { this._off = e => { if (!el.contains(e.target) && !e.target.closest('#bell')) this.close(); }; this._esc = e => { if (e.key === 'Escape') this.close(); }; document.addEventListener('mousedown', this._off); document.addEventListener('keydown', this._esc); }, 0); },
+  close() { if (this.panelEl) this.panelEl.remove(); this.panelEl = null; document.removeEventListener('mousedown', this._off); document.removeEventListener('keydown', this._esc); },
+  drawPanel() {
+    const el = this.panelEl; if (!el) return; const b = $('#bell'); if (b) { const r = b.getBoundingClientRect(); el.style.top = (r.bottom + 6) + 'px'; el.style.right = Math.max(8, innerWidth - r.right) + 'px'; }
+    const v = this.vis(), ic = { shared: '🤝', assigned: '👤', done: '✅' };
+    el.innerHTML = `<div class="np-head"><b>🔔 ${TE('nt_title')}</b><span class="spacer"></span><button class="btn small" data-a="read" ${this.unread() ? '' : 'disabled'}>${TE('nt_readall')}</button><button class="btn small" data-a="clear" ${v.length ? '' : 'disabled'}>${TE('nt_clear')}</button></div>
+      <div class="np-list">${v.length ? v.map(x => `<button class="np-item ${x.read_at ? '' : 'unread'}" data-id="${x.id}" data-l="${x.list_id || ''}"><span class="np-ic">${ic[x.kind] || '🔔'}</span><span class="np-tx">${esc(this.text(x))}<small>${esc(this.ago(x.created_at))}</small></span></button>`).join('') : `<p class="muted small" style="padding:14px">${TE('nt_empty')}</p>`}</div>`;
+    el.querySelector('[data-a=read]').onclick = () => this.markRead(this.vis().filter(x => !x.read_at).map(x => x.id)).then(() => this.drawPanel());
+    el.querySelector('[data-a=clear]').onclick = () => this.clearAll();
+    el.querySelectorAll('.np-item').forEach(b2 => b2.onclick = () => { this.markRead([b2.dataset.id]); const l = b2.dataset.l; this.close(); if (l) location.hash = '#/list/' + l; });
+  }
+};
+function ntPanel() {
+  const n = prefs.notif || {}, perm = 'Notification' in window ? Notification.permission : 'denied';
+  return `<section class="panel" id="ntPanel"><h3>🔔 ${TE('nt_title')}</h3>
+    ${['shared', 'assigned', 'done'].map(k => `<label class="check"><input type="checkbox" data-nt="${k}" ${n[k] === false ? '' : 'checked'}>${TE('nt_set_' + k)}</label>`).join('')}
+    <label class="check"><input type="checkbox" data-nt="browser" ${n.browser && perm === 'granted' ? 'checked' : ''} ${'Notification' in window ? '' : 'disabled'}>${TE('nt_browser')}</label>
+    <p class="muted small" id="ntMsg"></p></section>`;
+}
+function bindNtPanel() {
+  const P = $('#ntPanel'); if (!P) return;
+  P.querySelectorAll('[data-nt]').forEach(cb => cb.onchange = async () => {
+    if (!prefs.notif) prefs.notif = {}; const k = cb.dataset.nt;
+    if (k === 'browser' && cb.checked) { let p = 'denied'; try { p = await Notification.requestPermission(); } catch (e) {} if (p !== 'granted') { cb.checked = false; prefs.notif.browser = false; $('#ntMsg', P).textContent = T('nt_browser_denied'); savePrefs(); return; } }
+    prefs.notif[k] = cb.checked; savePrefs(); NT.paint();
+  });
+}
+/* people who can be assigned in the current list: me, the owner and all members */
+async function loadPeople(list) {
+  if (!list || !state.user || state.peopleLoading === list.id) return; state.peopleLoading = list.id;
+  try {
+    const mem = await loadMembers(list.id), ids = [...new Set([state.user.id, list.owner_id, ...mem.map(m => m.user_id)])];
+    const p = await sb.from('profiles').select('id,username,avatar').in('id', ids);
+    if (state.cur && state.cur.id === list.id) { state.people = (p.data || []).sort((a, b) => a.username.localeCompare(b.username)); state.peopleFor = list.id; drawTable(); }
+  } finally { state.peopleLoading = null; }
+}
+const personCols = () => (state.cur && state.cur.columns || []).filter(c => c.type === 'person' && !c.hidden);
+const isMine = t => !!state.user && personCols().some(c => t.data && t.data[c.id] === state.user.id);
+const personName = id => { const p = (state.people || []).find(x => x.id === id); return p ? p.username : (id === (state.user && state.user.id) ? state.profile && state.profile.username : '?'); };
+function personChanged(t, v) {
+  if (v && state.user && v !== state.user.id) sb.rpc('notify_assign', { lid: t.list_id, tid: t.id, uid: v }).then(() => {});
+}
+function doneNotice(t) {
+  if (state.user && t.done && isMine(t)) sb.rpc('notify_done', { lid: t.list_id, tid: t.id }).then(() => {});
 }
 
 /* ---------- Hotkeys ---------- */
