@@ -990,7 +990,7 @@ const unb64u = t => E2E.unb64(String(t).replace(/-/g, '+').replace(/_/g, '/') + 
      password and, separately, from a recovery code – the server can't open it. The real password is never sent to the server (see authPw).
    • every list has a random AES-256 key; it is stored once per member, wrapped for that member's public key (ECIES: ephemeral ECDH + AES-GCM).
    • links for people without an account (join / public view) carry the key behind the # – browsers never send that part to a server. */
-const OAUTH = { github: 'GitHub', discord: 'Discord' };
+const OAUTH = { github: 'GitHub' };   // Discord could be added here later: discord: 'Discord'
 const oauthOnlyUser = u => !!(u && Array.isArray(u.identities) && u.identities.length && !u.identities.some(i => i.provider === 'email'));   // signed up with GitHub/Discord only → no password
 const KEYS = (() => {
   const ECP = { name: 'ECDH', namedCurve: 'P-256' }, te = new TextEncoder();

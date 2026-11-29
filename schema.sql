@@ -879,3 +879,7 @@ begin
   insert into public.profiles (id, username) values (new.id, cand);
   return new;
 end $$;
+
+-- Spalten-Rechte (die Tabelle lists hat nur Spalten-Rechte): neue Spalten freigeben
+grant select (local_tick, tick_reset) on public.lists to authenticated;
+grant update (local_tick) on public.lists to authenticated;
