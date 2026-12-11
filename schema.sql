@@ -3,7 +3,8 @@
 -- Supabase-Dashboard → SQL Editor → New query → alles einfügen → Run
 --
 -- Das ist die EINZIGE Datei, die für eine neue Installation nötig ist.
--- (Du hast schon eine ältere Version laufen? Dann stattdessen nacheinander migration_round9.sql, migration_round10.sql, migration_round11.sql und migration_round12.sql ausführen.)
+-- (Du hast schon eine ältere Version laufen? Dann stattdessen die fehlenden migration_round*.sql der Reihe nach ausführen:
+-- zuletzt 12b, 13b, 13d und 14. Diese Datei enthält bereits alles bis einschließlich Runde 14.)
 -- Die SQL-Editor-Einträge ("Snippets") darfst du nach dem Ausführen löschen –
 -- die Tabellen/Funktionen bleiben in der Datenbank bestehen.
 -- =====================================================================
@@ -859,7 +860,7 @@ $$;
 revoke all on function public.get_public_list(uuid) from public;
 grant execute on function public.get_public_list(uuid) to anon, authenticated;
 
--- ---------- Anmeldung per GitHub / Discord ---------------------------
+-- ---------- Anmeldung per GitHub / Twitch / Spotify (OAuth) ---------------------------
 -- Profil automatisch anlegen, mit eindeutigem Benutzernamen aus dem OAuth-Profil.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
@@ -883,3 +884,73 @@ end $$;
 -- Spalten-Rechte (die Tabelle lists hat nur Spalten-Rechte): neue Spalten freigeben
 grant select (local_tick, tick_reset) on public.lists to authenticated;
 grant update (local_tick) on public.lists to authenticated;
+
+-- Runde 14 (siehe migration_round14.sql)
+
+-- ---------- Kommentare zu Aufgaben -----------------------------------
+-- body ist bei verschlüsselten Listen ein Geheimtext (e1:…), der Server kann ihn nicht lesen.
+create table if not exists public.task_comments (
+  id         uuid primary key default gen_random_uuid(),
+  task_id    uuid not null references public.tasks(id) on delete cascade,
+  list_id    uuid not null references public.lists(id) on delete cascade,
+  author_id  uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  body       text not null check (char_length(body) between 1 and 12000),
+  created_at timestamptz not null default now(),
+  edited_at  timestamptz
+);
+create index if not exists task_comments_task_idx on public.task_comments (task_id, created_at);
+create index if not exists task_comments_list_idx on public.task_comments (list_id);
+alter table public.task_comments enable row level security;
+drop policy if exists tc_select on public.task_comments;
+drop policy if exists tc_insert on public.task_comments;
+drop policy if exists tc_delete on public.task_comments;
+create policy tc_select on public.task_comments for select to authenticated using (public.can_view_list(list_id));
+create policy tc_insert on public.task_comments for insert to authenticated
+  with check (author_id = auth.uid() and public.can_edit_list(list_id)
+              and exists (select 1 from public.tasks t where t.id = task_id and t.list_id = task_comments.list_id));
+create policy tc_delete on public.task_comments for delete to authenticated
+  using (author_id = auth.uid() or public.can_manage_list(list_id));
+revoke all on public.task_comments from anon, authenticated;
+grant select, delete on public.task_comments to authenticated;
+grant insert (task_id, list_id, body) on public.task_comments to authenticated;
+
+do $$ begin
+  alter publication supabase_realtime add table public.task_comments;
+exception when duplicate_object then null; when undefined_object then null;
+end $$;
+
+-- ---------- Erwähnungen (@name) --------------------------------------
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check
+  check (kind in ('shared','assigned','done','mention'));
+
+create or replace function public.notify_mention(lid uuid, tid uuid, uid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.can_edit_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  if uid is null or uid = auth.uid() then return; end if;
+  if not (exists (select 1 from public.lists l where l.id = lid and l.owner_id = uid)
+          or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = uid)) then
+    raise exception 'Diese Person hat keinen Zugriff auf die Liste.';
+  end if;
+  if not exists (select 1 from public.tasks t where t.id = tid and t.list_id = lid) then raise exception 'Aufgabe nicht gefunden.'; end if;
+  if exists (select 1 from public.notifications n where n.user_id = uid and n.kind = 'mention' and n.task_id = tid
+             and n.actor_id is not distinct from auth.uid() and n.read_at is null) then return; end if;
+  insert into public.notifications (user_id, kind, list_id, task_id, actor_id) values (uid, 'mention', lid, tid, auth.uid());
+end $$;
+revoke all on function public.notify_mention(uuid, uuid, uuid) from public, anon;
+grant execute on function public.notify_mention(uuid, uuid, uuid) to authenticated;
+
+-- ---------- Team-Konten (gemanagte Konten) ---------------------------
+-- Angelegt/geändert werden sie nur von der Edge Function "manage-members" (Service-Rolle).
+create table if not exists public.team_members (
+  member_id  uuid primary key references auth.users(id) on delete cascade,
+  manager_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create index if not exists team_members_manager_idx on public.team_members (manager_id);
+alter table public.team_members enable row level security;
+drop policy if exists tm_select on public.team_members;
+create policy tm_select on public.team_members for select to authenticated using (manager_id = auth.uid() or member_id = auth.uid());
+revoke all on public.team_members from anon, authenticated;
+grant select on public.team_members to authenticated;
