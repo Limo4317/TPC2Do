@@ -4,7 +4,7 @@
 --
 -- Das ist die EINZIGE Datei, die für eine neue Installation nötig ist.
 -- (Du hast schon eine ältere Version laufen? Dann stattdessen die fehlenden migration_round*.sql der Reihe nach ausführen:
--- zuletzt 12b, 13b, 13d und 14. Diese Datei enthält bereits alles bis einschließlich Runde 14.)
+-- zuletzt 13d, 14 und 18. Diese Datei enthält bereits alles bis einschließlich Runde 18.)
 -- Die SQL-Editor-Einträge ("Snippets") darfst du nach dem Ausführen löschen –
 -- die Tabellen/Funktionen bleiben in der Datenbank bestehen.
 -- =====================================================================
@@ -954,3 +954,51 @@ drop policy if exists tm_select on public.team_members;
 create policy tm_select on public.team_members for select to authenticated using (manager_id = auth.uid() or member_id = auth.uid());
 revoke all on public.team_members from anon, authenticated;
 grant select on public.team_members to authenticated;
+
+-- Runde 18 (siehe migration_round18.sql): Zeilen-Besitz
+alter table public.tasks add column if not exists created_by uuid default auth.uid() references auth.users(id) on delete set null;
+alter table public.lists add column if not exists own_rows boolean not null default false;
+
+-- Spalten-Rechte (die Tabelle lists hat nur Spalten-Rechte)
+grant select (own_rows) on public.lists to authenticated;
+grant update (own_rows) on public.lists to authenticated;     -- die Update-Policy erlaubt das nur Verwaltern
+
+create or replace function public.tasks_own_rows_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare own boolean;
+begin
+  if auth.uid() is null then                       -- Service-Rolle / Kaskaden: nicht einschränken
+    if tg_op = 'DELETE' then return old; end if; return new;
+  end if;
+  select l.own_rows into own from public.lists l where l.id = old.list_id;
+  if coalesce(own, false) and old.created_by is not null and old.created_by <> auth.uid()
+     and not public.can_manage_list(old.list_id) then
+    raise exception 'Diese Zeile gehört einer anderen Person. Nur sie und Admins dürfen sie bearbeiten.';
+  end if;
+  if tg_op = 'UPDATE' and new.created_by is distinct from old.created_by and not public.can_manage_list(old.list_id) then
+    raise exception 'Den Besitzer einer Zeile dürfen nur Admins ändern.';
+  end if;
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
+end $$;
+
+drop trigger if exists tasks_own_rows_guard_trg on public.tasks;
+create trigger tasks_own_rows_guard_trg before update or delete on public.tasks
+  for each row execute function public.tasks_own_rows_guard();
+
+-- Admins können den Besitzer einer Zeile ändern (null = niemand, alle dürfen bearbeiten)
+create or replace function public.set_row_owner(tid uuid, uid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare lid uuid;
+begin
+  select list_id into lid from public.tasks where id = tid;
+  if lid is null or not public.can_manage_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  if uid is not null
+     and not exists (select 1 from public.lists l where l.id = lid and l.owner_id = uid)
+     and not exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = uid) then
+    raise exception 'Diese Person hat keinen Zugriff auf die Liste.';
+  end if;
+  update public.tasks set created_by = uid where id = tid;
+end $$;
+revoke all on function public.set_row_owner(uuid, uuid) from public, anon;
+grant execute on function public.set_row_owner(uuid, uuid) to authenticated;
