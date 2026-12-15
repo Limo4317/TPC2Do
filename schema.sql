@@ -4,7 +4,7 @@
 --
 -- Das ist die EINZIGE Datei, die für eine neue Installation nötig ist.
 -- (Du hast schon eine ältere Version laufen? Dann stattdessen die fehlenden migration_round*.sql der Reihe nach ausführen:
--- zuletzt 13d, 14 und 18. Diese Datei enthält bereits alles bis einschließlich Runde 18.)
+-- zuletzt 13d, 14, 18 und 18b. Diese Datei enthält bereits alles bis einschließlich Runde 18b.)
 -- Die SQL-Editor-Einträge ("Snippets") darfst du nach dem Ausführen löschen –
 -- die Tabellen/Funktionen bleiben in der Datenbank bestehen.
 -- =====================================================================
@@ -1002,3 +1002,8 @@ begin
 end $$;
 revoke all on function public.set_row_owner(uuid, uuid) from public, anon;
 grant execute on function public.set_row_owner(uuid, uuid) to authenticated;
+
+-- Runde 18b (siehe migration_round18b.sql): Rechte für die Edge Functions (service_role)
+grant usage on schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
