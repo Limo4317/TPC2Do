@@ -4,7 +4,7 @@
 --
 -- Das ist die EINZIGE Datei, die für eine neue Installation nötig ist.
 -- (Du hast schon eine ältere Version laufen? Dann stattdessen die fehlenden migration_round*.sql der Reihe nach ausführen:
--- zuletzt 13d, 14, 18 und 18b. Diese Datei enthält bereits alles bis einschließlich Runde 18b.)
+-- zuletzt 13d, 14, 18, 18b und 19. Diese Datei enthält bereits alles bis einschließlich Runde 19.)
 -- Die SQL-Editor-Einträge ("Snippets") darfst du nach dem Ausführen löschen –
 -- die Tabellen/Funktionen bleiben in der Datenbank bestehen.
 -- =====================================================================
@@ -1007,3 +1007,256 @@ grant execute on function public.set_row_owner(uuid, uuid) to authenticated;
 grant usage on schema public to service_role;
 grant select, insert, update, delete on all tables in schema public to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- Runde 19 (siehe migration_round19.sql): Teams ausbauen, feine Rechte
+
+-- ---------- Mitglieder: gemanagt oder eingeladen ----------------------
+alter table public.team_members add column if not exists managed boolean not null default true;   -- false = bestehendes Konto, das beigetreten ist
+
+-- ---------- Einladungen -----------------------------------------------
+create table if not exists public.team_invites (
+  id         uuid primary key default gen_random_uuid(),
+  manager_id uuid not null references auth.users(id) on delete cascade,
+  invitee_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  unique (manager_id, invitee_id)
+);
+alter table public.team_invites enable row level security;
+drop policy if exists ti_select on public.team_invites;
+create policy ti_select on public.team_invites for select to authenticated using (manager_id = auth.uid() or invitee_id = auth.uid());
+revoke all on public.team_invites from anon, authenticated;
+grant select on public.team_invites to authenticated;
+
+-- ---------- Listen des Teams ------------------------------------------
+create table if not exists public.team_lists (
+  list_id    uuid primary key references public.lists(id) on delete cascade,
+  manager_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create index if not exists team_lists_manager_idx on public.team_lists (manager_id);
+alter table public.team_lists enable row level security;
+drop policy if exists tl_select on public.team_lists;
+create policy tl_select on public.team_lists for select to authenticated
+  using (manager_id = auth.uid()
+         or exists (select 1 from public.team_members m where m.member_id = auth.uid() and m.manager_id = team_lists.manager_id));
+revoke all on public.team_lists from anon, authenticated;
+grant select on public.team_lists to authenticated;
+
+-- ---------- Feine Rechte pro Mitglied und Liste -----------------------
+-- perms = null: normales Mitglied (Rolle view/edit/admin wie bisher).
+-- perms = {check, add_rows, edit, delete_rows, add_cols, comment, mention}: eingeschränkt (die Rolle ist dann 'view' oder 'edit').
+alter table public.list_members add column if not exists perms jsonb;
+
+create or replace function public.has_perm(lid uuid, flag text) returns boolean
+language plpgsql stable security definer set search_path = public as $$
+declare p jsonb;
+begin
+  if auth.uid() is null or public.can_manage_list(lid) then return true; end if;
+  select m.perms into p from public.list_members m where m.list_id = lid and m.user_id = auth.uid();
+  if p is null then return true; end if;                 -- nicht eingeschränkt
+  return coalesce((p ->> flag)::boolean, false);
+end $$;
+
+create or replace function public.tasks_perm_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare lid uuid; p jsonb; o jsonb; n jsonb; can_add boolean; own boolean;
+begin
+  lid := case when tg_op = 'DELETE' then old.list_id else new.list_id end;
+  if auth.uid() is null or public.can_manage_list(lid) then
+    if tg_op = 'DELETE' then return old; end if; return new;
+  end if;
+  select m.perms into p from public.list_members m where m.list_id = lid and m.user_id = auth.uid();
+  if p is null then                                      -- nicht eingeschränkt
+    if tg_op = 'DELETE' then return old; end if; return new;
+  end if;
+  can_add := coalesce((p ->> 'add_rows')::boolean, false);
+  if tg_op = 'INSERT' then
+    if not can_add then raise exception 'Du darfst in dieser Liste keine Zeilen hinzufügen.'; end if;
+    return new;
+  end if;
+  own := can_add and old.created_by is not null and old.created_by = auth.uid();   -- eigene Zeilen darf man ändern/löschen
+  if tg_op = 'DELETE' then
+    if own or coalesce((p ->> 'delete_rows')::boolean, false) then return old; end if;
+    raise exception 'Du darfst diese Zeile nicht löschen.';
+  end if;
+  if own or coalesce((p ->> 'edit')::boolean, false) then return new; end if;
+  o := to_jsonb(old) - 'done' - 'done_at' - 'position';
+  n := to_jsonb(new) - 'done' - 'done_at' - 'position';
+  if o = n and new.done is distinct from old.done and coalesce((p ->> 'check')::boolean, false) then return new; end if;   -- nur abhaken
+  raise exception 'Du darfst diese Aufgabe nicht ändern.';
+end $$;
+drop trigger if exists tasks_perm_guard_trg on public.tasks;
+create trigger tasks_perm_guard_trg before insert or update or delete on public.tasks
+  for each row execute function public.tasks_perm_guard();
+
+-- Kommentare / Erwähnungen
+drop policy if exists tc_insert on public.task_comments;
+create policy tc_insert on public.task_comments for insert to authenticated
+  with check (author_id = auth.uid() and public.can_edit_list(list_id) and public.has_perm(list_id, 'comment')
+              and exists (select 1 from public.tasks t where t.id = task_id and t.list_id = task_comments.list_id));
+
+create or replace function public.notify_mention(lid uuid, tid uuid, uid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.can_edit_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  if not public.has_perm(lid, 'mention') then raise exception 'Du darfst in dieser Liste niemanden erwähnen.'; end if;
+  if uid is null or uid = auth.uid() then return; end if;
+  if not (exists (select 1 from public.lists l where l.id = lid and l.owner_id = uid)
+          or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = uid)) then
+    raise exception 'Diese Person hat keinen Zugriff auf die Liste.';
+  end if;
+  if not exists (select 1 from public.tasks t where t.id = tid and t.list_id = lid) then raise exception 'Aufgabe nicht gefunden.'; end if;
+  if exists (select 1 from public.notifications n where n.user_id = uid and n.kind = 'mention' and n.task_id = tid
+             and n.actor_id is not distinct from auth.uid() and n.read_at is null) then return; end if;
+  insert into public.notifications (user_id, kind, list_id, task_id, actor_id) values (uid, 'mention', lid, tid, auth.uid());
+end $$;
+
+-- Spalten: eingeschränkte Mitglieder dürfen nur neue Spalten hinzufügen
+create or replace function public.set_list_columns(lid uuid, cols jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare p jsonb; oldc jsonb; e jsonb;
+begin
+  if not public.can_edit_list(lid) then
+    raise exception 'Keine Berechtigung zum Bearbeiten.';
+  end if;
+  if jsonb_typeof(cols) <> 'array' then
+    raise exception 'Ungültige Spalten.';
+  end if;
+  if not public.can_manage_list(lid) then
+    select m.perms into p from public.list_members m where m.list_id = lid and m.user_id = auth.uid();
+    if p is not null then
+      if not coalesce((p ->> 'add_cols')::boolean, false) then raise exception 'Du darfst in dieser Liste keine Spalten ändern.'; end if;
+      select l.columns into oldc from public.lists l where l.id = lid;
+      for e in select * from jsonb_array_elements(coalesce(oldc, '[]'::jsonb)) loop
+        if not exists (select 1 from jsonb_array_elements(cols) c where (c - 'w') = (e - 'w')) then
+          raise exception 'Du darfst nur neue Spalten hinzufügen, bestehende bleiben unverändert.';
+        end if;
+      end loop;
+    end if;
+  end if;
+  update public.lists set columns = cols where id = lid;
+end $$;
+
+-- ---------- Team verwalten (alles über Funktionen) --------------------
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check
+  check (kind in ('shared','assigned','done','mention','team_invite'));
+
+create or replace function public.team_invite(uname text) returns void
+language plpgsql security definer set search_path = public as $$
+declare target uuid; me uuid := auth.uid();
+begin
+  if me is null then raise exception 'Nicht angemeldet.'; end if;
+  if exists (select 1 from public.team_members where member_id = me) then raise exception 'Mitglieder eines Teams können kein Team verwalten.'; end if;
+  select id into target from public.profiles where lower(username) = lower(trim(uname));
+  if target is null then raise exception 'Konto "%" wurde nicht gefunden.', trim(uname); end if;
+  if target = me then raise exception 'Das ist dein eigenes Konto.'; end if;
+  if exists (select 1 from public.team_members where member_id = target) then raise exception 'Dieses Konto gehört schon zu einem Team.'; end if;
+  if exists (select 1 from public.team_members where manager_id = target) then raise exception 'Dieses Konto verwaltet selbst ein Team.'; end if;
+  insert into public.team_invites (manager_id, invitee_id) values (me, target) on conflict do nothing;
+  if not exists (select 1 from public.notifications n where n.user_id = target and n.kind = 'team_invite' and n.actor_id = me and n.read_at is null) then
+    insert into public.notifications (user_id, kind, actor_id) values (target, 'team_invite', me);
+  end if;
+end $$;
+
+create or replace function public.team_cancel_invite(inv uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  delete from public.team_invites where id = inv and manager_id = auth.uid();
+end $$;
+
+create or replace function public.team_respond(inv uuid, accept boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare r public.team_invites; me uuid := auth.uid();
+begin
+  select * into r from public.team_invites where id = inv and invitee_id = me;
+  if r.id is null then raise exception 'Einladung nicht gefunden.'; end if;
+  if accept then
+    if exists (select 1 from public.team_members where member_id = me) then raise exception 'Du gehörst schon zu einem Team.'; end if;
+    if exists (select 1 from public.team_members where manager_id = me) then raise exception 'Du verwaltest selbst ein Team.'; end if;
+    insert into public.team_members (member_id, manager_id, managed) values (me, r.manager_id, false);
+    delete from public.team_invites where invitee_id = me;          -- weitere Einladungen erledigen sich damit
+  else
+    delete from public.team_invites where id = inv;
+  end if;
+  delete from public.notifications where user_id = me and kind = 'team_invite' and actor_id = r.manager_id;
+end $$;
+
+-- Zugriff auf alle Team-Listen eines Mitglieds entziehen
+create or replace function public.team_revoke_lists(mgr uuid, mid uuid) returns void
+language sql security definer set search_path = public as $$
+  delete from public.list_members m using public.team_lists t
+   where t.manager_id = mgr and m.list_id = t.list_id and m.user_id = mid;
+$$;
+revoke all on function public.team_revoke_lists(uuid, uuid) from public, anon, authenticated;
+
+create or replace function public.team_leave() returns void
+language plpgsql security definer set search_path = public as $$
+declare r public.team_members;
+begin
+  select * into r from public.team_members where member_id = auth.uid();
+  if r.member_id is null then return; end if;
+  if r.managed then raise exception 'Gemanagte Konten können das Team nicht selbst verlassen.'; end if;
+  perform public.team_revoke_lists(r.manager_id, r.member_id);
+  delete from public.team_members where member_id = r.member_id;
+end $$;
+
+create or replace function public.team_remove_joined(mid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare r public.team_members;
+begin
+  select * into r from public.team_members where member_id = mid and manager_id = auth.uid();
+  if r.member_id is null then raise exception 'Kein Mitglied deines Teams.'; end if;
+  if r.managed then raise exception 'Gemanagte Konten werden über "Entfernen" gelöscht.'; end if;
+  perform public.team_revoke_lists(r.manager_id, r.member_id);
+  delete from public.team_members where member_id = mid;
+end $$;
+
+create or replace function public.team_list_set(lid uuid, on_ boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid();
+begin
+  if not public.is_list_owner(lid) or not exists (select 1 from public.lists where id = lid and owner_id = me) then
+    raise exception 'Nur der Besitzer kann eine Liste zum Team hinzufügen.';
+  end if;
+  if exists (select 1 from public.team_members where member_id = me) then raise exception 'Mitglieder eines Teams können kein Team verwalten.'; end if;
+  if on_ then
+    if exists (select 1 from public.lists where id = lid and enc is not null) then
+      raise exception 'Verschlüsselte Listen bitte über den normalen Teilen-Dialog teilen.';
+    end if;
+    insert into public.team_lists (list_id, manager_id) values (lid, me) on conflict do nothing;
+  else
+    delete from public.list_members m using public.team_members tm
+     where m.list_id = lid and m.user_id = tm.member_id and tm.manager_id = me;      -- Team-Zugriff entziehen
+    delete from public.team_lists where list_id = lid and manager_id = me;
+  end if;
+end $$;
+
+create or replace function public.team_set_perms(lid uuid, mid uuid, p jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); clean jsonb := '{}'::jsonb; k text; anyw boolean := false; rl text;
+begin
+  if not exists (select 1 from public.team_lists t where t.list_id = lid and t.manager_id = me)
+     or not exists (select 1 from public.lists l where l.id = lid and l.owner_id = me) then
+    raise exception 'Das ist keine Team-Liste von dir.';
+  end if;
+  if not exists (select 1 from public.team_members tm where tm.member_id = mid and tm.manager_id = me) then
+    raise exception 'Kein Mitglied deines Teams.';
+  end if;
+  if p is null then
+    delete from public.list_members where list_id = lid and user_id = mid;     -- kein Zugriff
+    return;
+  end if;
+  foreach k in array array['check','add_rows','edit','delete_rows','add_cols','comment','mention'] loop
+    clean := clean || jsonb_build_object(k, coalesce((p ->> k)::boolean, false));
+    if coalesce((p ->> k)::boolean, false) then anyw := true; end if;
+  end loop;
+  rl := case when anyw then 'edit' else 'view' end;
+  insert into public.list_members (list_id, user_id, role, perms) values (lid, mid, rl, clean)
+  on conflict (list_id, user_id) do update set role = excluded.role, perms = excluded.perms;
+end $$;
+
+revoke all on function public.has_perm(uuid, text), public.team_invite(text), public.team_cancel_invite(uuid), public.team_respond(uuid, boolean),
+  public.team_leave(), public.team_remove_joined(uuid), public.team_list_set(uuid, boolean), public.team_set_perms(uuid, uuid, jsonb) from public, anon;
+grant execute on function public.has_perm(uuid, text), public.team_invite(text), public.team_cancel_invite(uuid), public.team_respond(uuid, boolean),
+  public.team_leave(), public.team_remove_joined(uuid), public.team_list_set(uuid, boolean), public.team_set_perms(uuid, uuid, jsonb) to authenticated;

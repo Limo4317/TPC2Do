@@ -584,6 +584,7 @@ tr.flash td{animation:tflash 2.4s ease-out}@keyframes tflash{0%,60%{background:c
 tr.locked{opacity:.78}tr.locked td.c-chk input{cursor:not-allowed}
 .rvnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px}.rvsum{font-size:20px;font-weight:700;margin:6px 0}.rvh{margin:12px 0 4px}.rvul{margin:0;padding-left:18px}.rvul li{margin:2px 0}
 td.c-exp.over input{color:#b42318}
+#tmBox select{max-width:46vw}.tmtabs .btn.primary{pointer-events:none}.tlmem select{min-width:0}
 </style>
 </head>
 <body>
@@ -674,9 +675,10 @@ en: {
   tr_quota:"The free online translator has reached its daily limit (and the backup service did not answer). Try again tomorrow, or enter an e-mail address in the multilingual dialog – that raises the limit about tenfold.", ml_email:"E-mail for the online translator (optional)", ml_email_h:"Only sent to the online translator (MyMemory) to raise its daily free limit. Translations are also cached in your browser, so repeated text costs nothing.",
   vol_adv:"Advanced volume (per sound)", vol_intro:"Intro sound", vol_tick:"Ticking a task", vol_notif:"Notification",
   lt_allow:"Let people tick tasks for themselves (local ticking)", lt_hint:"Viewers can tick tasks without changing the list – e.g. a weekly list for a class. People with an account: saved to the account. Without an account: saved in their browser.", lt_reset_all:"Reset all ticks", lt_reset_q:"Reset everyone’s ticks on this list? Ticks saved in browsers without an account are cleared the next time the page is opened.", lt_done:"Ticks reset.", lt_title:"Ticked by", lt_none:"Nobody with an account has ticked this task.", lt_anon:"People without an account tick in their own browser and are not listed here; “Reset for everyone” clears those too.", lt_reset_task:"Reset for everyone", lt_reset_user:"Reset",
-  close:"Close", lbl_btn:"Labels", lbl_title:"Labels for this list", lbl_hint:"Separate labels with commas. Only you see your labels, also on shared lists.", lbl_ph:"e.g. work, home", lbl_all:"All", lbl_none:"No label", lbl_empty:"No lists with this label.", lbl_yours:"Your labels", lc_labels:"Labels…", tf_ph:"Search tasks…", cmt_title:"Comments", cmt_ph:"Write a comment … @name mentions someone", cmt_send:"Send", cmt_empty:"No comments yet.", cmt_del_q:"Delete this comment?", cmt_ro:"You can read comments here; writing needs edit rights.", cmt_menu:"Comments", cmt_missing:"Comments are not available yet: run migration_round14.sql in Supabase.", cmt_locked:"Unlock the list first to read comments.", cmt_mention:"Mention:", nt_mention:"{a} mentioned you in a comment in “{l}”.", nt_set_mention:"Someone mentions me in a comment", ml_deepl:"Use DeepL when the server has it set up", tm_title:"Team accounts", tm_intro:"Create accounts for your employees. Each person has their own password; one shared team code lets you reset a forgotten password without losing any data. Keep the team code safe.", tm_missing:"Team accounts are not set up on this server yet (migration_round14.sql).", tm_managed:"This is a managed account. Your team manager can reset your password.", tm_none:"No team accounts yet.", tm_add:"Add team account", tm_reset:"Reset password", tm_remove:"Remove", tm_email:"E-mail address", tm_pw:"Start password (min. 8 characters)", tm_code:"Team code", tm_code_h:"The first account creates a new team code and shows it once. Write it down: without it a forgotten password cannot be reset.", tm_code_wrong:"This team code does not match.", tm_created:"Team account created.", tm_reset_title:"Reset password for {n}", tm_reset_done:"Password reset.", tm_remove_q:"Delete the account “{n}” with all its lists? This cannot be undone.", tm_removed:"Account removed.", tm_nofn:"The server function “manage-members” is not deployed yet (see supabase/functions).",
+  close:"Close", lbl_btn:"Labels", lbl_title:"Labels for this list", lbl_hint:"Separate labels with commas. Only you see your labels, also on shared lists.", lbl_ph:"e.g. work, home", lbl_all:"All", lbl_none:"No label", lbl_empty:"No lists with this label.", lbl_yours:"Your labels", lc_labels:"Labels…", tf_ph:"Search tasks…", cmt_title:"Comments", cmt_ph:"Write a comment … @name mentions someone", cmt_send:"Send", cmt_empty:"No comments yet.", cmt_del_q:"Delete this comment?", cmt_ro:"You can read comments here; writing needs edit rights.", cmt_menu:"Comments", cmt_missing:"Comments are not available yet: run migration_round14.sql in Supabase.", cmt_locked:"Unlock the list first to read comments.", cmt_mention:"Mention:", nt_mention:"{a} mentioned you in a comment in “{l}”.", nt_set_mention:"Someone mentions me in a comment", ml_deepl:"Use DeepL when the server has it set up", tm_title:"Team accounts", tm_intro:"Create accounts for your employees. Each person has their own password; one shared team code (also called recovery code) lets you reset a forgotten password without losing any data. Keep the team code safe.", tm_missing:"Team accounts are not set up on this server yet (migration_round14.sql).", tm_managed:"This is a managed account. Your team manager can reset your password.", tm_none:"No team accounts yet.", tm_add:"Add team account", tm_reset:"Reset password", tm_remove:"Remove", tm_email:"E-mail address", tm_pw:"Start password (min. 8 characters)", tm_code:"Team code (recovery code of the team)", tm_code_h:"The first account creates a new team code and shows it once. Write it down: without it a forgotten password cannot be reset.", tm_code_wrong:"This team code does not match.", tm_created:"Team account created.", tm_reset_title:"Reset password for {n}", tm_reset_done:"Password reset.", tm_remove_q:"Delete the account “{n}” with all its lists? This cannot be undone.", tm_removed:"Account removed.", tm_nofn:"The server function “manage-members” is not deployed yet (see supabase/functions).",
   cal_today:"Today", cal_more:"+{n} more", tpl_title:"Template", tpl_none:"Empty list", tpl_mine:"My templates", tpl_builtin:"Ready-made templates", tpl_save:"Save as template …", tpl_save_q:"Save this list as a template? It is stored in your account settings and is not encrypted.", tpl_saved:"Template saved.", tpl_del:"Delete this template", tpl_name:"Template name", tpl_full:"Too many templates (max. 12) or the list is too big (max. 150 tasks).", emb_title:"Embed in a website", emb_copy:"Copy", emb_hint:"Paste this HTML into your page. The embed shows the public list read-only.", emb_by:"Made with TPC2Do", vc_title:"Commands & voice", vc_ph:"Type or say a command …", vc_ex:"Examples: “new task buy milk due tomorrow” · “create in the list Shopping a task buy bread” · “new column Cost as number” · “new list Moving” · “done buy milk”", vc_mic:"Speak", vc_nomic:"Speech recognition is not available in this browser (try Chrome, Edge or Safari) – typing commands works everywhere.", vc_run:"Run", vc_nu:"Not understood.", vc_asktask:"Add as task", vc_p_task:"Add task “{t}”", vc_p_inlist:" in list “{n}”", vc_p_due:", due {d}", vc_p_prio:", priority {p}", vc_p_newdue:" (adds a due date column)", vc_p_list:"Create list “{n}”", vc_p_col:"Add column “{n}” ({ty})", vc_p_open:"Open list “{n}”", vc_p_done:"Complete “{t}”", vc_p_setdue:"Set “{t}” due {d}", vc_p_cond:" – only if fewer than {n} other urgent tasks", vc_nolist:"Open a list first.", vc_nomatch:"No open task matches “{t}”.", vc_nolistn:"No list called “{n}”.", vc_cond_fail:"Not done: this list has {c} other urgent tasks (limit: fewer than {n}). Urgent = priority high/very high, or due within 2 days.", vc_done:"Done.", vc_readonly:"You can’t edit this list.", vc_listening:"Listening …", lf_item:"Local file …", lf_title:"Local file", lf_intro:"Keep this list in a file on your computer. While the list is open in TPC2Do, changes are synced both ways automatically.", lf_warn:"The file is plain text (not encrypted) – store it somewhere safe.", lf_nosup:"Your browser can’t keep files in sync (needs Chrome or Edge; Brave has it switched off by default). You can still export and import CSV.", lf_create:"Create file & link", lf_existing:"Link existing file", lf_sync:"Sync now", lf_unlink:"Unlink file", lf_linked:"Linked file: {f}", lf_open:"Open local file as list", lf_reconnect:"Allow access to the local file", lf_ok:"💾 {f} · synced {t}", lf_bad:"This file is not a TPC2Do list.", lf_synced:"File synced.", lf_conf:"{n} conflicting change(s): the version in TPC2Do was kept.", lf_unlinked:"File unlinked.", lf_imported:"List created from the file and linked.",
   lbl_hint2:"Tap a label to switch it on or off for this list. Only you see your labels.", lbl_new:"New label", lbl_name:"Name", lbl_emoji:"Emoji", lbl_add:"Create", lbl_del_q:"Delete the label “{n}” everywhere?", lbl_emoji_bad:"Please use a single emoji.", lbl_max:"At most 12 labels per list.", lbl_toomany:"Too many labels (max. 40).", lbl_none_yet:"No labels yet – create your first one below.", cal_title:"Calendar", cal_list_name:"Calendar", cal_empty:"No tasks with a due date yet. Tap ＋ on a day to add one – it goes into your “Calendar” list.", cal_show_done:"Show completed", cal_add_title:"New task with due date", cal_task_ph:"Task", cal_date:"Due date", cal_add_hint:"Saved in the list “{n}” (created automatically if it does not exist).", cal_added:"Task added.", cal_noedit:"You are not allowed to change this task.", cal_nolist:"Could not create the calendar list.", cal_none_day:"Nothing due on this day.", exp_title:"Experimental features", exp_desc:"Early alpha: these features are unfinished, may misunderstand you and can change or disappear.", exp_cmd:"Text and voice commands", exp_cmd_d:"Adds a 🎤 button in the top bar. Type or say things like “create a list …” or “new task … due Friday, but only if I have fewer than 3 urgent tasks in other lists”. Runs in your browser with fixed rules, no AI, and you always see a preview first. English and German only. Voice needs a browser with speech recognition (Chrome, Edge, Safari).", exp_badge:"Experimental", vc_err_network:"The browser could not reach its speech service (common in Brave, emulators or without internet). Please type the command instead.", vc_err_perm:"Microphone access was blocked. Allow it in the browser’s site settings.", vc_err_nospeech:"I heard nothing – try again.", vc_err_nomic:"No microphone found.", vc_err_other:"Speech recognition failed ({e}). Please type the command.", vc_p_cond_all:" – only if fewer than {n} urgent tasks exist across all lists", vc_newlist_default:"New list", pm_title:"Permissions", pm_intro:"TPC2Do needs a few browser permissions for sound, notifications and local files. Allow what you want to use – you can change this any time.", pm_sound:"Sound", pm_sound_d:"Intro sound, tick and notification sounds.", pm_sound_btn:"🔊 Allow & play test sound", pm_sound_help:"So the intro sound also plays on start without a click, set “Sound” and (in Brave) “Autoplay” to Allow in the site settings. Browsers block links to these pages: copy the address, open a new tab and paste it.", pm_sound_fail:"The browser still blocks sound. Check the site settings.", pm_notif:"Notifications", pm_notif_d:"Browser notifications for shares, assignments, comments and due tasks.", pm_mic:"Microphone", pm_mic_d:"Only for voice commands (experimental).", pm_files:"Local files", pm_files_d:"Needed to link a list with a file on your computer (File System Access).", pm_files_btn:"How to enable", pm_allow:"Allow", pm_ok:"Allowed", pm_ask:"Not yet allowed", pm_blocked:"Blocked", pm_na:"Not available", pm_site:"Address of the site settings", pm_blocked_help:"Blocked in the browser. Open the site settings and set it to Allow (copy the address, open a new tab, paste it):", pm_copy:"Copy address", pm_copied:"Address copied. Open a new tab and paste it.", pm_hide:"Do not show this automatically on start (it stays in Settings)", lf_help_title:"Local files in this browser", lf_help_why:"Linking a list with a file needs the “File System Access API”. This browser has it switched off or does not support it.", lf_help_s1:"Browsers do not allow links to internal pages. Copy this address, open a new tab and paste it:", lf_help_s2:"Set the flag “File System Access API” to Enabled.", lf_help_s3:"Click “Relaunch” at the bottom. Brave restarts and restores your tabs. Then open this dialog again.", lf_help_note:"As far as I know this flag is the way in Brave; the name can change between versions. Alternative: use Chrome or Edge.", lf_help_other:"This browser does not support linking local files. Please use Chrome, Edge or Brave (Brave needs a switch in its flags).", lbl_off:"Click to remove this label from the list", dev_only:"This device only", dev_only_d:"Saved only in this browser, not in your account.", exp_wh:"Offline speech recognition (workaround for Brave)", exp_wh_d:"Uses a Whisper model that runs inside your browser when the online speech service is not available. It is downloaded on first use (size depends on the model below, cached afterwards). Recording is limited to 15 seconds. Early alpha: the small model recognises noticeably better than tiny, but is slower.", vc_err_network_wh:"The online speech service is not reachable. Tap the microphone again – then I use the offline recognition.", vc_wh_loading:"Downloading the speech model …", vc_wh_rec:"Recording … tap the microphone again to finish (max. 15 s).", vc_wh_fail:"Offline recognition failed: {e}", exp_wh_model:"Model", exp_wh_m_tiny:"Tiny (~40 MB, fast, weak)", exp_wh_m_base:"Base (~80 MB, balanced)", exp_wh_m_small:"Small (~250 MB, best, slower)", vc_wh_working:"Recognising …", sf_btn:"Filter", sf_title:"Smart filter", sf_hint:"Show only tasks that match all of these conditions. Search by text is the box next to it.", sf_status:"Status", sf_all:"All", sf_open:"Open", sf_done:"Done", sf_min:"at least", sf_any:"Any", sf_d_over:"Overdue", sf_d_today:"Today", sf_d_overtoday:"Overdue or today", sf_d_w7:"Next 7 days", sf_d_has:"Has a date", sf_d_none:"No date", sf_who_me:"Me", sf_who_none:"Unassigned", sf_chk_on:"Checked", sf_chk_off:"Not checked", sf_has:"contains", sf_reset:"Reset filter", sf_close:"Done", rnd_btn:"Random task", rnd_title:"Do this next", rnd_why_over:"Overdue", rnd_why_due:"Due soon", rnd_why_prio:"High priority", rnd_why_rand:"Picked at random", rnd_again:"Another one", rnd_show:"Show in list", rnd_done:"Mark as done", rnd_none:"There are no open tasks to pick from.", rv_title:"Daily review", rv_beta:"Daily review", rv_beta_d:"Adds a button to the top bar that shows what you finished on a day, grouped by list.", rv_today:"Today", rv_yesterday:"Yesterday", rv_n:"{n} tasks done", rv_n1:"1 task done", rv_zero:"Nothing was finished on this day.", rv_open:"Still open today: {n} due or overdue", rv_streak:"🔥 {n} days in a row", rv_note:"Counts tasks completed in your lists, including shared ones.", rv_loading:"Loading …", own_rows:"Only the creator may edit their own rows (admins can edit everything)", own_rows_hint:"Existing rows without a creator stay editable by everyone.", own_locked:"This row belongs to {n}. Only they and admins can edit it.", cm_owner:"Change row owner …", own_pick:"Who should own this row?", own_nobody:"Nobody (everyone can edit)", own_set:"Owner changed.", ty_expire:"Auto-delete date", exp_hint:"Tasks whose date has passed are deleted automatically as soon as someone with edit rights opens the list.", exp_tip:"Deleted automatically after this day", exp_swept:"{n} expired tasks deleted", exp_undo:"Undo",
+  tm_inv_btn:"Invite existing account", tm_inv_hint:"The person gets a notification and can accept. They keep their own password and account; you cannot reset their password.", tm_inv_send:"Send invitation", tm_inv_sent:"Invitation sent.", tm_inv_pending:"Waiting for an answer", tm_inv_cancel:"Withdraw", tm_inv_from:"{n} invites you to their team.", tm_accept:"Accept", tm_decline:"Decline", tm_joined_ok:"You joined the team.", tm_declined:"Invitation declined.", tm_joined:"You are part of the team of {n}. You only see the team lists they gave you access to.", tm_leave:"Leave team", tm_leave_q:"Leave the team? You lose access to all team lists.", tm_kind_managed:"Managed account", tm_kind_joined:"Joined account", tm_removej:"Remove from team", tm_removej_q:"Remove {n} from the team? Their account stays, but they lose access to the team lists.", tm_none:"No team members yet.", tm_remove:"Delete account", tab_members:"Members", tab_lists:"Team lists", tl_intro:"Choose which of your lists belong to the team, then decide for each member what they may do in that list. The permissions only apply to that list.", tl_none:"You have no lists yet.", tl_no_members:"Add members first (tab “Members”).", tl_enc:"Encrypted lists cannot be team lists. Share them with the normal share dialog.", tl_off_q:"Remove this list from the team? All team members lose access to it.", pm_none:"No access", pm_view:"View only", pm_check:"Tick off only", pm_work:"Collaborate", pm_edit:"Edit everything", pm_full:"Everything except managing", pm_custom:"Custom …", pm_normal:"Shared normally", pm_title:"Permissions for {n}", pm_hint:"Only valid for this list. The list owner and admins can always do everything.", pm_saved:"Permissions saved.", pf_check:"Tick tasks off", pf_add_rows:"Create rows (and edit or delete their own)", pf_edit:"Edit other people’s rows", pf_delete_rows:"Delete other people’s rows", pf_add_cols:"Add columns", pf_comment:"Write comments", pf_mention:"Mention people (@)", cols_member_note:"You may only add new columns. Existing columns stay unchanged.", nt_team_invite:"{a} invited you to their team (Account → Teams).", rc_title_team:"Your team code", rc_team_note:"This is the team code, the recovery code of the whole team. It is not your personal recovery code. You need it to create more team accounts and to reset passwords.",
   oa_or:"or", oa_with:"Continue with {p}", oa_off:"This sign-in method is not enabled on this server yet.", oa_setup_title:"Choose an encryption password", oa_setup_text:"GitHub, Twitch and Spotify have no password for TPC2Do, but your lists are encrypted end-to-end. Choose an encryption password (at least 8 characters) – you will need it on every new device. A recovery code follows next.", oa_key_text:"Enter your encryption password (or recovery code) to unlock your lists.", oa_enc_title:"Encryption password", oa_enc_hint:"Your sign-in has no password; this password unlocks your encrypted lists on new devices.", oa_enc_cur:"Current encryption password", oa_acc_title:"Linked sign-ins", oa_acc_intro:"Link GitHub, Twitch or Spotify to this account to sign in with them as well. Linked sign-ins use the same encryption password and recovery code.", oa_link:"Link {p}", oa_unlink:"Unlink", oa_last:"At least one sign-in method must remain.", oa_unlink_q:"Unlink {p} from this account?", oa_unlinked:"Unlinked.", oa_link_off:"Linking is not enabled on this server (Supabase: Authentication → Sign In / Providers → allow manual linking)."
 },
 de: {
@@ -728,9 +730,10 @@ de: {
   tr_quota:"Der kostenlose Online-Übersetzer hat sein Tageslimit erreicht (und der Ersatzdienst hat nicht geantwortet). Versuche es morgen erneut oder trage im Mehrsprachig-Dialog eine E-Mail-Adresse ein – das erhöht das Limit etwa um das Zehnfache.", ml_email:"E-Mail für den Online-Übersetzer (optional)", ml_email_h:"Wird nur an den Online-Übersetzer (MyMemory) gesendet, um das tägliche Gratis-Limit zu erhöhen. Übersetzungen werden zusätzlich im Browser zwischengespeichert, wiederholte Texte kosten also nichts.",
   vol_adv:"Erweiterte Lautstärke (pro Sound)", vol_intro:"Intro-Sound", vol_tick:"Aufgabe abhaken", vol_notif:"Benachrichtigung",
   lt_allow:"Personen dürfen für sich selbst abhaken (lokales Abhaken)", lt_hint:"Betrachter können Aufgaben abhaken, ohne die Liste zu verändern – z. B. eine Wochenliste für eine Klasse. Mit Konto: im Konto gespeichert. Ohne Konto: im Browser gespeichert.", lt_reset_all:"Alle Haken zurücksetzen", lt_reset_q:"Haken aller Personen in dieser Liste zurücksetzen? Haken im Browser (ohne Konto) werden beim nächsten Öffnen der Seite gelöscht.", lt_done:"Haken zurückgesetzt.", lt_title:"Abgehakt von", lt_none:"Niemand mit Konto hat diese Aufgabe abgehakt.", lt_anon:"Personen ohne Konto haken in ihrem eigenen Browser ab und erscheinen hier nicht; „Für alle zurücksetzen“ löscht auch diese Haken.", lt_reset_task:"Für alle zurücksetzen", lt_reset_user:"Zurücksetzen",
-  close:"Schließen", lbl_btn:"Labels", lbl_title:"Labels für diese Liste", lbl_hint:"Labels mit Komma trennen. Nur du siehst deine Labels, auch bei geteilten Listen.", lbl_ph:"z. B. Arbeit, Zuhause", lbl_all:"Alle", lbl_none:"Ohne Label", lbl_empty:"Keine Listen mit diesem Label.", lbl_yours:"Deine Labels", lc_labels:"Labels …", tf_ph:"Aufgaben suchen …", cmt_title:"Kommentare", cmt_ph:"Kommentar schreiben … @name erwähnt jemanden", cmt_send:"Senden", cmt_empty:"Noch keine Kommentare.", cmt_del_q:"Diesen Kommentar löschen?", cmt_ro:"Du kannst Kommentare lesen; Schreiben braucht Bearbeiten-Rechte.", cmt_menu:"Kommentare", cmt_missing:"Kommentare sind noch nicht verfügbar: Führe migration_round14.sql in Supabase aus.", cmt_locked:"Entsperre die Liste zuerst, um Kommentare zu lesen.", cmt_mention:"Erwähnen:", nt_mention:"{a} hat dich in „{l}“ in einem Kommentar erwähnt.", nt_set_mention:"Jemand erwähnt mich in einem Kommentar", ml_deepl:"DeepL nutzen, wenn der Server es eingerichtet hat", tm_title:"Team-Konten", tm_intro:"Lege Konten für deine Mitarbeiter an. Jede Person hat ein eigenes Passwort; ein gemeinsamer Team-Code lässt dich ein vergessenes Passwort zurücksetzen, ohne dass Daten verloren gehen. Bewahre den Team-Code sicher auf.", tm_missing:"Team-Konten sind auf diesem Server noch nicht eingerichtet (migration_round14.sql).", tm_managed:"Das ist ein gemanagtes Konto. Dein Team-Manager kann dein Passwort zurücksetzen.", tm_none:"Noch keine Team-Konten.", tm_add:"Team-Konto anlegen", tm_reset:"Passwort zurücksetzen", tm_remove:"Entfernen", tm_email:"E-Mail-Adresse", tm_pw:"Startpasswort (mind. 8 Zeichen)", tm_code:"Team-Code", tm_code_h:"Beim ersten Konto wird ein neuer Team-Code erzeugt und einmal angezeigt. Schreib ihn auf: Ohne ihn lässt sich ein vergessenes Passwort nicht zurücksetzen.", tm_code_wrong:"Dieser Team-Code passt nicht.", tm_created:"Team-Konto angelegt.", tm_reset_title:"Passwort für {n} zurücksetzen", tm_reset_done:"Passwort zurückgesetzt.", tm_remove_q:"Das Konto „{n}“ mit allen Listen löschen? Das lässt sich nicht rückgängig machen.", tm_removed:"Konto entfernt.", tm_nofn:"Die Server-Funktion „manage-members“ ist noch nicht eingerichtet (siehe supabase/functions).",
+  close:"Schließen", lbl_btn:"Labels", lbl_title:"Labels für diese Liste", lbl_hint:"Labels mit Komma trennen. Nur du siehst deine Labels, auch bei geteilten Listen.", lbl_ph:"z. B. Arbeit, Zuhause", lbl_all:"Alle", lbl_none:"Ohne Label", lbl_empty:"Keine Listen mit diesem Label.", lbl_yours:"Deine Labels", lc_labels:"Labels …", tf_ph:"Aufgaben suchen …", cmt_title:"Kommentare", cmt_ph:"Kommentar schreiben … @name erwähnt jemanden", cmt_send:"Senden", cmt_empty:"Noch keine Kommentare.", cmt_del_q:"Diesen Kommentar löschen?", cmt_ro:"Du kannst Kommentare lesen; Schreiben braucht Bearbeiten-Rechte.", cmt_menu:"Kommentare", cmt_missing:"Kommentare sind noch nicht verfügbar: Führe migration_round14.sql in Supabase aus.", cmt_locked:"Entsperre die Liste zuerst, um Kommentare zu lesen.", cmt_mention:"Erwähnen:", nt_mention:"{a} hat dich in „{l}“ in einem Kommentar erwähnt.", nt_set_mention:"Jemand erwähnt mich in einem Kommentar", ml_deepl:"DeepL nutzen, wenn der Server es eingerichtet hat", tm_title:"Team-Konten", tm_intro:"Lege Konten für deine Mitarbeiter an. Jede Person hat ein eigenes Passwort; ein gemeinsamer Team-Code (auch Wiederherstellungscode genannt) lässt dich ein vergessenes Passwort zurücksetzen, ohne dass Daten verloren gehen. Bewahre den Team-Code sicher auf.", tm_missing:"Team-Konten sind auf diesem Server noch nicht eingerichtet (migration_round14.sql).", tm_managed:"Das ist ein gemanagtes Konto. Dein Team-Manager kann dein Passwort zurücksetzen.", tm_none:"Noch keine Team-Konten.", tm_add:"Team-Konto anlegen", tm_reset:"Passwort zurücksetzen", tm_remove:"Entfernen", tm_email:"E-Mail-Adresse", tm_pw:"Startpasswort (mind. 8 Zeichen)", tm_code:"Team-Code (Wiederherstellungscode des Teams)", tm_code_h:"Beim ersten Konto wird ein neuer Team-Code erzeugt und einmal angezeigt. Schreib ihn auf: Ohne ihn lässt sich ein vergessenes Passwort nicht zurücksetzen.", tm_code_wrong:"Dieser Team-Code passt nicht.", tm_created:"Team-Konto angelegt.", tm_reset_title:"Passwort für {n} zurücksetzen", tm_reset_done:"Passwort zurückgesetzt.", tm_remove_q:"Das Konto „{n}“ mit allen Listen löschen? Das lässt sich nicht rückgängig machen.", tm_removed:"Konto entfernt.", tm_nofn:"Die Server-Funktion „manage-members“ ist noch nicht eingerichtet (siehe supabase/functions).",
   cal_today:"Heute", cal_more:"+{n} weitere", tpl_title:"Vorlage", tpl_none:"Leere Liste", tpl_mine:"Meine Vorlagen", tpl_builtin:"Fertige Vorlagen", tpl_save:"Als Vorlage speichern …", tpl_save_q:"Diese Liste als Vorlage speichern? Sie liegt in deinen Konto-Einstellungen und ist nicht verschlüsselt.", tpl_saved:"Vorlage gespeichert.", tpl_del:"Diese Vorlage löschen", tpl_name:"Name der Vorlage", tpl_full:"Zu viele Vorlagen (max. 12) oder die Liste ist zu groß (max. 150 Aufgaben).", emb_title:"In eine Webseite einbetten", emb_copy:"Kopieren", emb_hint:"Füge diesen HTML-Code in deine Seite ein. Das Embed zeigt die öffentliche Liste nur lesend.", emb_by:"Erstellt mit TPC2Do", vc_title:"Befehle & Sprache", vc_ph:"Befehl tippen oder sprechen …", vc_ex:"Beispiele: „neue Aufgabe Milch kaufen bis morgen“ · „erstelle in der Liste Einkauf eine Aufgabe Brot kaufen“ · „neue Spalte Kosten als Zahl“ · „neue Liste Umzug“ · „erledige Milch kaufen“", vc_mic:"Sprechen", vc_nomic:"Spracherkennung gibt es in diesem Browser nicht (Chrome, Edge oder Safari probieren) – Befehle tippen geht überall.", vc_run:"Ausführen", vc_nu:"Nicht verstanden.", vc_asktask:"Als Aufgabe anlegen", vc_p_task:"Aufgabe „{t}“ anlegen", vc_p_inlist:" in Liste „{n}“", vc_p_due:", fällig {d}", vc_p_prio:", Priorität {p}", vc_p_newdue:" (legt eine Fälligkeits-Spalte an)", vc_p_list:"Liste „{n}“ anlegen", vc_p_col:"Spalte „{n}“ ({ty}) anlegen", vc_p_open:"Liste „{n}“ öffnen", vc_p_done:"„{t}“ erledigen", vc_p_setdue:"„{t}“ auf {d} setzen", vc_p_cond:" – nur wenn weniger als {n} andere dringende Aufgaben", vc_nolist:"Öffne zuerst eine Liste.", vc_nomatch:"Keine offene Aufgabe passt zu „{t}“.", vc_nolistn:"Keine Liste namens „{n}“.", vc_cond_fail:"Nicht ausgeführt: In dieser Liste gibt es {c} andere dringende Aufgaben (Grenze: weniger als {n}). Dringend = Priorität hoch/sehr hoch oder fällig in den nächsten 2 Tagen.", vc_done:"Erledigt.", vc_readonly:"Du kannst diese Liste nicht bearbeiten.", vc_listening:"Ich höre zu …", lf_item:"Lokale Datei …", lf_title:"Lokale Datei", lf_intro:"Halte diese Liste in einer Datei auf deinem Computer. Solange die Liste in TPC2Do geöffnet ist, werden Änderungen automatisch in beide Richtungen abgeglichen.", lf_warn:"Die Datei ist Klartext (nicht verschlüsselt) – lege sie an einem sicheren Ort ab.", lf_nosup:"Dein Browser kann keine Dateien synchron halten (braucht Chrome oder Edge; Brave hat es standardmäßig aus). CSV-Export und -Import gehen weiterhin.", lf_create:"Datei anlegen & verknüpfen", lf_existing:"Vorhandene Datei verknüpfen", lf_sync:"Jetzt abgleichen", lf_unlink:"Verknüpfung lösen", lf_linked:"Verknüpfte Datei: {f}", lf_open:"Lokale Datei als Liste öffnen", lf_reconnect:"Zugriff auf die lokale Datei erlauben", lf_ok:"💾 {f} · abgeglichen {t}", lf_bad:"Diese Datei ist keine TPC2Do-Liste.", lf_synced:"Datei abgeglichen.", lf_conf:"{n} Konflikt(e): die Version in TPC2Do wurde behalten.", lf_unlinked:"Verknüpfung gelöst.", lf_imported:"Liste aus der Datei erstellt und verknüpft.",
   lbl_hint2:"Tippe ein Label an, um es für diese Liste an- oder auszuschalten. Nur du siehst deine Labels.", lbl_new:"Neues Label", lbl_name:"Name", lbl_emoji:"Emoji", lbl_add:"Erstellen", lbl_del_q:"Label „{n}“ überall löschen?", lbl_emoji_bad:"Bitte nur ein einzelnes Emoji verwenden.", lbl_max:"Höchstens 12 Labels pro Liste.", lbl_toomany:"Zu viele Labels (max. 40).", lbl_none_yet:"Noch keine Labels – erstelle unten dein erstes.", cal_title:"Kalender", cal_list_name:"Kalender", cal_empty:"Noch keine Aufgaben mit Fälligkeitsdatum. Tippe auf ＋ an einem Tag, um eine anzulegen – sie landet in deiner Liste „Kalender“.", cal_show_done:"Erledigte zeigen", cal_add_title:"Neue Aufgabe mit Fälligkeit", cal_task_ph:"Aufgabe", cal_date:"Fällig am", cal_add_hint:"Wird in der Liste „{n}“ gespeichert (wird automatisch angelegt, falls sie fehlt).", cal_added:"Aufgabe hinzugefügt.", cal_noedit:"Du darfst diese Aufgabe nicht ändern.", cal_nolist:"Die Kalender-Liste konnte nicht angelegt werden.", cal_none_day:"An diesem Tag ist nichts fällig.", exp_title:"Experimentelle Funktionen", exp_desc:"Frühe Alpha: Diese Funktionen sind unfertig, können dich missverstehen und sich ändern oder wieder verschwinden.", exp_cmd:"Text- und Sprachbefehle", exp_cmd_d:"Zeigt oben einen 🎤-Button. Tippe oder sage z. B. „erstelle in der Liste Einkauf eine Aufgabe Brot kaufen“ oder „neue Aufgabe … bis Freitag, aber nur wenn ich in anderen Listen weniger als 3 dringende Aufgaben habe“. Läuft im Browser mit festen Regeln, ohne KI, und du siehst vor jeder Ausführung eine Vorschau. Nur Deutsch und Englisch. Sprache braucht einen Browser mit Spracherkennung (Chrome, Edge, Safari).", exp_badge:"Experimentell", vc_err_network:"Der Browser erreicht seinen Spracherkennungs-Dienst nicht (üblich in Brave, Emulatoren oder ohne Internet). Tippe den Befehl bitte stattdessen.", vc_err_perm:"Mikrofon-Zugriff ist blockiert. Erlaube ihn in den Website-Einstellungen des Browsers.", vc_err_nospeech:"Ich habe nichts gehört – versuch es noch einmal.", vc_err_nomic:"Kein Mikrofon gefunden.", vc_err_other:"Spracherkennung fehlgeschlagen ({e}). Tippe den Befehl bitte.", vc_p_cond_all:" – nur wenn es in allen Listen weniger als {n} dringende Aufgaben gibt", vc_newlist_default:"Neue Liste", pm_title:"Berechtigungen", pm_intro:"TPC2Do braucht ein paar Browser-Berechtigungen für Sound, Benachrichtigungen und lokale Dateien. Erlaube, was du nutzen willst – du kannst das jederzeit ändern.", pm_sound:"Sound", pm_sound_d:"Intro-Sound, Abhak-Ton und Benachrichtigungs-Töne.", pm_sound_btn:"🔊 Erlauben & Test-Ton abspielen", pm_sound_help:"Damit der Intro-Sound beim Start auch ohne Klick abspielt, stelle in den Seiteneinstellungen „Sound“ und (in Brave) „Automatische Wiedergabe“ auf „Zulassen“. Browser blockieren Links auf diese Seiten: Adresse kopieren, neuen Tab öffnen und einfügen.", pm_sound_fail:"Der Browser blockiert den Ton weiterhin. Prüfe die Seiteneinstellungen.", pm_notif:"Benachrichtigungen", pm_notif_d:"Browser-Benachrichtigungen für Freigaben, Zuweisungen, Kommentare und fällige Aufgaben.", pm_mic:"Mikrofon", pm_mic_d:"Nur für Sprachbefehle (experimentell).", pm_files:"Lokale Dateien", pm_files_d:"Nötig, um eine Liste mit einer Datei auf deinem Computer zu verknüpfen (Dateisystem-Zugriff).", pm_files_btn:"So aktivierst du es", pm_allow:"Erlauben", pm_ok:"Erlaubt", pm_ask:"Noch nicht erlaubt", pm_blocked:"Blockiert", pm_na:"Nicht verfügbar", pm_site:"Adresse der Seiteneinstellungen", pm_blocked_help:"Im Browser blockiert. Öffne die Seiteneinstellungen und stelle es auf „Zulassen“ (Adresse kopieren, neuen Tab öffnen, einfügen):", pm_copy:"Adresse kopieren", pm_copied:"Adresse kopiert. Öffne einen neuen Tab und füge sie ein.", pm_hide:"Nicht mehr automatisch beim Start anzeigen (bleibt in den Einstellungen)", lf_help_title:"Lokale Dateien in diesem Browser", lf_help_why:"Für die Verknüpfung einer Liste mit einer Datei braucht es die „File System Access API“. Dieser Browser hat sie ausgeschaltet oder unterstützt sie nicht.", lf_help_s1:"Browser erlauben keine Links auf interne Seiten. Kopiere diese Adresse, öffne einen neuen Tab und füge sie ein:", lf_help_s2:"Stelle die Option „File System Access API“ auf „Enabled“.", lf_help_s3:"Klicke unten auf „Relaunch“. Brave startet neu und stellt deine Tabs wieder her. Öffne danach diesen Dialog erneut.", lf_help_note:"Meines Wissens ist dieses Flag in Brave der Weg; der Name kann sich zwischen Versionen ändern. Alternative: Chrome oder Edge nutzen.", lf_help_other:"Dieser Browser unterstützt keine Verknüpfung mit lokalen Dateien. Nutze bitte Chrome, Edge oder Brave (Brave braucht dafür einen Schalter in den Flags).", lbl_off:"Klicken, um dieses Label von der Liste zu entfernen", dev_only:"Nur dieses Gerät", dev_only_d:"Wird nur in diesem Browser gespeichert, nicht im Konto.", exp_wh:"Offline-Spracherkennung (Workaround für Brave)", exp_wh_d:"Nutzt ein Whisper-Modell, das in deinem Browser läuft, wenn der Online-Spracherkennungsdienst nicht verfügbar ist. Es wird beim ersten Mal geladen (Größe je nach Modell unten, danach im Cache). Die Aufnahme ist auf 15 Sekunden begrenzt. Frühe Alpha: „Small“ erkennt deutlich besser als „Tiny“, ist aber langsamer.", vc_err_network_wh:"Der Online-Spracherkennungsdienst ist nicht erreichbar. Tippe das Mikrofon noch einmal – dann nutze ich die Offline-Erkennung.", vc_wh_loading:"Lade das Sprachmodell herunter …", vc_wh_rec:"Aufnahme läuft … tippe das Mikrofon noch einmal zum Beenden (max. 15 s).", vc_wh_fail:"Offline-Erkennung fehlgeschlagen: {e}", exp_wh_model:"Modell", exp_wh_m_tiny:"Tiny (~40 MB, schnell, schwach)", exp_wh_m_base:"Base (~80 MB, ausgewogen)", exp_wh_m_small:"Small (~250 MB, am besten, langsamer)", vc_wh_working:"Erkenne …", sf_btn:"Filter", sf_title:"Smart-Filter", sf_hint:"Zeigt nur Aufgaben, die alle diese Bedingungen erfüllen. Die Textsuche ist das Feld daneben.", sf_status:"Status", sf_all:"Alle", sf_open:"Offen", sf_done:"Erledigt", sf_min:"mindestens", sf_any:"Egal", sf_d_over:"Überfällig", sf_d_today:"Heute", sf_d_overtoday:"Überfällig oder heute", sf_d_w7:"Nächste 7 Tage", sf_d_has:"Mit Datum", sf_d_none:"Ohne Datum", sf_who_me:"Ich", sf_who_none:"Nicht zugewiesen", sf_chk_on:"Angehakt", sf_chk_off:"Nicht angehakt", sf_has:"enthält", sf_reset:"Filter zurücksetzen", sf_close:"Fertig", rnd_btn:"Zufällige Aufgabe", rnd_title:"Mach das als Nächstes", rnd_why_over:"Überfällig", rnd_why_due:"Bald fällig", rnd_why_prio:"Hohe Priorität", rnd_why_rand:"Zufällig gewählt", rnd_again:"Eine andere", rnd_show:"In der Liste zeigen", rnd_done:"Erledigt", rnd_none:"Es gibt keine offenen Aufgaben zur Auswahl.", rv_title:"Tagesrückblick", rv_beta:"Tagesrückblick", rv_beta_d:"Fügt der oberen Leiste einen Button hinzu, der zeigt, was du an einem Tag geschafft hast, nach Listen gruppiert.", rv_today:"Heute", rv_yesterday:"Gestern", rv_n:"{n} Aufgaben geschafft", rv_n1:"1 Aufgabe geschafft", rv_zero:"An diesem Tag wurde nichts erledigt.", rv_open:"Heute noch offen: {n} fällig oder überfällig", rv_streak:"🔥 {n} Tage in Folge", rv_note:"Zählt erledigte Aufgaben in deinen Listen, auch in geteilten.", rv_loading:"Lade …", own_rows:"Nur der Ersteller darf seine eigenen Zeilen bearbeiten (Admins dürfen alles)", own_rows_hint:"Bestehende Zeilen ohne Ersteller bleiben für alle bearbeitbar.", own_locked:"Diese Zeile gehört {n}. Nur die Person und Admins dürfen sie bearbeiten.", cm_owner:"Zeilen-Besitzer ändern …", own_pick:"Wer soll diese Zeile besitzen?", own_nobody:"Niemand (alle dürfen bearbeiten)", own_set:"Besitzer geändert.", ty_expire:"Löschdatum (selbstzerstörend)", exp_hint:"Aufgaben, deren Datum vorbei ist, werden automatisch gelöscht, sobald jemand mit Schreibrecht die Liste öffnet.", exp_tip:"Wird nach diesem Tag automatisch gelöscht", exp_swept:"{n} abgelaufene Aufgaben gelöscht", exp_undo:"Rückgängig",
+  tm_inv_btn:"Bestehendes Konto einladen", tm_inv_hint:"Die Person bekommt eine Benachrichtigung und kann annehmen. Sie behält ihr eigenes Passwort und Konto, du kannst ihr Passwort nicht zurücksetzen.", tm_inv_send:"Einladung senden", tm_inv_sent:"Einladung gesendet.", tm_inv_pending:"Wartet auf Antwort", tm_inv_cancel:"Zurückziehen", tm_inv_from:"{n} lädt dich in das eigene Team ein.", tm_accept:"Annehmen", tm_decline:"Ablehnen", tm_joined_ok:"Du bist dem Team beigetreten.", tm_declined:"Einladung abgelehnt.", tm_joined:"Du gehörst zum Team von {n}. Du siehst nur die Team-Listen, auf die du Zugriff bekommen hast.", tm_leave:"Team verlassen", tm_leave_q:"Das Team verlassen? Du verlierst den Zugriff auf alle Team-Listen.", tm_kind_managed:"Gemanagtes Konto", tm_kind_joined:"Beigetretenes Konto", tm_removej:"Aus dem Team entfernen", tm_removej_q:"{n} aus dem Team entfernen? Das Konto bleibt bestehen, verliert aber den Zugriff auf die Team-Listen.", tm_none:"Noch keine Team-Mitglieder.", tm_remove:"Konto löschen", tab_members:"Mitglieder", tab_lists:"Team-Listen", tl_intro:"Wähle, welche deiner Listen zum Team gehören, und lege dann pro Mitglied fest, was die Person in dieser Liste darf. Die Rechte gelten nur für die jeweilige Liste.", tl_none:"Du hast noch keine Listen.", tl_no_members:"Füge zuerst Mitglieder hinzu (Reiter „Mitglieder“).", tl_enc:"Verschlüsselte Listen können keine Team-Listen sein. Teile sie über den normalen Teilen-Dialog.", tl_off_q:"Diese Liste aus dem Team entfernen? Alle Team-Mitglieder verlieren den Zugriff darauf.", pm_none:"Kein Zugriff", pm_view:"Nur ansehen", pm_check:"Nur abhaken", pm_work:"Mitarbeiten", pm_edit:"Alles bearbeiten", pm_full:"Alles außer Verwalten", pm_custom:"Benutzerdefiniert …", pm_normal:"Normal geteilt", pm_title:"Rechte für {n}", pm_hint:"Gilt nur für diese Liste. Der Besitzer der Liste und Admins dürfen immer alles.", pm_saved:"Rechte gespeichert.", pf_check:"Aufgaben abhaken", pf_add_rows:"Zeilen erstellen (und eigene bearbeiten/löschen)", pf_edit:"Zeilen anderer Personen bearbeiten", pf_delete_rows:"Zeilen anderer Personen löschen", pf_add_cols:"Spalten hinzufügen", pf_comment:"Kommentare schreiben", pf_mention:"Personen erwähnen (@)", cols_member_note:"Du darfst nur neue Spalten hinzufügen. Bestehende Spalten bleiben unverändert.", nt_team_invite:"{a} hat dich in das eigene Team eingeladen (Konto → Teams).", rc_title_team:"Dein Team-Code", rc_team_note:"Das ist der Team-Code, der Wiederherstellungscode des ganzen Teams. Es ist nicht dein persönlicher Wiederherstellungscode. Du brauchst ihn, um weitere Team-Konten anzulegen und Passwörter zurückzusetzen.",
   oa_or:"oder", oa_with:"Mit {p} fortfahren", oa_off:"Diese Anmeldeart ist auf diesem Server noch nicht aktiviert.", oa_setup_title:"Verschlüsselungs-Passwort wählen", oa_setup_text:"GitHub, Twitch und Spotify haben kein Passwort für TPC2Do, deine Listen sind aber Ende-zu-Ende-verschlüsselt. Wähle ein Verschlüsselungs-Passwort (mind. 8 Zeichen) – du brauchst es auf jedem neuen Gerät. Danach bekommst du einen Wiederherstellungscode.", oa_key_text:"Gib dein Verschlüsselungs-Passwort (oder den Wiederherstellungscode) ein, um deine Listen zu entsperren.", oa_enc_title:"Verschlüsselungs-Passwort", oa_enc_hint:"Deine Anmeldung hat kein Passwort; dieses Passwort entsperrt deine verschlüsselten Listen auf neuen Geräten.", oa_enc_cur:"Aktuelles Verschlüsselungs-Passwort", oa_acc_title:"Verknüpfte Anmeldungen", oa_acc_intro:"Verknüpfe GitHub, Twitch oder Spotify mit diesem Konto, um dich auch damit anzumelden. Verknüpfte Anmeldungen nutzen dasselbe Verschlüsselungs-Passwort und denselben Wiederherstellungscode.", oa_link:"{p} verknüpfen", oa_unlink:"Trennen", oa_last:"Mindestens eine Anmeldeart muss bleiben.", oa_unlink_q:"{p} von diesem Konto trennen?", oa_unlinked:"Getrennt.", oa_link_off:"Verknüpfen ist auf diesem Server nicht aktiviert (Supabase: Authentication → Sign In / Providers → manuelles Verknüpfen erlauben)."
 },
 es: {
@@ -1160,10 +1163,10 @@ const KEYS = (() => {
         }, () => { if (!done) res(null); });
       });
     },
-    async recoveryModal(code) {
+    async recoveryModal(code, team) {
       return new Promise(res => {
         let done = false;
-        modal(`<h3>🔑 ${TE('rc_title')}</h3><p class="muted">${TE('rc_text')}</p>
+        modal(`<h3>🔑 ${TE(team ? 'rc_title_team' : 'rc_title')}</h3>${team ? `<p><b>${TE('rc_team_note')}</b></p>` : ''}<p class="muted">${TE('rc_text')}</p>
           <div class="rccode" id="rcC" style="font:700 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-align:center;padding:14px 8px;margin:10px 0;border:1px dashed var(--line);border-radius:10px;user-select:all;word-break:break-all">${esc(code)}</div>
           <div class="row gap wrapx"><button class="btn" id="rcCp">${TE('rc_copy')}</button><button class="btn" id="rcDl">${TE('rc_download')}</button></div>
           <label class="check small" style="margin:12px 0"><input type="checkbox" id="rcOk">${TE('rc_saved')}</label>
@@ -1173,7 +1176,7 @@ const KEYS = (() => {
           $('#rcCp', m).onclick = () => { try { navigator.clipboard.writeText(code); toast('✓'); } catch (e) {} };
           $('#rcDl', m).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['TPC2Do recovery code\n' + code + '\n'], { type: 'text/plain' })); a.download = 'tpc2do-recovery-code.txt'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
           $('#rcGo', m).onclick = () => { done = true; close(); res(true); };
-        }, () => { if (!done) setTimeout(() => K.recoveryModal(code).then(res), 0); });       // can't be dismissed without confirming
+        }, () => { if (!done) setTimeout(() => K.recoveryModal(code, team).then(res), 0); });       // can't be dismissed without confirming
       });
     },
     async createFor(password) {                                   // brand-new key pair for the current user
@@ -1546,16 +1549,18 @@ if (!sb) {
 }
 
 async function loadLists() {
-  const [l, m] = await Promise.all([
+  let [l, m] = await Promise.all([
     sb.from('lists').select(LIST_COLS).order('created_at'),
-    sb.from('list_members').select('list_id,role').eq('user_id', state.user.id)
+    sb.from('list_members').select('list_id,role,perms').eq('user_id', state.user.id)
   ]);
+  if (m.error) m = await sb.from('list_members').select('list_id,role').eq('user_id', state.user.id);      // before migration_round19
   if (l.error) { toast(errText(l.error), true); return; }
   state.lists = l.data || [];
   await KEYS.loadListKeys();
   await Promise.all(state.lists.map(x => E2E.meta(x)));
   try { const k = await sb.rpc('my_links'); state.links = k.error ? [] : (k.data || []); } catch (e) { state.links = []; }
   state.memberRoles = Object.fromEntries((m.data || []).map(x => [x.list_id, x.role]));
+  state.memberPerms = Object.fromEntries((m.data || []).filter(x => x.perms).map(x => [x.list_id, x.perms]));
   const ids = [...new Set(state.lists.map(x => x.owner_id))].filter(id => id !== state.user.id && !state.owners[id]);
   if (ids.length) {
     const p = await sb.from('profiles').select('id,username').in('id', ids);
@@ -2348,7 +2353,7 @@ async function renderList(id, seq) {
   if (seq !== state.routeSeq) return;
   if (error) { toast(errText(error), true); return; }
   if (!state.cur || state.cur.id !== list.id) { state.q = ''; state.sf = null; state.cc = {}; state.onlyMine = false; state.people = null; state.peopleFor = null; state.ov = null; state.ovInfo = null; state.roleReal = null; state.viewLang = null; }
-  state.cur = list; state.role = roleOf(list); if (mlCfg(list)) { const c = mlCfg(list); state.viewLang = state.viewLang || ([c.src, ...c.langs].includes(prefs.lang) ? prefs.lang : c.src); } state.tasks = list.enc ? await E2E.decRows(id, data) : (data || []);
+  state.cur = list; state.role = roleOf(list); state.perms = canManage(state.role) ? null : ((state.memberPerms || {})[list.id] || null); if (mlCfg(list)) { const c = mlCfg(list); state.viewLang = state.viewLang || ([c.src, ...c.langs].includes(prefs.lang) ? prefs.lang : c.src); } state.tasks = list.enc ? await E2E.decRows(id, data) : (data || []);
   document.title = list.title + ' – TPC2Do';
   drawList(); startPolling(); loadParents(list, seq); expireSweep(); CM.counts(); LT.mine = new Set(); LT.all = {}; if (list.local_tick) LT.load();
 }
@@ -2532,6 +2537,10 @@ const taskById = id => state.tasks.find(t => t.id === id);
 const colById = id => (state.cur.columns || []).find(c => c.id === id);
 
 /* ===== Round 18: smart filter, random task, daily review (beta), row ownership, self-destruct ===== */
+const pOK = f => !state.perms || !!state.perms[f];                       // restricted team permissions (null = unrestricted)
+const myRow = t => !!(t && t.created_by && state.user && t.created_by === state.user.id);
+const permNoEdit = t => !!state.perms && !(state.perms.edit || (state.perms.add_rows && myRow(t)));
+const permNoDelete = t => !!state.perms && !(state.perms.delete_rows || (state.perms.add_rows && myRow(t)));
 const rowLocked = t => !!(t && state.cur && state.cur.own_rows && state.role !== 'view' && !canManage(state.role) && t.created_by && state.user && t.created_by !== state.user.id);
 const rowLockTip = t => rowLocked(t) ? T('own_locked', { n: personName(t.created_by) }) : '';
 const SF = {
@@ -2717,7 +2726,7 @@ function drawList() {
         <button class="btn iconbtn" id="fullBtn" aria-label="${TE('fs_enter')}">${FS_ICON[fullOn() ? 'exit' : 'enter']}</button>
         <button class="btn" id="lblBtn">🏷 ${TE('lbl_btn')}</button>
         <button class="btn" id="csvBtn">${TE('csv_btn')}</button>
-        ${state.role !== 'view' ? `<button class="btn" id="colsBtn">${TE('columns_btn')}</button>` : ''}
+        ${state.role !== 'view' && pOK('add_cols') ? `<button class="btn" id="colsBtn">${TE('columns_btn')}</button>` : ''}
         ${owner ? `<button class="btn" id="shareBtn">${TE('share')}</button>` : ''}</div>
     </div>
     <div class="row between toolrow"><span class="muted small" id="counter"></span><input type="search" id="tfilter" class="tfilter" placeholder="${TE('tf_ph')}" value="${esc(state.q || '')}" aria-label="${TE('tf_ph')}" autocomplete="off"><button class="btn small" id="sfBtn"></button><button class="btn small" id="rndBtn" title="${TE('rnd_btn')}">🎲 ${TE('rnd_btn')}</button>${mlCfg() ? `<label class="small row gap" style="margin-left:12px">🌐 ${TE('ml_view')} <select id="viewLang">${[mlCfg().src, ...mlCfg().langs].map(c => `<option value="${c}" ${c === (state.viewLang || mlCfg().src) ? 'selected' : ''}>${esc(langName(c))}</option>`).join('')}</select></label>` : ''}${beta('Trans') && !state.ov ? `<button class="btn small" id="trBtn" style="margin-left:8px">🌐 ${TE('tr_btn')}</button>` : ''}${personCols().length ? `<label class="check small" style="margin:0 0 0 auto"><input type="checkbox" id="onlyMine" ${state.onlyMine ? 'checked' : ''}>${TE('pe_mine')}</label>` : ''}${state.role !== 'view' ? `<button class="btn small" id="addTop">${TE('add_task')}</button>` : ''}</div>
@@ -2906,7 +2915,7 @@ const MQ = window.matchMedia ? matchMedia('(max-width: 700px)') : { matches: fal
 const isMobile = () => prefs.mobile === 'on' || (prefs.mobile === 'auto' && MQ.matches);
 try { MQ.addEventListener('change', () => { if ($('#sheetWrap')) drawTable(); }); } catch (e) {}
 function mrowHTML(t) {
-  const cols = visibleCols(), lk = rowLocked(t), ro = state.role === 'view' || lk, chips = [];
+  const cols = visibleCols(), lk = rowLocked(t), ro0 = state.role === 'view', pne = !ro0 && permNoEdit(t), ro = ro0 || lk || pne, rc = ro0 || lk || (pne && !pOK('check')), chips = [];
   cols.forEach(c => {
     if (c.type === 'task') return;
     const v = t.data ? t.data[c.id] : undefined;
@@ -2917,24 +2926,24 @@ function mrowHTML(t) {
     else if (c.type === 'notes' && NN(t)) { const pl = rtStrip(NN(t)); chips.push(`<span class="mchip note">${esc(pl.length > 40 ? pl.slice(0, 40) + '…' : pl)}</span>`); }
   });
   { const cn = (state.cc || {})[t.id]; if (cn) chips.push(`<span class="mchip">💬 ${cn}</span>`); }
-  return `<tr data-id="${t.id}" class="${t.done ? 'done' : ''}${LT.on() && LT.mine.has(t.id) ? ' ltk' : ''}${isSched(t) ? ' sched' : ''}${lk ? ' locked' : ''}"${lk ? ` title="${esc(rowLockTip(t))}"` : ''}><td class="c-chk"><input type="checkbox" ${ltChk(t, ro)} aria-label="${TE('done')}">${LT.mgr() ? ltBadge(t) : ''}${t.data && t.data._rec ? '<span class="rep">🔁</span>' : ''}</td>
+  return `<tr data-id="${t.id}" class="${t.done ? 'done' : ''}${LT.on() && LT.mine.has(t.id) ? ' ltk' : ''}${isSched(t) ? ' sched' : ''}${lk ? ' locked' : ''}"${lk ? ` title="${esc(rowLockTip(t))}"` : ''}><td class="c-chk"><input type="checkbox" ${ltChk(t, rc)} aria-label="${TE('done')}">${LT.mgr() ? ltBadge(t) : ''}${t.data && t.data._rec ? '<span class="rep">🔁</span>' : ''}</td>
     <td class="c-mtask" tabindex="0" role="button"><div class="mt">${TT(t) ? rtHTML(TT(t)) : `<span class="muted">${TE('task_ph')}</span>`}</div>${chips.length ? `<div class="mm">${chips.join('')}</div>` : ''}</td></tr>`;
 }
 function tableHTML() {
   fmMemo.clear();
   if (isMobile()) return mTableHTML();
-  const cols = visibleCols(), ro = state.role === 'view';
+  const cols = visibleCols(), ro = state.role === 'view', noCols = !!state.perms && !state.perms.add_cols, noAdd = !!state.perms && !state.perms.add_rows;
   const cw = (k, d) => Math.max(50, Math.min(900, (state.widths && state.widths[k]) || d));
   const W = { chk: 46, task: 330, notes: 280, sub: 220, custom: 170, add: 46 };
   const widths = [cw('chk', W.chk), ...cols.map(c => cw(c.id, W[c.type] || W.custom)), ...(ro ? [] : [W.add])];
   const rz = k => `<span class="rz" data-rz="${k}" title="${TE('rz_tip')}"></span>`;
   const total = widths.reduce((a, b) => a + b, 0);
   const head = `<thead><tr><th class="c-chk" title="${TE('done')}">✓${rz('chk')}</th>
-    ${cols.map(c => `<th data-col="${c.id}" title="${esc(colName(c))}">${c.type === 'formula' ? '<span class="fx">ƒ</span> ' : ''}${esc(colName(c))}${ro ? '' : `<button class="colbtn" data-act="colmenu" data-col="${c.id}" title="${TE('col_edit_tip')}">⋯</button>`}${rz(c.id)}</th>`).join('')}
-    ${ro ? '' : `<th class="c-add"><button class="colbtn" style="float:none;opacity:1;font-size:18px" data-act="addcol" title="${TE('col_add_tip')}">＋</button></th>`}</tr></thead>`;
+    ${cols.map(c => `<th data-col="${c.id}" title="${esc(colName(c))}">${c.type === 'formula' ? '<span class="fx">ƒ</span> ' : ''}${esc(colName(c))}${ro || state.perms ? '' : `<button class="colbtn" data-act="colmenu" data-col="${c.id}" title="${TE('col_edit_tip')}">⋯</button>`}${rz(c.id)}</th>`).join('')}
+    ${ro ? '' : noCols ? '<th class="c-add"></th>' : `<th class="c-add"><button class="colbtn" style="float:none;opacity:1;font-size:18px" data-act="addcol" title="${TE('col_add_tip')}">＋</button></th>`}</tr></thead>`;
   const un = undoneTasks(), dn = doneTasks(), ncols = widths.length;
   let body = un.map(rowHTML).join('');
-  if (!ro) body += `<tr class="addrow"><td></td><td colspan="${ncols - 1}"><button class="linkbtn" data-act="addtask">${TE('add_task')}</button></td></tr>`;
+  if (!ro && !noAdd) body += `<tr class="addrow"><td></td><td colspan="${ncols - 1}"><button class="linkbtn" data-act="addtask">${TE('add_task')}</button></td></tr>`;
   const dc = doneCollapsed();
   if (dn.length) body += `<tr class="sep tog" tabindex="0" role="button" aria-expanded="${!dc}" title="${TE('done_toggle')}"><td colspan="${ncols}"><span class="car">${dc ? '▸' : '▾'}</span> ${TE('done_hdr', { n: dn.length })}</td></tr>` + (dc ? '' : dn.map(rowHTML).join(''));
   const foot = cols.some(c => c.agg && (c.type === 'number' || c.type === 'formula'))
@@ -2945,7 +2954,7 @@ function tableHTML() {
 function mTableHTML() {
   const ro = state.role === 'view', un = undoneTasks(), dn = doneTasks(), dc = doneCollapsed();
   let body = un.map(mrowHTML).join('');
-  if (!ro) body += `<tr class="addrow"><td></td><td><button class="linkbtn" data-act="addtask">${TE('add_task')}</button></td></tr>`;
+  if (!ro && pOK('add_rows')) body += `<tr class="addrow"><td></td><td><button class="linkbtn" data-act="addtask">${TE('add_task')}</button></td></tr>`;
   if (dn.length) body += `<tr class="sep tog" tabindex="0" role="button" aria-expanded="${!dc}"><td colspan="2"><span class="car">${dc ? '▸' : '▾'}</span> ${TE('done_hdr', { n: dn.length })}</td></tr>` + (dc ? '' : dn.map(mrowHTML).join(''));
   return `<table class="sheet msheet"><colgroup><col style="width:46px"><col></colgroup><thead><tr><th class="c-chk">✓</th><th>${TE('c_task')}</th></tr></thead><tbody>${body}</tbody></table>`;
 }
@@ -2993,7 +3002,7 @@ const LT = {
 const ltChk = (t, ro) => LT.on() ? `data-f="lt" ${(t.done || LT.mine.has(t.id)) ? 'checked' : ''} ${t.done ? 'disabled' : ''}` : `data-f="done" ${t.done ? 'checked' : ''} ${ro ? 'disabled' : ''}`;
 const ltBadge = t => { const n = (LT.all[t.id] || []).length; return n ? `<button class="ltn" data-ltn="${t.id}" title="${TE('lt_title')}">👥${n}</button>` : ''; };
 function rowHTML(t) {
-  const cols = visibleCols(), ro0 = state.role === 'view', lk = rowLocked(t), ro = ro0 || lk, dis = ro ? 'readonly' : '';
+  const cols = visibleCols(), ro0 = state.role === 'view', lk = rowLocked(t), pne = !ro0 && permNoEdit(t), ro = ro0 || lk || pne, rc = ro0 || lk || (pne && !pOK('check')), dis = ro ? 'readonly' : '';
   const cell = c => {
     if (c.type === 'task') return `<td${tdRt(TT(t), !ro)}><textarea rows="1" data-f="title" placeholder="${TE('task_ph')}" ${dis} ${wtab(!ro)}>${esc(TT(t))}</textarea>${rtView(TT(t), !ro, T('task_ph'), 'title')}</td>`;
     if (c.type === 'notes') return `<td${tdRt(NN(t), !ro)}><textarea rows="1" data-f="notes" ${dis} ${wtab(!ro)}>${esc(NN(t))}</textarea>${rtView(NN(t), !ro, '', 'notes')}</td>`;
@@ -3002,7 +3011,7 @@ function rowHTML(t) {
     return customCell(t, c, ro);
   };
   return `<tr data-id="${t.id}" class="${t.done ? 'done' : ''}${LT.on() && LT.mine.has(t.id) ? ' ltk' : ''}${isSched(t) ? ' sched' : ''}${lk ? ' locked' : ''}"${lk ? ` title="${esc(rowLockTip(t))}"` : ''}>
-    <td class="c-chk">${ro || t.done ? '' : `<span class="grip" title="${TE('grip_tip')}">⋮⋮</span>`}<input type="checkbox" ${ltChk(t, ro)} aria-label="${TE('done')}">${LT.mgr() ? ltBadge(t) : ''}${t.data && t.data._rec ? `<span class="rep" title="${esc(recLabel(t.data._rec))}">🔁</span>` : ''}${CM.badge(t)}</td>
+    <td class="c-chk">${ro || t.done ? '' : `<span class="grip" title="${TE('grip_tip')}">⋮⋮</span>`}<input type="checkbox" ${ltChk(t, rc)} aria-label="${TE('done')}">${LT.mgr() ? ltBadge(t) : ''}${t.data && t.data._rec ? `<span class="rep" title="${esc(recLabel(t.data._rec))}">🔁</span>` : ''}${CM.badge(t)}</td>
     ${cols.map(cell).join('')}
     ${ro0 ? '' : '<td class="c-add"></td>'}</tr>`;
 }
@@ -3185,7 +3194,7 @@ function multiMenu(x, y) {
 function openCtx(x, y, task) {
   if (state.sel && state.sel.size > 1 && state.sel.has(task.id) && state.role !== 'view') return multiMenu(x, y);
   if (state.sel && state.sel.size) clearSel();
-  const ro = state.role === 'view' || rowLocked(task), items = [];
+  const ro = state.role === 'view' || rowLocked(task) || permNoEdit(task), items = [];
   const sub = task.sub_list_id ? state.lists.find(l => l.id === task.sub_list_id) : null;
   if (!ro) {
     items.push({ ic: task.done ? '↩' : '✓', k: task.done ? 'cm_open' : 'cm_done', fn: () => toggleDone(task) });
@@ -3197,12 +3206,14 @@ function openCtx(x, y, task) {
       { ic: '▲', k: 'cm_up', fn: () => moveRow(task, -1) },
       { ic: '▼', k: 'cm_down', fn: () => moveRow(task, 1) });
     items.push('-');
+  } else if (state.role !== 'view' && !rowLocked(task) && permNoEdit(task) && pOK('check')) {
+    items.push({ ic: task.done ? '↩' : '✓', k: task.done ? 'cm_open' : 'cm_done', fn: () => toggleDone(task) });
   }
   items.push({ ic: '💬', k: 'cmt_menu', fn: () => CM.open(task) });
   if (sub) items.push({ ic: '↗', k: 'cm_goto', fn: () => openSub(sub.id) });
   if (!ro) {
     items.push(task.sub_list_id ? { ic: '✕', k: 'cm_unlink', fn: () => unlinkSub(task) } : { ic: '🔗', k: 'cm_link', fn: () => subModal(task) });
-    items.push('-', { ic: '🗑', k: 'cm_delete', danger: true, fn: () => askDeleteTask(task) });
+    if (!permNoDelete(task)) items.push('-', { ic: '🗑', k: 'cm_delete', danger: true, fn: () => askDeleteTask(task) });
   }
   if (state.cur && state.cur.own_rows && canManage(state.role)) items.push({ ic: '👤', k: 'cm_owner', fn: () => ownerModal(task) });
   return showMenu(x, y, items, task.id);
@@ -3879,7 +3890,7 @@ function colModal(col, forceType) {
   });
 }
 function columnsModal() {
-  modal(`<h3>${TE('cols_title')}</h3><div class="members" id="colList"></div>
+  modal(`<h3>${TE('cols_title')}</h3>${state.perms ? `<p class="muted small">${TE('cols_member_note')}</p>` : ''}<div class="members" id="colList"></div>
     <div class="actions"><button class="btn primary" id="colAdd">${TE('cols_add')}</button><span class="spacer"></span><button class="btn" data-x>${TE('done')}</button></div>`,
   (m, close) => {
     $('[data-x]', m).onclick = close;
@@ -4385,22 +4396,135 @@ const TM = {
     }
     return r.data;
   },
+  tab: 'members',
+  PRESETS: {
+    none: null, view: {},
+    check: { check: true },
+    work: { check: true, add_rows: true, comment: true, mention: true },
+    edit: { check: true, add_rows: true, edit: true, delete_rows: true, comment: true, mention: true },
+    full: { check: true, add_rows: true, edit: true, delete_rows: true, add_cols: true, comment: true, mention: true }
+  },
+  FLAGS: ['check', 'add_rows', 'edit', 'delete_rows', 'add_cols', 'comment', 'mention'],
+  normPerms(p) { const o = {}; this.FLAGS.forEach(k => { o[k] = !!(p && p[k]); }); return o; },
+  presetOf(row) {
+    if (!row) return 'none'; if (!row.perms) return 'normal';
+    const n = JSON.stringify(this.normPerms(row.perms));
+    return Object.keys(this.PRESETS).find(k => this.PRESETS[k] && JSON.stringify(this.normPerms(this.PRESETS[k])) === n) || (n === JSON.stringify(this.normPerms({})) ? 'view' : 'custom');
+  },
   async panel() {
     const box = $('#tmBox'); if (!box || !state.user) return;
-    const q = await sb.from('team_members').select('member_id,manager_id,created_at').order('created_at');
+    let q = await sb.from('team_members').select('member_id,manager_id,managed,created_at').order('created_at');
+    if (q.error) q = await sb.from('team_members').select('member_id,manager_id,created_at').order('created_at');
     if (!$('#tmBox')) return;
     if (q.error) { box.innerHTML = `<p class="muted small">${TE('tm_missing')}</p>`; return; }
-    const rows = q.data || [];
-    if (rows.some(x => x.member_id === state.user.id)) { box.innerHTML = `<p class="muted small">${TE('tm_managed')}</p>`; return; }
-    const ids = rows.map(x => x.member_id), pr = ids.length ? await sb.from('profiles').select('id,username').in('id', ids) : { data: [] };
-    const nm = Object.fromEntries((pr.data || []).map(x => [x.id, x.username]));
+    const me = state.user.id, rows = (q.data || []).map(x => Object.assign({ managed: true }, x)), mine = rows.find(x => x.member_id === me);
+    const iq = await sb.from('team_invites').select('id,manager_id,invitee_id,created_at').order('created_at'), invs = iq.error ? [] : (iq.data || []);
+    const ids = [...new Set([...rows.map(x => x.member_id), ...rows.map(x => x.manager_id), ...invs.map(x => x.manager_id), ...invs.map(x => x.invitee_id)])];
+    const pr = ids.length ? await sb.from('profiles').select('id,username').in('id', ids) : { data: [] };
+    const nm = Object.fromEntries((pr.data || []).map(x => [x.id, x.username])), nmOf = id => nm[id] || '?';
     const b = $('#tmBox'); if (!b) return;
-    b.innerHTML = (rows.length ? rows.map(x => `<div class="row between lkrow" style="margin:6px 0"><b>${esc(nm[x.member_id] || '?')}</b><span class="row gap"><button class="btn small" data-tr="${x.member_id}">${TE('tm_reset')}</button><button class="btn small danger" data-td="${x.member_id}">${TE('tm_remove')}</button></span></div>`).join('') : `<p class="muted small">${TE('tm_none')}</p>`) + `<div class="actions"><button class="btn" id="tmAdd">${TE('tm_add')}</button></div>`;
-    $('#tmAdd', b).onclick = () => TM.addModal(rows);
-    b.querySelectorAll('[data-tr]').forEach(x => x.onclick = () => TM.resetModal(x.dataset.tr, nm[x.dataset.tr] || '?', rows));
+    const incoming = invs.filter(x => x.invitee_id === me);
+    let html = incoming.map(x => `<div class="row between lkrow tminv" style="margin:6px 0"><span>✉ ${TE('tm_inv_from', { n: esc(nmOf(x.manager_id)) })}</span><span class="row gap"><button class="btn small primary" data-ia="${x.id}">${TE('tm_accept')}</button><button class="btn small" data-ir="${x.id}">${TE('tm_decline')}</button></span></div>`).join('');
+    if (mine) {
+      html += mine.managed ? `<p class="muted small">${TE('tm_managed')}</p>` : `<p class="muted small">${TE('tm_joined', { n: esc(nmOf(mine.manager_id)) })}</p><button class="btn small danger" id="tmLeave">${TE('tm_leave')}</button>`;
+    } else {
+      const tabs = `<div class="row gap tmtabs" style="margin:6px 0 10px"><button class="btn small ${this.tab === 'members' ? 'primary' : ''}" data-tab="members">${TE('tab_members')}</button><button class="btn small ${this.tab === 'lists' ? 'primary' : ''}" data-tab="lists">${TE('tab_lists')}</button></div>`;
+      html += tabs + (this.tab === 'lists' ? await this.listsHTML(rows, nm) : this.membersHTML(rows, invs.filter(x => x.manager_id === me), nm));
+    }
+    b.innerHTML = html;
+    b.querySelectorAll('[data-ia],[data-ir]').forEach(x => x.onclick = async () => {
+      const acc = !!x.dataset.ia, r = await sb.rpc('team_respond', { inv: x.dataset.ia || x.dataset.ir, accept: acc });
+      if (r.error) return toast(errText(r.error), true);
+      toast(T(acc ? 'tm_joined_ok' : 'tm_declined')); NT.load(); TM.panel();
+    });
+    const lv = $('#tmLeave', b); if (lv) lv.onclick = async () => {
+      if (!(await confirmBox(T('tm_leave_q')))) return;
+      const r = await sb.rpc('team_leave'); if (r.error) return toast(errText(r.error), true); await loadLists(); TM.panel();
+    };
+    b.querySelectorAll('[data-tab]').forEach(x => x.onclick = () => { TM.tab = x.dataset.tab; TM.panel(); });
+    if (mine) return;
+    const managed = rows.filter(x => x.managed);
+    const add = $('#tmAdd', b); if (add) add.onclick = () => TM.addModal(managed);
+    const inv = $('#tmInv', b); if (inv) inv.onclick = () => TM.inviteModal();
+    b.querySelectorAll('[data-tr]').forEach(x => x.onclick = () => TM.resetModal(x.dataset.tr, nm[x.dataset.tr] || '?', managed));
     b.querySelectorAll('[data-td]').forEach(x => x.onclick = async () => {
       if (!(await confirmBox(T('tm_remove_q', { n: nm[x.dataset.td] || '?' })))) return;
       try { await TM.call('remove', { member_id: x.dataset.td }); toast(T('tm_removed')); TM.panel(); } catch (e) { toast(errText(e), true); }
+    });
+    b.querySelectorAll('[data-tj]').forEach(x => x.onclick = async () => {
+      if (!(await confirmBox(T('tm_removej_q', { n: nm[x.dataset.tj] || '?' })))) return;
+      const r = await sb.rpc('team_remove_joined', { mid: x.dataset.tj }); if (r.error) return toast(errText(r.error), true); toast(T('tm_removed')); TM.panel();
+    });
+    b.querySelectorAll('[data-ic]').forEach(x => x.onclick = async () => { const r = await sb.rpc('team_cancel_invite', { inv: x.dataset.ic }); if (r.error) return toast(errText(r.error), true); TM.panel(); });
+    if (this.tab === 'lists') this.bindLists(b, rows, nm);
+  },
+  membersHTML(rows, myInvs, nm) {
+    const kind = x => `<span class="mchip">${TE(x.managed ? 'tm_kind_managed' : 'tm_kind_joined')}</span>`;
+    return (rows.length ? rows.map(x => `<div class="row between lkrow" style="margin:6px 0"><span class="row gap"><b>${esc(nm[x.member_id] || '?')}</b> ${kind(x)}</span><span class="row gap">${x.managed
+      ? `<button class="btn small" data-tr="${x.member_id}">${TE('tm_reset')}</button><button class="btn small danger" data-td="${x.member_id}">${TE('tm_remove')}</button>`
+      : `<button class="btn small danger" data-tj="${x.member_id}">${TE('tm_removej')}</button>`}</span></div>`).join('') : `<p class="muted small">${TE('tm_none')}</p>`)
+      + myInvs.map(x => `<div class="row between lkrow" style="margin:6px 0"><span class="row gap"><b>${esc(nm[x.invitee_id] || '?')}</b> <span class="mchip">${TE('tm_inv_pending')}</span></span><button class="btn small" data-ic="${x.id}">${TE('tm_inv_cancel')}</button></div>`).join('')
+      + `<div class="row gap wrapx" style="margin-top:10px"><button class="btn primary" id="tmAdd">${TE('tm_add')}</button><button class="btn" id="tmInv">${TE('tm_inv_btn')}</button></div>`;
+  },
+  async listsHTML(rows, nm) {
+    const me = state.user.id, mine = state.lists.filter(l => l.owner_id === me);
+    const tl = await sb.from('team_lists').select('list_id'); if (tl.error) return `<p class="muted small">${TE('tm_missing')}</p>`;
+    const teamIds = new Set((tl.data || []).map(x => x.list_id));
+    const lm = teamIds.size ? await sb.from('list_members').select('list_id,user_id,role,perms').in('list_id', [...teamIds]) : { data: [] };
+    this._lm = lm.data || [];
+    let h = `<p class="muted small">${TE('tl_intro')}</p>`;
+    if (!mine.length) return h + `<p class="muted small">${TE('tl_none')}</p>`;
+    h += mine.map(l => {
+      const on = teamIds.has(l.id), enc = !!l.enc;
+      let inner = '';
+      if (on) {
+        inner = rows.length ? rows.map(m => {
+          const lr = this._lm.find(x => x.list_id === l.id && x.user_id === m.member_id), cur = this.presetOf(lr);
+          const opt = (k, label) => `<option value="${k}" ${cur === k ? 'selected' : ''}>${esc(label)}</option>`;
+          return `<div class="row between tlmem" style="margin:4px 0 4px 24px"><span>${esc(nm[m.member_id] || '?')}</span><span class="row gap"><select data-pm="${l.id}|${m.member_id}">${cur === 'normal' ? opt('normal', T('pm_normal')) : ''}${opt('none', T('pm_none'))}${opt('view', T('pm_view'))}${opt('check', T('pm_check'))}${opt('work', T('pm_work'))}${opt('edit', T('pm_edit'))}${opt('full', T('pm_full'))}${cur === 'custom' ? opt('custom', T('pm_custom')) : ''}</select><button class="btn small" data-pc="${l.id}|${m.member_id}" title="${TE('pm_custom')}">⚙</button></span></div>`;
+        }).join('') : `<p class="muted small" style="margin-left:24px">${TE('tl_no_members')}</p>`;
+      }
+      return `<div class="tlcard" style="margin:10px 0;padding:8px 0;border-top:1px solid var(--line)"><label class="check" style="margin:0"><input type="checkbox" data-tl="${l.id}" ${on ? 'checked' : ''} ${enc ? 'disabled' : ''}><b>${esc(l.title)}</b></label>${enc ? `<p class="muted small" style="margin:2px 0 0 24px">${TE('tl_enc')}</p>` : ''}${inner}</div>`;
+    }).join('');
+    return h;
+  },
+  bindLists(b, rows, nm) {
+    b.querySelectorAll('[data-tl]').forEach(x => x.onchange = async () => {
+      if (!x.checked && !(await confirmBox(T('tl_off_q')))) { x.checked = true; return; }
+      const r = await sb.rpc('team_list_set', { lid: x.dataset.tl, on_: x.checked }); if (r.error) { x.checked = !x.checked; return toast(errText(r.error), true); } TM.panel();
+    });
+    const setP = async (lid, mid, p) => { const r = await sb.rpc('team_set_perms', { lid, mid, p }); if (r.error) { toast(errText(r.error), true); return false; } toast(T('pm_saved')); return true; };
+    b.querySelectorAll('[data-pm]').forEach(x => x.onchange = async () => {
+      const [lid, mid] = x.dataset.pm.split('|');
+      if (x.value === 'custom' || x.value === 'normal') return;
+      if (await setP(lid, mid, TM.PRESETS[x.value])) TM.panel();
+    });
+    b.querySelectorAll('[data-pc]').forEach(x => x.onclick = () => {
+      const [lid, mid] = x.dataset.pc.split('|'), lr = (TM._lm || []).find(y => y.list_id === lid && y.user_id === mid);
+      TM.permModal(nm[mid] || '?', lr && lr.perms ? lr.perms : (lr ? TM.PRESETS.edit : {}), async p => { if (await setP(lid, mid, p)) TM.panel(); });
+    });
+  },
+  permModal(name, cur, onSave) {
+    const c = this.normPerms(cur);
+    modal(`<h3>⚙ ${TE('pm_title', { n: esc(name) })}</h3><p class="muted small">${TE('pm_hint')}</p>
+      ${this.FLAGS.map(k => `<label class="check"><input type="checkbox" data-f="${k}" ${c[k] ? 'checked' : ''}>${TE('pf_' + k)}</label>`).join('')}
+      <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" id="pmOk">${TE('save')}</button></div>`,
+    (m, close) => {
+      $('[data-x]', m).onclick = close;
+      $('#pmOk', m).onclick = async () => { const p = {}; m.querySelectorAll('[data-f]').forEach(i => { p[i.dataset.f] = i.checked; }); close(); await onSave(p); };
+    });
+  },
+  inviteModal() {
+    modal(`<h3>✉ ${TE('tm_inv_btn')}</h3><p class="muted small">${TE('tm_inv_hint')}</p><form id="tiF"><label>${TE('username')}<input name="u" required maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="msg" id="tiM"></div>
+      <div class="actions"><span class="spacer"></span><button type="button" class="btn" data-x>${TE('cancel')}</button><button class="btn primary" type="submit">${TE('tm_inv_send')}</button></div></form>`,
+    (m, close) => {
+      $('[data-x]', m).onclick = close;
+      $('#tiF', m).onsubmit = async ev => {
+        ev.preventDefault(); const u = String(new FormData(ev.target).get('u')).trim(), out = $('#tiM', m), btn = $('button[type=submit]', m); btn.disabled = true; out.textContent = '';
+        const r = await sb.rpc('team_invite', { uname: u });
+        if (r.error) { out.textContent = errText(r.error); btn.disabled = false; return; }
+        close(); toast(T('tm_inv_sent')); TM.panel();
+      };
     });
   },
   addModal(rows) {
@@ -4424,7 +4548,7 @@ const TM = {
             code = String(f.get('c')).trim();
             const b0 = await TM.call('bundle', { member_id: rows[0].member_id });
             try { await KEYS.openRc(b0.bundle, code); } catch (e) { out.textContent = T('tm_code_wrong'); btn.disabled = false; return; }
-          } else { code = KEYS.genCode(); await KEYS.recoveryModal(code); }
+          } else { code = KEYS.genCode(); await KEYS.recoveryModal(code, true); }
           const kp = await KEYS.newMemberKeys(pw, code);
           await TM.call('create', { username, email, auth_password: await authPw(email, pw), bundle: kp.bundle, pubkey: kp.pub });
           close(); toast(T('tm_created')); TM.panel();
@@ -4740,12 +4864,12 @@ const NT = {
   close() { if (this.panelEl) this.panelEl.remove(); this.panelEl = null; document.removeEventListener('mousedown', this._off); document.removeEventListener('keydown', this._esc); },
   drawPanel() {
     const el = this.panelEl; if (!el) return; const b = $('#bell'); if (b) { const r = b.getBoundingClientRect(); el.style.top = (r.bottom + 6) + 'px'; el.style.right = Math.max(8, innerWidth - r.right) + 'px'; }
-    const v = this.vis(), ic = { shared: '🤝', assigned: '👤', done: '✅', due: '⏰', mention: '💬' };
+    const v = this.vis(), ic = { shared: '🤝', assigned: '👤', done: '✅', due: '⏰', mention: '💬', team_invite: '✉' };
     el.innerHTML = `<div class="np-head"><b>🔔 ${TE('nt_title')}</b><span class="spacer"></span><button class="btn small" data-a="read" ${this.unread() ? '' : 'disabled'}>${TE('nt_readall')}</button><button class="btn small" data-a="clear" ${v.length ? '' : 'disabled'}>${TE('nt_clear')}</button></div>
-      <div class="np-list">${v.length ? v.map(x => `<button class="np-item ${x.read_at ? '' : 'unread'}" data-id="${x.id}" data-l="${x.list_id || ''}"><span class="np-ic">${ic[x.kind] || '🔔'}</span><span class="np-tx">${esc(this.text(x))}<small>${esc(x.kind === 'due' ? x.due : this.ago(x.created_at))}</small></span></button>`).join('') : `<p class="muted small" style="padding:14px">${TE('nt_empty')}</p>`}</div>`;
+      <div class="np-list">${v.length ? v.map(x => `<button class="np-item ${x.read_at ? '' : 'unread'}" data-id="${x.id}" data-k="${x.kind}" data-l="${x.list_id || ''}"><span class="np-ic">${ic[x.kind] || '🔔'}</span><span class="np-tx">${esc(this.text(x))}<small>${esc(x.kind === 'due' ? x.due : this.ago(x.created_at))}</small></span></button>`).join('') : `<p class="muted small" style="padding:14px">${TE('nt_empty')}</p>`}</div>`;
     el.querySelector('[data-a=read]').onclick = () => this.markRead(this.vis().filter(x => !x.read_at).map(x => x.id)).then(() => this.drawPanel());
     el.querySelector('[data-a=clear]').onclick = () => this.clearAll();
-    el.querySelectorAll('.np-item').forEach(b2 => b2.onclick = () => { this.markRead([b2.dataset.id]); const l = b2.dataset.l; this.close(); if (l) location.hash = '#/list/' + l; });
+    el.querySelectorAll('.np-item').forEach(b2 => b2.onclick = () => { this.markRead([b2.dataset.id]); const l = b2.dataset.l; this.close(); if (l) location.hash = '#/list/' + l; else if (b2.dataset.k === 'team_invite') location.hash = '#/account'; });
   }
 };
 function ntPanel() {
@@ -5273,10 +5397,10 @@ const CM = {
     () => { if (off) off(); CM.counts(); });
   },
   mount(box, t) {                                               // renders the thread into any element; returns a cleanup function
-    const lid = t.list_id, enc = listEnc(lid), uid = state.user.id, names = {}, canWrite = state.role !== 'view' && !state.ov;
+    const lid = t.list_id, enc = listEnc(lid), uid = state.user.id, names = {}, canWrite = state.role !== 'view' && !state.ov && pOK('comment');
     const myName = ((state.profile && state.profile.username) || '').toLowerCase();
     let alive = true, ch = null, items = [];
-    const people = () => (state.people || []).filter(p => p.id !== uid);
+    const people = () => pOK('mention') ? (state.people || []).filter(p => p.id !== uid) : [];
     const nm = id => id === uid ? ((state.profile && state.profile.username) || T('you')) : (names[id] || ((state.people || []).find(p => p.id === id) || {}).username || '?');
     const fmt = s => esc(s).replace(/(^|[\s(])@([A-Za-z0-9_.-]{3,24})/g, (x, a, u) => `${a}<span class="mention${u.toLowerCase() === myName ? ' me' : ''}">@${u}</span>`);
     if (enc && !E2E.has(lid)) { box.innerHTML = `<p class="muted small">${TE('cmt_locked')}</p>`; return () => {}; }
