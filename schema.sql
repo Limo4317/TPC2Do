@@ -4,7 +4,7 @@
 --
 -- Das ist die EINZIGE Datei, die für eine neue Installation nötig ist.
 -- (Du hast schon eine ältere Version laufen? Dann stattdessen die fehlenden migration_round*.sql der Reihe nach ausführen:
--- zuletzt 13d, 14, 18, 18b und 19. Diese Datei enthält bereits alles bis einschließlich Runde 19.)
+-- zuletzt 13d, 14, 18, 18b, 19 und 20. Diese Datei enthält bereits alles bis einschließlich Runde 20.)
 -- Die SQL-Editor-Einträge ("Snippets") darfst du nach dem Ausführen löschen –
 -- die Tabellen/Funktionen bleiben in der Datenbank bestehen.
 -- =====================================================================
@@ -1260,3 +1260,281 @@ revoke all on function public.has_perm(uuid, text), public.team_invite(text), pu
   public.team_leave(), public.team_remove_joined(uuid), public.team_list_set(uuid, boolean), public.team_set_perms(uuid, uuid, jsonb) from public, anon;
 grant execute on function public.has_perm(uuid, text), public.team_invite(text), public.team_cancel_invite(uuid), public.team_respond(uuid, boolean),
   public.team_leave(), public.team_remove_joined(uuid), public.team_list_set(uuid, boolean), public.team_set_perms(uuid, uuid, jsonb) to authenticated;
+
+-- Runde 20 (siehe migration_round20.sql): mehrere Teams, automatisches Teilen
+-- ---------- Teams -------------------------------------------------------
+create table if not exists public.teams (
+  id         uuid primary key default gen_random_uuid(),
+  owner_id   uuid not null references auth.users(id) on delete cascade,
+  name       text not null check (char_length(name) between 1 and 60),
+  created_at timestamptz not null default now()
+);
+create index if not exists teams_owner_idx on public.teams (owner_id);
+alter table public.teams enable row level security;
+
+alter table public.team_members add column if not exists team_id uuid references public.teams(id) on delete cascade;
+alter table public.team_invites add column if not exists team_id uuid references public.teams(id) on delete cascade;
+alter table public.team_lists   add column if not exists team_id uuid references public.teams(id) on delete cascade;
+alter table public.team_lists   add column if not exists auto_add boolean not null default false;
+alter table public.team_lists   add column if not exists default_perms jsonb;
+
+-- Bestehende Daten: ein Team pro bisherigem Verwalter
+insert into public.teams (owner_id, name)
+select x.mid, 'Team'
+  from (select manager_id as mid from public.team_members
+        union select manager_id from public.team_invites
+        union select manager_id from public.team_lists) x
+ where not exists (select 1 from public.teams t where t.owner_id = x.mid);
+update public.team_members m set team_id = (select t.id from public.teams t where t.owner_id = m.manager_id order by t.created_at limit 1) where m.team_id is null;
+update public.team_invites m set team_id = (select t.id from public.teams t where t.owner_id = m.manager_id order by t.created_at limit 1) where m.team_id is null;
+update public.team_lists   m set team_id = (select t.id from public.teams t where t.owner_id = m.manager_id order by t.created_at limit 1) where m.team_id is null;
+alter table public.team_members alter column team_id set not null;
+alter table public.team_invites alter column team_id set not null;
+alter table public.team_lists   alter column team_id set not null;
+
+alter table public.team_members drop constraint if exists team_members_pkey;
+alter table public.team_members add primary key (team_id, member_id);
+create index if not exists team_members_member_idx on public.team_members (member_id);
+create index if not exists team_members_team_idx on public.team_members (team_id);
+alter table public.team_invites drop constraint if exists team_invites_manager_id_invitee_id_key;
+alter table public.team_invites drop constraint if exists team_invites_team_invitee_key;
+alter table public.team_invites add constraint team_invites_team_invitee_key unique (team_id, invitee_id);
+create index if not exists team_lists_team_idx on public.team_lists (team_id);
+
+-- manager_id bleibt als Kopie des Team-Besitzers erhalten und wird immer aus dem Team gesetzt
+create or replace function public.team_fill_owner() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  select t.owner_id into new.manager_id from public.teams t where t.id = new.team_id;
+  return new;
+end $$;
+drop trigger if exists team_members_fill_owner on public.team_members;
+create trigger team_members_fill_owner before insert on public.team_members for each row execute function public.team_fill_owner();
+drop trigger if exists team_invites_fill_owner on public.team_invites;
+create trigger team_invites_fill_owner before insert on public.team_invites for each row execute function public.team_fill_owner();
+drop trigger if exists team_lists_fill_owner on public.team_lists;
+create trigger team_lists_fill_owner before insert on public.team_lists for each row execute function public.team_fill_owner();
+
+-- ---------- Lesezugriff -------------------------------------------------
+drop policy if exists teams_select on public.teams;
+create policy teams_select on public.teams for select to authenticated
+  using (owner_id = auth.uid()
+         or exists (select 1 from public.team_members m where m.team_id = teams.id and m.member_id = auth.uid())
+         or exists (select 1 from public.team_invites i where i.team_id = teams.id and i.invitee_id = auth.uid()));
+revoke all on public.teams from anon, authenticated;
+grant select on public.teams to authenticated;
+
+drop policy if exists tl_select on public.team_lists;
+create policy tl_select on public.team_lists for select to authenticated
+  using (manager_id = auth.uid()
+         or exists (select 1 from public.team_members m where m.member_id = auth.uid() and m.team_id = team_lists.team_id));
+grant select on public.team_lists to authenticated;
+
+-- ---------- Hilfsfunktionen ---------------------------------------------
+create or replace function public.is_managed_acct(u uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.team_members where member_id = u and managed);
+$$;
+
+create or replace function public.team_clean_perms(p jsonb) returns jsonb
+language plpgsql immutable as $$
+declare clean jsonb := '{}'::jsonb; k text;
+begin
+  foreach k in array array['check','add_rows','edit','delete_rows','add_cols','comment','mention'] loop
+    clean := clean || jsonb_build_object(k, coalesce((p ->> k)::boolean, false));
+  end loop;
+  return clean;
+end $$;
+
+create or replace function public.team_role_of(clean jsonb) returns text
+language sql immutable as $$
+  select case when exists (select 1 from jsonb_each_text(clean) e where e.value = 'true') then 'edit' else 'view' end;
+$$;
+
+-- Zugriff auf alle Listen eines Teams entziehen (nur für dieses Mitglied)
+drop function if exists public.team_revoke_lists(uuid, uuid);
+create or replace function public.team_revoke_lists(tid uuid, mid uuid) returns void
+language sql security definer set search_path = public as $$
+  delete from public.list_members m using public.team_lists t
+   where t.team_id = tid and m.list_id = t.list_id and m.user_id = mid;
+$$;
+revoke all on function public.team_revoke_lists(uuid, uuid) from public, anon, authenticated;
+
+-- Neue Mitglieder bekommen automatisch Zugriff auf Team-Listen mit "auto_add"
+create or replace function public.team_member_autoadd() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare r record; c jsonb;
+begin
+  for r in select list_id, default_perms from public.team_lists where team_id = new.team_id and auto_add loop
+    c := public.team_clean_perms(r.default_perms);
+    insert into public.list_members (list_id, user_id, role, perms) values (r.list_id, new.member_id, public.team_role_of(c), c)
+    on conflict (list_id, user_id) do nothing;
+  end loop;
+  return new;
+end $$;
+drop trigger if exists team_members_autoadd on public.team_members;
+create trigger team_members_autoadd after insert on public.team_members for each row execute function public.team_member_autoadd();
+
+-- ---------- Teams verwalten ---------------------------------------------
+drop function if exists public.team_invite(text);
+drop function if exists public.team_leave();
+drop function if exists public.team_remove_joined(uuid);
+drop function if exists public.team_list_set(uuid, boolean);
+
+create or replace function public.team_create(nm text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); id uuid; n text := btrim(coalesce(nm, ''));
+begin
+  if me is null then raise exception 'Nicht angemeldet.'; end if;
+  if public.is_managed_acct(me) then raise exception 'Gemanagte Konten können kein Team besitzen.'; end if;
+  if char_length(n) < 1 or char_length(n) > 60 then raise exception 'Der Teamname braucht 1–60 Zeichen.'; end if;
+  if (select count(*) from public.teams where owner_id = me) >= 20 then raise exception 'Du kannst höchstens 20 Teams besitzen.'; end if;
+  insert into public.teams (owner_id, name) values (me, n) returning teams.id into id;
+  return id;
+end $$;
+
+create or replace function public.team_rename(tid uuid, nm text) returns void
+language plpgsql security definer set search_path = public as $$
+declare n text := btrim(coalesce(nm, ''));
+begin
+  if char_length(n) < 1 or char_length(n) > 60 then raise exception 'Der Teamname braucht 1–60 Zeichen.'; end if;
+  update public.teams set name = n where id = tid and owner_id = auth.uid();
+  if not found then raise exception 'Das ist nicht dein Team.'; end if;
+end $$;
+
+create or replace function public.team_delete(tid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.teams where id = tid and owner_id = auth.uid()) then raise exception 'Das ist nicht dein Team.'; end if;
+  if exists (select 1 from public.team_members where team_id = tid and managed) then
+    raise exception 'Bitte zuerst die gemanagten Konten dieses Teams entfernen.';
+  end if;
+  delete from public.list_members m using public.team_lists l, public.team_members tm
+   where l.team_id = tid and m.list_id = l.list_id and tm.team_id = tid and m.user_id = tm.member_id;
+  delete from public.teams where id = tid;
+end $$;
+
+create or replace function public.team_invite(tid uuid, uname text) returns void
+language plpgsql security definer set search_path = public as $$
+declare target uuid; me uuid := auth.uid();
+begin
+  if me is null then raise exception 'Nicht angemeldet.'; end if;
+  if not exists (select 1 from public.teams where id = tid and owner_id = me) then raise exception 'Das ist nicht dein Team.'; end if;
+  select id into target from public.profiles where lower(username) = lower(btrim(uname));
+  if target is null then raise exception 'Konto "%" wurde nicht gefunden.', btrim(uname); end if;
+  if target = me then raise exception 'Das ist dein eigenes Konto.'; end if;
+  if public.is_managed_acct(target) then raise exception 'Dieses Konto ist ein gemanagtes Konto und kann nicht eingeladen werden.'; end if;
+  if exists (select 1 from public.team_members where team_id = tid and member_id = target) then raise exception 'Dieses Konto ist schon in diesem Team.'; end if;
+  insert into public.team_invites (team_id, manager_id, invitee_id) values (tid, me, target) on conflict do nothing;
+  if not exists (select 1 from public.notifications n where n.user_id = target and n.kind = 'team_invite' and n.actor_id = me and n.read_at is null) then
+    insert into public.notifications (user_id, kind, actor_id) values (target, 'team_invite', me);
+  end if;
+end $$;
+
+create or replace function public.team_respond(inv uuid, accept boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare r public.team_invites; me uuid := auth.uid();
+begin
+  select * into r from public.team_invites where id = inv and invitee_id = me;
+  if r.id is null then raise exception 'Einladung nicht gefunden.'; end if;
+  if accept then
+    insert into public.team_members (team_id, member_id, managed) values (r.team_id, me, false) on conflict do nothing;
+  end if;
+  delete from public.team_invites where id = inv;
+  if not exists (select 1 from public.team_invites i where i.invitee_id = me and i.manager_id = r.manager_id) then
+    delete from public.notifications where user_id = me and kind = 'team_invite' and actor_id = r.manager_id;
+  end if;
+end $$;
+
+create or replace function public.team_leave(tid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare r public.team_members;
+begin
+  select * into r from public.team_members where team_id = tid and member_id = auth.uid();
+  if r.member_id is null then return; end if;
+  if r.managed then raise exception 'Gemanagte Konten können das Team nicht selbst verlassen.'; end if;
+  perform public.team_revoke_lists(tid, r.member_id);
+  delete from public.team_members where team_id = tid and member_id = r.member_id;
+end $$;
+
+create or replace function public.team_remove_joined(tid uuid, mid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare r public.team_members;
+begin
+  if not exists (select 1 from public.teams where id = tid and owner_id = auth.uid()) then raise exception 'Das ist nicht dein Team.'; end if;
+  select * into r from public.team_members where team_id = tid and member_id = mid;
+  if r.member_id is null then raise exception 'Kein Mitglied dieses Teams.'; end if;
+  if r.managed then raise exception 'Gemanagte Konten werden über "Entfernen" gelöscht.'; end if;
+  perform public.team_revoke_lists(tid, mid);
+  delete from public.team_members where team_id = tid and member_id = mid;
+end $$;
+
+-- Liste zum Team hinzufügen (teilt sie sofort mit den gewählten Mitgliedern) oder aus dem Team nehmen
+create or replace function public.team_list_set(lid uuid, tid uuid, on_ boolean, mids uuid[] default null, p jsonb default null, auto boolean default false) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); clean jsonb; m uuid; cur public.team_lists;
+begin
+  if me is null then raise exception 'Nicht angemeldet.'; end if;
+  if not exists (select 1 from public.teams where id = tid and owner_id = me) then raise exception 'Das ist nicht dein Team.'; end if;
+  if not exists (select 1 from public.lists where id = lid and owner_id = me) then raise exception 'Nur der Besitzer kann eine Liste zum Team hinzufügen.'; end if;
+  select * into cur from public.team_lists where list_id = lid;
+  if on_ then
+    if exists (select 1 from public.lists where id = lid and enc is not null) then
+      raise exception 'Verschlüsselte Listen bitte über den normalen Teilen-Dialog teilen.';
+    end if;
+    if cur.list_id is not null and cur.team_id <> tid then raise exception 'Diese Liste gehört schon zu einem anderen Team.'; end if;
+    clean := public.team_clean_perms(p);
+    insert into public.team_lists (list_id, team_id, manager_id, auto_add, default_perms) values (lid, tid, me, coalesce(auto, false), clean)
+    on conflict (list_id) do update set auto_add = excluded.auto_add, default_perms = excluded.default_perms;
+    for m in select member_id from public.team_members where team_id = tid and (mids is null or member_id = any(mids)) loop
+      insert into public.list_members (list_id, user_id, role, perms) values (lid, m, public.team_role_of(clean), clean)
+      on conflict (list_id, user_id) do nothing;                      -- bestehende Freigaben bleiben unverändert
+    end loop;
+  else
+    delete from public.list_members x using public.team_members tm
+     where x.list_id = lid and x.user_id = tm.member_id and tm.team_id = tid;
+    delete from public.team_lists where list_id = lid and team_id = tid;
+  end if;
+end $$;
+
+-- Einstellungen einer Team-Liste (Auto-Hinzufügen und Standard-Rechte)
+create or replace function public.team_list_auto(lid uuid, auto boolean, p jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  update public.team_lists set auto_add = coalesce(auto, false), default_perms = public.team_clean_perms(p)
+   where list_id = lid and team_id in (select id from public.teams where owner_id = auth.uid());
+  if not found then raise exception 'Das ist keine Team-Liste von dir.'; end if;
+end $$;
+
+create or replace function public.team_set_perms(lid uuid, mid uuid, p jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); clean jsonb; tid uuid;
+begin
+  select t.team_id into tid from public.team_lists t
+   where t.list_id = lid and t.team_id in (select id from public.teams where owner_id = me);
+  if tid is null or not exists (select 1 from public.lists l where l.id = lid and l.owner_id = me) then
+    raise exception 'Das ist keine Team-Liste von dir.';
+  end if;
+  if not exists (select 1 from public.team_members tm where tm.member_id = mid and tm.team_id = tid) then
+    raise exception 'Kein Mitglied dieses Teams.';
+  end if;
+  if p is null then
+    delete from public.list_members where list_id = lid and user_id = mid;     -- kein Zugriff
+    return;
+  end if;
+  clean := public.team_clean_perms(p);
+  insert into public.list_members (list_id, user_id, role, perms) values (lid, mid, public.team_role_of(clean), clean)
+  on conflict (list_id, user_id) do update set role = excluded.role, perms = excluded.perms;
+end $$;
+
+revoke all on function public.is_managed_acct(uuid), public.team_clean_perms(jsonb), public.team_role_of(jsonb) from public, anon;
+grant execute on function public.team_clean_perms(jsonb), public.team_role_of(jsonb) to authenticated;
+revoke all on function public.team_create(text), public.team_rename(uuid, text), public.team_delete(uuid), public.team_invite(uuid, text),
+  public.team_respond(uuid, boolean), public.team_leave(uuid), public.team_remove_joined(uuid, uuid),
+  public.team_list_set(uuid, uuid, boolean, uuid[], jsonb, boolean), public.team_list_auto(uuid, boolean, jsonb),
+  public.team_set_perms(uuid, uuid, jsonb) from public, anon;
+grant execute on function public.team_create(text), public.team_rename(uuid, text), public.team_delete(uuid), public.team_invite(uuid, text),
+  public.team_respond(uuid, boolean), public.team_leave(uuid), public.team_remove_joined(uuid, uuid),
+  public.team_list_set(uuid, uuid, boolean, uuid[], jsonb, boolean), public.team_list_auto(uuid, boolean, jsonb),
+  public.team_set_perms(uuid, uuid, jsonb) to authenticated;
+grant execute on function public.is_managed_acct(uuid) to authenticated;

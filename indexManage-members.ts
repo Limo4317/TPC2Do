@@ -1,5 +1,5 @@
-// Supabase Edge Function "manage-members" – managed team accounts for TPC2Do.
-// A manager (any normal account) creates accounts for employees. The browser of the manager builds the
+// Supabase Edge Function "manage-members" – managed team accounts (multiple teams per owner) for TPC2Do.
+// The owner of a team (any account except managed accounts) creates accounts for employees of that team. The browser of the manager builds the
 // employee's key bundle (password + shared team recovery code) and the derived login password; this function
 // never sees a real password or a private key. It only needs the service role to create/delete auth users.
 // Deploy: supabase functions deploy manage-members      (SUPABASE_* secrets are provided automatically)
@@ -28,12 +28,18 @@ Deno.serve(async (req) => {
     const admin = createClient(url, svc, { auth: { persistSession: false, autoRefreshToken: false } });
     const b = await req.json().catch(() => ({}));
 
-    const { data: asMember } = await admin.from("team_members").select("member_id").eq("member_id", me).maybeSingle();
-    if (asMember) return json({ error: "Managed accounts cannot manage a team." }, 403);
-    const mine = async (id: unknown) => {
-      if (typeof id !== "string") return false;
-      const { data } = await admin.from("team_members").select("member_id").eq("member_id", id).eq("manager_id", me).maybeSingle();
+    // managed accounts cannot own teams; joined (existing) accounts keep all their rights
+    const { data: asManaged } = await admin.from("team_members").select("member_id").eq("member_id", me).eq("managed", true).limit(1);
+    if (asManaged && asManaged.length) return json({ error: "Managed accounts cannot manage a team." }, 403);
+    const ownsTeam = async (tid: unknown) => {
+      if (typeof tid !== "string" || !/^[0-9a-f-]{36}$/i.test(tid)) return false;
+      const { data } = await admin.from("teams").select("id").eq("id", tid).eq("owner_id", me).maybeSingle();
       return !!data;
+    };
+    const mine = async (id: unknown) => {                      // a managed account that belongs to one of my teams
+      if (typeof id !== "string") return false;
+      const { data } = await admin.from("team_members").select("team_id,teams!inner(owner_id)").eq("member_id", id).eq("managed", true).eq("teams.owner_id", me).limit(1);
+      return !!(data && data.length);                         // joined (existing) accounts are never touched here
     };
 
     switch (b.action) {
@@ -43,7 +49,8 @@ Deno.serve(async (req) => {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return json({ error: "Invalid e-mail address." }, 400);
         if (typeof b.auth_password !== "string" || !b.auth_password.startsWith("v1.") || b.auth_password.length > 100) return json({ error: "Invalid password." }, 400);
         if (!okBundle(b.bundle) || b.bundle.pub !== b.pubkey || !/^[A-Za-z0-9+/=]{20,200}$/.test(String(b.pubkey))) return json({ error: "Invalid key data." }, 400);
-        const { count } = await admin.from("team_members").select("member_id", { count: "exact", head: true }).eq("manager_id", me);
+        if (!(await ownsTeam(b.team_id))) return json({ error: "Not your team." }, 403);
+        const { count } = await admin.from("team_members").select("member_id", { count: "exact", head: true }).eq("team_id", b.team_id);
         if ((count ?? 0) >= MAX_MEMBERS) return json({ error: "Team limit reached." }, 400);
 
         const { data: dup, error: dupErr } = await admin.from("profiles").select("id,username").ilike("username", username);
@@ -68,7 +75,7 @@ Deno.serve(async (req) => {
         if (k.error) return await rollback(k.error.message);
         const p = await admin.from("profiles").update({ pubkey: b.pubkey }).eq("id", id);
         if (p.error) return await rollback(p.error.message);
-        const t = await admin.from("team_members").insert({ member_id: id, manager_id: me });
+        const t = await admin.from("team_members").insert({ team_id: b.team_id, member_id: id, manager_id: me, managed: true });
         if (t.error) return await rollback(t.error.message);
         return json({ ok: true, member_id: id });
       }
