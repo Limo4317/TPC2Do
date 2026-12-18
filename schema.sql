@@ -1479,9 +1479,6 @@ begin
   if not exists (select 1 from public.lists where id = lid and owner_id = me) then raise exception 'Nur der Besitzer kann eine Liste zum Team hinzufügen.'; end if;
   select * into cur from public.team_lists where list_id = lid;
   if on_ then
-    if exists (select 1 from public.lists where id = lid and enc is not null) then
-      raise exception 'Verschlüsselte Listen bitte über den normalen Teilen-Dialog teilen.';
-    end if;
     if cur.list_id is not null and cur.team_id <> tid then raise exception 'Diese Liste gehört schon zu einem anderen Team.'; end if;
     clean := public.team_clean_perms(p);
     insert into public.team_lists (list_id, team_id, manager_id, auto_add, default_perms) values (lid, tid, me, coalesce(auto, false), clean)
