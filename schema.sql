@@ -1536,3 +1536,141 @@ grant execute on function public.team_create(text), public.team_rename(uuid, tex
   public.team_list_set(uuid, uuid, boolean, uuid[], jsonb, boolean), public.team_list_auto(uuid, boolean, jsonb),
   public.team_set_perms(uuid, uuid, jsonb) to authenticated;
 grant execute on function public.is_managed_acct(uuid) to authenticated;
+
+
+-- =====================================================================
+-- Runde 22: Stummschalten + Melden von Konten
+-- =====================================================================
+
+create table if not exists public.user_blocks (
+  blocker_id uuid not null references auth.users(id) on delete cascade,
+  blocked_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (blocker_id, blocked_id),
+  check (blocker_id <> blocked_id)
+);
+create index if not exists user_blocks_blocked_idx on public.user_blocks (blocked_id);
+alter table public.user_blocks enable row level security;   -- nur über die Funktionen unten zugänglich
+
+create table if not exists public.user_reports (
+  id          uuid primary key default gen_random_uuid(),
+  reporter_id uuid references auth.users(id) on delete set null,
+  reported_id uuid references auth.users(id) on delete cascade,
+  list_id     uuid references public.lists(id) on delete set null,
+  reason      text not null check (reason in ('spam','harassment','illegal','other')),
+  details     text check (details is null or length(details) <= 1000),
+  created_at  timestamptz not null default now(),
+  handled_at  timestamptz
+);
+create index if not exists user_reports_open_idx on public.user_reports (created_at desc) where handled_at is null;
+alter table public.user_reports enable row level security;  -- nur über die Funktionen unten zugänglich
+
+-- App-Admins (dürfen Meldungen lesen). Eintragen NACH der Registrierung, z. B.:
+--   insert into public.app_admins (user_id) select id from public.profiles where lower(username) = 'limo4317' on conflict do nothing;
+create table if not exists public.app_admins (
+  user_id uuid primary key references auth.users(id) on delete cascade
+);
+alter table public.app_admins enable row level security;
+
+insert into public.app_admins (user_id)
+  select id from public.profiles where lower(username) = 'limo4317'
+  on conflict do nothing;
+
+create or replace function public.is_app_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.app_admins where user_id = auth.uid())
+$$;
+
+create or replace function public.my_blocks() returns table (id uuid, username text)
+language sql stable security definer set search_path = public as $$
+  select b.blocked_id, p.username from public.user_blocks b
+  join public.profiles p on p.id = b.blocked_id
+  where b.blocker_id = auth.uid() order by lower(p.username)
+$$;
+
+create or replace function public.block_user(uid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'Nicht angemeldet.'; end if;
+  if uid = auth.uid() then raise exception 'Das ist dein eigenes Konto.'; end if;
+  insert into public.user_blocks (blocker_id, blocked_id) values (auth.uid(), uid) on conflict do nothing;
+  -- aus allen Listen dieser Person austreten
+  delete from public.list_members m using public.lists l
+   where m.list_id = l.id and l.owner_id = uid and m.user_id = auth.uid();
+end $$;
+
+create or replace function public.unblock_user(uid uuid) returns void
+language sql security definer set search_path = public as $$
+  delete from public.user_blocks where blocker_id = auth.uid() and blocked_id = uid
+$$;
+
+create or replace function public.report_user(uid uuid, lid uuid, reason text, details text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'Nicht angemeldet.'; end if;
+  if uid = auth.uid() then raise exception 'Das ist dein eigenes Konto.'; end if;
+  if reason not in ('spam','harassment','illegal','other') then raise exception 'Ungültiger Grund.'; end if;
+  -- Missbrauchsschutz: höchstens 10 Meldungen pro Tag und Konto
+  if (select count(*) from public.user_reports where reporter_id = auth.uid() and created_at > now() - interval '1 day') >= 10 then
+    raise exception 'Zu viele Meldungen heute.';
+  end if;
+  insert into public.user_reports (reporter_id, reported_id, list_id, reason, details)
+  values (auth.uid(), uid, lid, reason, nullif(left(trim(coalesce(details,'')), 1000), ''));
+end $$;
+
+create or replace function public.admin_reports() returns table (id uuid, reported text, reporter text, reason text, details text, created_at timestamptz)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_app_admin() then raise exception 'Keine Berechtigung.'; end if;
+  return query
+    select r.id, pr.username, pe.username, r.reason, r.details, r.created_at
+    from public.user_reports r
+    left join public.profiles pr on pr.id = r.reported_id
+    left join public.profiles pe on pe.id = r.reporter_id
+    where r.handled_at is null order by r.created_at desc limit 200;
+end $$;
+
+create or replace function public.admin_handle_report(rid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_app_admin() then raise exception 'Keine Berechtigung.'; end if;
+  update public.user_reports set handled_at = now() where id = rid;
+end $$;
+
+-- Stummgeschaltete Konten können dir weder Listen teilen noch Benachrichtigungen schicken
+create or replace function public.enforce_block_member() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is not null and new.user_id <> auth.uid() and exists (
+    select 1 from public.user_blocks where blocker_id = new.user_id and blocked_id = auth.uid()
+  ) then
+    raise exception 'Diese Person nimmt keine Listen von dir an.';
+  end if;
+  if new.user_id = auth.uid() and exists (
+    select 1 from public.user_blocks b join public.lists l on l.owner_id = b.blocked_id
+    where b.blocker_id = auth.uid() and l.id = new.list_id
+  ) then
+    raise exception 'Du hast den Besitzer dieser Liste stummgeschaltet.';
+  end if;
+  return new;
+end $$;
+drop trigger if exists list_members_block on public.list_members;
+create trigger list_members_block before insert on public.list_members
+  for each row execute function public.enforce_block_member();
+
+create or replace function public.enforce_block_notif() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.actor_id is not null and exists (
+    select 1 from public.user_blocks where blocker_id = new.user_id and blocked_id = new.actor_id
+  ) then return null; end if;
+  return new;
+end $$;
+drop trigger if exists notifications_block on public.notifications;
+create trigger notifications_block before insert on public.notifications
+  for each row execute function public.enforce_block_notif();
+
+revoke all on function public.is_app_admin(), public.my_blocks(), public.block_user(uuid), public.unblock_user(uuid),
+  public.report_user(uuid, uuid, text, text), public.admin_reports(), public.admin_handle_report(uuid) from public, anon;
+grant execute on function public.is_app_admin(), public.my_blocks(), public.block_user(uuid), public.unblock_user(uuid),
+  public.report_user(uuid, uuid, text, text), public.admin_reports(), public.admin_handle_report(uuid) to authenticated;
