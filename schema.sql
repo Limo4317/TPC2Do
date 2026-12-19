@@ -4,7 +4,8 @@
 --
 -- Das ist die EINZIGE Datei, die für eine neue Installation nötig ist.
 -- (Du hast schon eine ältere Version laufen? Dann stattdessen die fehlenden migration_round*.sql der Reihe nach ausführen:
--- zuletzt 13d, 14, 18, 18b, 19 und 20. Diese Datei enthält bereits alles bis einschließlich Runde 20.)
+-- zuletzt 13d, 14, 18, 18b, 19, 20 und 20b. Diese Datei enthält bereits alles bis einschließlich Runde 21
+-- (Runde 21 – lokale Listen, Sprache als Standard – brauchte keine Datenbank-Änderung).)
 -- Die SQL-Editor-Einträge ("Snippets") darfst du nach dem Ausführen löschen –
 -- die Tabellen/Funktionen bleiben in der Datenbank bestehen.
 -- =====================================================================
