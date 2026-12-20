@@ -1674,3 +1674,150 @@ revoke all on function public.is_app_admin(), public.my_blocks(), public.block_u
   public.report_user(uuid, uuid, text, text), public.admin_reports(), public.admin_handle_report(uuid) from public, anon;
 grant execute on function public.is_app_admin(), public.my_blocks(), public.block_user(uuid), public.unblock_user(uuid),
   public.report_user(uuid, uuid, text, text), public.admin_reports(), public.admin_handle_report(uuid) to authenticated;
+
+
+-- ===================================================================== 
+-- Runde 23: Papierkorb (20 Tage) + Verlauf pro Zeile
+-- =====================================================================
+-- ---------- Papierkorb -------------------------------------------------
+create table if not exists public.trash (
+  id         uuid primary key default gen_random_uuid(),
+  kind       text not null check (kind in ('list','task')),
+  list_id    uuid not null,                 -- die Liste selbst bzw. die Liste der gelöschten Zeile
+  item_id    uuid not null,
+  owner_id   uuid,                          -- Besitzer der Liste
+  deleted_by uuid,
+  deleted_at timestamptz not null default now(),
+  payload    jsonb not null                 -- Liste: {list, tasks, members, keys}; Zeile: {task}
+);
+create index if not exists trash_owner_idx   on public.trash (owner_id, deleted_at desc);
+create index if not exists trash_deleter_idx on public.trash (deleted_by, deleted_at desc);
+create index if not exists trash_age_idx     on public.trash (deleted_at);
+alter table public.trash enable row level security;
+drop policy if exists trash_select on public.trash;
+create policy trash_select on public.trash for select to authenticated
+  using (owner_id = auth.uid() or deleted_by = auth.uid());
+
+-- Löschen einer Liste: Liste samt Zeilen, Mitgliedern und Schlüsseln sichern (vor dem Kaskaden-Löschen)
+create or replace function public.trash_on_list_delete() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then return old; end if;              -- Konto-Löschung / Admin-Eingriffe landen nicht im Papierkorb
+  perform set_config('tpc.trash_list', old.id::text, true);   -- die Zeilen dieser Liste nicht einzeln sichern
+  insert into public.trash (kind, list_id, item_id, owner_id, deleted_by, payload)
+  values ('list', old.id, old.id, old.owner_id, auth.uid(), jsonb_build_object(
+    'list',    to_jsonb(old),
+    'tasks',   coalesce((select jsonb_agg(to_jsonb(t)) from public.tasks t where t.list_id = old.id), '[]'::jsonb),
+    'members', coalesce((select jsonb_agg(to_jsonb(m)) from public.list_members m where m.list_id = old.id), '[]'::jsonb),
+    'keys',    coalesce((select jsonb_agg(to_jsonb(k)) from public.list_keys k where k.list_id = old.id), '[]'::jsonb)));
+  return old;
+end $$;
+drop trigger if exists lists_trash on public.lists;
+create trigger lists_trash before delete on public.lists
+  for each row execute function public.trash_on_list_delete();
+
+create or replace function public.trash_on_task_delete() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or current_setting('tpc.trash_list', true) = old.list_id::text then return old; end if;
+  insert into public.trash (kind, list_id, item_id, owner_id, deleted_by, payload)
+  values ('task', old.list_id, old.id, (select l.owner_id from public.lists l where l.id = old.list_id), auth.uid(),
+          jsonb_build_object('task', to_jsonb(old)));
+  return old;
+end $$;
+drop trigger if exists tasks_trash on public.tasks;
+create trigger tasks_trash before delete on public.tasks
+  for each row execute function public.trash_on_task_delete();
+
+-- Liste des Papierkorbs (räumt abgelaufene Einträge auf)
+create or replace function public.trash_list()
+returns table (id uuid, kind text, list_id uuid, deleted_at timestamptz, by_name text, data jsonb, n integer)
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'Nicht angemeldet.'; end if;
+  delete from public.trash tr where tr.deleted_at < now() - interval '20 days';
+  delete from public.task_history th where th.changed_at < now() - interval '30 days';
+  return query
+    select r.id, r.kind, r.list_id, r.deleted_at, p.username,
+           case when r.kind = 'list' then (r.payload->'list') - 'share_token' else r.payload->'task' end,
+           case when r.kind = 'list' then jsonb_array_length(r.payload->'tasks') else null end
+    from public.trash r left join public.profiles p on p.id = r.deleted_by
+    where r.owner_id = auth.uid() or r.deleted_by = auth.uid()
+    order by r.deleted_at desc limit 300;
+end $$;
+
+create or replace function public.trash_restore(tid uuid) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare r public.trash;
+begin
+  select * into r from public.trash where id = tid and (owner_id = auth.uid() or deleted_by = auth.uid());
+  if not found then raise exception 'Eintrag nicht gefunden.'; end if;
+  if r.kind = 'list' then
+    if r.owner_id is distinct from auth.uid() then raise exception 'Nur der Besitzer kann die Liste wiederherstellen.'; end if;
+    if exists (select 1 from public.lists where id = r.list_id) then raise exception 'Diese Liste existiert bereits.'; end if;
+    insert into public.lists select (jsonb_populate_record(null::public.lists, r.payload->'list')).*;
+    insert into public.tasks select (jsonb_populate_record(null::public.tasks, x)).*
+      from jsonb_array_elements(r.payload->'tasks') x on conflict (id) do nothing;
+    insert into public.list_members select (jsonb_populate_record(null::public.list_members, x)).*
+      from jsonb_array_elements(r.payload->'members') x
+      where exists (select 1 from auth.users u where u.id = (x->>'user_id')::uuid)
+      on conflict do nothing;
+    insert into public.list_keys select (jsonb_populate_record(null::public.list_keys, x)).*
+      from jsonb_array_elements(r.payload->'keys') x
+      where exists (select 1 from auth.users u where u.id = (x->>'user_id')::uuid)
+      on conflict do nothing;
+  else
+    if not exists (select 1 from public.lists where id = r.list_id) then raise exception 'Stell zuerst die Liste wieder her.'; end if;
+    if not public.can_edit_list(r.list_id) then raise exception 'Keine Berechtigung für diese Liste.'; end if;
+    insert into public.tasks select (jsonb_populate_record(null::public.tasks, r.payload->'task')).* on conflict (id) do nothing;
+  end if;
+  delete from public.trash where id = tid;
+  return r.list_id;
+end $$;
+
+create or replace function public.trash_delete(tid uuid) returns void
+language sql security definer set search_path = public as $$
+  delete from public.trash where id = tid and (owner_id = auth.uid() or deleted_by = auth.uid())
+$$;
+
+-- ---------- Verlauf pro Zeile -------------------------------------------
+create table if not exists public.task_history (
+  id         bigint generated always as identity primary key,
+  task_id    uuid not null,
+  list_id    uuid not null references public.lists(id) on delete cascade,
+  changed_by uuid,
+  changed_at timestamptz not null default now(),
+  old        jsonb not null                  -- Stand VOR der Änderung: {title, notes, done, data}
+);
+create index if not exists task_history_task_idx on public.task_history (task_id, changed_at desc);
+create index if not exists task_history_age_idx  on public.task_history (changed_at);
+alter table public.task_history enable row level security;
+drop policy if exists task_history_select on public.task_history;
+create policy task_history_select on public.task_history for select to authenticated
+  using (public.can_view_list(list_id));
+
+create or replace function public.task_history_log() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare last_at timestamptz; last_by uuid;
+begin
+  if auth.uid() is null then return null; end if;
+  select h.changed_at, h.changed_by into last_at, last_by
+    from public.task_history h where h.task_id = new.id order by h.changed_at desc limit 1;
+  -- Änderungsserien (gleiche Person, < 5 Minuten) werden zu einem Eintrag zusammengefasst
+  if last_at is not null and last_by is not distinct from auth.uid() and last_at > now() - interval '5 minutes' then return null; end if;
+  insert into public.task_history (task_id, list_id, changed_by, old)
+  values (new.id, new.list_id, auth.uid(),
+          jsonb_build_object('title', old.title, 'notes', old.notes, 'done', old.done, 'data', old.data));
+  delete from public.task_history
+   where task_id = new.id
+     and id not in (select h.id from public.task_history h where h.task_id = new.id order by h.changed_at desc limit 15);
+  return null;
+end $$;
+drop trigger if exists tasks_history on public.tasks;
+create trigger tasks_history after update on public.tasks
+  for each row when (old.title is distinct from new.title or old.notes is distinct from new.notes
+                     or old.done is distinct from new.done or old.data is distinct from new.data)
+  execute function public.task_history_log();
+
+revoke all on function public.trash_list(), public.trash_restore(uuid), public.trash_delete(uuid) from public, anon;
+grant execute on function public.trash_list(), public.trash_restore(uuid), public.trash_delete(uuid) to authenticated;

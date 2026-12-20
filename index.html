@@ -605,6 +605,26 @@ td.c-exp.over input{color:#b42318}
 .ic2 .fs{fill:var(--accent);fill-opacity:.14}
 .ic2 .a{fill:var(--accent);stroke:none}
 button.icon .ic2{vertical-align:middle}
+.kbbar{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
+.kb{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding:2px 2px 14px;min-height:240px}
+.kbcol{flex:0 0 270px;max-width:270px;background:var(--head);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:120px}
+.kbcol.over{outline:2px dashed var(--accent);outline-offset:-2px}
+.kbhead{display:flex;justify-content:space-between;align-items:center;font-weight:600;padding:2px 6px 8px}
+.kbcard{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:0 0 8px;cursor:grab;word-break:break-word}
+.kbcard.ro{cursor:pointer}.kbcard.dragging{opacity:.45}.kbcard.dn .kbt{text-decoration:line-through;opacity:.7}
+.kbcard .kbn{font-size:12px;color:var(--muted);margin-top:3px;max-height:3.6em;overflow:hidden}
+.hlist{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto;margin:8px 0}
+.hitem{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel)}
+.hitem .hd{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:4px}
+.hitem .ht{font-weight:600;word-break:break-word}.hitem .hn{font-size:13px;white-space:pre-wrap;word-break:break-word}
+.trrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.trrow:first-child{border-top:0}.trrow .tt{min-width:0;word-break:break-word}
+/* foldables unfolded (near-square screen): buttons in one scrollable row on top, the list gets the space below */
+@media (min-width:520px) and (max-width:980px) and (min-aspect-ratio:7/10) and (max-aspect-ratio:13/10){
+  main.wrap.wide>.row.between.wrapx{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0;flex-wrap:nowrap;gap:8px}
+  main.wrap.wide>.row.between.wrapx>.row.gap.wrapx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;min-width:0;padding-bottom:2px}
+  main.wrap.wide>.row.between.wrapx>.row.gap.wrapx>*{flex:none;white-space:nowrap}
+}
 body.panning,body.panning *{cursor:grabbing!important;user-select:none!important}
 .hlflash{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px;animation:hlf 1.2s ease-in-out 3}
 @keyframes hlf{0%,100%{background:transparent}50%{background:color-mix(in srgb,var(--accent) 25%,transparent)}}
@@ -705,6 +725,10 @@ en: {
   tm_team:"Team", tm_new:"New team", tm_rename:"Rename", tm_delete:"Delete team", tm_delete_q:"Delete the team “{n}”? Your lists stay yours, but its members lose access to them.", tm_default_name:"My team", tm_member_of:"You are a member of “{t}” (owner: {n}).", tm_no_team:"You do not own a team yet. Create one to add people and share lists.", tm_perm_btn:"Permissions", tm_perm_title:"Permissions of {n} in “{t}”", tm_perm_hint:"Set what this person may do in each team list. The rights only apply to that list.", tm_perm_nolists:"This team has no team lists yet. Add lists in the tab “Team lists”.", tm_perm_all:"All team lists", tl_intro:"Tick a list to make it a team list: it is shared right away with the people you choose. Then set per person what they may do. The rights only apply to that list.", tl_share_title:"Share “{l}” with “{t}”", tl_share_who:"Who gets the list?", tl_share_preset:"Permissions", tl_share_go:"Share with team", tl_shared_n:"List shared with the team ({n}).", tl_manage:"Members & permissions", tl_members_n:"{n} of {m} have access", tl_auto:"Add new members automatically", tl_auto_short:"new members are added automatically", tl_other_team:"This list already belongs to the team “{t}”.", sh_team:"Share with a team", sh_team_hint:"Gives the people of one of your teams access with the permissions you choose. Manage it later under Account → Teams.", sh_team_in:"This list belongs to the team “{t}”. Members and permissions are managed under Account → Teams.", sh_team_none:"Create a team under Account → Teams first.", sh_team_enc:"Encrypted lists cannot be shared with a team. Share them with people directly.", sh_team_manage:"Open teams", sh_team_go:"Share …",
   tl_enc_ok:"Encrypted list: members get the key automatically.", tl_key_later:"Some members get the key later, as soon as you open TPC2Do unlocked and they have opened their account once.",
   loc_new:"Local only (stays on this device, not in the cloud)", loc_new_d:"Nothing is uploaded: no cloud, no sharing, no comments, no sync with other devices. The list lives in this browser. Clearing site data or using another browser loses it, so make backups (CSV or backup file).", loc_badge:"Local", loc_badge_d:"Only on this device, not in the cloud", loc_cloud_only:"This only works for cloud lists.", loc_no_share:"Local lists cannot be shared. They only exist on this device.", loc_save_fail:"Could not save the local lists (browser storage is full or blocked).", loc_sub_mix:"A local list can only contain local sub-lists, and a cloud list only cloud sub-lists.",
+  trash_title:"Trash", trash_intro:"Deleted lists and rows stay here for {d} days and can be restored. After that they are removed for good. Members of a restored list and the keys of encrypted lists come back with it; comments do not.", trash_none:"The trash is empty.", trash_restore:"Restore", trash_forever:"Delete now", trash_forever_q:"Delete this permanently? This cannot be undone.", trash_left:"{d} days left", trash_moved:"Moved to the trash. You can restore it for {d} days (Settings → Trash).", trash_restored:"Restored.", trash_k_list:"List", trash_k_task:"Row", trash_tasks:"{n} rows", trash_enc:"encrypted", trash_by:"deleted by {n}", trash_nolist:"Restore the list first.",
+  hist_menu:"History …", hist_title:"History of this row", hist_none:"No earlier versions yet.", hist_intro:"Earlier states of this row (the last 15, saved at most every 5 minutes). Restoring replaces the current content; the current state is saved in the history.", hist_restore:"Restore", hist_restore_q:"Restore this version?", hist_done:"Version restored.", hist_untitled:"(no title)", hist_s_done:"done", hist_s_open:"open", hist_notes:"Notes",
+  lb_title:"Live backup (this device)", lb_intro:"Saves all your lists continuously into one file in a folder you choose. It only adds and updates: if the server ever returns empty or missing lists, the backup stays untouched. Only when you delete a list or row yourself on this device, it is removed from the backup.", lb_on:"Keep a live backup", lb_pick:"Choose folder …", lb_change:"Change folder", lb_enc:"Encrypt the file with a password", lb_pw:"Backup password (only kept in memory, asked again after a reload)", lb_every:"Back up every", lb_min:"{n} minutes", lb_shared:"Include lists shared with me", lb_now:"Back up now", lb_last:"Last live backup: {d}", lb_never:"No live backup yet.", lb_need_perm:"The live backup needs access to its folder again.", lb_allow:"Allow", lb_need_pw:"Enter the backup password to continue the live backup.", lb_enter:"Enter", lb_wrong_pw:"Wrong backup password.", lb_nofs:"This browser cannot write into folders. In Brave: open brave://flags, enable “File System Access API”, restart the browser.", lb_ok:"Live backup saved.", lb_fail:"Live backup failed: {msg}", lb_bad_file:"The existing backup file could not be read, so it was not overwritten.", lb_restore:"Restore the file with “Restore” in the backup section above.", lb_pw_need:"Enter a password first.", lb_file:"File: tpc2do-live-backup.json",
+  kb_beta:"Board view (Kanban)", kb_beta_d:"Shows rows as cards in columns. Drag cards with the mouse to change the status, a priority or a text value.", kb_btn:"Board", kb_by:"Group by", kb_by_done:"Status (open / done)", kb_none:"No value", kb_table:"Table",
   oa_or:"or", oa_with:"Continue with {p}", oa_off:"This sign-in method is not enabled on this server yet.", oa_setup_title:"Choose an encryption password", oa_setup_text:"GitHub, Twitch and Spotify have no password for TPC2Do, but your lists are encrypted end-to-end. Choose an encryption password (at least 8 characters) – you will need it on every new device. A recovery code follows next.", oa_key_text:"Enter your encryption password (or recovery code) to unlock your lists.", oa_enc_title:"Encryption password", oa_enc_hint:"Your sign-in has no password; this password unlocks your encrypted lists on new devices.", oa_enc_cur:"Current encryption password", oa_acc_title:"Linked sign-ins", oa_acc_intro:"Link GitHub, Twitch or Spotify to this account to sign in with them as well. Linked sign-ins use the same encryption password and recovery code.", oa_link:"Link {p}", oa_unlink:"Unlink", oa_last:"At least one sign-in method must remain.", oa_unlink_q:"Unlink {p} from this account?", oa_unlinked:"Unlinked.", oa_link_off:"Linking is not enabled on this server (Supabase: Authentication → Sign In / Providers → allow manual linking).",
   logout_q:"Really log out?", go_ml:"Open multilingual settings", tr_dl_title:"Download language pack", tr_dl_text:"To translate from {f} to {t}, your browser has to download a language pack once. Browsers only allow this after a click.", tr_dl_go:"Download now", tr_gesture:"The browser only downloads language packs after a click. Press “Translate” again and confirm the download.",
   an_title:"Arrow keys in the table", an_text:"Move the cursor inside the text (Ctrl + arrows jump between cells)", an_cells:"Jump between cells (like Excel; F2 or double-click edits the text)", an_hint:"“Cells” mode: ← → ↑ ↓ move to the neighbouring cell. Press F2 or double-click a cell to move the cursor inside its text; leaving the cell ends that.",
@@ -768,6 +792,10 @@ de: {
   tm_team:"Team", tm_new:"Neues Team", tm_rename:"Umbenennen", tm_delete:"Team löschen", tm_delete_q:"Das Team „{n}“ löschen? Deine Listen bleiben deine, aber die Mitglieder verlieren den Zugriff darauf.", tm_default_name:"Mein Team", tm_member_of:"Du bist Mitglied von „{t}“ (Besitzer: {n}).", tm_no_team:"Du besitzt noch kein Team. Lege eins an, um Personen hinzuzufügen und Listen zu teilen.", tm_perm_btn:"Berechtigungen", tm_perm_title:"Berechtigungen von {n} in „{t}“", tm_perm_hint:"Lege fest, was die Person in jeder Team-Liste darf. Die Rechte gelten nur für die jeweilige Liste.", tm_perm_nolists:"Dieses Team hat noch keine Team-Listen. Füge Listen im Reiter „Team-Listen“ hinzu.", tm_perm_all:"Alle Team-Listen", tl_intro:"Hake eine Liste an, damit sie zur Team-Liste wird: Sie wird sofort mit den Personen geteilt, die du auswählst. Danach stellst du pro Person ein, was sie darf. Die Rechte gelten nur für die jeweilige Liste.", tl_share_title:"„{l}“ mit „{t}“ teilen", tl_share_who:"Wer bekommt die Liste?", tl_share_preset:"Berechtigungen", tl_share_go:"Mit Team teilen", tl_shared_n:"Mit dem Team geteilt ({n}).", tl_manage:"Mitglieder & Rechte", tl_members_n:"{n} von {m} haben Zugriff", tl_auto:"Neue Mitglieder automatisch hinzufügen", tl_auto_short:"neue Mitglieder werden automatisch hinzugefügt", tl_other_team:"Diese Liste gehört schon zum Team „{t}“.", sh_team:"Mit einem Team teilen", sh_team_hint:"Gibt den Personen eines deiner Teams Zugriff mit den Rechten, die du wählst. Später verwaltest du das unter Konto → Teams.", sh_team_in:"Diese Liste gehört zum Team „{t}“. Mitglieder und Rechte verwaltest du unter Konto → Teams.", sh_team_none:"Lege zuerst unter Konto → Teams ein Team an.", sh_team_enc:"Verschlüsselte Listen lassen sich nicht mit einem Team teilen. Teile sie direkt mit Personen.", sh_team_manage:"Teams öffnen", sh_team_go:"Teilen …",
   tl_enc_ok:"Verschlüsselte Liste: Mitglieder bekommen den Schlüssel automatisch.", tl_key_later:"Manche Mitglieder bekommen den Schlüssel später, sobald du TPC2Do entsperrt öffnest und sie ihr Konto einmal geöffnet haben.",
   loc_new:"Nur lokal (bleibt auf diesem Gerät, nicht in der Cloud)", loc_new_d:"Es wird nichts hochgeladen: keine Cloud, kein Teilen, keine Kommentare, kein Abgleich mit anderen Geräten. Die Liste liegt in diesem Browser. Beim Löschen der Websitedaten oder mit einem anderen Browser ist sie weg, mach also Backups (CSV oder Backup-Datei).", loc_badge:"Lokal", loc_badge_d:"Nur auf diesem Gerät, nicht in der Cloud", loc_cloud_only:"Das geht nur bei Cloud-Listen.", loc_no_share:"Lokale Listen lassen sich nicht teilen. Sie existieren nur auf diesem Gerät.", loc_save_fail:"Die lokalen Listen konnten nicht gespeichert werden (Browser-Speicher voll oder gesperrt).", loc_sub_mix:"Eine lokale Liste kann nur lokale Unterlisten enthalten, eine Cloud-Liste nur Cloud-Unterlisten.",
+  trash_title:"Papierkorb", trash_intro:"Gelöschte Listen und Zeilen bleiben {d} Tage hier und können wiederhergestellt werden. Danach werden sie endgültig entfernt. Mitglieder einer wiederhergestellten Liste und die Schlüssel verschlüsselter Listen kommen mit zurück, Kommentare nicht.", trash_none:"Der Papierkorb ist leer.", trash_restore:"Wiederherstellen", trash_forever:"Jetzt löschen", trash_forever_q:"Das endgültig löschen? Das lässt sich nicht rückgängig machen.", trash_left:"noch {d} Tage", trash_moved:"In den Papierkorb verschoben. Du kannst es {d} Tage lang wiederherstellen (Einstellungen → Papierkorb).", trash_restored:"Wiederhergestellt.", trash_k_list:"Liste", trash_k_task:"Zeile", trash_tasks:"{n} Zeilen", trash_enc:"verschlüsselt", trash_by:"gelöscht von {n}", trash_nolist:"Stell zuerst die Liste wieder her.",
+  hist_menu:"Verlauf …", hist_title:"Verlauf dieser Zeile", hist_none:"Noch keine früheren Versionen.", hist_intro:"Frühere Stände dieser Zeile (die letzten 15, höchstens alle 5 Minuten gespeichert). Beim Wiederherstellen wird der aktuelle Inhalt ersetzt; der aktuelle Stand landet im Verlauf.", hist_restore:"Wiederherstellen", hist_restore_q:"Diese Version wiederherstellen?", hist_done:"Version wiederhergestellt.", hist_untitled:"(ohne Titel)", hist_s_done:"erledigt", hist_s_open:"offen", hist_notes:"Notizen",
+  lb_title:"Live-Backup (dieses Gerät)", lb_intro:"Speichert alle deine Listen laufend in eine Datei in einem Ordner deiner Wahl. Es wird nur hinzugefügt und aktualisiert: Liefert der Server irgendwann leere oder fehlende Listen, bleibt das Backup unangetastet. Nur wenn du auf diesem Gerät selbst eine Liste oder Zeile löschst, verschwindet sie auch aus dem Backup.", lb_on:"Live-Backup aktiv", lb_pick:"Ordner wählen …", lb_change:"Ordner ändern", lb_enc:"Datei mit Passwort verschlüsseln", lb_pw:"Backup-Passwort (nur im Arbeitsspeicher, nach Neuladen wird erneut gefragt)", lb_every:"Sichern alle", lb_min:"{n} Minuten", lb_shared:"Mit mir geteilte Listen einschließen", lb_now:"Jetzt sichern", lb_last:"Letztes Live-Backup: {d}", lb_never:"Noch kein Live-Backup.", lb_need_perm:"Das Live-Backup braucht wieder Zugriff auf seinen Ordner.", lb_allow:"Erlauben", lb_need_pw:"Gib das Backup-Passwort ein, damit das Live-Backup weiterläuft.", lb_enter:"Eingeben", lb_wrong_pw:"Falsches Backup-Passwort.", lb_nofs:"Dieser Browser kann nicht in Ordner schreiben. In Brave: brave://flags öffnen, „File System Access API“ aktivieren, Browser neu starten.", lb_ok:"Live-Backup gespeichert.", lb_fail:"Live-Backup fehlgeschlagen: {msg}", lb_bad_file:"Die vorhandene Backup-Datei konnte nicht gelesen werden und wurde deshalb nicht überschrieben.", lb_restore:"Die Datei stellst du mit „Wiederherstellen“ im Backup-Bereich oben wieder her.", lb_pw_need:"Gib zuerst ein Passwort ein.", lb_file:"Datei: tpc2do-live-backup.json",
+  kb_beta:"Board-Ansicht (Kanban)", kb_beta_d:"Zeigt Zeilen als Karten in Spalten. Karten mit der Maus ziehen, um Status, eine Priorität oder einen Textwert zu ändern.", kb_btn:"Board", kb_by:"Gruppieren nach", kb_by_done:"Status (offen / erledigt)", kb_none:"Kein Wert", kb_table:"Tabelle",
   oa_or:"oder", oa_with:"Mit {p} fortfahren", oa_off:"Diese Anmeldeart ist auf diesem Server noch nicht aktiviert.", oa_setup_title:"Verschlüsselungs-Passwort wählen", oa_setup_text:"GitHub, Twitch und Spotify haben kein Passwort für TPC2Do, deine Listen sind aber Ende-zu-Ende-verschlüsselt. Wähle ein Verschlüsselungs-Passwort (mind. 8 Zeichen) – du brauchst es auf jedem neuen Gerät. Danach bekommst du einen Wiederherstellungscode.", oa_key_text:"Gib dein Verschlüsselungs-Passwort (oder den Wiederherstellungscode) ein, um deine Listen zu entsperren.", oa_enc_title:"Verschlüsselungs-Passwort", oa_enc_hint:"Deine Anmeldung hat kein Passwort; dieses Passwort entsperrt deine verschlüsselten Listen auf neuen Geräten.", oa_enc_cur:"Aktuelles Verschlüsselungs-Passwort", oa_acc_title:"Verknüpfte Anmeldungen", oa_acc_intro:"Verknüpfe GitHub, Twitch oder Spotify mit diesem Konto, um dich auch damit anzumelden. Verknüpfte Anmeldungen nutzen dasselbe Verschlüsselungs-Passwort und denselben Wiederherstellungscode.", oa_link:"{p} verknüpfen", oa_unlink:"Trennen", oa_last:"Mindestens eine Anmeldeart muss bleiben.", oa_unlink_q:"{p} von diesem Konto trennen?", oa_unlinked:"Getrennt.", oa_link_off:"Verknüpfen ist auf diesem Server nicht aktiviert (Supabase: Authentication → Sign In / Providers → manuelles Verknüpfen erlauben).",
   logout_q:"Wirklich abmelden?", go_ml:"Mehrsprachig-Einstellungen öffnen", tr_dl_title:"Sprachpaket herunterladen", tr_dl_text:"Um von {f} nach {t} zu übersetzen, muss dein Browser einmal ein Sprachpaket herunterladen. Das erlauben Browser nur nach einem Klick.", tr_dl_go:"Jetzt herunterladen", tr_gesture:"Der Browser lädt Sprachpakete nur nach einem Klick herunter. Drücke noch einmal auf „Übersetzen“ und bestätige den Download.",
   an_title:"Pfeiltasten in der Tabelle", an_text:"Cursor im Text bewegen (Strg + Pfeile springen zwischen Zellen)", an_cells:"Zwischen Zellen springen (wie Excel; F2 oder Doppelklick bearbeitet den Text)", an_hint:"Modus „Zellen“: ← → ↑ ↓ wechseln in die Nachbarzelle. Mit F2 oder Doppelklick auf eine Zelle bewegst du den Cursor im Text; das endet, sobald du die Zelle verlässt.",
@@ -967,7 +995,7 @@ function adoptPrefs(src, remote) {
   if (typeof src.skipIntro === 'boolean') prefs.skipIntro = src.skipIntro;
   if (typeof src.collapseDone === 'boolean') prefs.collapseDone = src.collapseDone;
   if (['text', 'cells'].includes(src.arrowNav)) prefs.arrowNav = src.arrowNav;
-  ['contrast', 'betaMulti', 'betaTrans', 'deepl', 'betaReview'].forEach(k => { if (typeof src[k] === 'boolean') prefs[k] = src[k]; });
+  ['contrast', 'betaMulti', 'betaTrans', 'deepl', 'betaReview', 'betaKanban'].forEach(k => { if (typeof src[k] === 'boolean') prefs[k] = src[k]; });
   if (Number.isFinite(Number(src.volume))) prefs.volume = Math.max(0, Math.min(100, Math.round(Number(src.volume))));
   if (src.vols && typeof src.vols === 'object') ['intro', 'tick', 'notif'].forEach(k => { if (Number.isFinite(Number(src.vols[k]))) prefs.vols[k] = Math.max(0, Math.min(100, Math.round(Number(src.vols[k])))); });
   if (Array.isArray(src.recent)) prefs.recent = src.recent.filter(x => typeof x === 'string' && x.length <= 24).slice(0, 8);
@@ -1354,6 +1382,10 @@ const ICONS = {
   tag: '<path class="fs" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle class="a" cx="7" cy="7" r="1.5"/>',
   dice: '<rect class="fs" x="3" y="3" width="18" height="18" rx="4"/><circle class="a" cx="8.5" cy="8.5" r="1.3"/><circle class="a" cx="15.5" cy="8.5" r="1.3"/><circle class="a" cx="12" cy="12" r="1.3"/><circle class="a" cx="8.5" cy="15.5" r="1.3"/><circle class="a" cx="15.5" cy="15.5" r="1.3"/>',
   lang: '<path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>',
+  trash: '<path class="fs" d="M5 7l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13"/><path d="M3 7h18M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M10 11v6M14 11v6"/>',
+  history: '<circle class="fs" cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M3 4v5h5"/>',
+  kanban: '<rect class="fs" x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18"/><circle class="a" cx="6" cy="8" r="1.1"/><circle class="a" cx="12" cy="12" r="1.1"/><circle class="a" cx="18" cy="9" r="1.1"/>',
+  backup: '<path class="fs" d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
   filter: '<polygon class="fs" points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>'
 };
 const ico = (n, sz) => `<svg class="ic2" viewBox="0 0 24 24" width="${sz || 18}" height="${sz || 18}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n] || ''}</svg>`;
@@ -2155,10 +2187,12 @@ async function homeDelete(id) {
     if (!(await confirmBox(T('confirm_list_delete', { name: l.title })))) return;
     const { error } = await sb.from('lists').delete().eq('id', id);
     if (error) return toast(errText(error), true);
+    LB.forget('lists', [id]); if (!LDB.isList(id)) toast(T('trash_moved', { d: TRASH_DAYS }));
   } else {
     if (!(await confirmBox(T('confirm_leave', { name: l.title }), T('tip_leave_list')))) return;
     const { error } = await sb.from('list_members').delete().eq('list_id', id).eq('user_id', state.user.id);
     if (error) return toast(errText(error), true);
+    LB.forget('lists', [id]);
   }
   await loadLists(); if ($('#gridMine')) renderHome();
 }
@@ -2900,6 +2934,7 @@ async function expireSweep() {                       // self-destructing tasks: 
   try {
     const ids = gone.map(t => t.id);
     for (let i = 0; i < ids.length; i += 100) { const { error } = await sb.from('tasks').delete().in('id', ids.slice(i, i + 100)); if (error) throw error; }
+    LB.forget('tasks', ids);
     if (state.cur && state.cur.id === list.id) { const set = new Set(ids); state.tasks = state.tasks.filter(t => !set.has(t.id)); drawTable(); }
     const backup = gone.map((t, i) => { const data = Object.assign({}, t.data); cols.forEach(c => { delete data[c.id]; }); return { list_id: list.id, position: t.position, done: t.done, done_at: t.done_at, title: t.title, notes: t.notes || '', data }; });
     toast(T('exp_swept', { n: gone.length }), false, { label: T('exp_undo'), fn: async () => { try { await insertRowsFor(list, backup); await refreshCur(false); } catch (e) { toast(errText(e), true); } } });
@@ -2923,7 +2958,7 @@ function drawList() {
         ${state.role !== 'view' && pOK('add_cols') ? `<button class="btn" id="colsBtn">${TE('columns_btn')}</button>` : ''}
         ${LDB.isList(l.id) ? `<span class="badge locb" title="${TE('loc_badge_d')}">📴 ${TE('loc_badge')}</span>` : owner ? `<button class="btn" id="shareBtn">${TE('share')}</button>` : ''}</div>
     </div>
-    <div class="row between toolrow"><span class="muted small" id="counter"></span><input type="search" id="tfilter" class="tfilter" placeholder="${TE('tf_ph')}" value="${esc(state.q || '')}" aria-label="${TE('tf_ph')}" autocomplete="off"><button class="btn small" id="sfBtn"></button><button class="btn small" id="rndBtn" title="${TE('rnd_btn')}">${ico('dice', 16)} ${TE('rnd_btn')}</button>${mlCfg() ? `<label class="small row gap" style="margin-left:12px">${TE('ml_view')} <select id="viewLang">${[mlCfg().src, ...mlCfg().langs].map(c => `<option value="${c}" ${c === (state.viewLang || mlCfg().src) ? 'selected' : ''}>${esc(langName(c))}</option>`).join('')}</select></label>` : ''}${beta('Trans') && !state.ov ? `<button class="btn small" id="trBtn" style="margin-left:8px">${TE('tr_btn')}</button>` : ''}${personCols().length ? `<label class="check small" style="margin:0 0 0 auto"><input type="checkbox" id="onlyMine" ${state.onlyMine ? 'checked' : ''}>${TE('pe_mine')}</label>` : ''}${state.role !== 'view' ? `<button class="btn small" id="addTop">${TE('add_task')}</button>` : ''}</div>
+    <div class="row between toolrow"><span class="muted small" id="counter"></span><input type="search" id="tfilter" class="tfilter" placeholder="${TE('tf_ph')}" value="${esc(state.q || '')}" aria-label="${TE('tf_ph')}" autocomplete="off"><button class="btn small" id="sfBtn"></button>${beta('Kanban') ? '<button class="btn small" id="kbBtn"></button>' : ''}<button class="btn small" id="rndBtn" title="${TE('rnd_btn')}">${ico('dice', 16)} ${TE('rnd_btn')}</button>${mlCfg() ? `<label class="small row gap" style="margin-left:12px">${TE('ml_view')} <select id="viewLang">${[mlCfg().src, ...mlCfg().langs].map(c => `<option value="${c}" ${c === (state.viewLang || mlCfg().src) ? 'selected' : ''}>${esc(langName(c))}</option>`).join('')}</select></label>` : ''}${beta('Trans') && !state.ov ? `<button class="btn small" id="trBtn" style="margin-left:8px">${TE('tr_btn')}</button>` : ''}${personCols().length ? `<label class="check small" style="margin:0 0 0 auto"><input type="checkbox" id="onlyMine" ${state.onlyMine ? 'checked' : ''}>${TE('pe_mine')}</label>` : ''}${state.role !== 'view' ? `<button class="btn small" id="addTop">${TE('add_task')}</button>` : ''}</div>
     ${state.ov ? `<div class="trbanner">🌐 ${TE('tr_banner', { f: esc(langName(state.ovInfo.from)), t: esc(langName(state.ovInfo.to)) })} <button class="btn small" id="trExit">${TE('tr_orig')}</button></div>` : ''}
     <div class="lfbar" id="lfBar" hidden></div>
     <div class="sheet-wrap" id="sheetWrap"></div>
@@ -2962,6 +2997,7 @@ function drawList() {
   const om = $('#onlyMine'); if (om) om.onchange = () => { state.onlyMine = om.checked; drawTable(); };
   { const sfb = $('#sfBtn'); if (sfb) { sfb.onclick = () => SF.modal(); SF.paint(); } const rb = $('#rndBtn'); if (rb) rb.onclick = () => RND.open(); if (l.own_rows && state.peopleFor !== l.id) loadPeople(l); }
   const tfl = $('#tfilter'); if (tfl) tfl.oninput = () => { state.q = tfl.value.trim().toLowerCase(); drawTable(); };
+  KB.bind();
   bindSheet($('#sheetWrap'));
   loadWidths(l.id); bindResize($('#sheetWrap')); bindDrag($('#sheetWrap'));
   $('#sheetWrap').addEventListener('click', e => { if (e.target.closest('tr.sep.tog')) toggleDoneSection(); });
@@ -3282,6 +3318,7 @@ function customCell(t, c, ro) {
 function fit(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
 function drawTable() {
   const wrap = $('#sheetWrap'); if (!wrap) return;
+  if (KB.on()) { KB.draw(wrap); return; }
   if (state.cur && personCols().length && state.peopleFor !== state.cur.id) loadPeople(state.cur);
   const sl = wrap.scrollLeft, st = wrap.scrollTop;
   const ae = document.activeElement; let keep = null;       // remember focus + caret so live updates don't interrupt typing
@@ -3419,7 +3456,7 @@ function openCtx(x, y, task) {
   } else if (state.role !== 'view' && !rowLocked(task) && permNoEdit(task) && pOK('check')) {
     items.push({ ic: task.done ? '↩' : '✓', k: task.done ? 'cm_open' : 'cm_done', fn: () => toggleDone(task) });
   }
-  if (!LDB.isList(task.list_id)) items.push({ ic: '💬', k: 'cmt_menu', fn: () => CM.open(task) });
+  if (!LDB.isList(task.list_id)) items.push({ ic: '💬', k: 'cmt_menu', fn: () => CM.open(task) }, { ic: '🕘', av: ico('history', 16), k: 'hist_menu', fn: () => histModal(task) });
   if (sub) items.push({ ic: '↗', k: 'cm_goto', fn: () => openSub(sub.id) });
   if (!ro) {
     items.push({ ic: '🔗', k: 'cm_link', fn: () => subModal(task) });
@@ -3872,7 +3909,7 @@ async function deleteTask(t) {
   state.tasks = state.tasks.filter(x => x.id !== t.id); drawTable(); updateStatus();
   if (insertPromises.has(t.id)) await insertPromises.get(t.id);
   const { error } = await sb.from('tasks').delete().eq('id', t.id);
-  if (error) { toast(T('delete_fail', { msg: errText(error) }), true); refreshCur(true); }
+  if (error) { toast(T('delete_fail', { msg: errText(error) }), true); refreshCur(true); } else LB.forget('tasks', [t.id]);
 }
 
 /* ---------- Sub lists ---------- */
@@ -5057,6 +5094,216 @@ function renderAccount() {
 }
 
 
+/* ---------- Trash (20 days), row history, live backup, board view ---------- */
+const TRASH_DAYS = 20;
+const TRASH = {
+  async panel() {
+    const box = $('#trashList'); if (!box) return;
+    box.innerHTML = `<p class="muted small">${TE('loading')}</p>`;
+    const r = await sb.rpc('trash_list'); if (r.error) { box.innerHTML = `<p class="muted small">${esc(errText(r.error))}</p>`; return; }
+    const rows = r.data || []; if (!rows.length) { box.innerHTML = `<p class="muted small">${TE('trash_none')}</p>`; return; }
+    const html = [];
+    for (const x of rows) {
+      const d = x.data || {}; let title;
+      if (x.kind === 'list') title = d.enc ? '🔒 ' + T('trash_enc') : (d.title || '');
+      else {
+        const o = (d.data && typeof d.data._e === 'string') ? await E2E.decRow(x.list_id, d) : d;
+        title = (o.data && typeof o.data._e === 'string') ? '🔒 ' + T('trash_enc') : (o.title || T('hist_untitled'));
+      }
+      const left = Math.max(0, TRASH_DAYS - Math.floor((Date.now() - new Date(x.deleted_at)) / 864e5));
+      html.push(`<div class="trrow"><div class="tt"><b>${esc(title)}</b><div class="muted small">${TE(x.kind === 'list' ? 'trash_k_list' : 'trash_k_task')}${x.kind === 'list' ? ' · ' + TE('trash_tasks', { n: x.n || 0 }) : ''} · ${TE('trash_left', { d: left })}${x.by_name ? ' · ' + esc(T('trash_by', { n: x.by_name })) : ''}</div></div><div class="row gap"><button class="btn small" data-tr="${x.id}">${TE('trash_restore')}</button><button class="btn small danger" data-td="${x.id}">${TE('trash_forever')}</button></div></div>`);
+    }
+    box.innerHTML = html.join('');
+    box.querySelectorAll('[data-tr]').forEach(b => b.onclick = async () => {
+      b.disabled = true; const q = await sb.rpc('trash_restore', { tid: b.dataset.tr });
+      if (q.error) { b.disabled = false; return toast(errText(q.error), true); }
+      toast(T('trash_restored')); await loadLists(); TRASH.panel();
+    });
+    box.querySelectorAll('[data-td]').forEach(b => b.onclick = async () => {
+      if (!(await confirmBox(T('trash_forever_q'), T('trash_forever')))) return;
+      const q = await sb.rpc('trash_delete', { tid: b.dataset.td }); if (q.error) return toast(errText(q.error), true); TRASH.panel();
+    });
+  }
+};
+async function histModal(t) {
+  const l = state.cur, canRestore = state.role !== 'view' && !rowLocked(t) && !permNoEdit(t);
+  const r = await sb.from('task_history').select('id,changed_at,changed_by,old').eq('task_id', t.id).order('changed_at', { ascending: false }).limit(15);
+  if (r.error) return toast(errText(r.error), true);
+  const rows = r.data || [], names = {}, ids = [...new Set(rows.map(x => x.changed_by).filter(Boolean))];
+  if (ids.length) { const p = await sb.from('profiles').select('id,username').in('id', ids); (p.data || []).forEach(x => { names[x.id] = x.username; }); }
+  const items = [];
+  for (const x of rows) {
+    const o = l.enc ? await E2E.decRow(l.id, x.old) : x.old, d = o.data || {}, ch = [];
+    if ((o.done || false) !== (t.done || false)) ch.push(T(o.done ? 'hist_s_done' : 'hist_s_open'));
+    Object.keys(d).filter(k => !k.startsWith('_') && JSON.stringify(d[k]) !== JSON.stringify((t.data || {})[k])).forEach(k => {
+      const c = (l.columns || []).find(z => z.id === k); const v = d[k];
+      ch.push(esc((c ? c.name : k) + ': ' + (v == null || v === '' ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v))));
+    });
+    items.push({ x, o, html: `<div class="hitem"><div class="hd"><span>${esc(new Date(x.changed_at).toLocaleString(prefs.lang))}${x.changed_by && names[x.changed_by] ? ' · ' + esc(names[x.changed_by]) : ''}</span>${canRestore ? `<button class="btn small" data-hr="${x.id}">${TE('hist_restore')}</button>` : ''}</div><div class="ht">${esc(o.title || T('hist_untitled'))}</div>${o.notes ? `<div class="hn">${esc(String(o.notes).slice(0, 300))}</div>` : ''}${ch.length ? `<div class="muted small" style="margin-top:4px">${ch.join(' · ')}</div>` : ''}</div>` });
+  }
+  modal(`<h3>${ico('history', 20)} ${TE('hist_title')}</h3><p class="muted small">${TE('hist_intro')}</p><div class="hlist">${items.length ? items.map(i => i.html).join('') : `<p class="muted">${TE('hist_none')}</p>`}</div><div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('md_close')}</button></div>`, (m, close) => {
+    $('[data-x]', m).onclick = close;
+    m.querySelectorAll('[data-hr]').forEach(b => b.onclick = async () => {
+      const it = items.find(i => String(i.x.id) === b.dataset.hr); if (!it) return;
+      if (!(await confirmBox(T('hist_restore_q'), T('hist_restore')))) return;
+      const o = it.o; t.title = o.title; t.notes = o.notes; t.done = !!o.done; t.data = o.data || {};
+      queueSave(t.id, { title: t.title, notes: t.notes, done: t.done, data: t.data }, 0); drawTable(); close(); toast(T('hist_done'));
+    });
+  });
+}
+
+const LB = {
+  K: 'tpc2do_lb', D: 'tpc2do_lb_del', L: 'tpc2do_lb_last', FILE: 'tpc2do-live-backup.json', pw: null, busy: false, warned: 0,
+  cfg() { let c = {}; try { c = JSON.parse(localStorage.getItem(this.K) || '{}'); } catch (e) {} return Object.assign({ on: false, enc: false, mins: 15, shared: true }, c); },
+  save(c) { try { localStorage.setItem(this.K, JSON.stringify(c)); } catch (e) {} },
+  tomb() { let j = {}; try { j = JSON.parse(localStorage.getItem(this.D) || '{}'); } catch (e) {} return { lists: j.lists || [], tasks: j.tasks || [] }; },
+  forget(kind, ids) {                                           // a deliberate delete on this device also removes the entry from the backup
+    try { if (!this.cfg().on) return; const t = this.tomb(); t[kind] = [...new Set(t[kind].concat(ids))].slice(-20000); localStorage.setItem(this.D, JSON.stringify(t)); } catch (e) {}
+  },
+  supported: () => !!window.showDirectoryPicker,
+  async handle(ask) {
+    let h = await _bkdb('readonly', st => st.get('live')).catch(() => null); if (!h) return null;
+    let p = await h.queryPermission({ mode: 'readwrite' }); if (p !== 'granted' && ask) p = await h.requestPermission({ mode: 'readwrite' });
+    return p === 'granted' ? h : null;
+  },
+  async pick() {
+    const h = await window.showDirectoryPicker({ mode: 'readwrite' }); await _bkdb('readwrite', st => st.put(h, 'live')); return h;
+  },
+  async seal(doc, pw) {
+    const salt = E2E.newSalt(), key = await E2E.derive(pw, salt, 250000);
+    return { app: 'TPC2Do', v: 2, encrypted: true, live: true, created: doc.created, salt, iter: 250000, check: await E2E.encStr(key, 'tpc2do-ok'), data: await E2E.encStr(key, JSON.stringify(doc)) };
+  },
+  async openOld(old) {
+    if (!old || old.app !== 'TPC2Do') throw new Error('bad');
+    if (!old.encrypted) return old;
+    if (!this.pw) { const e = new Error('pw'); e.code = 'pw'; throw e; }
+    const key = await E2E.derive(this.pw, old.salt, old.iter || 250000);
+    if ((await E2E.decStr(key, old.check)) !== 'tpc2do-ok') { const e = new Error('wrongpw'); e.code = 'wrongpw'; throw e; }
+    return JSON.parse(await E2E.decStr(key, old.data));
+  },
+  merge(old, cur) {                                             // additive: nothing disappears unless it was deleted on purpose (tombstones)
+    const tb = this.tomb(), dl = new Set(tb.lists), dt = new Set(tb.tasks), lists = new Map();
+    ((old && old.lists) || []).forEach(l => { if (!dl.has(l.id)) lists.set(l.id, Object.assign({}, l, { tasks: (l.tasks || []).filter(t => !dt.has(t.id)) })); });
+    const seen = new Set();
+    for (const l of cur.lists) {
+      if (dl.has(l.id)) continue; seen.add(l.id);
+      const o = lists.get(l.id), tm = new Map(((o && o.tasks) || []).map(t => [t.id, t]));
+      (l.tasks || []).forEach(t => { if (!dt.has(t.id)) tm.set(t.id, t); });
+      lists.set(l.id, Object.assign({}, o || {}, l, { tasks: [...tm.values()] }));
+    }
+    return { app: 'TPC2Do', v: 2, live: true, created: new Date().toISOString(), user: cur.user, lists: [...lists.values()] };
+  },
+  nag(msg, label, fn) { if (Date.now() - this.warned < 30 * 60000) return; this.warned = Date.now(); toast(msg, true, { label, fn }); },
+  async run(manual) {
+    const c = this.cfg(); if (!c.on || this.busy || !state.user || !state.ready || !this.supported()) return;
+    const h = await this.handle(manual); if (!h) return this.nag(T('lb_need_perm'), T('lb_allow'), () => this.run(true));
+    if (c.enc && !this.pw) return this.nag(T('lb_need_pw'), T('lb_enter'), async () => { const p = await askText(T('lb_title'), T('lb_pw')); if (p) { this.pw = p; this.run(true); } });
+    this.busy = true; const st = $('#lbStat');
+    try {
+      await flushAllWait();
+      const prevShared = state.lists; let cur;
+      cur = await makeBackup(c.shared, null);
+      let old = null;
+      try { const fh = await h.getFileHandle(this.FILE); old = JSON.parse(await (await fh.getFile()).text()); } catch (e) { if (!(e && e.name === 'NotFoundError')) { if (e instanceof SyntaxError) { toast(T('lb_bad_file'), true); return; } throw e; } }
+      if (old) { try { old = await this.openOld(old); } catch (e) { if (e.code === 'pw') { return this.nag(T('lb_need_pw'), T('lb_enter'), async () => { const p = await askText(T('lb_title'), T('lb_pw')); if (p) { this.pw = p; this.run(true); } }); } if (e.code === 'wrongpw') { this.pw = null; toast(T('lb_wrong_pw'), true); return; } toast(T('lb_bad_file'), true); return; } }
+      const merged = this.merge(old, cur), out = c.enc ? await this.seal(merged, this.pw) : merged;
+      const fh = await h.getFileHandle(this.FILE, { create: true }), w = await fh.createWritable(); await w.write(JSON.stringify(out)); await w.close();
+      try { localStorage.setItem(this.D, JSON.stringify({ lists: [], tasks: [] })); localStorage.setItem(this.L, new Date().toISOString()); } catch (e) {}
+      if (st) st.textContent = this.lastText(); if (manual) toast(T('lb_ok'));
+    } catch (e) { if (manual || (e && e.name !== 'NotAllowedError')) toast(T('lb_fail', { msg: errText(e) }), true); }
+    finally { this.busy = false; }
+  },
+  lastText() { let d = ''; try { d = localStorage.getItem(this.L) || ''; } catch (e) {} return d ? T('lb_last', { d: new Date(d).toLocaleString(prefs.lang) }) : T('lb_never'); },
+  tick() {
+    const c = this.cfg(); if (!c.on || !state.user) return;
+    let last = 0; try { last = new Date(localStorage.getItem(this.L) || 0).getTime() || 0; } catch (e) {}
+    if (Date.now() - last >= c.mins * 60000) this.run(false);
+  },
+  panelHTML() {
+    if (!this.supported()) return `<section class="panel" id="lbPanel"><h3>${ico('backup', 20)} ${TE('lb_title')}</h3><p class="muted small">${TE('lb_nofs')}</p></section>`;
+    const c = this.cfg();
+    return `<section class="panel" id="lbPanel"><h3>${ico('backup', 20)} ${TE('lb_title')}</h3><p class="muted small">${TE('lb_intro')}</p>
+      <label class="check" style="margin:6px 0"><input type="checkbox" id="lbOn" ${c.on ? 'checked' : ''}>${TE('lb_on')}</label>
+      <div class="row gap wrapx" style="margin:6px 0"><button class="btn" id="lbPick">${TE('lb_change')}</button><span class="muted small">${TE('lb_file')}</span></div>
+      <label class="small" style="display:block;margin:6px 0">${TE('lb_every')} <select id="lbMins">${[5, 15, 60].map(n => `<option value="${n}" ${c.mins === n ? 'selected' : ''}>${TE('lb_min', { n })}</option>`).join('')}</select></label>
+      <label class="check small" style="margin:6px 0"><input type="checkbox" id="lbShared" ${c.shared ? 'checked' : ''}>${TE('lb_shared')}</label>
+      <label class="check small" style="margin:6px 0"><input type="checkbox" id="lbEnc" ${c.enc ? 'checked' : ''}>${TE('lb_enc')}</label>
+      <label id="lbPwRow" ${c.enc ? '' : 'hidden'}>${TE('lb_pw')}<input type="password" id="lbPw" autocomplete="new-password" value="${esc(this.pw || '')}"></label>
+      <div class="row gap wrapx" style="margin-top:8px"><button class="btn primary" id="lbNow">${TE('lb_now')}</button></div>
+      <p class="muted small" id="lbStat" style="margin-top:8px">${this.lastText()}</p><p class="muted small">${TE('lb_restore')}</p></section>`;
+  },
+  bind() {
+    const on = $('#lbOn'); if (!on) return;
+    const upd = patch => { this.save(Object.assign(this.cfg(), patch)); };
+    on.onchange = async () => {
+      if (on.checked) {
+        let h = await this.handle(true).catch(() => null);
+        if (!h) { try { h = await this.pick(); } catch (e) { on.checked = false; return; } }
+        if (this.cfg().enc && !this.pw) { on.checked = false; return toast(T('lb_pw_need'), true); }
+        upd({ on: true }); this.run(true);
+      } else upd({ on: false });
+    };
+    $('#lbPick').onclick = async () => { try { await this.pick(); } catch (e) {} };
+    $('#lbMins').onchange = e => upd({ mins: +e.target.value });
+    $('#lbShared').onchange = e => upd({ shared: e.target.checked });
+    $('#lbEnc').onchange = e => { upd({ enc: e.target.checked }); $('#lbPwRow').hidden = !e.target.checked; };
+    $('#lbPw').oninput = e => { this.pw = e.target.value || null; };
+    $('#lbNow').onclick = async () => {
+      const c = this.cfg(); if (c.enc && !this.pw) return toast(T('lb_pw_need'), true);
+      if (!c.on) { on.checked = true; on.onchange(); return; }
+      this.run(true);
+    };
+  }
+};
+setInterval(() => { try { LB.tick(); } catch (e) {} }, 60000);
+setTimeout(() => { try { LB.tick(); } catch (e) {} }, 25000);
+
+const KB = {
+  key: () => 'tpc2do_kb_' + (state.cur ? state.cur.id : ''),
+  cfg() { let c = {}; try { c = JSON.parse(localStorage.getItem(this.key()) || '{}'); } catch (e) {} return Object.assign({ on: false, by: 'done' }, c); },
+  save(c) { try { localStorage.setItem(this.key(), JSON.stringify(c)); } catch (e) {} },
+  on() { return !!(state.cur && beta('Kanban') && !isMobile() && this.cfg().on); },
+  groupCols: () => (state.cur.columns || []).filter(c => c.type === 'priority' || c.type === 'text'),
+  paint() { const b = $('#kbBtn'); if (!b) return; const on = this.on(); b.innerHTML = ico('kanban', 15) + ' ' + (on ? TE('kb_table') : TE('kb_btn')); b.classList.toggle('on', on); b.hidden = isMobile(); },
+  bind() { const b = $('#kbBtn'); if (!b) return; this.paint(); b.onclick = () => { const c = this.cfg(); c.on = !c.on; this.save(c); this.paint(); drawTable(); }; },
+  groups() {
+    const c = this.cfg(), col = c.by === 'done' ? null : this.groupCols().find(x => x.id === c.by);
+    const all = undoneTasks().concat(doneTasks());
+    if (!col) return { col: null, cols: [{ k: 'open', t: T('hist_s_open'), rows: all.filter(t => !t.done) }, { k: 'done', t: '✓ ' + T('hist_s_done'), rows: all.filter(t => t.done) }] };
+    if (col.type === 'priority') {
+      const cols = [5, 4, 3, 2, 1].map(n => ({ k: String(n), t: T('prio_' + n), rows: all.filter(t => Number((t.data || {})[col.id]) === n) }));
+      cols.push({ k: '', t: T('kb_none'), rows: all.filter(t => !(Number((t.data || {})[col.id]) >= 1)) }); return { col, cols };
+    }
+    const vals = [...new Set(all.map(t => String((t.data || {})[col.id] || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const cols = vals.map(v => ({ k: v, t: v, rows: all.filter(t => String((t.data || {})[col.id] || '').trim() === v) }));
+    cols.push({ k: '', t: T('kb_none'), rows: all.filter(t => !String((t.data || {})[col.id] || '').trim()) }); return { col, cols };
+  },
+  draw(wrap) {
+    const g = this.groups(), c = this.cfg(), ro = t => state.role === 'view' || rowLocked(t) || permNoEdit(t);
+    const opts = [`<option value="done" ${c.by === 'done' ? 'selected' : ''}>${TE('kb_by_done')}</option>`].concat(this.groupCols().map(x => `<option value="${x.id}" ${c.by === x.id ? 'selected' : ''}>${esc(colName(x))}</option>`));
+    wrap.innerHTML = `<div class="kbbar"><label class="small">${TE('kb_by')} <select id="kbBy">${opts.join('')}</select></label></div><div class="kb">${g.cols.map(k => `<div class="kbcol" data-k="${esc(k.k)}"><div class="kbhead"><span>${esc(k.t)}</span><span class="muted small">${k.rows.length}</span></div>${k.rows.map(t => `<div class="kbcard ${t.done ? 'dn' : ''} ${ro(t) ? 'ro' : ''}" data-id="${t.id}" ${ro(t) ? '' : 'draggable="true"'}><div class="kbt">${esc(TT(t) || T('hist_untitled'))}</div>${NN(t) ? `<div class="kbn">${esc(String(NN(t)).slice(0, 140))}</div>` : ''}</div>`).join('')}</div>`).join('')}</div>`;
+    $('#kbBy', wrap).onchange = e => { const z = this.cfg(); z.by = e.target.value; this.save(z); drawTable(); };
+    let dragId = null;
+    wrap.querySelectorAll('.kbcard').forEach(el => {
+      el.onclick = () => openDetail(el.dataset.id);
+      el.ondragstart = e => { dragId = el.dataset.id; el.classList.add('dragging'); try { e.dataTransfer.setData('text/plain', dragId); e.dataTransfer.effectAllowed = 'move'; } catch (x) {} };
+      el.ondragend = () => { el.classList.remove('dragging'); wrap.querySelectorAll('.kbcol.over').forEach(x => x.classList.remove('over')); };
+    });
+    wrap.querySelectorAll('.kbcol').forEach(el => {
+      el.ondragover = e => { if (dragId) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => { e.preventDefault(); el.classList.remove('over'); const t = state.tasks.find(x => x.id === dragId); dragId = null; if (t) this.move(t, g.col, el.dataset.k); };
+    });
+  },
+  move(t, col, k) {
+    if (!col) { if (!!t.done !== (k === 'done')) setDone(t, k === 'done'); return; }
+    const data = Object.assign({}, t.data || {}), cur = col.type === 'priority' ? String(Number(data[col.id]) || '') : String(data[col.id] || '').trim();
+    if (cur === k) return;
+    if (k === '') delete data[col.id]; else data[col.id] = col.type === 'priority' ? Number(k) : k;
+    t.data = data; queueSave(t.id, { data }, 0); drawTable();
+  }
+};
+
 /* ---------- Mute + report accounts ---------- */
 const isMuted = id => (state.blocks || []).some(b => b.id === id);
 async function doMute(uid) {
@@ -5160,6 +5407,7 @@ function renderSettings() {
       <label class="check small" style="margin:10px 0 0"><input type="checkbox" id="pmHideS" ${PERM.hidden() ? 'checked' : ''}>${TE('pm_hide')}</label></section>
     ${ntPanel()}
     ${hkPanel()}
+    <section class="panel" id="trashPanel"><h3>${ico('trash', 20)} ${TE('trash_title')}</h3><p class="muted small">${TE('trash_intro', { d: TRASH_DAYS })}</p><div id="trashList"></div></section>
     <section class="panel" id="bkPanel"><h3>💾 ${TE('bk_title')}</h3>
       <p class="muted small">${TE('bk_intro')}</p><p class="muted small">${TE('bk_intro2')}</p>
       <label>${TE('bk_pw')}<input type="password" id="bkPw" autocomplete="new-password"></label>
@@ -5168,13 +5416,15 @@ function renderSettings() {
       <p class="muted small" id="bkLast" style="margin-top:8px"></p><div class="msg" id="bkMsg"></div>
       <p class="muted small">${TE('bk_server_note')}</p>
     </section>
+    ${LB.panelHTML()}
     <section class="panel"><h3>🎤 ${TE('exp_title')}</h3><p class="muted small hint">${TE('exp_desc')}</p>
       <label class="check" style="margin-bottom:2px"><input type="checkbox" id="prefExpCmd" ${prefs.vcOn ? 'checked' : ''}>${TE('exp_cmd')}</label><p class="muted small hint" style="margin-top:0">${TE('exp_cmd_d')}</p>
       <label class="check" style="margin:8px 0 2px"><input type="checkbox" id="prefExpWh" ${prefs.expWhisper ? 'checked' : ''}>${TE('exp_wh')} ${devBadge()}</label><p class="muted small hint" style="margin-top:0">${TE('exp_wh_d')}</p>
       <label class="small" style="display:block;margin:6px 0">${TE('exp_wh_model')} <select id="prefWhModel">${['tiny', 'base', 'small'].map(m => `<option value="${m}" ${prefs.whModel === m ? 'selected' : ''}>${TE('exp_wh_m_' + m)}</option>`).join('')}</select></label>
     </section>
     ${hasBetaList() ? `<section class="panel beta"><h3>🧪 ${TE('set_beta')}</h3><p class="muted small hint">${TE('beta_desc')}</p>
-      <label class="check" style="margin-bottom:2px"><input type="checkbox" id="prefBetaRv" ${prefs.betaReview ? 'checked' : ''}>${TE('rv_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('rv_beta_d')}</p></section>` : ''}
+      <label class="check" style="margin-bottom:2px"><input type="checkbox" id="prefBetaRv" ${prefs.betaReview ? 'checked' : ''}>${TE('rv_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('rv_beta_d')}</p>
+      <label class="check" style="margin:8px 0 2px"><input type="checkbox" id="prefBetaKb" ${prefs.betaKanban ? 'checked' : ''}>${TE('kb_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('kb_beta_d')}</p></section>` : ''}
   </main>`;
   bindTop();
   const change = () => { applyAppearance(); savePrefs(); };
@@ -5193,7 +5443,7 @@ function renderSettings() {
   $('#langPick').onchange = e => { prefs.lang = e.target.value; applyLang(); savePrefs(); route(); };
   $('#prefFmt').onchange = e => { prefs.fmtMode = e.target.value; savePrefs(); };
   $('#prefArrow').onchange = e => { prefs.arrowNav = e.target.value; savePrefs(); };
-  { const br = $('#prefBetaRv'); if (br) br.onchange = e => { prefs.betaReview = e.target.checked; savePrefs(); }; }
+  { const br = $('#prefBetaRv'); if (br) br.onchange = e => { prefs.betaReview = e.target.checked; savePrefs(); }; const bk = $('#prefBetaKb'); if (bk) bk.onchange = e => { prefs.betaKanban = e.target.checked; savePrefs(); }; }
   $('#prefConfirm').onchange = e => { prefs.confirmDelete = e.target.checked; savePrefs(); };
   $('#prefCollapse').onchange = e => { prefs.collapseDone = e.target.checked; savePrefs(); };
   $('#prefSkip').onchange = e => { prefs.skipIntro = e.target.checked; savePrefs(); };
@@ -5201,7 +5451,7 @@ function renderSettings() {
   $('#soundTest').onclick = playSoundNow;
   document.querySelectorAll('input[data-vol]').forEach(r => { const k = r.dataset.vol, fill = () => r.style.setProperty('--f', (r.value / 100).toFixed(3)); fill(); r.oninput = () => { fill(); prefs.vols[k] = +r.value; r.nextElementSibling.textContent = r.value + '%'; }; r.onchange = () => { savePrefs(); if (k === 'intro') playSoundNow(); else blip(k); }; });
   const pv = $('#prefVol'); const pvFill = () => pv.style.setProperty('--f', (pv.value / 100).toFixed(3)); pvFill(); pv.oninput = () => { pvFill(); prefs.volume = +pv.value; $('#prefVolOut').textContent = pv.value + '%'; }; pv.onchange = () => { savePrefs(); playSoundNow(); };
-  bindBackup(); bindHotkeys(); bindNtPanel(); PERM.render($('#permBox')); $('#pmHideS').onchange = e => PERM.setHidden(e.target.checked);
+  bindBackup(); TRASH.panel(); LB.bind(); bindHotkeys(); bindNtPanel(); PERM.render($('#permBox')); $('#pmHideS').onchange = e => PERM.setHidden(e.target.checked);
   document.querySelectorAll('[data-beta]').forEach(b => b.onchange = () => { prefs['beta' + b.dataset.beta] = b.checked; savePrefs(); });
   const wm = $('#prefWhModel'); if (wm) wm.onchange = () => { prefs.whModel = wm.value; savePrefs(); };
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
