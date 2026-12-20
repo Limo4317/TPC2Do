@@ -60,7 +60,7 @@ jobs:
               | {
                   content: (
                     (if $ping == "" then "" else $ping + " " end)
-                    + "New push to **" + $e.repository.full_name + "** by " + ($e.pusher.name // "someone")
+                    + "New push to **" + $e.repository.full_name + "** "!"
                   ),
                   embeds: [{
                     title: (($n | tostring) + " new commit" + (if $n == 1 then "" else "s" end)
@@ -75,7 +75,6 @@ jobs:
                       ) | join("\n"))
                       + (if $n > 10 then "\n... and " + (($n - 10) | tostring) + " more" else "" end)
                     ),
-                    footer: { text: ($e.sender.login // "") }
                   }],
                   allowed_mentions: {
                     parse: [],
