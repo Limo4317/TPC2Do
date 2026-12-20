@@ -69,11 +69,11 @@ jobs:
                     color: 5793266,
                     description: (
                       ($e.commits[:10] | map(
-                        "[\\`" + .id[:7] + "\\`](" + .url + ") "
-                        + (.message | split("\\n") | .[0] | gsub("[\\\\[\\\\]]"; "") | .[:80])
+                        "[`" + .id[:7] + "`](" + .url + ") "
+                        + (.message | split("\n") | .[0] | gsub("[\\[\\]]"; "") | .[:80])
                         + " - " + (.author.name // "unknown")
-                      ) | join("\\n"))
-                      + (if $n > 10 then "\\n... and " + (($n - 10) | tostring) + " more" else "" end)
+                      ) | join("\n"))
+                      + (if $n > 10 then "\n... and " + (($n - 10) | tostring) + " more" else "" end)
                     ),
                     footer: { text: ($e.sender.login // "") }
                   }],
