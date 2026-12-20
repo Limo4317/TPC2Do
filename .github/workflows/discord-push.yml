@@ -60,7 +60,7 @@ jobs:
               | {
                   content: (
                     (if $ping == "" then "" else $ping + " " end)
-                    + "New push to **" + $e.repository.full_name + "** "!"
+                    + "New push to **" + $e.repository.full_name + "**!"
                   ),
                   embeds: [{
                     title: (($n | tostring) + " new commit" + (if $n == 1 then "" else "s" end)
