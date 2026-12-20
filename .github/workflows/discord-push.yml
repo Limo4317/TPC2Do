@@ -1,0 +1,91 @@
+# Posts every push to Discord and pings people / roles. No bot, no server, no extra actions.
+#
+# Setup (once):
+#   1. Discord: channel settings -> Integrations -> Webhooks -> New webhook -> copy the URL.
+#   2. GitHub: repo -> Settings -> Secrets and variables -> Actions
+#        Secrets   tab: New repository secret   DISCORD_WEBHOOK_URL = <the webhook URL>
+#        Variables tab: New repository variable DISCORD_PING        = <@&ROLE_ID> <@USER_ID>
+#      (any mix of role and user mentions, separated by spaces; leave the variable out for no ping.
+#       Copy IDs with Discord Developer Mode: right-click role/user -> Copy ID.)
+#   3. Push something. Use the "Run workflow" button to test without pushing.
+#
+# If a role ping does not arrive, set that role to "Allow anyone to @mention this role".
+
+name: Discord push notification
+
+on:
+  push:
+    branches: [main] # use '**' to announce every branch
+  workflow_dispatch: # manual test button
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_PING: ${{ vars.DISCORD_PING }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${DISCORD_WEBHOOK_URL:-}" ]; then
+            echo "::error::Secret DISCORD_WEBHOOK_URL is missing (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+
+          # Everything is read from the event file, never pasted into the shell (no script injection).
+          if [ "${GITHUB_EVENT_NAME}" != "push" ]; then
+            payload=$(jq -n --arg ping "${DISCORD_PING:-}" --arg repo "${GITHUB_REPOSITORY}" '
+              {
+                content: ((if $ping == "" then "" else $ping + " " end) + "Test message from **" + $repo + "** - the Discord push notification works."),
+                allowed_mentions: {
+                  parse: [],
+                  roles: [$ping | scan("<@&([0-9]+)>") | .[0]],
+                  users: [$ping | scan("<@!?([0-9]+)>") | .[0]]
+                }
+              }')
+          else
+            if [ "$(jq -r '(.deleted // false) or ((.commits // []) | length == 0)' "$GITHUB_EVENT_PATH")" = "true" ]; then
+              echo "Nothing to announce (branch deleted, tag push or no commits)."
+              exit 0
+            fi
+
+            payload=$(jq -n --arg ping "${DISCORD_PING:-}" --slurpfile ev "$GITHUB_EVENT_PATH" '
+              $ev[0] as $e
+              | ($e.ref | sub("^refs/heads/"; "")) as $branch
+              | ($e.commits | length) as $n
+              | {
+                  content: (
+                    (if $ping == "" then "" else $ping + " " end)
+                    + "New push to **" + $e.repository.full_name + "** by " + ($e.pusher.name // "someone")
+                  ),
+                  embeds: [{
+                    title: (($n | tostring) + " new commit" + (if $n == 1 then "" else "s" end)
+                      + " to " + $e.repository.name + ":" + $branch)[:250],
+                    url: $e.compare,
+                    color: 5793266,
+                    description: (
+                      ($e.commits[:10] | map(
+                        "[`" + .id[:7] + "`](" + .url + ") "
+                        + (.message | split("\n") | .[0] | gsub("[\\[\\]]"; "") | .[:80])
+                        + " - " + (.author.name // "unknown")
+                      ) | join("\n"))
+                      + (if $n > 10 then "\n... and " + (($n - 10) | tostring) + " more" else "" end)
+                    ),
+                    footer: { text: ($e.sender.login // "") }
+                  }],
+                  allowed_mentions: {
+                    parse: [],
+                    roles: [$ping | scan("<@&([0-9]+)>") | .[0]],
+                    users: [$ping | scan("<@!?([0-9]+)>") | .[0]]
+                  }
+                }')
+          fi
+
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 \
+            -H "Content-Type: application/json" \
+            -d "$payload" "$DISCORD_WEBHOOK_URL"
+          echo "Posted to Discord."

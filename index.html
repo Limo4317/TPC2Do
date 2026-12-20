@@ -598,6 +598,13 @@ td.c-exp.over input{color:#b42318}
 .ic2 .fs{fill:currentColor;fill-opacity:.16}
 .ic2 .a{fill:var(--accent);stroke:var(--accent)}
 .iconbtn .ic2{vertical-align:middle}
+/* uniform header icons: same ink colour everywhere (links/buttons no longer differ), accent only on the small details */
+.top .btn,.top a.btn,.top .iconbtn,.top .iconbtn:visited,.btn.iconbtn,.mlfab,#lblBtn{color:var(--text)}
+.top .iconbtn .ic2{stroke-width:1.7;transition:transform .15s}
+.top .iconbtn:hover .ic2{transform:scale(1.12);color:var(--accent)}
+.ic2 .fs{fill:var(--accent);fill-opacity:.14}
+.ic2 .a{fill:var(--accent);stroke:none}
+button.icon .ic2{vertical-align:middle}
 body.panning,body.panning *{cursor:grabbing!important;user-select:none!important}
 .hlflash{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px;animation:hlf 1.2s ease-in-out 3}
 @keyframes hlf{0%,100%{background:transparent}50%{background:color-mix(in srgb,var(--accent) 25%,transparent)}}
@@ -2167,7 +2174,7 @@ function cardMenu(card, x, y) {
     own ? { ic: '🔗', k: 'lc_share', fn: () => shareModal(l) } : null,
     own ? { ic: '📑', k: 'lc_dup', fn: () => duplicateList(l) } : null,
     '-',
-    isOwner ? { ic: '🗑', k: 'delete', danger: true, fn: () => homeDelete(l.id) } : { ic: '⇤', label: T('tip_leave_list'), danger: true, fn: () => homeDelete(l.id) },
+    isOwner ? { ic: '🗑', k: 'delete', danger: true, fn: () => homeDelete(l.id) } : { ic: '⇤', av: ico('logout', 16), label: T('tip_leave_list'), danger: true, fn: () => homeDelete(l.id) },
     (!isOwner && l.owner_id !== state.user.id && !isLinkedOwner(l)) ? { ic: '⊘', label: T('mute_user', { n: ownerName(l) }), fn: () => muteUser(l.owner_id, ownerName(l)) } : null,
     (!isOwner && l.owner_id !== state.user.id && !isLinkedOwner(l)) ? { ic: '⚑', label: T('report_user', { n: ownerName(l) }), fn: () => reportModal(l.owner_id, ownerName(l), l.id) } : null
   ].filter(Boolean));
@@ -2254,7 +2261,7 @@ function cardHTML(l, custom) {
     ${l.owner_id === state.user.id ? '' : `<div class="muted small">${esc(ownerName(l))}${r === 'owner' ? '' : ' · ' + esc(roleLabel(r))}</div>`}
     <div class="muted small prog">${pr ? (total ? TE('prog', { done: pr.done, total }) : TE('prog_none')) : '&nbsp;'}</div>
     <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    <button class="icon" data-act="${r === 'owner' ? 'delete' : 'leave'}" title="${TE(r === 'owner' ? 'tip_delete_list' : 'tip_leave_list')}">${r === 'owner' ? '🗑' : '🚪'}</button></div>`;
+    <button class="icon" data-act="${r === 'owner' ? 'delete' : 'leave'}" title="${TE(r === 'owner' ? 'tip_delete_list' : 'tip_leave_list')}">${r === 'owner' ? '🗑' : ico('logout', 18)}</button></div>`;
 }
 function drawGrids() {
   const gm = $('#gridMine'), gs = $('#gridShared'); if (!gm || !gs) return;
