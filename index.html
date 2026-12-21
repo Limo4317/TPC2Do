@@ -613,6 +613,27 @@ button.icon .ic2{vertical-align:middle}
 .kbcard{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:0 0 8px;cursor:grab;word-break:break-word}
 .kbcard.ro{cursor:pointer}.kbcard.dragging{opacity:.45}.kbcard.dn .kbt{text-decoration:line-through;opacity:.7}
 .kbcard .kbn{font-size:12px;color:var(--muted);margin-top:3px;max-height:3.6em;overflow:hidden}
+.c-sel select{width:100%;border:0;background:transparent;color:inherit;font:inherit;padding:4px 2px}
+.c-sel.sc0{background:color-mix(in srgb,#3b82f6 22%,transparent)}.c-sel.sc1{background:color-mix(in srgb,#30a46c 24%,transparent)}.c-sel.sc2{background:color-mix(in srgb,#f5b301 26%,transparent)}.c-sel.sc3{background:color-mix(in srgb,#e5484d 22%,transparent)}
+.c-sel.sc4{background:color-mix(in srgb,#8e4ec6 22%,transparent)}.c-sel.sc5{background:color-mix(in srgb,#12a594 24%,transparent)}.c-sel.sc6{background:color-mix(in srgb,#f76b15 24%,transparent)}.c-sel.sc7{background:color-mix(in srgb,#8b8d98 26%,transparent)}
+.c-stars{white-space:nowrap}.star{background:none;border:0;cursor:pointer;font-size:17px;line-height:1;padding:2px 1px;color:var(--line)}.star.on{color:#f5b301}.star:disabled{cursor:default}
+.c-link{white-space:nowrap}.c-link input{width:calc(100% - 26px);min-width:0}.lnk{display:inline-block;width:22px;text-align:center;text-decoration:none;color:var(--accent)}
+.duewrap{display:flex;gap:4px}.duewrap input[type=date]{flex:1;min-width:0}.duewrap .tm{width:84px;flex:none}
+@media (hover:none){.stitem .stx{opacity:.7}}
+del{background:color-mix(in srgb,#e5484d 24%,transparent);text-decoration:line-through;border-radius:3px;padding:0 1px}
+ins{background:color-mix(in srgb,#30a46c 26%,transparent);text-decoration:none;border-radius:3px;padding:0 1px}
+.hitem .hc{font-size:12px;margin-top:4px;display:flex;flex-direction:column;gap:2px}
+.stbox{margin-top:4px;font-size:13px}
+.sttog{background:none;border:0;padding:2px 4px;margin-left:-4px;color:var(--muted);cursor:pointer;font:inherit;font-size:12px;border-radius:6px}
+.sttog:hover{background:var(--head);color:var(--text)}
+.stlist{display:flex;flex-direction:column;gap:3px;margin:4px 0 2px;padding-left:2px}
+.stitem{display:flex;align-items:center;gap:6px}
+.stitem input[type=text]{flex:1;min-width:0;border:0;border-bottom:1px solid transparent;background:transparent;color:inherit;font:inherit;padding:2px 2px}
+.stitem input[type=text]:focus{border-bottom-color:var(--accent);outline:0}
+.stitem.dn input[type=text]{text-decoration:line-through;opacity:.6}
+.stitem .stx{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px;opacity:0}
+.stitem:hover .stx,.stitem:focus-within .stx{opacity:1}
+.stitem.add input[type=text]::placeholder{color:var(--muted)}
 .hlist{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto;margin:8px 0}
 .hitem{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel)}
 .hitem .hd{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:4px}
@@ -726,9 +747,12 @@ en: {
   tl_enc_ok:"Encrypted list: members get the key automatically.", tl_key_later:"Some members get the key later, as soon as you open TPC2Do unlocked and they have opened their account once.",
   loc_new:"Local only (stays on this device, not in the cloud)", loc_new_d:"Nothing is uploaded: no cloud, no sharing, no comments, no sync with other devices. The list lives in this browser. Clearing site data or using another browser loses it, so make backups (CSV or backup file).", loc_badge:"Local", loc_badge_d:"Only on this device, not in the cloud", loc_cloud_only:"This only works for cloud lists.", loc_no_share:"Local lists cannot be shared. They only exist on this device.", loc_save_fail:"Could not save the local lists (browser storage is full or blocked).", loc_sub_mix:"A local list can only contain local sub-lists, and a cloud list only cloud sub-lists.",
   trash_title:"Trash", trash_intro:"Deleted lists and rows stay here for {d} days and can be restored. After that they are removed for good. Members of a restored list and the keys of encrypted lists come back with it; comments do not.", trash_none:"The trash is empty.", trash_restore:"Restore", trash_forever:"Delete now", trash_forever_q:"Delete this permanently? This cannot be undone.", trash_left:"{d} days left", trash_moved:"Moved to the trash. You can restore it for {d} days (Settings → Trash).", trash_restored:"Restored.", trash_k_list:"List", trash_k_task:"Row", trash_tasks:"{n} rows", trash_enc:"encrypted", trash_by:"deleted by {n}", trash_nolist:"Restore the list first.",
-  hist_menu:"History …", hist_title:"History of this row", hist_none:"No earlier versions yet.", hist_intro:"Earlier states of this row (the last 15, saved at most every 5 minutes). Restoring replaces the current content; the current state is saved in the history.", hist_restore:"Restore", hist_restore_q:"Restore this version?", hist_done:"Version restored.", hist_untitled:"(no title)", hist_s_done:"done", hist_s_open:"open", hist_notes:"Notes",
+  hist_menu:"History …", hist_title:"History of this row", hist_none:"No earlier versions yet.", hist_intro:"What each edit changed (red = removed, green = added; the last 15 edits, saved at most every 5 minutes). Restoring brings back the state before that edit; the current state is saved in the history.", hist_f_title:"Title", hist_f_status:"Status", hist_restore:"Restore", hist_restore_q:"Restore this version?", hist_done:"Version restored.", hist_untitled:"(no title)", hist_s_done:"done", hist_s_open:"open", hist_notes:"Notes",
   lb_title:"Live backup (this device)", lb_intro:"Saves all your lists continuously into one file in a folder you choose. It only adds and updates: if the server ever returns empty or missing lists, the backup stays untouched. Only when you delete a list or row yourself on this device, it is removed from the backup.", lb_on:"Keep a live backup", lb_pick:"Choose folder …", lb_change:"Change folder", lb_enc:"Encrypt the file with a password", lb_pw:"Backup password (only kept in memory, asked again after a reload)", lb_every:"Back up every", lb_min:"{n} minutes", lb_shared:"Include lists shared with me", lb_now:"Back up now", lb_last:"Last live backup: {d}", lb_never:"No live backup yet.", lb_need_perm:"The live backup needs access to its folder again.", lb_allow:"Allow", lb_need_pw:"Enter the backup password to continue the live backup.", lb_enter:"Enter", lb_wrong_pw:"Wrong backup password.", lb_nofs:"This browser cannot write into folders. In Brave: open brave://flags, enable “File System Access API”, restart the browser.", lb_ok:"Live backup saved.", lb_fail:"Live backup failed: {msg}", lb_bad_file:"The existing backup file could not be read, so it was not overwritten.", lb_restore:"Restore the file with “Restore” in the backup section above.", lb_pw_need:"Enter a password first.", lb_file:"File: tpc2do-live-backup.json",
   kb_beta:"Board view (Kanban)", kb_beta_d:"Shows rows as cards in columns. Drag cards with the mouse to change the status, a priority or a text value.", kb_btn:"Board", kb_by:"Group by", kb_by_done:"Status (open / done)", kb_none:"No value", kb_table:"Table",
+  st_add:"Subtask", st_ph:"New subtask …", st_n:"{d}/{n} subtasks", st_del:"Remove subtask",
+  ty_select:"Choice", ty_stars:"Stars", ty_link:"Link", col_opts:"Options (one per line)", col_opts_req:"Add at least one option.", col_time:"Also store a time of day", trash_gone:"It is no longer in the trash.",
+  rem_title:"Reminders", rem_intro:"Shows a notice shortly before a due time (set “Also store a time of day” on a due column).", rem_on:"Remind me before due times", rem_lead:"Remind me", rem_lead_0:"at the due time", rem_lead_n:"{n} minutes before", rem_lead_60:"1 hour before", rem_lead_1440:"1 day before", rem_allow:"Allow browser notifications", rem_denied:"Notifications are blocked in this browser. Allow them in the site settings.", rem_ok:"Notifications are allowed.", rem_fire:"{t} is due at {time}", rem_note:"Reminders only appear while TPC2Do is open in a tab or as an installed app.",
   oa_or:"or", oa_with:"Continue with {p}", oa_off:"This sign-in method is not enabled on this server yet.", oa_setup_title:"Choose an encryption password", oa_setup_text:"GitHub, Twitch and Spotify have no password for TPC2Do, but your lists are encrypted end-to-end. Choose an encryption password (at least 8 characters) – you will need it on every new device. A recovery code follows next.", oa_key_text:"Enter your encryption password (or recovery code) to unlock your lists.", oa_enc_title:"Encryption password", oa_enc_hint:"Your sign-in has no password; this password unlocks your encrypted lists on new devices.", oa_enc_cur:"Current encryption password", oa_acc_title:"Linked sign-ins", oa_acc_intro:"Link GitHub, Twitch or Spotify to this account to sign in with them as well. Linked sign-ins use the same encryption password and recovery code.", oa_link:"Link {p}", oa_unlink:"Unlink", oa_last:"At least one sign-in method must remain.", oa_unlink_q:"Unlink {p} from this account?", oa_unlinked:"Unlinked.", oa_link_off:"Linking is not enabled on this server (Supabase: Authentication → Sign In / Providers → allow manual linking).",
   logout_q:"Really log out?", go_ml:"Open multilingual settings", tr_dl_title:"Download language pack", tr_dl_text:"To translate from {f} to {t}, your browser has to download a language pack once. Browsers only allow this after a click.", tr_dl_go:"Download now", tr_gesture:"The browser only downloads language packs after a click. Press “Translate” again and confirm the download.",
   an_title:"Arrow keys in the table", an_text:"Move the cursor inside the text (Ctrl + arrows jump between cells)", an_cells:"Jump between cells (like Excel; F2 or double-click edits the text)", an_hint:"“Cells” mode: ← → ↑ ↓ move to the neighbouring cell. Press F2 or double-click a cell to move the cursor inside its text; leaving the cell ends that.",
@@ -793,9 +817,12 @@ de: {
   tl_enc_ok:"Verschlüsselte Liste: Mitglieder bekommen den Schlüssel automatisch.", tl_key_later:"Manche Mitglieder bekommen den Schlüssel später, sobald du TPC2Do entsperrt öffnest und sie ihr Konto einmal geöffnet haben.",
   loc_new:"Nur lokal (bleibt auf diesem Gerät, nicht in der Cloud)", loc_new_d:"Es wird nichts hochgeladen: keine Cloud, kein Teilen, keine Kommentare, kein Abgleich mit anderen Geräten. Die Liste liegt in diesem Browser. Beim Löschen der Websitedaten oder mit einem anderen Browser ist sie weg, mach also Backups (CSV oder Backup-Datei).", loc_badge:"Lokal", loc_badge_d:"Nur auf diesem Gerät, nicht in der Cloud", loc_cloud_only:"Das geht nur bei Cloud-Listen.", loc_no_share:"Lokale Listen lassen sich nicht teilen. Sie existieren nur auf diesem Gerät.", loc_save_fail:"Die lokalen Listen konnten nicht gespeichert werden (Browser-Speicher voll oder gesperrt).", loc_sub_mix:"Eine lokale Liste kann nur lokale Unterlisten enthalten, eine Cloud-Liste nur Cloud-Unterlisten.",
   trash_title:"Papierkorb", trash_intro:"Gelöschte Listen und Zeilen bleiben {d} Tage hier und können wiederhergestellt werden. Danach werden sie endgültig entfernt. Mitglieder einer wiederhergestellten Liste und die Schlüssel verschlüsselter Listen kommen mit zurück, Kommentare nicht.", trash_none:"Der Papierkorb ist leer.", trash_restore:"Wiederherstellen", trash_forever:"Jetzt löschen", trash_forever_q:"Das endgültig löschen? Das lässt sich nicht rückgängig machen.", trash_left:"noch {d} Tage", trash_moved:"In den Papierkorb verschoben. Du kannst es {d} Tage lang wiederherstellen (Einstellungen → Papierkorb).", trash_restored:"Wiederhergestellt.", trash_k_list:"Liste", trash_k_task:"Zeile", trash_tasks:"{n} Zeilen", trash_enc:"verschlüsselt", trash_by:"gelöscht von {n}", trash_nolist:"Stell zuerst die Liste wieder her.",
-  hist_menu:"Verlauf …", hist_title:"Verlauf dieser Zeile", hist_none:"Noch keine früheren Versionen.", hist_intro:"Frühere Stände dieser Zeile (die letzten 15, höchstens alle 5 Minuten gespeichert). Beim Wiederherstellen wird der aktuelle Inhalt ersetzt; der aktuelle Stand landet im Verlauf.", hist_restore:"Wiederherstellen", hist_restore_q:"Diese Version wiederherstellen?", hist_done:"Version wiederhergestellt.", hist_untitled:"(ohne Titel)", hist_s_done:"erledigt", hist_s_open:"offen", hist_notes:"Notizen",
+  hist_menu:"Verlauf …", hist_title:"Verlauf dieser Zeile", hist_none:"Noch keine früheren Versionen.", hist_intro:"Was jede Änderung bewirkt hat (rot = entfernt, grün = hinzugefügt; die letzten 15 Änderungen, höchstens alle 5 Minuten gespeichert). Beim Wiederherstellen kommt der Stand vor dieser Änderung zurück; der aktuelle Stand landet im Verlauf.", hist_f_title:"Titel", hist_f_status:"Status", hist_restore:"Wiederherstellen", hist_restore_q:"Diese Version wiederherstellen?", hist_done:"Version wiederhergestellt.", hist_untitled:"(ohne Titel)", hist_s_done:"erledigt", hist_s_open:"offen", hist_notes:"Notizen",
   lb_title:"Live-Backup (dieses Gerät)", lb_intro:"Speichert alle deine Listen laufend in eine Datei in einem Ordner deiner Wahl. Es wird nur hinzugefügt und aktualisiert: Liefert der Server irgendwann leere oder fehlende Listen, bleibt das Backup unangetastet. Nur wenn du auf diesem Gerät selbst eine Liste oder Zeile löschst, verschwindet sie auch aus dem Backup.", lb_on:"Live-Backup aktiv", lb_pick:"Ordner wählen …", lb_change:"Ordner ändern", lb_enc:"Datei mit Passwort verschlüsseln", lb_pw:"Backup-Passwort (nur im Arbeitsspeicher, nach Neuladen wird erneut gefragt)", lb_every:"Sichern alle", lb_min:"{n} Minuten", lb_shared:"Mit mir geteilte Listen einschließen", lb_now:"Jetzt sichern", lb_last:"Letztes Live-Backup: {d}", lb_never:"Noch kein Live-Backup.", lb_need_perm:"Das Live-Backup braucht wieder Zugriff auf seinen Ordner.", lb_allow:"Erlauben", lb_need_pw:"Gib das Backup-Passwort ein, damit das Live-Backup weiterläuft.", lb_enter:"Eingeben", lb_wrong_pw:"Falsches Backup-Passwort.", lb_nofs:"Dieser Browser kann nicht in Ordner schreiben. In Brave: brave://flags öffnen, „File System Access API“ aktivieren, Browser neu starten.", lb_ok:"Live-Backup gespeichert.", lb_fail:"Live-Backup fehlgeschlagen: {msg}", lb_bad_file:"Die vorhandene Backup-Datei konnte nicht gelesen werden und wurde deshalb nicht überschrieben.", lb_restore:"Die Datei stellst du mit „Wiederherstellen“ im Backup-Bereich oben wieder her.", lb_pw_need:"Gib zuerst ein Passwort ein.", lb_file:"Datei: tpc2do-live-backup.json",
   kb_beta:"Board-Ansicht (Kanban)", kb_beta_d:"Zeigt Zeilen als Karten in Spalten. Karten mit der Maus ziehen, um Status, eine Priorität oder einen Textwert zu ändern.", kb_btn:"Board", kb_by:"Gruppieren nach", kb_by_done:"Status (offen / erledigt)", kb_none:"Kein Wert", kb_table:"Tabelle",
+  st_add:"Unteraufgabe", st_ph:"Neue Unteraufgabe …", st_n:"{d}/{n} Unteraufgaben", st_del:"Unteraufgabe entfernen",
+  ty_select:"Auswahl", ty_stars:"Sterne", ty_link:"Link", col_opts:"Optionen (eine pro Zeile)", col_opts_req:"Gib mindestens eine Option an.", col_time:"Zusätzlich eine Uhrzeit speichern", trash_gone:"Der Eintrag ist nicht mehr im Papierkorb.",
+  rem_title:"Erinnerungen", rem_intro:"Zeigt kurz vor einer Fälligkeitsuhrzeit einen Hinweis (dafür bei einer Fälligkeits-Spalte „Zusätzlich eine Uhrzeit speichern“ aktivieren).", rem_on:"Vor Fälligkeitsuhrzeiten erinnern", rem_lead:"Erinnern", rem_lead_0:"zur Fälligkeitsuhrzeit", rem_lead_n:"{n} Minuten vorher", rem_lead_60:"1 Stunde vorher", rem_lead_1440:"1 Tag vorher", rem_allow:"Browser-Benachrichtigungen erlauben", rem_denied:"Benachrichtigungen sind in diesem Browser blockiert. Erlaube sie in den Website-Einstellungen.", rem_ok:"Benachrichtigungen sind erlaubt.", rem_fire:"{t} ist um {time} fällig", rem_note:"Erinnerungen erscheinen nur, solange TPC2Do in einem Tab oder als installierte App geöffnet ist.",
   oa_or:"oder", oa_with:"Mit {p} fortfahren", oa_off:"Diese Anmeldeart ist auf diesem Server noch nicht aktiviert.", oa_setup_title:"Verschlüsselungs-Passwort wählen", oa_setup_text:"GitHub, Twitch und Spotify haben kein Passwort für TPC2Do, deine Listen sind aber Ende-zu-Ende-verschlüsselt. Wähle ein Verschlüsselungs-Passwort (mind. 8 Zeichen) – du brauchst es auf jedem neuen Gerät. Danach bekommst du einen Wiederherstellungscode.", oa_key_text:"Gib dein Verschlüsselungs-Passwort (oder den Wiederherstellungscode) ein, um deine Listen zu entsperren.", oa_enc_title:"Verschlüsselungs-Passwort", oa_enc_hint:"Deine Anmeldung hat kein Passwort; dieses Passwort entsperrt deine verschlüsselten Listen auf neuen Geräten.", oa_enc_cur:"Aktuelles Verschlüsselungs-Passwort", oa_acc_title:"Verknüpfte Anmeldungen", oa_acc_intro:"Verknüpfe GitHub, Twitch oder Spotify mit diesem Konto, um dich auch damit anzumelden. Verknüpfte Anmeldungen nutzen dasselbe Verschlüsselungs-Passwort und denselben Wiederherstellungscode.", oa_link:"{p} verknüpfen", oa_unlink:"Trennen", oa_last:"Mindestens eine Anmeldeart muss bleiben.", oa_unlink_q:"{p} von diesem Konto trennen?", oa_unlinked:"Getrennt.", oa_link_off:"Verknüpfen ist auf diesem Server nicht aktiviert (Supabase: Authentication → Sign In / Providers → manuelles Verknüpfen erlauben).",
   logout_q:"Wirklich abmelden?", go_ml:"Mehrsprachig-Einstellungen öffnen", tr_dl_title:"Sprachpaket herunterladen", tr_dl_text:"Um von {f} nach {t} zu übersetzen, muss dein Browser einmal ein Sprachpaket herunterladen. Das erlauben Browser nur nach einem Klick.", tr_dl_go:"Jetzt herunterladen", tr_gesture:"Der Browser lädt Sprachpakete nur nach einem Klick herunter. Drücke noch einmal auf „Übersetzen“ und bestätige den Download.",
   an_title:"Pfeiltasten in der Tabelle", an_text:"Cursor im Text bewegen (Strg + Pfeile springen zwischen Zellen)", an_cells:"Zwischen Zellen springen (wie Excel; F2 oder Doppelklick bearbeitet den Text)", an_hint:"Modus „Zellen“: ← → ↑ ↓ wechseln in die Nachbarzelle. Mit F2 oder Doppelklick auf eine Zelle bewegst du den Cursor im Text; das endet, sobald du die Zelle verlässt.",
@@ -2187,7 +2214,13 @@ async function homeDelete(id) {
     if (!(await confirmBox(T('confirm_list_delete', { name: l.title })))) return;
     const { error } = await sb.from('lists').delete().eq('id', id);
     if (error) return toast(errText(error), true);
-    LB.forget('lists', [id]); if (!LDB.isList(id)) toast(T('trash_moved', { d: TRASH_DAYS }));
+    LB.forget('lists', [id]);
+    if (!LDB.isList(id)) toast(T('trash_moved', { d: TRASH_DAYS }), false, { label: T('undo'), fn: async () => {
+      const r = await sb.rpc('trash_list'), it = (r.data || []).find(x => x.kind === 'list' && x.list_id === id);
+      if (!it) return toast(T('trash_gone'), true);
+      const q = await sb.rpc('trash_restore', { tid: it.id }); if (q.error) return toast(errText(q.error), true);
+      await loadLists(); if ($('#gridMine')) renderHome(); toast(T('trash_restored'));
+    } });
   } else {
     if (!(await confirmBox(T('confirm_leave', { name: l.title }), T('tip_leave_list')))) return;
     const { error } = await sb.from('list_members').delete().eq('list_id', id).eq('user_id', state.user.id);
@@ -2254,6 +2287,8 @@ async function loadProgress() {
   const ids = state.lists.map(l => l.id); if (!ids.length) return;
   const pcol = {}; state.lists.forEach(l => { const c = (l.columns || []).find(x => x.type === 'priority'); if (c) pcol[l.id] = c.id; });
   const dcol = {}, perc = {}; state.lists.forEach(l => { const c = (l.columns || []).find(x => x.type === 'due' && !x.hidden); if (c) dcol[l.id] = c.id; const q = (l.columns || []).find(x => x.type === 'person'); if (q) perc[l.id] = q.id; });
+  const tcol = {}; state.lists.forEach(l => { const c = (l.columns || []).find(x => x.type === 'due' && x.time && !x.hidden); if (c) tcol[l.id] = c.id; });
+  REM.items.clear();
   const dues = [], today = todayStr(), lt = {}; state.lists.forEach(l => { lt[l.id] = l.title; });
   const out = {}; ids.forEach(i => { out[i] = { open: 0, done: 0, max: 0, sum: 0, n: 0 }; });
   for (let from = 0; from < 20000; from += 1000) {
@@ -2265,6 +2300,7 @@ async function loadProgress() {
       if (t.done) o.done++; else if (t.data && typeof t.data._show === 'string' && t.data._show > todayStr()) { /* scheduled recurrence: not open yet */ } else {
         const dv = dcol[t.list_id] && t.data && t.data[dcol[t.list_id]], who = perc[t.list_id] && t.data && t.data[perc[t.list_id]];
         if (dv && dv <= today && (!who || who === state.user.id)) dues.push({ id: 'due:' + t.id + ':' + dv, kind: 'due', list_id: t.list_id, task_id: t.id, title: t.title, due: dv, created_at: dv });
+        { const tc = tcol[t.list_id], dv2 = tc && t.data && t.data[tc], tm2 = tc && t.data && t.data[tc + '_t']; if (dv2 && tm2) REM.put(t, dv2, tm2); }
         o.open++; const v = Number(t.data && pcol[t.list_id] && t.data[pcol[t.list_id]]) || 0;
         if (v > 0) { o.max = Math.max(o.max, v); o.sum += v; o.n++; }
       }
@@ -2752,9 +2788,14 @@ const numOf = (t, c) => { const v = t.data && t.data[c.id]; return (v === '' || 
 const numCmp = (a, b) => { const c = numSortCol(); if (!c) return 0; const x = numOf(a, c), y = numOf(b, c); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return c.sort === 'asc' ? x - y : y - x; };
 const prioOf = (t, c) => Number(t.data && t.data[c.id]) || 0;
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const dueClass = (t, c) => { const v = t.data && t.data[c.id]; if (!v || t.done) return ''; const n = todayStr(); return v < n ? 'over' : v === n ? 'today' : ''; };
+const dueClass = (t, c) => {
+  const v = t.data && t.data[c.id]; if (!v || t.done) return ''; const n = todayStr();
+  if (v < n) return 'over'; if (v > n) return '';
+  const tm = c.time && t.data[c.id + '_t']; if (!tm) return 'today';
+  const d = new Date(); return tm < String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') ? 'over' : 'today';
+};
 const isSched = t => !t.done && !!t.data && typeof t.data._show === 'string' && t.data._show > todayStr();
-const qMatch = t => { if (!SF.match(t)) return false; const q = state.q; if (!q) return true; const hay = [TT(t), NN(t)].concat(Object.values(t.data || {}).filter(v => typeof v === 'string' || typeof v === 'number')).join(' ').toLowerCase(); return hay.includes(q); };
+const qMatch = t => { if (!SF.match(t)) return false; const q = state.q; if (!q) return true; const hay = [TT(t), NN(t)].concat(stOf(t).map(x => x.t)).concat(Object.values(t.data || {}).filter(v => typeof v === 'string' || typeof v === 'number')).join(' ').toLowerCase(); return hay.includes(q); };
 const undoneTasks = () => {
   const pc = sortPc();
   return (state.sf && state.sf.status === 'done') ? [] : state.tasks.filter(t => !t.done && (state.showSched || !isSched(t)) && (!state.onlyMine || isMine(t)) && qMatch(t)).sort((a, b) => (pc ? prioOf(b, pc) - prioOf(a, pc) : 0) || numCmp(a, b) || a.position - b.position);
@@ -3248,7 +3289,7 @@ const ltBadge = t => { const n = (LT.all[t.id] || []).length; return n ? `<butto
 function rowHTML(t) {
   const cols = visibleCols(), ro0 = state.role === 'view', lk = rowLocked(t), pne = !ro0 && permNoEdit(t), ro = ro0 || lk || pne, rc = ro0 || lk || (pne && !pOK('check')), dis = ro ? 'readonly' : '';
   const cell = c => {
-    if (c.type === 'task') return `<td${tdRt(TT(t), !ro)}><textarea rows="1" data-f="title" placeholder="${TE('task_ph')}" ${dis} ${wtab(!ro)}>${esc(TT(t))}</textarea>${rtView(TT(t), !ro, T('task_ph'), 'title')}</td>`;
+    if (c.type === 'task') return `<td${tdRt(TT(t), !ro)}><textarea rows="1" data-f="title" placeholder="${TE('task_ph')}" ${dis} ${wtab(!ro)}>${esc(TT(t))}</textarea>${rtView(TT(t), !ro, T('task_ph'), 'title')}${stHTML(t, ro)}</td>`;
     if (c.type === 'notes') return `<td${tdRt(NN(t), !ro)}><textarea rows="1" data-f="notes" ${dis} ${wtab(!ro)}>${esc(NN(t))}</textarea>${rtView(NN(t), !ro, '', 'notes')}</td>`;
     if (c.type === 'sub') return `<td class="c-sub">${subCell(t, ro)}</td>`;
     if (c.type === 'formula') { const r = calcDisplay(t, c); return `<td class="c-calc ${r.err ? 'err' : ''}" data-calc="${c.id}">${esc(r.text)}</td>`; }
@@ -3293,6 +3334,13 @@ function rtUpdate(el) {
   const td = el.closest('td'); if (!td || !td.querySelector('.rtview') || td.classList.contains('wys')) return;
   td.classList.toggle('hasrt', hasRt(el.value)); td.querySelector('.rtview').innerHTML = hasRt(el.value) ? rtHTML(el.value) : '';
 }
+const linkOf = v => { v = String(v || '').trim(); if (!v) return ''; if (/^https?:\/\/\S+$/i.test(v)) return v; return /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v) ? 'https://' + v : ''; };
+function starClick(e, t) {
+  const b = e.target.closest && e.target.closest('[data-star]'); if (!b || !t || b.disabled) return;
+  const cid = b.dataset.sc, n = +b.dataset.star, cur = Number((t.data || {})[cid]) || 0, nv = cur === n ? 0 : n;
+  t.data = Object.assign({}, t.data || {}, { [cid]: nv }); queueSave(t.id, { data: t.data }, 0);
+  b.parentElement.querySelectorAll('[data-star]').forEach(x => x.classList.toggle('on', +x.dataset.star <= nv));
+}
 function customCell(t, c, ro) {
   const v = t.data ? t.data[c.id] : undefined;
   if (c.type === 'priority') {
@@ -3302,12 +3350,18 @@ function customCell(t, c, ro) {
   }
   if (c.type === 'due') {
     const dc = c.mark === false ? '' : dueClass(t, c), tip = dc === 'over' ? T('due_over') : dc === 'today' ? T('due_today') : '';
-    return `<td class="c-due ${dc}" ${tip ? `title="${esc(tip)}"` : ''}><input type="date" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}></td>`;
+    return `<td class="c-due ${dc}" ${tip ? `title="${esc(tip)}"` : ''}><div class="duewrap"><input type="date" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}>${c.time ? `<input type="time" class="tm" data-cf="${c.id}_t" value="${esc((t.data && t.data[c.id + '_t']) || '')}" ${ro ? 'readonly' : ''} aria-label="${TE('col_time')}">` : ''}</div></td>`;
   }
   if (c.type === 'person') {
     const ps = state.people || [], known = !v || ps.some(x => x.id === v);
     return `<td class="c-person"><select data-cf="${c.id}" ${ro ? 'disabled' : ''} aria-label="${esc(c.name)}"><option value="">${TE('pe_none')}</option>${ps.map(x => `<option value="${x.id}" ${v === x.id ? 'selected' : ''}>${esc(x.username)}</option>`).join('')}${known ? '' : `<option value="${esc(v)}" selected>?</option>`}</select></td>`;
   }
+  if (c.type === 'select') {
+    const o = c.opts || [], i = o.indexOf(v), known = !v || i >= 0;
+    return `<td class="c-sel ${i >= 0 ? 'sc' + (i % 8) : ''}"><select data-cf="${c.id}" ${ro ? 'disabled' : ''} aria-label="${esc(c.name)}"><option value=""></option>${o.map(x => `<option value="${esc(x)}" ${v === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}${known ? '' : `<option value="${esc(v)}" selected>${esc(v)}</option>`}</select></td>`;
+  }
+  if (c.type === 'stars') { const n = Math.max(0, Math.min(5, Number(v) || 0)); return `<td class="c-stars">${[1, 2, 3, 4, 5].map(k => `<button type="button" class="star ${k <= n ? 'on' : ''}" data-star="${k}" data-sc="${c.id}" ${ro ? 'disabled' : ''} aria-label="${k}">★</button>`).join('')}</td>`; }
+  if (c.type === 'link') { const u = linkOf(v); return `<td class="c-link"><input type="text" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''} placeholder="https://">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="lnk" title="${esc(u)}">↗</a>` : ''}</td>`; }
   if (c.type === 'checkbox') return `<td class="c-bool"><input type="checkbox" data-cf="${c.id}" ${v ? 'checked' : ''} ${ro ? 'disabled' : ''}></td>`;
   if (c.type === 'number') return `<td><input type="number" step="any" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}></td>`;
   if (c.type === 'expire') return `<td class="c-exp ${v && v < todayStr() ? 'over' : ''}" title="${TE('exp_tip')}"><input type="date" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}></td>`;
@@ -3485,7 +3539,7 @@ function fieldInput(el, t, inDetail) {          // shared by the table and the p
     queueSave(t.id, { data: t.data });
     if (el.tagName === 'TEXTAREA') { fit(el); rtUpdate(el); }
     updateCalc();
-    const cdef = colById(el.dataset.cf);
+    const cdef = colById(el.dataset.cf.replace(/_t$/, ''));
     if (cdef && cdef.type === 'person') personChanged(t, v);
     if (cdef && cdef.type === 'priority' && !inDetail) drawTable();
     if (cdef && cdef.type === 'due') { const td = el.closest('td'); if (td) { td.classList.remove('over', 'today'); const dc = cdef.mark === false ? '' : dueClass(t, cdef); if (dc) td.classList.add(dc); } }
@@ -3508,7 +3562,7 @@ function openDetail(id) {
     return `<label class="mf"><span>${esc(colName(c))}</span>${inner}</label>`;
   };
   modal(`<div class="md-head"><button class="btn small" data-x aria-label="${TE('md_close')}">← ${TE('md_close')}</button><button class="btn small nav" data-nav="-1" title="${TE('md_prev')}" aria-label="${TE('md_prev')}">‹</button><button class="btn small nav" data-nav="1" title="${TE('md_next')}" aria-label="${TE('md_next')}">›</button><span class="spacer"></span>${ro ? '' : `<button class="btn small" data-new title="${TE('md_new')}" aria-label="${TE('md_new')}">＋</button><label class="check md-done"><input type="checkbox" data-df ${t.done ? 'checked' : ''}>${TE('done')}</label><button class="icon" data-del title="${TE('cm_delete')}">🗑</button>`}</div>
-    <div class="md-body">${cols.map(field).join('')}<div class="mf cmts" id="cmtBox"></div></div>`, (m, close) => {
+    <div class="md-body">${cols.map(field).join('')}<div class="mf"><span>${TE('st_add')}</span>${stHTML(t, ro)}</div><div class="mf cmts" id="cmtBox"></div></div>`, (m, close) => {
     $('[data-x]', m).onclick = () => { close(); mlFlush(); };
     const order = () => [...undoneTasks(), ...doneTasks()].map(x => x.id);
     const go = d => { const o = order(), i = o.indexOf(t.id), nx = o[i + d]; if (!nx) return; close(); mlFlush(); setTimeout(() => openDetail(nx), 0); };
@@ -3524,6 +3578,8 @@ function openDetail(id) {
       if (Math.abs(dx) > 70 && Math.abs(dy) < 45 && Math.abs(dx) > 2 * Math.abs(dy)) { const sel = window.getSelection && String(window.getSelection()); if (!sel) go(dx < 0 ? 1 : -1); }
     }, { passive: true });
     m.querySelectorAll('textarea').forEach(fit);
+    stBind(m, () => ({ t, ro }));
+    m.addEventListener('click', e => starClick(e, t));
     cmOff = CM.mount($('#cmtBox', m), t);
     m.addEventListener('input', e => { const el = e.target; if (!el.dataset.f && !el.dataset.cf) return; fieldInput(el, t, true); calcs(); });
     m.addEventListener('change', e => { const el = e.target; if (el.dataset.cf && el.type !== 'checkbox' && el.tagName !== 'SELECT') return; if (el.dataset.cf) { fieldInput(el, t, true); calcs(); } });
@@ -3668,6 +3724,8 @@ document.addEventListener('keydown', e => {
 }, true);
 window.addEventListener('scroll', rtHide, true);
 function bindSheet(wrap) {
+  wrap.addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr && e.target.closest('[data-star]')) starClick(e, taskById(tr.dataset.id)); });
+  stBind(wrap, b => { const tr = b.closest('tr[data-id]'); const t = tr && taskById(tr.dataset.id); return { t, ro: !t || state.role === 'view' || rowLocked(t) || permNoEdit(t) }; });
   wrap.addEventListener('input', e => {
     const el = e.target, tr = el.closest('tr[data-id]'); if (!tr) return;
     const t = taskById(tr.dataset.id); if (!t) return;
@@ -3786,6 +3844,7 @@ function setDone(t, val) {
     const dc = dueCol(), next = nextDue(rec, (dc && t.data[dc.id]) || rec.start || '');
     const copy = { id: uuid(), list_id: t.list_id, done: false, done_at: null, title: t.title, notes: t.notes, sub_list_id: t.sub_list_id,
       data: JSON.parse(JSON.stringify(t.data)), position: t.position, created_at: new Date().toISOString() };
+    if (copy.data._st) copy.data._st = copy.data._st.map(x => Object.assign({}, x, { d: false }));
     if (dc) copy.data[dc.id] = next;
     copy.data._rec = Object.assign({}, rec, { start: next }); copy.data._show = next;   // hidden until its day arrives
     t.data = Object.assign({}, t.data); delete t.data._rec; patch.data = t.data;
@@ -3934,7 +3993,7 @@ function subModal(t0) {
 }
 
 /* ---------- Custom columns ---------- */
-const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula' };
+const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link' };
 const typesFor = cur => Object.keys(COL_TYPES);
 const AGGS = ['sum', 'avg', 'min', 'max', 'count'];
 const newColId = () => 'c' + Math.random().toString(36).slice(2, 8);
@@ -4074,6 +4133,8 @@ function colModal(col, forceType) {
       <div id="fmRef" class="fxref" hidden>${FX.map(f => `<button type="button" class="fxb" data-fx="${f.id}"><b>${esc(f.l)}</b><span>${TE('fx_' + f.id)}</span></button>`).join('')}</div></div>
     <label id="aggBox" hidden>${TE('col_agg')}<select id="ca"><option value="">${TE('agg_none')}</option>${AGGS.map(a => `<option value="${a}" ${col && col.agg === a ? 'selected' : ''}>${TE('agg_' + a)}</option>`).join('')}</select></label>
     <p class="muted small" id="expBox" hidden>⚠ ${TE('exp_hint')}</p>
+    <label id="optBox" hidden>${TE('col_opts')}<textarea id="copts" rows="4" maxlength="1200">${esc(col && col.opts ? col.opts.join('\n') : '')}</textarea></label>
+    <label class="check" id="timeBox" hidden><input type="checkbox" id="ctime" ${col && col.time ? 'checked' : ''}>${TE('col_time')}</label>
     <label class="check" id="markBox" hidden><input type="checkbox" id="cmark" ${col && col.mark === false ? '' : 'checked'}>${TE('col_mark')}</label>
     <label class="check" id="sortBox" hidden><input type="checkbox" id="csort" ${col && col.sort === false ? '' : 'checked'}>${TE('col_sort')}</label>
     <label id="nsortBox" hidden>${TE('ns_label')}<select id="cns"><option value="">${TE('ns_none')}</option><option value="desc" ${col && col.sort === 'desc' ? 'selected' : ''}>${TE('ns_desc')}</option><option value="asc" ${col && col.sort === 'asc' ? 'selected' : ''}>${TE('ns_asc')}</option></select></label>`}
@@ -4084,7 +4145,7 @@ function colModal(col, forceType) {
   (m, close) => {
     $('[data-x]', m).onclick = close;
     const ct = $('#ct', m), sync = () => {
-      if (!ct) return; $('#fmBox', m).hidden = ct.value !== 'formula'; $('#aggBox', m).hidden = ct.value !== 'number'; $('#markBox', m).hidden = ct.value !== 'due'; $('#expBox', m).hidden = ct.value !== 'expire'; $('#sortBox', m).hidden = ct.value !== 'priority'; $('#nsortBox', m).hidden = ct.value !== 'number';
+      if (!ct) return; $('#fmBox', m).hidden = ct.value !== 'formula'; $('#aggBox', m).hidden = ct.value !== 'number'; $('#markBox', m).hidden = ct.value !== 'due'; $('#timeBox', m).hidden = ct.value !== 'due'; $('#optBox', m).hidden = ct.value !== 'select'; $('#expBox', m).hidden = ct.value !== 'expire'; $('#sortBox', m).hidden = ct.value !== 'priority'; $('#nsortBox', m).hidden = ct.value !== 'number';
     };
     if (ct) { ct.onchange = sync; sync(); }
     if ($('#fmPick', m)) {
@@ -4106,6 +4167,8 @@ function colModal(col, forceType) {
       if (!name && !builtin && (type === 'priority' || type === 'due')) name = T('ty_' + type);
       if (!name && !builtin) return msg(T('col_name_req'));
       if (type === 'priority' && hasPrio) return msg(T('col_one_prio'));
+      const optsOf = () => [...new Set($('#copts', m).value.split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 30);
+      if (type === 'select' && !optsOf().length) return msg(T('col_opts_req'));
       let formula = '';
       if (type === 'formula') {
         formula = $('#cf', m).value.trim(); const g = fmGet(formula);
@@ -4123,16 +4186,19 @@ function colModal(col, forceType) {
             changes = r.changes; c.type = type;
           }
           if (type === 'formula') c.formula = formula; else delete c.formula;
+          if (type === 'select') c.opts = optsOf(); else delete c.opts;
           const ag = $('#ca', m).value; if (type === 'number') { if (ag) c.agg = ag; else delete c.agg; } else if (type !== 'formula') delete c.agg;
           if (type === 'due' && !$('#cmark', m).checked) c.mark = false; else delete c.mark;
+          if (type === 'due' && $('#ctime', m).checked) c.time = true; else delete c.time;
           if (type === 'priority' && !$('#csort', m).checked) c.sort = false; else if (type === 'number' && $('#cns', m).value) c.sort = $('#cns', m).value; else delete c.sort;
           if (name !== oldName) renameRefs(cols, oldName, name);
         }
         const vis = $('#cvis', m); if (vis) { if (vis.checked) delete c.hidden; else c.hidden = true; }
       } else {
-        const c = { id: newColId(), name, type }; if (type === 'formula') c.formula = formula;
+        const c = { id: newColId(), name, type }; if (type === 'formula') c.formula = formula; if (type === 'select') c.opts = optsOf();
         const ag = $('#ca', m).value; if (type === 'number' && ag) c.agg = ag; if (type === 'number' && $('#cns', m).value) c.sort = $('#cns', m).value;
         if (type === 'due' && !$('#cmark', m).checked) c.mark = false;
+        if (type === 'due' && $('#ctime', m).checked) c.time = true;
         if (type === 'priority' && !$('#csort', m).checked) c.sort = false;
         cols.push(c);
       }
@@ -4339,6 +4405,8 @@ function coerceCell(c, v) {
   if (c.type === 'checkbox') return TRUTHY.has(norm(v));
   if (c.type === 'date' || c.type === 'due' || c.type === 'expire') return toIsoDate(v);
   if (c.type === 'priority') { const n = Number(v); return (Number.isInteger(n) && n >= 1 && n <= 5) ? n : PRIO_ALIAS[norm(v)]; }
+  if (c.type === 'stars') { const n = Number(v); return (Number.isInteger(n) && n >= 0 && n <= 5) ? n : undefined; }
+  if (c.type === 'select' || c.type === 'link') return String(v).trim() || undefined;
   if (c.type === 'person') { const q = (state.people || []).find(x => x.username.toLowerCase() === v.toLowerCase()); return q ? q.id : undefined; }
   return csvUnsafe(v);
 }
@@ -5131,16 +5199,35 @@ async function histModal(t) {
   if (r.error) return toast(errText(r.error), true);
   const rows = r.data || [], names = {}, ids = [...new Set(rows.map(x => x.changed_by).filter(Boolean))];
   if (ids.length) { const p = await sb.from('profiles').select('id,username').in('id', ids); (p.data || []).forEach(x => { names[x.id] = x.username; }); }
-  const items = [];
-  for (const x of rows) {
-    const o = l.enc ? await E2E.decRow(l.id, x.old) : x.old, d = o.data || {}, ch = [];
-    if ((o.done || false) !== (t.done || false)) ch.push(T(o.done ? 'hist_s_done' : 'hist_s_open'));
-    Object.keys(d).filter(k => !k.startsWith('_') && JSON.stringify(d[k]) !== JSON.stringify((t.data || {})[k])).forEach(k => {
-      const c = (l.columns || []).find(z => z.id === k); const v = d[k];
-      ch.push(esc((c ? c.name : k) + ': ' + (v == null || v === '' ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v))));
+  const wdiff = (p, q) => {
+    p = String(p == null ? '' : p); q = String(q == null ? '' : q); if (p === q) return esc(p);
+    const x = p.split(/(\s+)/).filter(Boolean), y = q.split(/(\s+)/).filter(Boolean);
+    if (x.length * y.length > 160000) return `<del>${esc(p)}</del> <ins>${esc(q)}</ins>`;
+    const n = x.length, k = y.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(k + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = k - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0, out = '', del = '', ins = '';
+    const fl = () => { if (del) out += `<del>${esc(del)}</del>`; if (ins) out += `<ins>${esc(ins)}</ins>`; del = ins = ''; };
+    while (i < n || j < k) {
+      if (i < n && j < k && x[i] === y[j]) { fl(); out += esc(x[i]); i++; j++; }
+      else if (j < k && (i === n || L[i][j + 1] >= L[i + 1][j])) ins += y[j++];
+      else del += x[i++];
+    }
+    fl(); return out;
+  };
+  const shown = v => v == null || v === '' ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+  const olds = [];
+  for (const x of rows) olds.push(l.enc ? await E2E.decRow(l.id, x.old) : x.old);
+  const items = rows.map((x, i) => {
+    const o = olds[i], n = i === 0 ? { title: t.title, notes: t.notes, done: t.done, data: t.data } : olds[i - 1];   // what the row looked like after this edit
+    const od = o.data || {}, nd = n.data || {}, ch = [];
+    if (!!o.done !== !!n.done) ch.push(`<div>${TE('hist_f_status')}: <del>${TE(o.done ? 'hist_s_done' : 'hist_s_open')}</del> → <ins>${TE(n.done ? 'hist_s_done' : 'hist_s_open')}</ins></div>`);
+    [...new Set(Object.keys(od).concat(Object.keys(nd)))].filter(k => !k.startsWith('_') && JSON.stringify(od[k]) !== JSON.stringify(nd[k])).forEach(k => {
+      const c = (l.columns || []).find(z => z.id === k);
+      ch.push(`<div>${esc(c ? colName(c) : k)}: <del>${esc(shown(od[k]))}</del> → <ins>${esc(shown(nd[k]))}</ins></div>`);
     });
-    items.push({ x, o, html: `<div class="hitem"><div class="hd"><span>${esc(new Date(x.changed_at).toLocaleString(prefs.lang))}${x.changed_by && names[x.changed_by] ? ' · ' + esc(names[x.changed_by]) : ''}</span>${canRestore ? `<button class="btn small" data-hr="${x.id}">${TE('hist_restore')}</button>` : ''}</div><div class="ht">${esc(o.title || T('hist_untitled'))}</div>${o.notes ? `<div class="hn">${esc(String(o.notes).slice(0, 300))}</div>` : ''}${ch.length ? `<div class="muted small" style="margin-top:4px">${ch.join(' · ')}</div>` : ''}</div>` });
-  }
+    const tChanged = (o.title || '') !== (n.title || ''), nChanged = (o.notes || '') !== (n.notes || '');
+    return { x, o, html: `<div class="hitem"><div class="hd"><span>${esc(new Date(x.changed_at).toLocaleString(prefs.lang))}${x.changed_by && names[x.changed_by] ? ' · ' + esc(names[x.changed_by]) : ''}</span>${canRestore ? `<button class="btn small" data-hr="${x.id}">${TE('hist_restore')}</button>` : ''}</div><div class="ht">${tChanged ? wdiff(o.title, n.title) : esc(o.title || T('hist_untitled'))}</div>${nChanged ? `<div class="hn">${wdiff(String(o.notes || '').slice(0, 2000), String(n.notes || '').slice(0, 2000))}</div>` : (o.notes ? `<div class="hn">${esc(String(o.notes).slice(0, 300))}</div>` : '')}${ch.length ? `<div class="hc">${ch.join('')}</div>` : ''}</div>` };
+  });
   modal(`<h3>${ico('history', 20)} ${TE('hist_title')}</h3><p class="muted small">${TE('hist_intro')}</p><div class="hlist">${items.length ? items.map(i => i.html).join('') : `<p class="muted">${TE('hist_none')}</p>`}</div><div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('md_close')}</button></div>`, (m, close) => {
     $('[data-x]', m).onclick = close;
     m.querySelectorAll('[data-hr]').forEach(b => b.onclick = async () => {
@@ -5263,7 +5350,7 @@ const KB = {
   cfg() { let c = {}; try { c = JSON.parse(localStorage.getItem(this.key()) || '{}'); } catch (e) {} return Object.assign({ on: false, by: 'done' }, c); },
   save(c) { try { localStorage.setItem(this.key(), JSON.stringify(c)); } catch (e) {} },
   on() { return !!(state.cur && beta('Kanban') && !isMobile() && this.cfg().on); },
-  groupCols: () => (state.cur.columns || []).filter(c => c.type === 'priority' || c.type === 'text'),
+  groupCols: () => (state.cur.columns || []).filter(c => c.type === 'priority' || c.type === 'select' || c.type === 'text'),
   paint() { const b = $('#kbBtn'); if (!b) return; const on = this.on(); b.innerHTML = ico('kanban', 15) + ' ' + (on ? TE('kb_table') : TE('kb_btn')); b.classList.toggle('on', on); b.hidden = isMobile(); },
   bind() { const b = $('#kbBtn'); if (!b) return; this.paint(); b.onclick = () => { const c = this.cfg(); c.on = !c.on; this.save(c); this.paint(); drawTable(); }; },
   groups() {
@@ -5274,7 +5361,7 @@ const KB = {
       const cols = [5, 4, 3, 2, 1].map(n => ({ k: String(n), t: T('prio_' + n), rows: all.filter(t => Number((t.data || {})[col.id]) === n) }));
       cols.push({ k: '', t: T('kb_none'), rows: all.filter(t => !(Number((t.data || {})[col.id]) >= 1)) }); return { col, cols };
     }
-    const vals = [...new Set(all.map(t => String((t.data || {})[col.id] || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const vals = col.type === 'select' ? (col.opts || []).slice() : [...new Set(all.map(t => String((t.data || {})[col.id] || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     const cols = vals.map(v => ({ k: v, t: v, rows: all.filter(t => String((t.data || {})[col.id] || '').trim() === v) }));
     cols.push({ k: '', t: T('kb_none'), rows: all.filter(t => !String((t.data || {})[col.id] || '').trim()) }); return { col, cols };
   },
@@ -5303,6 +5390,105 @@ const KB = {
     t.data = data; queueSave(t.id, { data }, 0); drawTable();
   }
 };
+
+/* ---------- Inline subtasks (checklist inside a row, parent completes itself) ---------- */
+const STO = new Set();                                          // rows whose checklist is open (this session)
+const stOf = t => (t && t.data && Array.isArray(t.data._st)) ? t.data._st : [];
+function stInner(t, ro) {
+  const a = stOf(t), open = STO.has(t.id) || (!a.length && STO.has(t.id));
+  if (!a.length && ro) return '';
+  const dn = a.filter(x => x.d).length;
+  const head = a.length ? `${open ? '▾' : '▸'} ${TE('st_n', { d: dn, n: a.length })}` : `＋ ${TE('st_add')}`;
+  const list = open ? `<div class="stlist">${a.map(x => `<div class="stitem ${x.d ? 'dn' : ''}"><input type="checkbox" data-stc="${x.id}" ${x.d ? 'checked' : ''} ${ro ? 'disabled' : ''}><input type="text" data-stt="${x.id}" value="${esc(x.t)}" ${ro ? 'readonly' : ''}>${ro ? '' : `<button type="button" class="stx" data-stmv="-1" data-sti="${x.id}" aria-label="↑">↑</button><button type="button" class="stx" data-stmv="1" data-sti="${x.id}" aria-label="↓">↓</button><button type="button" class="stx" data-stx="${x.id}" title="${TE('st_del')}" aria-label="${TE('st_del')}">×</button>`}</div>`).join('')}${ro ? '' : `<div class="stitem add"><span style="width:16px"></span><input type="text" data-sta="1" placeholder="${TE('st_ph')}"></div>`}</div>` : '';
+  return `<button type="button" class="sttog" data-sttog="1">${head}</button>${list}`;
+}
+const stHTML = (t, ro) => `<div class="stbox" data-stid="${t.id}">${stInner(t, ro)}</div>`;
+function stBind(root, resolve) {                                // resolve(el) -> {t, ro}
+  const ctx = el => { const b = el.closest('.stbox'); if (!b) return null; const r = resolve(b); return r && r.t ? { b, t: r.t, ro: r.ro } : null; };
+  const paint = (c, focusAdd) => { c.b.innerHTML = stInner(c.t, c.ro); if (focusAdd) { const i = c.b.querySelector('[data-sta]'); if (i) i.focus(); } };
+  const save = (t, arr, delay) => { t.data = Object.assign({}, t.data || {}, { _st: arr }); queueSave(t.id, { data: t.data }, delay); };
+  const stop = e => { e.stopPropagation(); };
+  root.addEventListener('click', e => {
+    const c = ctx(e.target); if (!c) return;
+    const tg = e.target.closest('[data-sttog]'), x = e.target.closest('[data-stx]'), mv = e.target.closest('[data-stmv]');
+    if (tg) { e.preventDefault(); e.stopPropagation(); if (STO.has(c.t.id)) STO.delete(c.t.id); else STO.add(c.t.id); paint(c, !stOf(c.t).length || STO.has(c.t.id)); }
+    else if (mv && !c.ro) {
+      e.stopPropagation(); const a = stOf(c.t).slice(), i = a.findIndex(z => z.id === mv.dataset.sti), j = i + +mv.dataset.stmv;
+      if (i >= 0 && j >= 0 && j < a.length) { [a[i], a[j]] = [a[j], a[i]]; save(c.t, a, 0); paint(c, false); }
+    }
+    else if (x && !c.ro) { e.stopPropagation(); save(c.t, stOf(c.t).filter(i => i.id !== x.dataset.stx), 0); paint(c, false); }
+  }, true);
+  root.addEventListener('change', e => {
+    const ck = e.target.closest && e.target.closest('[data-stc]'); if (!ck) return; const c = ctx(ck); if (!c || c.ro) return; stop(e);
+    const arr = stOf(c.t).map(i => i.id === ck.dataset.stc ? Object.assign({}, i, { d: ck.checked }) : i);
+    save(c.t, arr, 0);
+    if (arr.length && arr.every(i => i.d) && !c.t.done) { STO.delete(c.t.id); setDone(c.t, true); }          // last one ticked: the parent completes and folds up
+    else if (!ck.checked && c.t.done) setDone(c.t, false);                                                    // un-ticking reopens the parent
+    else paint(c, false);
+  }, true);
+  root.addEventListener('input', e => {
+    const tx = e.target.closest && e.target.closest('[data-stt]'); if (!tx) return; const c = ctx(tx); if (!c || c.ro) return; stop(e);
+    save(c.t, stOf(c.t).map(i => i.id === tx.dataset.stt ? Object.assign({}, i, { t: tx.value }) : i), 700);
+  }, true);
+  root.addEventListener('keydown', e => {
+    const tx = e.target.closest && e.target.closest('[data-sta],[data-stt]'); if (!tx) return; const c = ctx(tx); if (!c || c.ro) return;
+    e.stopPropagation();
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      if (tx.dataset.sta) {
+        const v = tx.value.trim(); if (!v) return;
+        save(c.t, stOf(c.t).concat([{ id: uuid(), t: v, d: false }]), 0); STO.add(c.t.id);
+        if (c.t.done) { setDone(c.t, false); return; }
+        paint(c, true);
+      } else { const i = c.b.querySelector('[data-sta]'); if (i) i.focus(); }
+    } else if (e.key === 'Escape') tx.blur();
+  }, true);
+}
+
+/* ---------- Reminders before due times (while the page is open) ---------- */
+const REM = {
+  K: 'tpc2do_rem', F: 'tpc2do_rem_fired', items: new Map(), lastSync: 0,
+  cfg() { let c = {}; try { c = JSON.parse(localStorage.getItem(this.K) || '{}'); } catch (e) {} return Object.assign({ on: true, lead: 15 }, c); },
+  save(c) { try { localStorage.setItem(this.K, JSON.stringify(c)); } catch (e) {} },
+  put(t, dv, tm) { const at = new Date(dv + 'T' + tm).getTime(); if (!isNaN(at)) this.items.set(t.id, { id: t.id, title: t.title, at, tm }); },
+  fromCurrent() {
+    const l = state.cur; if (!l) return; const dc = (l.columns || []).find(c => c.type === 'due' && c.time && !c.hidden); if (!dc) return;
+    (state.tasks || []).forEach(t => { const dv = t.data && t.data[dc.id], tm = t.data && t.data[dc.id + '_t']; if (t.done || !dv || !tm) this.items.delete(t.id); else this.put(t, dv, tm); });
+  },
+  fired() { try { return JSON.parse(localStorage.getItem(this.F) || '{}'); } catch (e) { return {}; } },
+  tick() {
+    const c = this.cfg(); if (!c.on || !state.user) return;
+    this.fromCurrent();
+    if (Date.now() - this.lastSync > 15 * 60000 && state.lists && state.lists.length) { this.lastSync = Date.now(); loadProgress().catch(() => {}); }
+    const now = Date.now(), done = this.fired(); let dirty = false;
+    this.items.forEach(it => {
+      const key = it.id + '@' + it.at + '@' + c.lead;
+      if (done[key] || now < it.at - c.lead * 60000 || now > it.at + 6 * 3600000) return;
+      done[key] = now; dirty = true;
+      const msg = T('rem_fire', { t: it.title || '…', time: it.tm }); toast(msg);
+      try { if (window.Notification && Notification.permission === 'granted') new Notification('TPC2Do', { body: msg, tag: key }); } catch (e) {}
+    });
+    if (dirty) { Object.keys(done).forEach(k => { if (now - done[k] > 3 * 86400000) delete done[k]; }); try { localStorage.setItem(this.F, JSON.stringify(done)); } catch (e) {} }
+  },
+  panelHTML() {
+    const c = this.cfg(), leads = [0, 5, 15, 30, 60, 1440], lab = n => n === 0 ? TE('rem_lead_0') : n === 60 ? TE('rem_lead_60') : n === 1440 ? TE('rem_lead_1440') : TE('rem_lead_n', { n });
+    return `<section class="panel" id="remPanel"><h3>${ico('bell', 20)} ${TE('rem_title')}</h3><p class="muted small">${TE('rem_intro')}</p>
+      <label class="check" style="margin:6px 0"><input type="checkbox" id="remOn" ${c.on ? 'checked' : ''}>${TE('rem_on')}</label>
+      <label class="small" style="display:block;margin:6px 0">${TE('rem_lead')} <select id="remLead">${leads.map(n => `<option value="${n}" ${c.lead === n ? 'selected' : ''}>${lab(n)}</option>`).join('')}</select></label>
+      <div class="row gap wrapx"><button class="btn" id="remAllow">${TE('rem_allow')}</button></div>
+      <p class="muted small" id="remStat" style="margin-top:6px"></p><p class="muted small">${TE('rem_note')}</p></section>`;
+  },
+  bind() {
+    const on = $('#remOn'); if (!on) return;
+    const stat = () => { const e = $('#remStat'); if (e) e.textContent = !window.Notification ? '' : Notification.permission === 'granted' ? T('rem_ok') : Notification.permission === 'denied' ? T('rem_denied') : ''; };
+    on.onchange = () => this.save(Object.assign(this.cfg(), { on: on.checked }));
+    $('#remLead').onchange = e => this.save(Object.assign(this.cfg(), { lead: +e.target.value }));
+    $('#remAllow').onclick = async () => { try { await Notification.requestPermission(); } catch (e) {} stat(); };
+    stat();
+  }
+};
+setInterval(() => { try { REM.tick(); } catch (e) {} }, 30000);
+setTimeout(() => { try { REM.tick(); } catch (e) {} }, 8000);
 
 /* ---------- Mute + report accounts ---------- */
 const isMuted = id => (state.blocks || []).some(b => b.id === id);
@@ -5416,6 +5602,7 @@ function renderSettings() {
       <p class="muted small" id="bkLast" style="margin-top:8px"></p><div class="msg" id="bkMsg"></div>
       <p class="muted small">${TE('bk_server_note')}</p>
     </section>
+    ${REM.panelHTML()}
     ${LB.panelHTML()}
     <section class="panel"><h3>🎤 ${TE('exp_title')}</h3><p class="muted small hint">${TE('exp_desc')}</p>
       <label class="check" style="margin-bottom:2px"><input type="checkbox" id="prefExpCmd" ${prefs.vcOn ? 'checked' : ''}>${TE('exp_cmd')}</label><p class="muted small hint" style="margin-top:0">${TE('exp_cmd_d')}</p>
@@ -5451,7 +5638,7 @@ function renderSettings() {
   $('#soundTest').onclick = playSoundNow;
   document.querySelectorAll('input[data-vol]').forEach(r => { const k = r.dataset.vol, fill = () => r.style.setProperty('--f', (r.value / 100).toFixed(3)); fill(); r.oninput = () => { fill(); prefs.vols[k] = +r.value; r.nextElementSibling.textContent = r.value + '%'; }; r.onchange = () => { savePrefs(); if (k === 'intro') playSoundNow(); else blip(k); }; });
   const pv = $('#prefVol'); const pvFill = () => pv.style.setProperty('--f', (pv.value / 100).toFixed(3)); pvFill(); pv.oninput = () => { pvFill(); prefs.volume = +pv.value; $('#prefVolOut').textContent = pv.value + '%'; }; pv.onchange = () => { savePrefs(); playSoundNow(); };
-  bindBackup(); TRASH.panel(); LB.bind(); bindHotkeys(); bindNtPanel(); PERM.render($('#permBox')); $('#pmHideS').onchange = e => PERM.setHidden(e.target.checked);
+  bindBackup(); TRASH.panel(); REM.bind(); LB.bind(); bindHotkeys(); bindNtPanel(); PERM.render($('#permBox')); $('#pmHideS').onchange = e => PERM.setHidden(e.target.checked);
   document.querySelectorAll('[data-beta]').forEach(b => b.onchange = () => { prefs['beta' + b.dataset.beta] = b.checked; savePrefs(); });
   const wm = $('#prefWhModel'); if (wm) wm.onchange = () => { prefs.whModel = wm.value; savePrefs(); };
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
