@@ -620,6 +620,7 @@ button.icon .ic2{vertical-align:middle}
 .c-link{white-space:nowrap}.c-link input{width:calc(100% - 26px);min-width:0}.lnk{display:inline-block;width:22px;text-align:center;text-decoration:none;color:var(--accent)}
 .duewrap{display:flex;gap:4px}.duewrap input[type=date]{flex:1;min-width:0}.duewrap .tm{width:84px;flex:none}
 @media (hover:none){.stitem .stx{opacity:.7}}
+.ctm{font-weight:700;opacity:.8;font-size:11px}.tdsec{margin:16px 0}.tdsec h3{font-size:15px}.tdrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--panel)}.tdrow:hover{background:var(--hover)}.tdrow.hi{border-left:4px solid var(--danger)}.tdt{font-weight:600}.tdok{flex:none}
 del{background:color-mix(in srgb,#e5484d 24%,transparent);text-decoration:line-through;border-radius:3px;padding:0 1px}
 ins{background:color-mix(in srgb,#30a46c 26%,transparent);text-decoration:none;border-radius:3px;padding:0 1px}
 .hitem .hc{font-size:12px;margin-top:4px;display:flex;flex-direction:column;gap:2px}
@@ -753,6 +754,11 @@ en: {
   st_add:"Subtask", st_ph:"New subtask …", st_n:"{d}/{n} subtasks", st_del:"Remove subtask",
   ty_select:"Choice", ty_stars:"Stars", ty_link:"Link", col_opts:"Options (one per line)", col_opts_req:"Add at least one option.", col_time:"Also store a time of day", trash_gone:"It is no longer in the trash.",
   rem_title:"Reminders", rem_intro:"Shows a notice shortly before a due time (set “Also store a time of day” on a due column).", rem_on:"Remind me before due times", rem_lead:"Remind me", rem_lead_0:"at the due time", rem_lead_n:"{n} minutes before", rem_lead_60:"1 hour before", rem_lead_1440:"1 day before", rem_allow:"Allow browser notifications", rem_denied:"Notifications are blocked in this browser. Allow them in the site settings.", rem_ok:"Notifications are allowed.", rem_fire:"{t} is due at {time}", rem_note:"Reminders only appear while TPC2Do is open in a tab or as an installed app.",
+  td_title:"Today & mine", td_over:"Overdue", td_today:"Due today", td_mine:"Assigned to me", td_empty:"Nothing due and nothing assigned to you. Enjoy!", td_open:"Open list", td_done_fail:"You are not allowed to tick this one.",
+  md_export:"Export as Markdown", bulk_set:"Set a column …", bulk_title:"Set a column for {n} rows", bulk_col:"Column", bulk_val:"Value (empty clears it)", bulk_ok:"Apply", bulk_bad:"That value does not fit this column.", bulk_done:"Updated {n} rows.", ov_opened:"Recently opened",
+  pref_autodark:"Dark mode by time of day", pref_autodark_d:"Only for the “System” theme: uses the dark look between these times instead of following the device.", ad_from:"Dark from", ad_to:"until", pref_haptic:"Vibrate when ticking a task", pref_haptic_d:"Short vibration on phones that support it.",
+  ver_title:"Version & news", ver_now:"Version {v}", ver_new_btn:"What’s new", ver_update:"A new version of TPC2Do is available.", ver_reload:"Reload", wn_title:"What’s new",
+  wn_1:"New “Today & mine” view: everything due today or overdue plus everything assigned to you, across all lists.", wn_2:"New column types: choice (coloured), stars and link.", wn_3:"Due dates can have a time of day, with optional reminders.", wn_4:"Subtasks are searchable and can be moved up or down.", wn_5:"Undo after deleting a list.", wn_6:"Export a list as Markdown.", wn_7:"Set a column for many selected rows at once.", wn_8:"Dark mode by time of day, vibration when ticking, and lists sorted by last opened.",
   oa_or:"or", oa_with:"Continue with {p}", oa_off:"This sign-in method is not enabled on this server yet.", oa_setup_title:"Choose an encryption password", oa_setup_text:"GitHub, Twitch and Spotify have no password for TPC2Do, but your lists are encrypted end-to-end. Choose an encryption password (at least 8 characters) – you will need it on every new device. A recovery code follows next.", oa_key_text:"Enter your encryption password (or recovery code) to unlock your lists.", oa_enc_title:"Encryption password", oa_enc_hint:"Your sign-in has no password; this password unlocks your encrypted lists on new devices.", oa_enc_cur:"Current encryption password", oa_acc_title:"Linked sign-ins", oa_acc_intro:"Link GitHub, Twitch or Spotify to this account to sign in with them as well. Linked sign-ins use the same encryption password and recovery code.", oa_link:"Link {p}", oa_unlink:"Unlink", oa_last:"At least one sign-in method must remain.", oa_unlink_q:"Unlink {p} from this account?", oa_unlinked:"Unlinked.", oa_link_off:"Linking is not enabled on this server (Supabase: Authentication → Sign In / Providers → allow manual linking).",
   logout_q:"Really log out?", go_ml:"Open multilingual settings", tr_dl_title:"Download language pack", tr_dl_text:"To translate from {f} to {t}, your browser has to download a language pack once. Browsers only allow this after a click.", tr_dl_go:"Download now", tr_gesture:"The browser only downloads language packs after a click. Press “Translate” again and confirm the download.",
   an_title:"Arrow keys in the table", an_text:"Move the cursor inside the text (Ctrl + arrows jump between cells)", an_cells:"Jump between cells (like Excel; F2 or double-click edits the text)", an_hint:"“Cells” mode: ← → ↑ ↓ move to the neighbouring cell. Press F2 or double-click a cell to move the cursor inside its text; leaving the cell ends that.",
@@ -823,6 +829,11 @@ de: {
   st_add:"Unteraufgabe", st_ph:"Neue Unteraufgabe …", st_n:"{d}/{n} Unteraufgaben", st_del:"Unteraufgabe entfernen",
   ty_select:"Auswahl", ty_stars:"Sterne", ty_link:"Link", col_opts:"Optionen (eine pro Zeile)", col_opts_req:"Gib mindestens eine Option an.", col_time:"Zusätzlich eine Uhrzeit speichern", trash_gone:"Der Eintrag ist nicht mehr im Papierkorb.",
   rem_title:"Erinnerungen", rem_intro:"Zeigt kurz vor einer Fälligkeitsuhrzeit einen Hinweis (dafür bei einer Fälligkeits-Spalte „Zusätzlich eine Uhrzeit speichern“ aktivieren).", rem_on:"Vor Fälligkeitsuhrzeiten erinnern", rem_lead:"Erinnern", rem_lead_0:"zur Fälligkeitsuhrzeit", rem_lead_n:"{n} Minuten vorher", rem_lead_60:"1 Stunde vorher", rem_lead_1440:"1 Tag vorher", rem_allow:"Browser-Benachrichtigungen erlauben", rem_denied:"Benachrichtigungen sind in diesem Browser blockiert. Erlaube sie in den Website-Einstellungen.", rem_ok:"Benachrichtigungen sind erlaubt.", rem_fire:"{t} ist um {time} fällig", rem_note:"Erinnerungen erscheinen nur, solange TPC2Do in einem Tab oder als installierte App geöffnet ist.",
+  td_title:"Heute & meine", td_over:"Überfällig", td_today:"Heute fällig", td_mine:"Mir zugewiesen", td_empty:"Nichts fällig und nichts zugewiesen. Genieß den Tag!", td_open:"Liste öffnen", td_done_fail:"Du darfst diese Aufgabe nicht abhaken.",
+  md_export:"Als Markdown exportieren", bulk_set:"Spalte setzen …", bulk_title:"Spalte für {n} Zeilen setzen", bulk_col:"Spalte", bulk_val:"Wert (leer = leeren)", bulk_ok:"Anwenden", bulk_bad:"Der Wert passt nicht zu dieser Spalte.", bulk_done:"{n} Zeilen geändert.", ov_opened:"Zuletzt geöffnet",
+  pref_autodark:"Dunkelmodus nach Uhrzeit", pref_autodark_d:"Nur für das Design „System“: nutzt zwischen diesen Zeiten das dunkle Aussehen, statt dem Gerät zu folgen.", ad_from:"Dunkel ab", ad_to:"bis", pref_haptic:"Beim Abhaken vibrieren", pref_haptic_d:"Kurze Vibration auf Handys, die das unterstützen.",
+  ver_title:"Version & Neuigkeiten", ver_now:"Version {v}", ver_new_btn:"Was ist neu", ver_update:"Es gibt eine neue Version von TPC2Do.", ver_reload:"Neu laden", wn_title:"Was ist neu",
+  wn_1:"Neue Ansicht „Heute & meine“: alles, was heute fällig oder überfällig ist, plus alles, was dir zugewiesen ist, über alle Listen.", wn_2:"Neue Spaltentypen: Auswahl (farbig), Sterne und Link.", wn_3:"Fälligkeiten mit Uhrzeit, optional mit Erinnerung.", wn_4:"Unteraufgaben sind durchsuchbar und lassen sich verschieben.", wn_5:"Rückgängig nach dem Löschen einer Liste.", wn_6:"Liste als Markdown exportieren.", wn_7:"Eine Spalte für viele markierte Zeilen auf einmal setzen.", wn_8:"Dunkelmodus nach Uhrzeit, Vibration beim Abhaken und Listen nach „zuletzt geöffnet“ sortieren.",
   oa_or:"oder", oa_with:"Mit {p} fortfahren", oa_off:"Diese Anmeldeart ist auf diesem Server noch nicht aktiviert.", oa_setup_title:"Verschlüsselungs-Passwort wählen", oa_setup_text:"GitHub, Twitch und Spotify haben kein Passwort für TPC2Do, deine Listen sind aber Ende-zu-Ende-verschlüsselt. Wähle ein Verschlüsselungs-Passwort (mind. 8 Zeichen) – du brauchst es auf jedem neuen Gerät. Danach bekommst du einen Wiederherstellungscode.", oa_key_text:"Gib dein Verschlüsselungs-Passwort (oder den Wiederherstellungscode) ein, um deine Listen zu entsperren.", oa_enc_title:"Verschlüsselungs-Passwort", oa_enc_hint:"Deine Anmeldung hat kein Passwort; dieses Passwort entsperrt deine verschlüsselten Listen auf neuen Geräten.", oa_enc_cur:"Aktuelles Verschlüsselungs-Passwort", oa_acc_title:"Verknüpfte Anmeldungen", oa_acc_intro:"Verknüpfe GitHub, Twitch oder Spotify mit diesem Konto, um dich auch damit anzumelden. Verknüpfte Anmeldungen nutzen dasselbe Verschlüsselungs-Passwort und denselben Wiederherstellungscode.", oa_link:"{p} verknüpfen", oa_unlink:"Trennen", oa_last:"Mindestens eine Anmeldeart muss bleiben.", oa_unlink_q:"{p} von diesem Konto trennen?", oa_unlinked:"Getrennt.", oa_link_off:"Verknüpfen ist auf diesem Server nicht aktiviert (Supabase: Authentication → Sign In / Providers → manuelles Verknüpfen erlauben).",
   logout_q:"Wirklich abmelden?", go_ml:"Mehrsprachig-Einstellungen öffnen", tr_dl_title:"Sprachpaket herunterladen", tr_dl_text:"Um von {f} nach {t} zu übersetzen, muss dein Browser einmal ein Sprachpaket herunterladen. Das erlauben Browser nur nach einem Klick.", tr_dl_go:"Jetzt herunterladen", tr_gesture:"Der Browser lädt Sprachpakete nur nach einem Klick herunter. Drücke noch einmal auf „Übersetzen“ und bestätige den Download.",
   an_title:"Pfeiltasten in der Tabelle", an_text:"Cursor im Text bewegen (Strg + Pfeile springen zwischen Zellen)", an_cells:"Zwischen Zellen springen (wie Excel; F2 oder Doppelklick bearbeitet den Text)", an_hint:"Modus „Zellen“: ← → ↑ ↓ wechseln in die Nachbarzelle. Mit F2 oder Doppelklick auf eine Zelle bewegst du den Cursor im Text; das endet, sobald du die Zelle verlässt.",
@@ -994,12 +1005,13 @@ fr: {
 const PREF_KEY = 'tpc2do_prefs';
 const prefs = { lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
   contrast: false, betaMulti: false, betaTrans: false, deepl: true, labels: {}, labelDefs: [], vcOn: true, expWhisper: false, whModel: 'base', ntClearedAt: 0, ntDueGone: {}, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, mention: true, browser: false } };
+prefs.haptic = true; prefs.autoDark = { on: false, from: '19:00', to: '07:00' }; prefs.opened = {};
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
 const firstEmoji = x => { x = String(x || '').trim(); if (!x) return ''; let g = ''; try { for (const y of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(x)) { g = y.segment; break; } } catch (e) { g = Array.from(x)[0] || ''; } return /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(g) ? g.slice(0, 16) : ''; };
 const cleanDefs = a => { const seen = new Set(); return (Array.isArray(a) ? a : []).map(d => ({ n: String(d && d.n || '').replace(/[<>"'&]/g, '').trim().slice(0, 24), e: firstEmoji(d && d.e) })).filter(d => d.n && !seen.has(d.n) && seen.add(d.n)).slice(0, 40); };
 const cleanLabels = a => [...new Set((Array.isArray(a) ? a : []).map(x => String(x).replace(/[<>"'&]/g, '').trim().slice(0, 24)).filter(Boolean))].slice(0, 12);
 const devBadge = () => `<span class="badge devb" title="${TE('dev_only_d')}" style="margin-left:6px">💻 ${TE('dev_only')}</span>`;
-const DEVICE_KEYS = ['sound', 'volume', 'vols', 'lowfx', 'contrast', 'skipIntro', 'expWhisper', 'whModel'];   // stored only in this browser, never in the account
+const DEVICE_KEYS = ['haptic', 'opened', 'sound', 'volume', 'vols', 'lowfx', 'contrast', 'skipIntro', 'expWhisper', 'whModel'];   // stored only in this browser, never in the account
 const remotePrefs = () => { const o = Object.assign({}, prefs); DEVICE_KEYS.forEach(k => { delete o[k]; }); o.notif = Object.assign({}, prefs.notif); delete o.notif.browser; return o; };
 function adoptPrefs(src, remote) {
   if (!src || typeof src !== 'object') return;
@@ -1028,7 +1040,7 @@ function adoptPrefs(src, remote) {
   if (Array.isArray(src.recent)) prefs.recent = src.recent.filter(x => typeof x === 'string' && x.length <= 24).slice(0, 8);
   if (['auto', 'on', 'off'].includes(src.mobile)) prefs.mobile = src.mobile;
   if (['wys', 'md'].includes(src.fmtMode)) prefs.fmtMode = src.fmtMode;
-  if (['alpha', 'created', 'prio', 'custom'].includes(src.ovSort)) prefs.ovSort = src.ovSort;
+  if (['alpha', 'created', 'prio', 'custom', 'opened'].includes(src.ovSort)) prefs.ovSort = src.ovSort;
   if (src.ovDir === 'asc' || src.ovDir === 'desc') prefs.ovDir = src.ovDir;
   if (typeof src.mmEmail === 'string') prefs.mmEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(src.mmEmail) ? src.mmEmail.slice(0, 120) : '';
   if (src.mlExt && typeof src.mlExt === 'object') { prefs.mlExt = {}; Object.keys(src.mlExt).slice(0, 200).forEach(k => { if (/^[\w-]{1,64}$/.test(k) && src.mlExt[k] === true) prefs.mlExt[k] = true; }); }
@@ -1038,6 +1050,9 @@ function adoptPrefs(src, remote) {
     Object.keys(HK_DEF).forEach(a => { if (typeof cu[a] === 'string' && cu[a].length <= 40 && /^[\w+,?.\/-]+$/.test(cu[a])) h.custom[a] = hkNorm(cu[a]); });
     prefs.hotkeys = h;
   }
+  if (typeof src.haptic === 'boolean') prefs.haptic = src.haptic;
+  if (src.autoDark && typeof src.autoDark === 'object') { const hm = x => (typeof x === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x)) ? x : null; prefs.autoDark = { on: !!src.autoDark.on, from: hm(src.autoDark.from) || '19:00', to: hm(src.autoDark.to) || '07:00' }; }
+  if (src.opened && typeof src.opened === 'object') { prefs.opened = {}; Object.keys(src.opened).slice(0, 400).forEach(k => { if (/^[\w-]{8,64}$/.test(k) && Number.isFinite(Number(src.opened[k]))) prefs.opened[k] = Number(src.opened[k]); }); }
   if (Array.isArray(src.listOrder)) prefs.listOrder = src.listOrder.filter(x => typeof x === 'string' && x.length <= 64).slice(0, 500);
 }
 try { adoptPrefs(JSON.parse(localStorage.getItem(PREF_KEY) || 'null')); } catch (e) {}
@@ -1053,9 +1068,15 @@ const TE = (k, v) => esc(T(k, v));
 const applyLang = () => { document.documentElement.lang = prefs.lang; };
 applyLang();
 const CHROMIUM = (() => { const ua = navigator.userAgent || ''; return /(Chrome|Chromium|Edg|OPR)\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua); })();
+function isNight() {
+  const a = prefs.autoDark, d = new Date(), m = d.getHours() * 60 + d.getMinutes(), p = x => { const [h, mi] = x.split(':').map(Number); return h * 60 + mi; }, f = p(a.from), t = p(a.to);
+  return f === t ? false : f < t ? (m >= f && m < t) : (m >= f || m < t);
+}
+const effTheme = () => (prefs.autoDark && prefs.autoDark.on && prefs.theme === 'default') ? (isNight() ? 'dark' : 'light') : prefs.theme;
+setInterval(() => { if (prefs.autoDark && prefs.autoDark.on && prefs.theme === 'default') applyAppearance(); }, 60000);
 function applyAppearance() {
   const r = document.documentElement;
-  r.dataset.theme = prefs.theme; r.dataset.density = prefs.density; r.dataset.font = prefs.fontsize;
+  r.dataset.theme = effTheme(); r.dataset.density = prefs.density; r.dataset.font = prefs.fontsize;
   r.classList.toggle('lowfx', prefs.lowfx || prefs.contrast);
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.classList.toggle('refract', (prefs.theme === 'glass' || prefs.theme === 'darkglass') && CHROMIUM && !prefs.lowfx && !prefs.contrast && !calm);
@@ -1401,6 +1422,7 @@ const birdSVG = cls => `<svg class="${cls}" viewBox="${BIRD_VB}" aria-hidden="tr
 const ICONS = {
   settings: '<path class="fs" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle class="a" cx="12" cy="12" r="3"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  today: '<circle class="fs" cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   calendar: '<rect class="fs" x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle class="a" cx="12" cy="16" r="1.6"/>',
   bell: '<path class="fs" d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
   mic: '<rect class="fs" x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/>',
@@ -1905,6 +1927,7 @@ async function route() {
     if (state.cur) state.backList = { id: state.cur.id, title: state.cur.title };
     state.crumbs = []; state.cur = null; return name === 'settings' ? renderSettings() : renderAccount();
   }
+  if (name === 'today') { state.backList = null; state.crumbs = []; state.cur = null; return renderToday(seq); }
   if (name === 'calendar') { state.backList = null; state.crumbs = []; state.cur = null; return renderCalendar(seq); }
   state.backList = null;
   if (name === 'list' && arg) {
@@ -2099,6 +2122,7 @@ function renderRecovery() {
 
 /* ---------- Top bar ---------- */
 const topbar = () => `<header class="top"><a class="brand" href="#/" aria-label="TPC2Do"><span class="tile">${birdSVG('')}</span><span>TPC 2DO</span></a><span class="spacer"></span>
+  <a class="btn iconbtn" href="#/today" title="${TE('td_title')}" aria-label="${TE('td_title')}">${ico('today')}</a>
   <a class="btn iconbtn" href="#/calendar" title="${TE('cal_title')}" aria-label="${TE('cal_title')}">${ico('calendar')}</a>
   ${beta('Review') ? `<button class="btn iconbtn" id="rvBtn" title="${TE('rv_title')}" aria-label="${TE('rv_title')}">${ico('review')}</button>` : ''}
   ${prefs.vcOn ? `<button class="btn iconbtn" id="voiceBtn" title="${TE('vc_title')}" aria-label="${TE('vc_title')}">${ico('mic')}</button>` : ''}
@@ -2147,7 +2171,7 @@ function bindTop() {
 const ovGlyph = () => { const m = prefs.ovSort, d = prefs.ovDir; return m === 'created' ? (d === 'asc' ? '↑' : '↓') : m === 'alpha' ? (d === 'asc' ? '↓' : '↑') : (d === 'desc' ? '↓' : '↑'); };
 function renderHome() {
   document.title = 'TPC2Do';
-  const sortOpts = ['alpha', 'created', 'prio', 'custom'];
+  const sortOpts = ['alpha', 'created', 'prio', 'custom', 'opened'];
   if (!sortOpts.includes(prefs.ovSort)) prefs.ovSort = 'alpha';
   app.innerHTML = topbar() + `<main class="wrap">
     <input type="search" id="gsearch" class="search" placeholder="${TE('search_ph')}" autocomplete="off" aria-label="${TE('search_ph')}">
@@ -2317,6 +2341,7 @@ function ovSorted(arr) {
     return a.sort((x, y) => pos(x.id) - pos(y.id));
   }
   if (mode === 'alpha') a.sort((x, y) => dir * x.title.localeCompare(y.title, prefs.lang, { numeric: true, sensitivity: 'base' }));
+  else if (mode === 'opened') a.sort((x, y) => dir * ((prefs.opened[y.id] || 0) - (prefs.opened[x.id] || 0)));
   else if (mode === 'created') a.sort((x, y) => dir * (new Date(x.created_at) - new Date(y.created_at)));
   else if (mode === 'prio') {
     const k = l => { const p = state.prog[l.id] || {}; return [p.max || 0, p.n ? p.sum / p.n : 0]; };
@@ -2614,6 +2639,7 @@ async function renderList(id, seq) {
   if (seq !== state.routeSeq) return;
   if (error) { toast(errText(error), true); return; }
   if (!state.cur || state.cur.id !== list.id) { state.q = ''; state.sf = null; state.cc = {}; state.onlyMine = false; state.people = null; state.peopleFor = null; state.ov = null; state.ovInfo = null; state.roleReal = null; state.viewLang = null; }
+  prefs.opened[list.id] = Date.now(); try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {}
   state.cur = list; state.role = roleOf(list); state.perms = canManage(state.role) ? null : ((state.memberPerms || {})[list.id] || null); if (mlCfg(list)) { const c = mlCfg(list); state.viewLang = state.viewLang || ([c.src, ...c.langs].includes(prefs.lang) ? prefs.lang : c.src); } state.tasks = list.enc ? await E2E.decRows(id, data) : (data || []);
   document.title = list.title + ' – TPC2Do';
   drawList(); startPolling(); loadParents(list, seq); expireSweep(); CM.counts(); LT.mine = new Set(); LT.all = {}; if (list.local_tick) LT.load();
@@ -2783,7 +2809,7 @@ function updateCalc() {
 
 const prioCol = () => (state.cur.columns || []).find(c => c.type === 'priority' && !c.hidden);
 const sortPc = () => { const c = prioCol(); return c && c.sort !== false ? c : null; };
-const numSortCol = () => (state.cur.columns || []).find(c => c.type === 'number' && !c.hidden && (c.sort === 'asc' || c.sort === 'desc')) || null;
+const numSortCol = () => (state.cur.columns || []).find(c => (c.type === 'number' || c.type === 'stars') && !c.hidden && (c.sort === 'asc' || c.sort === 'desc')) || null;
 const numOf = (t, c) => { const v = t.data && t.data[c.id]; return (v === '' || v == null || isNaN(Number(v))) ? null : Number(v); };
 const numCmp = (a, b) => { const c = numSortCol(); if (!c) return 0; const x = numOf(a, c), y = numOf(b, c); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return c.sort === 'asc' ? x - y : y - x; };
 const prioOf = (t, c) => Number(t.data && t.data[c.id]) || 0;
@@ -3476,6 +3502,22 @@ function showMenu(x, y, items, rowId) {
   m.querySelector('button').focus();
   return true;
 }
+function bulkSet(tasks) {
+  const cols = visibleCols().filter(c => !['task', 'notes', 'sub', 'formula'].includes(c.type));
+  if (!cols.length) return;
+  modal(`<h3>${TE('bulk_title', { n: tasks.length })}</h3><label>${TE('bulk_col')}<select id="bkC">${cols.map(c => `<option value="${esc(c.id)}">${esc(colName(c))}</option>`).join('')}</select></label>
+    <label>${TE('bulk_val')}<input id="bkV" list="bkL" autocomplete="off"><datalist id="bkL"></datalist></label><div class="msg" id="bkM"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" id="bkOk">${TE('bulk_ok')}</button></div>`, (m, close) => {
+    const sync = () => { const c = cols.find(x => x.id === $('#bkC', m).value); $('#bkL', m).innerHTML = c && c.type === 'select' ? (c.opts || []).map(o => `<option value="${esc(o)}">`).join('') : c && c.type === 'priority' ? '<option value="1"><option value="2"><option value="3"><option value="4"><option value="5">' : ''; };
+    $('#bkC', m).onchange = sync; sync();
+    $('#bkOk', m).onclick = () => {
+      const c = cols.find(x => x.id === $('#bkC', m).value), raw = $('#bkV', m).value.trim(); let v;
+      if (raw !== '') { v = coerceCell(c, raw); if (c.type === 'select' && !(c.opts || []).includes(v)) v = undefined; if (v === undefined) { $('#bkM', m).textContent = T('bulk_bad'); return; } }
+      tasks.forEach(t => { const d = Object.assign({}, t.data || {}); if (raw === '') delete d[c.id]; else d[c.id] = v; t.data = d; queueSave(t.id, { data: d }, 0); });
+      close(); drawTable(); toast(T('bulk_done', { n: tasks.length }));
+    };
+  });
+}
 function multiMenu(x, y) {
   const tasks = state.tasks.filter(t => state.sel.has(t.id)), n = tasks.length, allDone = tasks.every(t => t.done);
   return showMenu(x, y, [
@@ -3485,6 +3527,7 @@ function multiMenu(x, y) {
         { title: t.title, notes: t.notes, sub_list_id: t.sub_list_id, data: JSON.parse(JSON.stringify(t.data || {})) }, { position: posFor(t.id, 'below') }), false); } },
     { ic: '🔁', k: 'cm_repeat', fn: () => repeatModal(tasks) },
     { ic: '🔗', k: 'cm_link', fn: () => subModal(tasks) },
+    ...(state.role !== 'view' ? [{ ic: '✎', k: 'bulk_set', fn: () => bulkSet(tasks) }] : []),
     '-',
     { ic: '🗑', k: 'cm_delete', danger: true, fn: async () => {
       if (prefs.confirmDelete && !(await confirmBox(T('confirm_tasks', { n })))) return;
@@ -3838,7 +3881,7 @@ function setSubs(t, ids) {
 function unlinkSub(t, id) { setSubs(t, id ? subIds(t).filter(x => x !== id) : []); }
 function setDone(t, val) {
   const rec = val && t.data && t.data._rec;
-  t.done = val; t.done_at = val ? new Date().toISOString() : null; doneNotice(t); if (val) blip('tick');
+  t.done = val; t.done_at = val ? new Date().toISOString() : null; doneNotice(t); if (val) { blip('tick'); if (prefs.haptic && navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} } }
   const patch = { done: t.done, done_at: t.done_at };
   if (rec) {                                   // recurring: the finished task stays as history, a fresh copy gets the next due date
     const dc = dueCol(), next = nextDue(rec, (dc && t.data[dc.id]) || rec.start || '');
@@ -4145,7 +4188,7 @@ function colModal(col, forceType) {
   (m, close) => {
     $('[data-x]', m).onclick = close;
     const ct = $('#ct', m), sync = () => {
-      if (!ct) return; $('#fmBox', m).hidden = ct.value !== 'formula'; $('#aggBox', m).hidden = ct.value !== 'number'; $('#markBox', m).hidden = ct.value !== 'due'; $('#timeBox', m).hidden = ct.value !== 'due'; $('#optBox', m).hidden = ct.value !== 'select'; $('#expBox', m).hidden = ct.value !== 'expire'; $('#sortBox', m).hidden = ct.value !== 'priority'; $('#nsortBox', m).hidden = ct.value !== 'number';
+      if (!ct) return; $('#fmBox', m).hidden = ct.value !== 'formula'; $('#aggBox', m).hidden = ct.value !== 'number'; $('#markBox', m).hidden = ct.value !== 'due'; $('#timeBox', m).hidden = ct.value !== 'due'; $('#optBox', m).hidden = ct.value !== 'select'; $('#expBox', m).hidden = ct.value !== 'expire'; $('#sortBox', m).hidden = ct.value !== 'priority'; $('#nsortBox', m).hidden = ct.value !== 'number' && ct.value !== 'stars';
     };
     if (ct) { ct.onchange = sync; sync(); }
     if ($('#fmPick', m)) {
@@ -4190,13 +4233,13 @@ function colModal(col, forceType) {
           const ag = $('#ca', m).value; if (type === 'number') { if (ag) c.agg = ag; else delete c.agg; } else if (type !== 'formula') delete c.agg;
           if (type === 'due' && !$('#cmark', m).checked) c.mark = false; else delete c.mark;
           if (type === 'due' && $('#ctime', m).checked) c.time = true; else delete c.time;
-          if (type === 'priority' && !$('#csort', m).checked) c.sort = false; else if (type === 'number' && $('#cns', m).value) c.sort = $('#cns', m).value; else delete c.sort;
+          if (type === 'priority' && !$('#csort', m).checked) c.sort = false; else if ((type === 'number' || type === 'stars') && $('#cns', m).value) c.sort = $('#cns', m).value; else delete c.sort;
           if (name !== oldName) renameRefs(cols, oldName, name);
         }
         const vis = $('#cvis', m); if (vis) { if (vis.checked) delete c.hidden; else c.hidden = true; }
       } else {
         const c = { id: newColId(), name, type }; if (type === 'formula') c.formula = formula; if (type === 'select') c.opts = optsOf();
-        const ag = $('#ca', m).value; if (type === 'number' && ag) c.agg = ag; if (type === 'number' && $('#cns', m).value) c.sort = $('#cns', m).value;
+        const ag = $('#ca', m).value; if (type === 'number' && ag) c.agg = ag; if ((type === 'number' || type === 'stars') && $('#cns', m).value) c.sort = $('#cns', m).value;
         if (type === 'due' && !$('#cmark', m).checked) c.mark = false;
         if (type === 'due' && $('#ctime', m).checked) c.time = true;
         if (type === 'priority' && !$('#csort', m).checked) c.sort = false;
@@ -4349,10 +4392,34 @@ async function encOff(l) {
   } catch (er) { toast(T('enc_fail', { msg: errText(er) }), true); }
 }
 function csvItems() {
-  const items = [{ ic: '⬇', k: 'csv_export', fn: exportCsv }];
+  const items = [{ ic: '⬇', k: 'csv_export', fn: exportCsv }, { ic: '📝', k: 'md_export', fn: exportMd }];
   if (state.role !== 'view') { items.push({ ic: '📋', k: 'tpl_save', fn: saveAsTemplate }); if (!LDB.isList(state.cur.id)) items.push({ ic: '💾', k: 'lf_item', fn: () => LF.modal() }); items.push({ ic: '⬆', k: 'csv_import', fn: importCsvPick }); items.push({ ic: '🌐', k: 'gs_import', fn: importGoogleSheet }); }
   // sync disabled: if (state.role === 'owner' && beta('Sync')) items.push({ ic: '🔄', k: 'sync_item', fn: syncModal });
   return items;
+}
+function exportMd() {
+  fmMemo.clear();
+  const cols = visibleCols().filter(c => c.type !== 'task' && c.type !== 'notes' && c.type !== 'checkbox');
+  const val = (t, c) => {
+    const v = t.data ? t.data[c.id] : undefined;
+    if (c.type === 'sub') { const sl = t.sub_list_id ? state.lists.find(l => l.id === t.sub_list_id) : null; return sl ? sl.title : ''; }
+    if (c.type === 'formula') { const r = calcDisplay(t, c); return r.err ? '' : String(Math.round(r.v * 1e6) / 1e6); }
+    if (c.type === 'person') return v ? personName(v) : '';
+    if (c.type === 'stars') return v ? '★'.repeat(Number(v) || 0) : '';
+    if (c.type === 'due' && c.time && v && t.data[c.id + '_t']) return v + ' ' + t.data[c.id + '_t'];
+    return v == null ? '' : String(v);
+  };
+  const one = x => String(x).replace(/\s*\n\s*/g, ' ').trim();
+  const out = ['# ' + one(state.cur.title), ''];
+  [...undoneTasks(), ...doneTasks()].forEach(t => {
+    const meta = cols.map(c => { const v = one(val(t, c)); return v ? one(colName(c)) + ': ' + v : ''; }).filter(Boolean).join(' · ');
+    out.push('- [' + (t.done ? 'x' : ' ') + '] ' + one(rtStrip(t.title || '')) + (meta ? ' — ' + meta : ''));
+    String(t.notes || '').split('\n').map(x => x.trim()).filter(Boolean).forEach(x => out.push('  > ' + rtStrip(x)));
+    stOf(t).forEach(x => out.push('  - [' + (x.d ? 'x' : ' ') + '] ' + one(x.t)));
+  });
+  const name = (state.cur.title.replace(/[\\/:*?"<>|]+/g, '_').trim() || 'TPC2Do') + '.md';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.join('\n') + '\n'], { type: 'text/markdown;charset=utf-8' })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 function exportCsv() {
   fmMemo.clear();
@@ -5490,6 +5557,31 @@ const REM = {
 setInterval(() => { try { REM.tick(); } catch (e) {} }, 30000);
 setTimeout(() => { try { REM.tick(); } catch (e) {} }, 8000);
 
+/* ---------- Version, what's new, update hint ---------- */
+const APP_VERSION = '2026.12.21-r25';
+const VER = {
+  K: 'tpc2do_seen_ver', warned: false,
+  newsHTML() { return `<ul style="margin:6px 0 0 18px;padding:0">${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<li style="margin:4px 0">${TE('wn_' + i)}</li>`).join('')}</ul>`; },
+  show() { modal(`<h3>${TE('wn_title')} · ${esc(APP_VERSION)}</h3>${this.newsHTML()}<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" data-x>${TE('close')}</button></div>`, () => {}); },
+  maybeShow() {
+    let seen = null; try { seen = localStorage.getItem(this.K); localStorage.setItem(this.K, APP_VERSION); } catch (e) { return; }
+    if (seen && seen !== APP_VERSION && state.user && !document.querySelector('.overlay')) this.show();
+  },
+  async check() {
+    if (this.warned || location.protocol === 'file:') return;
+    try {
+      const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
+      const m = (await r.text()).match(/const APP_VERSION = '([^']+)'/);
+      if (m && m[1] !== APP_VERSION) { this.warned = true; toast(T('ver_update'), false, { label: T('ver_reload'), fn: () => location.reload() }); }
+    } catch (e) {}
+  },
+  panelHTML() { return `<section class="panel"><h3>${TE('ver_title')}</h3><p class="muted small">${TE('ver_now', { v: esc(APP_VERSION) })}</p><button class="btn" id="verNews">${TE('ver_new_btn')}</button></section>`; },
+  bind() { const b = $('#verNews'); if (b) b.onclick = () => this.show(); }
+};
+setTimeout(() => { try { VER.maybeShow(); } catch (e) {} }, 4000);
+setInterval(() => { try { VER.check(); } catch (e) {} }, 15 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { VER.check(); } catch (e) {} } });
+
 /* ---------- Mute + report accounts ---------- */
 const isMuted = id => (state.blocks || []).some(b => b.id === id);
 async function doMute(uid) {
@@ -5558,6 +5650,11 @@ function renderSettings() {
         <span class="row"><input type="color" id="prefAccent" value="${prefs.accent || '#2563eb'}"><button class="btn" id="accentReset" ${prefs.accent ? '' : 'disabled'}>${TE('accent_reset')}</button></span></div>
       <div class="setrow"><span>${TE('pref_density')}</span>
         <select id="prefDensity">${DENSITIES.map(k => `<option value="${k}" ${k === prefs.density ? 'selected' : ''}>${TE('dens_' + k)}</option>`).join('')}</select></div>
+      <div class="setrow" style="flex-wrap:wrap"><label class="check" style="margin:0"><input type="checkbox" id="prefAutoDark" ${prefs.autoDark.on ? 'checked' : ''}>${TE('pref_autodark')}</label>
+        <span class="row small"><span>${TE('ad_from')}</span><input type="time" id="adFrom" value="${prefs.autoDark.from}"><span>${TE('ad_to')}</span><input type="time" id="adTo" value="${prefs.autoDark.to}"></span></div>
+      <p class="muted small hint">${TE('pref_autodark_d')}</p>
+      <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefHaptic" ${prefs.haptic ? 'checked' : ''}>${TE('pref_haptic')} ${devBadge()}</label>
+      <p class="muted small hint">${TE('pref_haptic_d')}</p>
       <div class="setrow"><span>${TE('pref_font')}</span>
         <select id="prefFont">${FONTS.map(k => `<option value="${k}" ${k === prefs.fontsize ? 'selected' : ''}>${TE('font_' + k)}</option>`).join('')}</select></div>
       <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefLowfx" ${prefs.lowfx ? 'checked' : ''}>${TE('pref_lowfx')} ${devBadge()}</label>
@@ -5603,6 +5700,7 @@ function renderSettings() {
       <p class="muted small">${TE('bk_server_note')}</p>
     </section>
     ${REM.panelHTML()}
+    ${VER.panelHTML()}
     ${LB.panelHTML()}
     <section class="panel"><h3>🎤 ${TE('exp_title')}</h3><p class="muted small hint">${TE('exp_desc')}</p>
       <label class="check" style="margin-bottom:2px"><input type="checkbox" id="prefExpCmd" ${prefs.vcOn ? 'checked' : ''}>${TE('exp_cmd')}</label><p class="muted small hint" style="margin-top:0">${TE('exp_cmd_d')}</p>
@@ -5625,6 +5723,9 @@ function renderSettings() {
   $('#prefDensity').onchange = e => { prefs.density = e.target.value; change(); };
   $('#prefFont').onchange = e => { prefs.fontsize = e.target.value; change(); };
   $('#prefLowfx').onchange = e => { prefs.lowfx = e.target.checked; change(); };
+  $('#prefHaptic').onchange = e => { prefs.haptic = e.target.checked; if (e.target.checked && navigator.vibrate) navigator.vibrate(20); change(); };
+  const adSave = () => { prefs.autoDark = { on: $('#prefAutoDark').checked, from: $('#adFrom').value || '19:00', to: $('#adTo').value || '07:00' }; change(); };
+  $('#prefAutoDark').onchange = adSave; $('#adFrom').onchange = adSave; $('#adTo').onchange = adSave;
   $('#prefMobile').onchange = e => { prefs.mobile = e.target.value; savePrefs(); };
   $('#prefContrast').onchange = e => { prefs.contrast = e.target.checked; change(); };
   $('#langPick').onchange = e => { prefs.lang = e.target.value; applyLang(); savePrefs(); route(); };
@@ -5638,7 +5739,7 @@ function renderSettings() {
   $('#soundTest').onclick = playSoundNow;
   document.querySelectorAll('input[data-vol]').forEach(r => { const k = r.dataset.vol, fill = () => r.style.setProperty('--f', (r.value / 100).toFixed(3)); fill(); r.oninput = () => { fill(); prefs.vols[k] = +r.value; r.nextElementSibling.textContent = r.value + '%'; }; r.onchange = () => { savePrefs(); if (k === 'intro') playSoundNow(); else blip(k); }; });
   const pv = $('#prefVol'); const pvFill = () => pv.style.setProperty('--f', (pv.value / 100).toFixed(3)); pvFill(); pv.oninput = () => { pvFill(); prefs.volume = +pv.value; $('#prefVolOut').textContent = pv.value + '%'; }; pv.onchange = () => { savePrefs(); playSoundNow(); };
-  bindBackup(); TRASH.panel(); REM.bind(); LB.bind(); bindHotkeys(); bindNtPanel(); PERM.render($('#permBox')); $('#pmHideS').onchange = e => PERM.setHidden(e.target.checked);
+  bindBackup(); TRASH.panel(); REM.bind(); VER.bind(); LB.bind(); bindHotkeys(); bindNtPanel(); PERM.render($('#permBox')); $('#pmHideS').onchange = e => PERM.setHidden(e.target.checked);
   document.querySelectorAll('[data-beta]').forEach(b => b.onchange = () => { prefs['beta' + b.dataset.beta] = b.checked; savePrefs(); });
   const wm = $('#prefWhModel'); if (wm) wm.onchange = () => { prefs.whModel = wm.value; savePrefs(); };
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
@@ -6126,15 +6227,52 @@ const CAL = { y: null, m: null, done: false, ents: [] };
 const CAL_NAMES = ['kalender', 'calendar', 'calendario', 'calendrier'];
 const calList = () => state.lists.find(l => !l.locked && l.owner_id === state.user.id && CAL_NAMES.includes(String(l.title || '').trim().toLowerCase()));
 async function calEntries() {
-  const idx = await searchIndex(), dc = {}, pc = {}, out = [];
-  state.lists.forEach(l => { const cs = l.columns || []; const d = cs.find(c => c.type === 'due' && !c.hidden) || cs.find(c => c.type === 'due'); if (d) dc[l.id] = d.id; const p = cs.find(c => c.type === 'priority'); if (p) pc[l.id] = p.id; });
+  const idx = await searchIndex(), dc = {}, pc = {}, dcol = {}, out = [];
+  state.lists.forEach(l => { const cs = l.columns || []; const d = cs.find(c => c.type === 'due' && !c.hidden) || cs.find(c => c.type === 'due'); if (d) { dc[l.id] = d.id; dcol[l.id] = d; } const p = cs.find(c => c.type === 'priority'); if (p) pc[l.id] = p.id; });
   idx.forEach(t => {
     const cid = dc[t.list_id], v = cid && t.data && t.data[cid];
     if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(v)) return;
     if (t.done && !CAL.done) return;
-    out.push({ id: t.id, list: t.list_id, col: cid, row: t, date: v.slice(0, 10), done: !!t.done, prio: Number(t.data[pc[t.list_id]]) || 0, title: rtStrip(t.title || '').trim() || '—' });
+    out.push({ id: t.id, list: t.list_id, col: cid, row: t, tm: (dcol[t.list_id] && dcol[t.list_id].time && t.data[cid + '_t']) || '', date: v.slice(0, 10), done: !!t.done, prio: Number(t.data[pc[t.list_id]]) || 0, title: rtStrip(t.title || '').trim() || '—' });
   });
   return out;
+}
+async function renderToday(seq) {
+  document.title = T('td_title') + ' – TPC2Do';
+  app.innerHTML = topbar() + `<main class="wrap"><nav class="crumbs"><a href="#/">${TE('my_lists')}</a> › <span>${TE('td_title')}</span></nav>
+    <h2>${ico('today', 22)} ${TE('td_title')}</h2><div id="tdBody"><p class="muted">${TE('loading')}</p></div></main>`;
+  bindTop(); await drawToday(seq);
+}
+async function drawToday(seq) {
+  const box = $('#tdBody'); if (!box) return;
+  let idx; try { idx = await searchIndex(); } catch (e) { box.innerHTML = `<p class="muted">${esc(errText(e))}</p>`; return; }
+  if (seq != null && seq !== state.routeSeq) return;
+  const today = todayStr(), me = state.user.id, dc = {}, pc = {}, mc = {};
+  state.lists.forEach(l => { const cs = l.columns || []; const d = cs.find(c => c.type === 'due' && !c.hidden) || cs.find(c => c.type === 'due'); if (d) dc[l.id] = d; const p = cs.find(c => c.type === 'priority'); if (p) pc[l.id] = p.id; const pe = cs.find(c => c.type === 'person'); if (pe) mc[l.id] = pe.id; });
+  const lname = id => { const l = state.lists.find(x => x.id === id); return l ? l.title : ''; };
+  const sec = { over: [], today: [], mine: [] };
+  idx.forEach(t => {
+    if (t.done || (t.data && t.data._show && t.data._show > today)) return;
+    const d = dc[t.list_id], v = d && t.data && t.data[d.id], date = (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) ? v.slice(0, 10) : '';
+    const mine = !!(mc[t.list_id] && t.data && t.data[mc[t.list_id]] === me), tm = (date && d.time && t.data[d.id + '_t']) || '';
+    const k = date && date < today ? 'over' : date === today ? 'today' : mine ? 'mine' : null; if (!k) return;
+    sec[k].push({ id: t.id, list: t.list_id, title: rtStrip(t.title || '').trim() || '—', date, tm, mine, prio: Number(t.data && t.data[pc[t.list_id]]) || 0 });
+  });
+  const row = e => `<div class="tdrow${e.prio >= 4 ? ' hi' : ''}" data-list="${e.list}"><button type="button" class="btn small tdok" data-ok="${e.id}" data-l="${e.list}" aria-label="${TE('done')}">✓</button>
+    <div class="grow"><div class="tdt">${esc(e.title)}</div><div class="muted small">${esc(lname(e.list))}${e.date ? ' · ' + esc(e.date) + (e.tm ? ' ' + esc(e.tm) : '') : ''}${e.mine && e.date ? ' · ' + TE('td_mine') : ''}</div></div></div>`;
+  const part = (k, arr) => arr.length ? `<section class="tdsec"><h3>${TE('td_' + k)} <span class="muted small">${arr.length}</span></h3>${arr.sort((a, b) => (a.date || '9') .localeCompare(b.date || '9') || (a.tm || '').localeCompare(b.tm || '') || b.prio - a.prio).map(row).join('')}</section>` : '';
+  const html = part('over', sec.over) + part('today', sec.today) + part('mine', sec.mine);
+  box.innerHTML = html || `<p class="muted">${TE('td_empty')}</p>`;
+  box.onclick = async e => {
+    const ok = e.target.closest('[data-ok]');
+    if (ok) {
+      e.stopPropagation(); ok.disabled = true;
+      try { const r = await sb.from('tasks').update({ done: true, done_at: new Date().toISOString() }).eq('id', ok.dataset.ok).select('id'); if (r.error) throw r.error; if (!(r.data || []).length) throw new Error(T('td_done_fail')); blip('tick'); if (prefs.haptic && navigator.vibrate) { try { navigator.vibrate(12); } catch (er) {} } _sidxAt = 0; drawToday(); }
+      catch (er) { ok.disabled = false; toast(errText(er), true); }
+      return;
+    }
+    const r = e.target.closest('.tdrow'); if (r) location.hash = '#/list/' + r.dataset.list;
+  };
 }
 async function renderCalendar(seq) {
   document.title = T('cal_title') + ' – TPC2Do';
@@ -6151,7 +6289,7 @@ async function drawCalendar(seq) {
   const by = {}; CAL.ents.forEach(e => (by[e.date] = by[e.date] || []).push(e));
   const wd = [...Array(7)].map((_, i) => new Date(2024, 0, (sun ? 7 : 1) + i).toLocaleDateString(prefs.lang, { weekday: 'short' }));
   const lname = id => { const l = state.lists.find(x => x.id === id); return l ? l.title : ''; };
-  const chip = e => `<div class="ctask${e.done ? ' done' : ''}${e.prio >= 4 ? ' hi' : ''}${!e.done && e.date < today ? ' over' : ''}${e.date === today && !e.done ? ' today' : ''}" data-id="${e.id}" draggable="true" title="${esc(lname(e.list) + ' · ' + e.title)}">${esc(e.title)}</div>`;
+  const chip = e => `<div class="ctask${e.done ? ' done' : ''}${e.prio >= 4 ? ' hi' : ''}${!e.done && e.date < today ? ' over' : ''}${e.date === today && !e.done ? ' today' : ''}" data-id="${e.id}" draggable="true" title="${esc(lname(e.list) + ' · ' + (e.tm ? e.tm + ' ' : '') + e.title)}">${e.tm ? `<span class="ctm">${esc(e.tm)}</span> ` : ''}${esc(e.title)}</div>`;
   let cells = '';
   for (let i = 0; i < total; i++) {
     const dn = i - lead + 1, inM = dn >= 1 && dn <= days, dt = new Date(CAL.y, CAL.m, dn), key = ymdOf(dt.getFullYear(), dt.getMonth(), dt.getDate()), ts = (by[key] || []).slice().sort((a, b) => b.prio - a.prio);
