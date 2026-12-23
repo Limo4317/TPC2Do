@@ -1,0 +1,18 @@
+{
+  "name": "tpc2do",
+  "productName": "TPC2Do",
+  "version": "1.0.0",
+  "description": "TPC2Do desktop app",
+  "author": "Limo4317",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "io.github.limo4317.tpc2do",
+    "files": ["main.js", "app/**"],
+    "win": { "target": ["nsis", "portable"], "icon": "app/icons/icon-512.png" },
+    "nsis": { "artifactName": "TPC2Do-Setup.${ext}" },
+    "portable": { "artifactName": "TPC2Do-Portable.${ext}" },
+    "linux": { "target": "AppImage", "icon": "app/icons/icon-512.png", "category": "Office", "artifactName": "TPC2Do.${ext}" }
+  }
+}
