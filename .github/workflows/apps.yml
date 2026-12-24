@@ -43,6 +43,7 @@ jobs:
         run: |
           npm install
           npx cap add android
+          python3 ../scripts/android-manifest.py android/app/src/main/AndroidManifest.xml
           mkdir -p assets && cp ../icons/icon-512.png assets/logo.png
           npx capacitor-assets generate --android --iconBackgroundColor '#000000' --splashBackgroundColor '#000000'
           npx cap sync android

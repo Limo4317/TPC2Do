@@ -11,9 +11,9 @@ GitHub → Actions → "Build apps" → "Run workflow". When the run is done, do
 TPC2Do-Setup.exe / TPC2Do-Portable.exe, TPC2Do.AppImage (`chmod +x`), TPC2Do.apk.
 
 - The programs are not signed: Windows SmartScreen warns you ("More info" → "Run anyway").
-- In the apps you sign in with e-mail/account name and password. GitHub login works on the PC only if
-  `http://127.0.0.1:47821/` is listed in Supabase under Auth → Redirect URLs, and not in the Android app.
-  If you only use GitHub login, set a password in the web app first.
+- GitHub/Discord login opens in your normal browser and returns to the app. Add both addresses in Supabase
+  under Auth → URL Configuration → Redirect URLs: `http://127.0.0.1:47821/oauth` (PC) and
+  `io.github.limo4317.tpc2do://login` (Android).
 - Local lists of the app are separate from those in the browser.
 - **Android, important:** Without your own signing key every APK is signed differently. Updating then requires
   uninstalling first, which deletes local lists. So create a key once:
@@ -33,9 +33,9 @@ GitHub → Actions → "Build apps" → "Run workflow". Nach dem Lauf die Dateie
 TPC2Do-Setup.exe / TPC2Do-Portable.exe, TPC2Do.AppImage (`chmod +x`), TPC2Do.apk.
 
 - Die Programme sind nicht signiert: Windows SmartScreen warnt ("Weitere Informationen" → "Trotzdem ausführen").
-- In den Apps geht die Anmeldung per E-Mail/Kontoname und Passwort. GitHub-Login: auf dem PC nur, wenn
-  `http://127.0.0.1:47821/` in Supabase unter Auth → Redirect URLs steht; in der Android-App nicht.
-  Wer nur GitHub-Login hat, setzt sich vorher im Web ein Passwort.
+- Die GitHub-/Discord-Anmeldung öffnet sich im normalen Browser und kehrt danach in die App zurück. Dafür in
+  Supabase unter Auth → URL Configuration → Redirect URLs beide Adressen eintragen:
+  `http://127.0.0.1:47821/oauth` (PC) und `io.github.limo4317.tpc2do://login` (Android).
 - Lokale Listen der App sind getrennt von denen im Browser.
 - **Android, wichtig:** Ohne eigenen Signaturschlüssel wird jede APK anders signiert. Ein Update geht dann nur nach
   Deinstallieren, und dabei sind lokale Listen weg. Deshalb einmal einen Schlüssel erzeugen:

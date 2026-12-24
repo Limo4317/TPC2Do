@@ -2901,7 +2901,52 @@ function fakeClient() {
     }
   };
 }
-const sb = LOCAL.on ? wrapSb(fakeClient()) : (CFG_OK && typeof supabase !== 'undefined') ? wrapSb(supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)) : null;
+/* ---------- Installed apps (Android = Capacitor, Windows/Linux = Electron) ---------- */
+const CAP = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins : null;
+const ELECTRON = /Electron/i.test(navigator.userAgent);
+const APP_LOGIN = CAP ? 'io.github.limo4317.tpc2do://login' : ELECTRON ? location.origin + '/oauth' : null;
+/* login and account linking: in the apps the provider page opens in the normal browser and comes back afterwards */
+async function oaGo(method, provider) {
+  const r = await sb.auth[method]({ provider, options: APP_LOGIN ? { redirectTo: APP_LOGIN, skipBrowserRedirect: true } : { redirectTo: pageUrl() } });
+  if (!r.error && APP_LOGIN && r.data && r.data.url) { if (CAP && CAP.Browser) await CAP.Browser.open({ url: r.data.url }); else window.open(r.data.url, '_blank'); }
+  return r;
+}
+if (CAP) {
+  if (CAP.App) {                                                  // Android: the browser returns through the app's own link
+    let done = '';
+    const back = async url => {
+      if (!url || !url.startsWith('io.github.limo4317.tpc2do://login') || !sb) return;
+      const code = new URL(url).searchParams.get('code'); if (!code || code === done) return; done = code;
+      try { if (CAP.Browser) await CAP.Browser.close(); } catch (e) {}
+      const r = await sb.auth.exchangeCodeForSession(code); if (r.error) toast(errText(r.error), true); else setTimeout(() => route(), 100);
+    };
+    CAP.App.addListener('appUrlOpen', e => back(e.url));
+    window.addEventListener('load', () => CAP.App.getLaunchUrl().then(x => x && back(x.url)).catch(() => {}));
+  }
+  if (CAP.LocalNotifications && !('Notification' in window)) {     // the Android WebView has no web notifications
+    const LN = CAP.LocalNotifications, map = s => s === 'granted' ? 'granted' : s === 'denied' ? 'denied' : 'default';
+    let n = Date.now() % 100000;
+    window.Notification = class {
+      static permission = 'default';
+      static async requestPermission() { const r = await LN.requestPermissions(); return (this.permission = map(r.display)); }
+      constructor(title, o) { LN.schedule({ notifications: [{ id: ++n, title, body: (o && o.body) || '' }] }).catch(() => {}); }
+      close() {}
+    };
+    LN.checkPermissions().then(r => { window.Notification.permission = map(r.display); }).catch(() => {});
+  }
+  if (CAP.Filesystem && CAP.Share) {                               // the WebView ignores downloads: write the file, then offer the share sheet
+    const click = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () {
+      if (!this.download || !this.href.startsWith('blob:')) return click.call(this);
+      const name = this.download.replace(/[^\p{L}\p{N} ._-]+/gu, '_');
+      fetch(this.href).then(r => r.blob()).then(b => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1]); f.onerror = rej; f.readAsDataURL(b); }))
+        .then(data => CAP.Filesystem.writeFile({ path: name, data, directory: 'CACHE' }))
+        .then(w => CAP.Share.share({ title: name, files: [w.uri] }))
+        .catch(e => { if (!/cancel/i.test((e && e.message) || '')) toast(errText(e), true); });
+    };
+  }
+}
+const sb = LOCAL.on ? wrapSb(fakeClient()) : (CFG_OK && typeof supabase !== 'undefined') ? wrapSb(supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, APP_LOGIN ? { auth: { flowType: 'pkce' } } : undefined)) : null;
 window.addEventListener('online', () => { if (LOCAL.auto) toast(T('lm_online'), false, { label: T('ver_reload'), fn: () => location.reload() }); });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
@@ -3389,7 +3434,7 @@ function renderAuth(msg = '') {
       box.innerHTML = `<div class="muted small" style="text-align:center;margin:14px 0 8px">${TE('oa_or')}</div>` + list.map(k => `<button type="button" class="btn oabtn" data-oa="${k}" style="width:100%;margin-bottom:8px">${OA_ICON[k]} ${TE('oa_with', { p: OAUTH[k] })}</button>`).join('');
       box.hidden = false;
       box.querySelectorAll('[data-oa]').forEach(b => b.onclick = async () => {
-        const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.oa, options: { redirectTo: pageUrl() } });
+        const { error } = await oaGo('signInWithOAuth', b.dataset.oa);
         if (error) { const o = $('#authMsg'); if (o) { o.className = 'msg'; o.textContent = /not enabled|unsupported/i.test(error.message || '') ? T('oa_off') : errText(error); } }
       });
     });
@@ -6621,7 +6666,7 @@ function renderAccount() {
     const onP = await oaProviders();
     box.innerHTML = Object.entries(OAUTH).filter(([k]) => onP.includes(k) || has(k)).map(([k, v]) => { const id = has(k); return `<div class="row between lkrow" style="margin:6px 0"><span><b>${OA_ICON[k]} ${v}</b> <span class="muted small">${id ? esc((id.identity_data && (id.identity_data.user_name || id.identity_data.preferred_username || id.identity_data.name || id.identity_data.email)) || '') : ''}</span></span>
       ${id ? `<button class="btn small" data-oun="${k}" ${ids.length < 2 ? 'disabled title="' + TE('oa_last') + '"' : ''}>${TE('oa_unlink')}</button>` : `<button class="btn small" data-oln="${k}">${TE('oa_link', { p: v })}</button>`}</span></div>`; }).join('');
-    box.querySelectorAll('[data-oln]').forEach(b => b.onclick = async () => { const { error } = await sb.auth.linkIdentity({ provider: b.dataset.oln, options: { redirectTo: pageUrl() } }); if (error) toast(/manual linking|not enabled|disabled/i.test(error.message || '') ? T('oa_link_off') : errText(error), true); });
+    box.querySelectorAll('[data-oln]').forEach(b => b.onclick = async () => { const { error } = await oaGo('linkIdentity', b.dataset.oln); if (error) toast(/manual linking|not enabled|disabled/i.test(error.message || '') ? T('oa_link_off') : errText(error), true); });
     box.querySelectorAll('[data-oun]').forEach(b => b.onclick = async () => {
       const id = has(b.dataset.oun); if (!id || !(await confirmBox(T('oa_unlink_q', { p: OAUTH[b.dataset.oun] })))) return;
       const { error } = await sb.auth.unlinkIdentity(id); if (error) return toast(errText(error), true); toast(T('oa_unlinked')); renderAccount();
@@ -7030,7 +7075,7 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.24-r30';
+const APP_VERSION = '2026.12.24-r31';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   newsHTML() { return `<ul style="margin:6px 0 0 18px;padding:0">${[1, 2, 3].map(i => `<li style="margin:4px 0">${TE('wn_' + i)}</li>`).join('')}</ul>`; },
