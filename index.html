@@ -665,6 +665,14 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 .stn{display:block;width:calc(100% - 24px);margin:2px 0 0 24px;border:0;border-bottom:1px dashed var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:2px}
 .stn:focus{outline:0;border-bottom-color:var(--accent);color:inherit}
 :root[data-family="read"] body, :root[data-family="read"] input, :root[data-family="read"] textarea, :root[data-family="read"] select, :root[data-family="read"] button{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+/* round 30: compact inline subtasks */
+.stlist.compact{margin:2px 0 0 2px;padding-left:11px;font-size:12px;line-height:1.25;border-left-width:1px}
+.stlist.compact .stnode{padding:0}
+.stlist.compact .stnode::before{left:-11px;width:8px;border-top-width:1px}
+.stlist.compact .stitem{gap:4px;min-height:18px}
+.stlist.compact .stitem input[type=checkbox]{width:13px;height:13px;min-width:0;margin:0;flex:none}
+.stlist.compact .stitem input[type=text]{flex:0 1 auto;width:auto;field-sizing:content;min-width:40px;max-width:100%;min-height:0;padding:0 2px;font-size:12px}
+.stnt{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 </style>
 </head>
 <body>
@@ -790,6 +798,7 @@ en: {
   rp_title:"Report {n}", rp_intro:"Reports go to the operator of this TPC2Do server. Misusing the report function can lead to restrictions.", rp_reason:"Reason", rp_spam:"Spam / unwanted lists", rp_harassment:"Harassment", rp_illegal:"Illegal content", rp_other:"Other", rp_details:"Details (optional)", rp_also_mute:"Also mute this account", rp_send:"Send report", rp_done:"Report sent. Thank you.", rp_admin_title:"Reports (admin)", rp_hint:"Only you can see this because you are an admin. To remove an account use the Supabase dashboard (Authentication → Users).", rp_none:"No open reports.", rp_handled:"Mark as handled",
   /* round 29 keys */
   st_sub_menu:"Subtasks …",st_note_ph:"Note for this subtask …",vc_newtask_prefix:"new task ",pref_family:"Font",fam_std:"Standard",fam_read:"Easy to read (Atkinson Hyperlegible)",diag_btn:"Diagnostics",diag_title:"Diagnostics",diag_intro:"Checks features that often fail in some browsers.",diag_tr:"Browser translator",diag_mic:"Microphone (voice input)",diag_files:"Local files (folder access)",diag_notif:"Notifications",diag_ok:"Available",diag_no:"Not available or not allowed",diag_where:"Setting",
+  off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
   loading:"Lade …", cancel:"Abbrechen", create:"Erstellen", save:"Speichern", delete:"Löschen", undo:"Rückgängig", done:"Fertig", add:"Hinzufügen", back:"Zurück", copy:"Kopieren", you:"Du",
@@ -874,6 +883,7 @@ de: {
   rp_title:"{n} melden", rp_intro:"Meldungen gehen an den Betreiber dieses TPC2Do-Servers. Missbrauch der Meldefunktion kann zu Einschränkungen führen.", rp_reason:"Grund", rp_spam:"Spam / unerwünschte Listen", rp_harassment:"Belästigung", rp_illegal:"Illegale Inhalte", rp_other:"Sonstiges", rp_details:"Details (optional)", rp_also_mute:"Dieses Konto auch stummschalten", rp_send:"Meldung senden", rp_done:"Meldung gesendet. Danke dir.", rp_admin_title:"Meldungen (Admin)", rp_hint:"Das siehst nur du als Admin. Zum Entfernen eines Kontos nutze das Supabase-Dashboard (Authentication → Users).", rp_none:"Keine offenen Meldungen.", rp_handled:"Als erledigt markieren",
   /* round 29 keys */
   st_sub_menu:"Unteraufgaben …",st_note_ph:"Notiz zur Unteraufgabe …",vc_newtask_prefix:"neue Aufgabe ",pref_family:"Schriftart",fam_std:"Standard",fam_read:"Gut lesbar (Atkinson Hyperlegible)",diag_btn:"Diagnose",diag_title:"Diagnose",diag_intro:"Prüft Funktionen, die in manchen Browsern oft fehlen.",diag_tr:"Browser-Übersetzer",diag_mic:"Mikrofon (Spracheingabe)",diag_files:"Lokale Dateien (Ordnerzugriff)",diag_notif:"Benachrichtigungen",diag_ok:"Verfügbar",diag_no:"Nicht verfügbar oder nicht erlaubt",diag_where:"Einstellung",
+  off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
   loading:"Cargando …", cancel:"Cancelar", create:"Crear", save:"Guardar", delete:"Eliminar", undo:"Deshacer", done:"Listo", add:"Añadir", back:"Volver", copy:"Copiar", you:"Tú",
@@ -1332,6 +1342,7 @@ es: {
   pm_mic:"Micrófono",
   /* round 29 keys */
   st_sub_menu:"Subtareas …",st_note_ph:"Nota para esta subtarea …",vc_newtask_prefix:"nueva tarea ",pref_family:"Fuente",fam_std:"Estándar",fam_read:"Fácil de leer (Atkinson Hyperlegible)",diag_btn:"Diagnóstico",diag_title:"Diagnóstico",diag_intro:"Comprueba funciones que a menudo fallan en algunos navegadores.",diag_tr:"Traductor del navegador",diag_mic:"Micrófono (entrada de voz)",diag_files:"Archivos locales (acceso a carpetas)",diag_notif:"Notificaciones",diag_ok:"Disponible",diag_no:"No disponible o no permitido",diag_where:"Ajuste",
+  off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
   loading:"Caricamento …", cancel:"Annulla", create:"Crea", save:"Salva", delete:"Elimina", undo:"Annulla azione", done:"Fine", add:"Aggiungi", back:"Indietro", copy:"Copia", you:"Tu",
@@ -1790,6 +1801,7 @@ it: {
   pm_mic:"Microfono",
   /* round 29 keys */
   st_sub_menu:"Sottoattività …",st_note_ph:"Nota per questa sottoattività …",vc_newtask_prefix:"nuova attività ",pref_family:"Carattere",fam_std:"Standard",fam_read:"Facile da leggere (Atkinson Hyperlegible)",diag_btn:"Diagnostica",diag_title:"Diagnostica",diag_intro:"Verifica le funzioni che spesso non funzionano in alcuni browser.",diag_tr:"Traduttore del browser",diag_mic:"Microfono (input vocale)",diag_files:"File locali (accesso alle cartelle)",diag_notif:"Notifiche",diag_ok:"Disponibile",diag_no:"Non disponibile o non consentito",diag_where:"Impostazione",
+  off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
   loading:"Chargement …", cancel:"Annuler", create:"Créer", save:"Enregistrer", delete:"Supprimer", undo:"Annuler", done:"Terminé", add:"Ajouter", back:"Retour", copy:"Copier", you:"Vous",
@@ -2248,6 +2260,7 @@ fr: {
   pm_mic:"Microphone",
   /* round 29 keys */
   st_sub_menu:"Sous-tâches …",st_note_ph:"Note pour cette sous-tâche …",vc_newtask_prefix:"nouvelle tâche ",pref_family:"Police",fam_std:"Standard",fam_read:"Facile à lire (Atkinson Hyperlegible)",diag_btn:"Diagnostic",diag_title:"Diagnostic",diag_intro:"Vérifie les fonctions qui échouent souvent dans certains navigateurs.",diag_tr:"Traducteur du navigateur",diag_mic:"Microphone (saisie vocale)",diag_files:"Fichiers locaux (accès aux dossiers)",diag_notif:"Notifications",diag_ok:"Disponible",diag_no:"Indisponible ou non autorisé",diag_where:"Réglage",
+  off_local:"Hors ligne : affichage des listes de cet appareil.",more_btn:"Plus",grp_export:"Exporter",grp_import:"Importer",mv_up:"Envoyer sur le serveur",mv_down:"Garder seulement sur cet appareil",mv_up_q:"Envoyer « {name} » sur le serveur ({n} liste(s), sous-listes comprises) ? La copie locale n’est supprimée qu’après vérification.",mv_down_q:"Garder « {name} » uniquement sur cet appareil et la supprimer du serveur ? Les membres perdent l’accès ; commentaires et historique sont perdus.",mv_up_ok:"Liste envoyée.",mv_down_ok:"La liste n’existe plus que sur cet appareil.",mv_down_trash:"Enregistrée localement. Une copie est peut-être encore dans la corbeille du serveur.",mv_fail:"Échec de l’envoi. La liste locale est inchangée.",mv_parent:"Une autre liste locale y renvoie. Envoyez plutôt la liste parente.",mv_linked:"Cette liste est liée à des sous-listes. Retirez d’abord les liens.",mv_locked:"Déverrouillez d’abord la liste.",tr_wasm_q:"Traduire sur cet appareil ? La première fois, un modèle d’environ 100 Mo par sens est téléchargé. Le texte reste sur l’appareil ; c’est plus lent que le traducteur de Chrome.",tr_wasm_ok:"Sur l’appareil",lb_inapp:"Cette application ou ce navigateur ne peut pas écrire dans un dossier. La sauvegarde reste dans l’application ; enregistrez-la ou partagez-la de temps en temps, car la désinstallation la supprime.",lb_savefile:"Enregistrer / partager le fichier",
 }};
 
 /* ---------- Preferences (language etc.) ---------- */
@@ -2447,19 +2460,20 @@ const unb64u = t => E2E.unb64(String(t).replace(/-/g, '+').replace(/_/g, '/') + 
 const GH_SVG = '<svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 const OA_ICON = {
   github: GH_SVG,
+  discord: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M19.3 5.3A17 17 0 0 0 15.1 4l-.5 1.100a15.5 15.5 0 0 0-5.200 0L8.9 4a17 17 0 0 0-4.200 1.300C2 9.300 1.300 13.200 1.6 17a17 17 0 0 0 5.200 2.6l1.100-1.800-1.700-.8.4-.3a12 12 0 0 0 10.800 0l.4.3-1.700.8 1.100 1.800a17 17 0 0 0 5.200-2.600c.4-4.400-.7-8.300-3.100-11.700zM8.600 14.700c-1 0-1.800-.9-1.800-2.100s.8-2.100 1.800-2.100 1.900 1 1.800 2.100c0 1.2-.8 2.100-1.800 2.100zm6.800 0c-1 0-1.800-.9-1.800-2.100s.8-2.100 1.800-2.100 1.900 1 1.800 2.100c0 1.200-.8 2.100-1.800 2.100z"/></svg>',
   twitch: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M3.5 2 2 5.8V19h4.6v2.7h2.6L12 19h3.7L21 13.7V2H3.5zm15.8 10.7-3 3h-4.8l-2.5 2.5v-2.5H6.3V3.9h13v8.8zM16 7.2h-1.8v5H16v-5zm-4.7 0H9.5v5h1.8v-5z"/></svg>',
   spotify: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="none" stroke="var(--panel,#fff)" stroke-linecap="round"><path d="M5.6 9.2c4.2-1.2 9-.9 12.8 1.3" stroke-width="2"/><path d="M6.4 12.6c3.5-1 7.4-.7 10.6 1.1" stroke-width="1.7"/><path d="M7.2 15.7c2.8-.8 5.7-.5 8.2.9" stroke-width="1.4"/></g></svg>'
 };
-const OAUTH = { github: 'GitHub', twitch: 'Twitch', spotify: 'Spotify' };
+const OAUTH = { github: 'GitHub', discord: 'Discord', twitch: 'Twitch', spotify: 'Spotify' };
 let OA_ON = null;                                               // providers that are switched on in Supabase (login buttons only show for these)
 async function oaProviders() {
   if (OA_ON) return OA_ON;
-  try { const c = JSON.parse(sessionStorage.getItem('tpc2do_oa') || 'null'); if (c && Date.now() - c.t < 600000 && Array.isArray(c.v)) return (OA_ON = c.v); } catch (e) {}
+  try { const c = JSON.parse(sessionStorage.getItem('tpc2do_oa2') || 'null'); if (c && Date.now() - c.t < 600000 && Array.isArray(c.v)) return (OA_ON = c.v); } catch (e) {}
   try {
     const r = await fetch(SUPABASE_URL.replace(/\/+$/, '') + '/auth/v1/settings', { headers: { apikey: SUPABASE_ANON_KEY } });
     const j = await r.json(), ext = (j && j.external) || {};
     OA_ON = Object.keys(OAUTH).filter(k => ext[k] === true);
-    try { sessionStorage.setItem('tpc2do_oa', JSON.stringify({ t: Date.now(), v: OA_ON })); } catch (e) {}
+    try { sessionStorage.setItem('tpc2do_oa2', JSON.stringify({ t: Date.now(), v: OA_ON })); } catch (e) {}
   } catch (e) { OA_ON = ['github']; }
   return OA_ON;
 }
@@ -2856,7 +2870,7 @@ const LOCAL = (() => {
   let on = false, auto = false;
   try {
     on = localStorage.getItem('tpc2do_localmode') === '1';
-    if (!on && navigator.onLine === false) on = auto = true;
+    if (!on && (navigator.onLine === false || (CFG_OK && typeof supabase === 'undefined'))) on = auto = true;
   } catch (e) {}
   return { on, auto };
 })();
@@ -3002,8 +3016,9 @@ function blip(kind) {
   };
   try { const pr = ctx.resume(); if (pr && pr.then) pr.then(go).catch(() => {}); else go(); } catch (e) {}
 }
+const INTRO_GAIN = 0.35;
 function bam(ctx, when) {
-  const out = ctx.createGain(); out.gain.value = 0.68 * volOf('intro');
+  const out = ctx.createGain(); out.gain.value = 0.68 * INTRO_GAIN * volOf('intro');
   const comp = ctx.createDynamicsCompressor(); out.connect(comp); comp.connect(ctx.destination);
   // short metallic "room"
   const len = Math.floor(ctx.sampleRate * 0.7), ir = ctx.createBuffer(2, len, ctx.sampleRate);
@@ -3041,7 +3056,7 @@ function synthBam(delaySec) {
 function playSoundNow() {
   if (volOf('intro') <= 0) return;
   if (introFileOk && introAudio) {
-    try { introAudio.currentTime = 0; introAudio.volume = volOf('intro'); } catch (e) {}
+    try { introAudio.currentTime = 0; introAudio.volume = volOf('intro') * INTRO_GAIN; } catch (e) {}
     const pr = introAudio.play();
     if (pr && pr.catch) pr.catch(e => { if (e && e.name !== 'NotAllowedError') { introFileOk = false; synthBam(0.03); } });
   } else synthBam(0.03);
@@ -3102,7 +3117,11 @@ async function setSession(session) {
     try { localStorage.setItem('tpc2do_last_uid', state.user.id); } catch (e) {}
     const mp = state.user.user_metadata && state.user.user_metadata.prefs;
     if (mp) { adoptPrefs(mp, true); try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {} applyLang(); applyAppearance(); }
-    const { data } = await sb.from('profiles').select('id,username,avatar').eq('id', state.user.id).maybeSingle();
+    const { data, error: pErr } = await sb.from('profiles').select('id,username,avatar').eq('id', state.user.id).maybeSingle();
+    if (pErr && isNetErr(pErr)) {                                 // offline but the app still thinks it is online
+      state.profile = { id: state.user.id, username: state.user.email };
+      LDB.load(state.user.id); state.lists = LDB.lists.map(x => LDB.clone(x)); state.ready = true; toast(T('off_local')); return;
+    }
     state.profile = data || { id: state.user.id, username: state.user.email };
     try { if (!(await KEYS.init(state.user, { quiet: recoveryMode })) && !KEYS.disabled() && !recoveryMode) { state.user = null; state.ready = true; return; } }
     catch (e) { toast(T('sec_fail', { msg: errText(e) }), true); }
@@ -3137,14 +3156,18 @@ if (!sb) {
   document.addEventListener('focusout', () => { setTimeout(() => { if (state.needsRefresh) refreshCur(true); }, 60); });
 }
 
+const isNetErr = e => navigator.onLine === false || /failed to fetch|networkerror|load failed|network request|fetch failed/i.test((e && e.message) || '');
 async function loadLists() {
   let [l, m] = await Promise.all([
     sb.from('lists').select(LIST_COLS).order('created_at'),
     sb.from('list_members').select('list_id,role,perms').eq('user_id', state.user.id)
   ]);
   if (m.error) m = await sb.from('list_members').select('list_id,role').eq('user_id', state.user.id);      // before migration_round19
-  if (l.error) { toast(errText(l.error), true); return; }
   if (!LDB.loaded || LDB.uid !== state.user.id) LDB.load(state.user.id);
+  if (l.error) {                                                  // server unreachable: local lists stay usable
+    state.lists = LDB.lists.map(x => LDB.clone(x)); state.memberRoles = state.memberRoles || {}; state.links = state.links || [];
+    toast(isNetErr(l.error) ? T('off_local') : errText(l.error), !isNetErr(l.error)); return;
+  }
   state.lists = (l.data || []).concat(LDB.lists.map(x => LDB.clone(x)));
   await KEYS.loadListKeys();
   await Promise.all(state.lists.map(x => E2E.meta(x)));
@@ -3792,7 +3815,7 @@ async function tplApply(list, id) {
     rows = b.t.map((x, i) => { const data = {}; if (dueC && x.d != null) { const d = new Date(); d.setDate(d.getDate() + x.d); data[dueC.id] = ymdOf(d.getFullYear(), d.getMonth(), d.getDate()); } if (prioC && x.p) data[prioC.id] = x.p; return { list_id: list.id, position: i + 1, done: false, done_at: null, title: tplPick(x), notes: '', data }; });
   } else {
     const u = userTpls().find(x => x.id === id); if (!u) return;
-    cols = u.cols; rows = u.tasks.map((x, i) => ({ list_id: list.id, position: i + 1, done: false, done_at: null, title: x.t || '', notes: x.n || '', data: x.data || {} }));
+    cols = u.cols; rows = u.tasks.map((x, i) => ({ list_id: list.id, position: i + 1, done: false, done_at: null, title: x.t || '', notes: x.n || '', data: Object.assign({}, x.data || {}, Object.fromEntries(Object.entries(x.rd || {}).map(([k, v]) => { const d = new Date(); d.setDate(d.getDate() + v.o); return [k, ymdOf(d.getFullYear(), d.getMonth(), d.getDate()) + v.r]; }))) }));
   }
   await setColumnsFor(list, cols); await insertRowsFor(list, rows);
 }
@@ -3808,7 +3831,8 @@ async function saveAsTemplate() {
   if (!state.cur) return;
   if (!(await confirmBox(T('tpl_save_q')))) return;
   const name = (await askName(T('tpl_name'), state.cur.title)); if (!name) return;
-  const tasks = state.tasks.slice().sort((a, b) => a.position - b.position).slice(0, 151).map(t => { const d = Object.assign({}, t.data); ['_rec', '_show', '_tr', '_e', '_subs'].forEach(k => delete d[k]); return { t: t.title, n: t.notes, data: d }; });
+  const tasks = state.tasks.slice().sort((a, b) => a.position - b.position).slice(0, 151).map(t => { const d = Object.assign({}, t.data); ['_rec', '_show', '_tr', '_e', '_subs'].forEach(k => delete d[k]); const rd = {}; cloneCols().forEach(c => { if (c.type === 'due' && typeof d[c.id] === 'string') { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d[c.id]); if (m) { const now = new Date(); rd[c.id] = { o: Math.round((Date.UTC(+m[1], m[2] - 1, +m[3]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5), r: d[c.id].slice(10) }; delete d[c.id]; } } });
+    return { t: t.title, n: t.notes, data: d, rd }; });
   const cols = cloneCols().map(c => { const { pub, ...r } = c; return r; });
   const list = userTpls().concat([{ id: 'u' + Math.random().toString(36).slice(2, 8), name: String(name).slice(0, 60), cols, tasks }]);
   if (list.length > 12 || tasks.length > 150 || JSON.stringify(list).length > 60000) return toast(T('tpl_full'), true);
@@ -4353,7 +4377,7 @@ function drawList() {
       <div class="row gap wrapx"><span id="saveState" class="muted small"></span>
         <button class="btn iconbtn" id="fullBtn" aria-label="${TE('fs_enter')}">${FS_ICON[fullOn() ? 'exit' : 'enter']}</button>
         <button class="btn" id="lblBtn">${ico('tag', 16)} ${TE('lbl_btn')}</button>
-        <button class="btn" id="csvBtn">${TE('csv_btn')}</button>
+        <button class="btn" id="csvBtn">⋯ ${TE('more_btn')}</button>
         ${state.role !== 'view' && pOK('add_cols') ? `<button class="btn" id="colsBtn">${TE('columns_btn')}</button>` : ''}
         ${LDB.isList(l.id) ? `<span class="badge locb" title="${TE('loc_badge_d')}">${ico('offline', 13)} ${TE('loc_badge')}</span>` : owner ? `<button class="btn" id="shareBtn">${TE('share')}</button>` : ''}</div>
     </div>
@@ -5726,13 +5750,72 @@ async function encOff(l) {
   } catch (er) { toast(T('enc_fail', { msg: errText(er) }), true); }
 }
 function csvItems() {
-  const items = [{ ic: '⬇', k: 'csv_export', fn: exportCsv }, { ic: '📝', k: 'md_export', fn: exportMd }];
-  if (state.role !== 'view') { items.push({ ic: '📋', k: 'tpl_save', fn: saveAsTemplate }); if (!LDB.isList(state.cur.id)) items.push({ ic: '💾', k: 'lf_item', fn: () => LF.modal() }); items.push({ ic: '⬆', k: 'csv_import', fn: importCsvPick }); items.push({ ic: '🌐', k: 'gs_import', fn: importGoogleSheet }); }
-  items.push({ ic: '🎨', k: 'la_item', fn: listAccentModal });
-  if (state.role !== 'view' && beta('Replace')) items.push({ ic: '🔎', k: 'fr_item', fn: replaceModal });
-  if (state.role !== 'view' && beta('Dup')) items.push({ ic: '🧹', k: 'dup_item', fn: dupModal });
-  // sync disabled: if (state.role === 'owner' && beta('Sync')) items.push({ ic: '🔄', k: 'sync_item', fn: syncModal });
+  const edit = state.role !== 'view', local = LDB.isList(state.cur.id), mk = (k, icon, fn) => ({ ic: '', av: ico(icon, 16), k, fn });
+  const exp = [mk('csv_export', 'arrowdown', exportCsv), mk('md_export', 'arrowdown', exportMd)];
+  const imp = edit ? [mk('csv_import', 'arrowup', importCsvPick), mk('gs_import', 'arrowup', importGoogleSheet)] : [];
+  const items = [{ ic: '', av: ico('arrowdown', 16), k: 'grp_export', sub: exp }];
+  if (imp.length) items.push({ ic: '', av: ico('arrowup', 16), k: 'grp_import', sub: imp });
+  items.push('-');
+  if (edit) { items.push(mk('tpl_save', 'copy', saveAsTemplate)); if (!local) items.push(mk('lf_item', 'backup', () => LF.modal())); }
+  items.push(mk('la_item', 'tag', listAccentModal));
+  if (edit && beta('Replace')) items.push(mk('fr_item', 'repeat', replaceModal));
+  if (edit && beta('Dup')) items.push(mk('dup_item', 'copy', dupModal));
+  if (local && !LOCAL.on && !state.user.local) items.push('-', mk('mv_up', 'arrowup', () => moveToCloud(state.cur)));
+  if (!local && state.cur.owner_id === state.user.id) items.push('-', mk('mv_down', 'arrowdown', () => moveToLocal(state.cur)));
   return items;
+}
+
+/* ---------- Move lists between this device and the server ---------- */
+let moving = false;
+async function moveToCloud(l) {
+  if (moving || !LDB.isList(l.id)) return;
+  const ids = [l.id];                                             // the list plus all local sublists below it
+  for (let i = 0; i < ids.length; i++) LDB.tasks.forEach(t => { if (t.list_id === ids[i] && LDB.isList(t.sub_list_id) && !ids.includes(t.sub_list_id)) ids.push(t.sub_list_id); });
+  if (LDB.tasks.some(t => !ids.includes(t.list_id) && ids.includes(t.sub_list_id))) return toast(T('mv_parent'), true);
+  if (!(await confirmBox(T('mv_up_q', { name: l.title, n: ids.length }), T('mv_up')))) return;
+  moving = true; const made = new Map();
+  try {
+    await flushAllWait(); LDB.flush();
+    for (const id of ids) { const src = LDB.lists.find(x => x.id === id); if (!src) continue; const nl = await createList(src.title, {}); if (!nl) throw new Error(T('mv_fail')); made.set(id, nl); }
+    for (const id of ids) {
+      const src = LDB.lists.find(x => x.id === id), nl = made.get(id); if (!src) continue;
+      if ((src.columns || []).length) await setColumnsFor(nl, LDB.clone(src.columns));
+      const rows = LDB.tasks.filter(t => t.list_id === id).map(t => ({ list_id: nl.id, title: t.title || '', notes: t.notes || '', done: !!t.done, done_at: t.done_at || null, position: t.position, data: LDB.clone(t.data || {}), sub_list_id: made.has(t.sub_list_id) ? made.get(t.sub_list_id).id : (LDB.isList(t.sub_list_id) ? null : t.sub_list_id || null) }));
+      if (rows.length) await insertRowsFor(nl, rows);
+      const chk = await allTaskRows(nl.id, 'id'); if (chk.length !== rows.length) throw new Error(T('mv_fail'));
+    }
+    LDB.tasks = LDB.tasks.filter(t => !ids.includes(t.list_id)); LDB.lists = LDB.lists.filter(x => !ids.includes(x.id));
+    LDB.tmap = new Map(LDB.tasks.map(t => [t.id, t])); LDB.flush(); LB.forget('lists', ids);
+    await loadLists(); toast(T('mv_up_ok')); location.hash = '#/list/' + made.get(l.id).id;
+  } catch (e) {                                                   // the local copy is untouched
+    for (const nl of made.values()) { try { await sb.from('lists').delete().eq('id', nl.id); } catch (x) {} }
+    await loadLists(); toast(errText(e), true);
+  } finally { moving = false; }
+}
+async function moveToLocal(l) {
+  if (moving || LDB.isList(l.id) || l.owner_id !== state.user.id) return;
+  if (!(await confirmBox(T('mv_down_q', { name: l.title }), T('mv_down')))) return;
+  moving = true; let nl = null;
+  try {
+    await flushAllWait();
+    const linked = await sb.from('tasks').select('id').eq('sub_list_id', l.id).limit(1); if (linked.error) throw linked.error;
+    const raw = await allTaskRows(l.id, '*'), rows = await E2E.decRows(l.id, raw);
+    if ((linked.data || []).length || rows.some(t => t.sub_list_id)) throw new Error(T('mv_linked'));
+    if (l.locked || rows.some(t => t.data && typeof t.data._e === 'string')) throw new Error(T('mv_locked'));
+    if (!LDB.loaded || LDB.uid !== state.user.id) LDB.load(state.user.id);
+    nl = LDB.addList(l.title); const stored = LDB.lists.find(x => x.id === nl.id); stored.columns = LDB.clone(l.columns || []);
+    rows.forEach(t => { const row = { id: uuid(), list_id: nl.id, title: t.title || '', notes: t.notes || '', done: !!t.done, done_at: t.done_at || null, position: t.position, data: LDB.clone(t.data || {}), sub_list_id: null, created_at: t.created_at, created_by: state.user.id }; LDB.tasks.push(row); LDB.tmap.set(row.id, row); });
+    if (!LDB.flush()) throw new Error(T('loc_save_fail'));
+    const del = await sb.from('lists').delete().eq('id', l.id); if (del.error) throw del.error;
+    const bin = await sb.rpc('trash_list'), it = (bin.data || []).find(x => x.kind === 'list' && x.list_id === l.id);
+    const gone = it ? await sb.rpc('trash_delete', { tid: it.id }) : { error: true };   // remove it from the server's trash too
+    await loadLists(); location.hash = '#/list/' + nl.id;
+    toast(gone.error ? T('mv_down_trash') : T('mv_down_ok'), !!gone.error);
+  } catch (e) {
+    if (nl && !(await sb.from('lists').select('id').eq('id', l.id).maybeSingle()).data) { /* server copy already gone: keep the local one */ }
+    else if (nl) { LDB.tasks = LDB.tasks.filter(t => t.list_id !== nl.id); LDB.lists = LDB.lists.filter(x => x.id !== nl.id); LDB.tmap = new Map(LDB.tasks.map(t => [t.id, t])); LDB.flush(); }
+    toast(errText(e), true);
+  } finally { moving = false; }
 }
 function exportMd() {
   fmMemo.clear();
@@ -6686,7 +6769,8 @@ const LB = {
   },
   nag(msg, label, fn) { if (Date.now() - this.warned < 30 * 60000) return; this.warned = Date.now(); toast(msg, true, { label, fn }); },
   async run(manual) {
-    const c = this.cfg(); if (!c.on || this.busy || !state.user || !state.ready || !this.supported()) return;
+    const c = this.cfg(); if (!c.on || this.busy || !state.user || !state.ready) return;
+    if (!this.supported()) return this.runInApp(manual);
     const h = await this.handle(manual); if (!h) return this.nag(T('lb_need_perm'), T('lb_allow'), () => this.run(true));
     if (c.enc && !this.pw) return this.nag(T('lb_need_pw'), T('lb_enter'), async () => { const p = await askText(T('lb_title'), T('lb_pw')); if (p) { this.pw = p; this.run(true); } });
     this.busy = true; const st = $('#lbStat');
@@ -6704,6 +6788,26 @@ const LB = {
     } catch (e) { if (manual || (e && e.name !== 'NotAllowedError')) toast(T('lb_fail', { msg: errText(e) }), true); }
     finally { this.busy = false; }
   },
+  async runInApp(manual) {                                        // no folder access: keep the merged snapshot in the app's database
+    const c = this.cfg();
+    if (c.enc && !this.pw) return this.nag(T('lb_need_pw'), T('lb_enter'), async () => { const p = await askText(T('lb_title'), T('lb_pw')); if (p) { this.pw = p; this.run(true); } });
+    this.busy = true;
+    try {
+      await flushAllWait(); const cur = await makeBackup(c.shared, null);
+      let old = await _bkdb('readonly', st => st.get('snap')).catch(() => null); if (old) old = await this.openOld(old);
+      const merged = this.merge(old, cur), out = c.enc ? await this.seal(merged, this.pw) : merged;
+      await _bkdb('readwrite', st => st.put(out, 'snap'));
+      try { localStorage.setItem(this.D, JSON.stringify({ lists: [], tasks: [] })); localStorage.setItem(this.L, new Date().toISOString()); } catch (e) {}
+      const st = $('#lbStat'); if (st) st.textContent = this.lastText(); if (manual) toast(T('lb_ok'));
+    } catch (e) { if (e.code === 'wrongpw') { this.pw = null; toast(T('lb_wrong_pw'), true); } else toast(T('lb_fail', { msg: errText(e) }), true); }
+    finally { this.busy = false; }
+  },
+  async saveFile() {
+    const snap = await _bkdb('readonly', st => st.get('snap')).catch(() => null); if (!snap) return toast(T('lb_never'), true);
+    const file = new File([JSON.stringify(snap)], this.FILE, { type: 'application/json' });
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) return await navigator.share({ files: [file] }); } catch (e) { if (e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = this.FILE; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  },
   lastText() { let d = ''; try { d = localStorage.getItem(this.L) || ''; } catch (e) {} return d ? T('lb_last', { d: new Date(d).toLocaleString(prefs.lang) }) : T('lb_never'); },
   tick() {
     const c = this.cfg(); if (!c.on || !state.user) return;
@@ -6711,8 +6815,12 @@ const LB = {
     if (Date.now() - last >= c.mins * 60000) this.run(false);
   },
   panelHTML() {
-    if (!this.supported()) return `<section class="panel" id="lbPanel"><h3>${ico('backup', 20)} ${TE('lb_title')}</h3><p class="muted small">${TE('lb_nofs')}</p></section>`;
     const c = this.cfg();
+    if (!this.supported()) return `<section class="panel" id="lbPanel"><h3>${ico('backup', 20)} ${TE('lb_title')}</h3><p class="muted small">${TE('lb_inapp')}</p>
+      <label class="check" style="margin:6px 0"><input type="checkbox" id="lbOn" ${c.on ? 'checked' : ''}>${TE('lb_on')}</label>
+      <label class="check small" style="margin:6px 0"><input type="checkbox" id="lbShared" ${c.shared ? 'checked' : ''}>${TE('lb_shared')}</label>
+      <div class="row gap wrapx" style="margin:6px 0"><button class="btn" id="lbNow">${TE('lb_now')}</button><button class="btn" id="lbSave">${TE('lb_savefile')}</button></div>
+      <p class="muted small" id="lbStat">${esc(this.lastText())}</p></section>`;
     return `<section class="panel" id="lbPanel"><h3>${ico('backup', 20)} ${TE('lb_title')}</h3><p class="muted small">${TE('lb_intro')}</p>
       <label class="check" style="margin:6px 0"><input type="checkbox" id="lbOn" ${c.on ? 'checked' : ''}>${TE('lb_on')}</label>
       <div class="row gap wrapx" style="margin:6px 0"><button class="btn" id="lbPick">${TE('lb_change')}</button><span class="muted small">${TE('lb_file')}</span></div>
@@ -6726,6 +6834,12 @@ const LB = {
   bind() {
     const on = $('#lbOn'); if (!on) return;
     const upd = patch => { this.save(Object.assign(this.cfg(), patch)); };
+    if (!this.supported()) {
+      on.onchange = () => { upd({ on: on.checked, enc: false }); if (on.checked) this.run(true); };
+      $('#lbShared').onchange = e => upd({ shared: e.target.checked });
+      $('#lbNow').onclick = () => { if (!this.cfg().on) { on.checked = true; on.onchange(); } else this.run(true); };
+      $('#lbSave').onclick = () => this.saveFile(); return;
+    }
     on.onchange = async () => {
       if (on.checked) {
         let h = await this.handle(true).catch(() => null);
@@ -6801,6 +6915,7 @@ const stOf = t => (t && t.data && Array.isArray(t.data._st)) ? t.data._st : [];
 function stInner(t, ro, force) {
   const a = stOf(t);
   if (!a.length && (ro || !force)) return '';
+  if (!force) return `<div class="stlist tree compact">${a.map(x => `<div class="stnode ${x.d ? 'dn' : ''}"><div class="stitem ${x.d ? 'dn' : ''}"><input type="checkbox" data-stc="${x.id}" ${x.d ? 'checked' : ''} ${ro ? 'disabled' : ''}><input type="text" data-stt="${x.id}" value="${esc(x.t)}" ${ro ? 'readonly' : ''}>${x.n ? `<span class="stnt" title="${esc(x.n)}">${esc(x.n)}</span>` : ''}</div></div>`).join('')}</div>`;
   const items = a.map(x => `<div class="stnode ${x.d ? 'dn' : ''}"><div class="stitem ${x.d ? 'dn' : ''}"><input type="checkbox" data-stc="${x.id}" ${x.d ? 'checked' : ''} ${ro ? 'disabled' : ''}><input type="text" data-stt="${x.id}" value="${esc(x.t)}" ${ro ? 'readonly' : ''}>${ro ? '' : `<button type="button" class="stx" data-stmv="-1" data-sti="${x.id}" aria-label="↑">↑</button><button type="button" class="stx" data-stmv="1" data-sti="${x.id}" aria-label="↓">↓</button><button type="button" class="stx" data-stx="${x.id}" title="${TE('st_del')}" aria-label="${TE('st_del')}">×</button>`}</div>${(x.n || !ro) ? `<input type="text" class="stn" data-stn="${x.id}" value="${esc(x.n || '')}" ${ro ? 'readonly' : ''} placeholder="${TE('st_note_ph')}">` : ''}</div>`).join('');
   const add = ro ? '' : `<div class="stnode"><div class="stitem add"><input type="text" data-sta="1" placeholder="${TE('st_ph')}"></div></div>`;
   return `<div class="stlist tree">${items}${add}</div>`;
@@ -6902,6 +7017,7 @@ setTimeout(() => { try { REM.tick(); } catch (e) {} }, 8000);
 
 /* ---------- Diagnostics (beta testers): checks features that often fail in some browsers ---------- */
 function diagModal() {
+  if (!hasBetaList()) return;
   const rows = [
     ['diag_tr', 'Translator' in self || 'translation' in self, 'chrome://settings/languages'],
     ['diag_mic', !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), 'chrome://settings/content/microphone'],
@@ -6914,7 +7030,7 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.24-r29';
+const APP_VERSION = '2026.12.24-r30';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   newsHTML() { return `<ul style="margin:6px 0 0 18px;padding:0">${[1, 2, 3].map(i => `<li style="margin:4px 0">${TE('wn_' + i)}</li>`).join('')}</ul>`; },
@@ -7079,7 +7195,6 @@ function renderSettings() {
       <div class="setrow"><span>${TE('pref_font')}</span>
         <select id="prefFont">${FONTS.map(k => `<option value="${k}" ${k === prefs.fontsize ? 'selected' : ''}>${TE('font_' + k)}</option>`).join('')}</select></div>
       <div class="setrow"><span>${TE('pref_family')}</span><select id="prefFamily"><option value="std" ${prefs.family !== 'read' ? 'selected' : ''}>${TE('fam_std')}</option><option value="read" ${prefs.family === 'read' ? 'selected' : ''}>${TE('fam_read')}</option></select></div>
-      <div class="setrow"><button class="btn" id="prefDiag" type="button">${TE('diag_btn')} ${devBadge()}</button></div>
       <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefLowfx" ${prefs.lowfx ? 'checked' : ''}>${TE('pref_lowfx')} ${devBadge()}</label>
       <p class="muted small hint">${TE('pref_lowfx_d')}</p>
       <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefContrast" ${prefs.contrast ? 'checked' : ''}>${TE('pref_contrast')} ${devBadge()}</label>
@@ -7133,7 +7248,7 @@ function renderSettings() {
     ${hasBetaList() ? `<section class="panel beta" data-sk="beta"><h3>🧪 ${TE('set_beta')}</h3><p class="muted small hint">${TE('beta_desc')}</p>
       <label class="check" style="margin-bottom:2px"><input type="checkbox" id="prefBetaRv" ${prefs.betaReview ? 'checked' : ''}>${TE('rv_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('rv_beta_d')}</p>
       ${['Replace', 'Dup', 'Rows', 'Freeze'].map(k => `<label class="check"><input type="checkbox" data-beta="${k}" ${prefs['beta' + k] ? 'checked' : ''}>${TE('bt_' + k.toLowerCase())}</label>`).join('')}
-      <label class="check" style="margin:8px 0 2px"><input type="checkbox" id="prefBetaKb" ${prefs.betaKanban ? 'checked' : ''}>${TE('kb_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('kb_beta_d')}</p></section>` : ''}
+      <label class="check" style="margin:8px 0 2px"><input type="checkbox" id="prefBetaKb" ${prefs.betaKanban ? 'checked' : ''}>${TE('kb_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('kb_beta_d')}</p><button class="btn small" id="prefDiag" type="button">${TE('diag_btn')}</button></section>` : ''}
   </main>`;
   bindTop();
   const change = () => { applyAppearance(); savePrefs(); };
@@ -7147,7 +7262,7 @@ function renderSettings() {
   $('#prefDensity').onchange = e => { prefs.density = e.target.value; change(); };
   $('#prefFont').onchange = e => { prefs.fontsize = e.target.value; change(); };
   $('#prefFamily').onchange = e => { prefs.family = e.target.value; change(); };
-  $('#prefDiag').onclick = () => diagModal();
+  { const dg = $('#prefDiag'); if (dg) dg.onclick = () => diagModal(); }
   $('#prefLowfx').onchange = e => { prefs.lowfx = e.target.checked; change(); };
   $('#prefHaptic').onchange = e => { prefs.haptic = e.target.checked; if (e.target.checked && navigator.vibrate) navigator.vibrate(20); change(); };
   const adSave = () => { prefs.autoDark = { on: $('#prefAutoDark').checked, from: $('#adFrom').value || '19:00', to: $('#adTo').value || '07:00' }; change(); };
@@ -7517,7 +7632,7 @@ const PERM = {
     else if (k === 'files') LF.helpModal();
   },
   async render(el) {
-    const s = await this.st(), rows = [['sound', '🔊'], ['notif', '🔔']].concat(prefs.vcOn ? [['mic', '🎤']] : [], [['files', '💾']]);
+    const s = await this.st(), rows = (isAppMode() ? [] : [['sound', '🔊']]).concat([['notif', '🔔'], ['mic', '🎤']], isAppMode() && s.files === 'ok' ? [] : [['files', '💾']]);
     const addr = () => `<input class="permaddr" readonly value="${esc(this.siteAddr())}" aria-label="${TE('pm_site')}"> <button type="button" class="btn small" data-copy>${TE('pm_copy')}</button>`;
     el.innerHTML = rows.map(([k, ic]) => {
       const help = k === 'sound' ? `<span class="small">${TE('pm_sound_help')}</span>${addr()}` : (k === 'notif' || k === 'mic') && s[k] === 'blocked' ? `<span class="small">${TE('pm_blocked_help')}</span>${addr()}` : '';
@@ -7534,7 +7649,7 @@ const PERM = {
     await new Promise(r => setTimeout(r, splashHidden ? 400 : 2800));
     if (!state.user || document.querySelector('.overlay')) return;
     const s = await this.st(), n = prefs.notif || {};
-    if ((prefs.sound && s.sound === 'ask') || (n.browser && (s.notif === 'ask' || s.notif === 'blocked'))) this.modal();   // the microphone is only asked for when the 🎤 is used (Settings → Permissions)
+    if ((prefs.sound && s.sound === 'ask' && !isAppMode()) || (n.browser && (s.notif === 'ask' || s.notif === 'blocked'))) this.modal();   // the microphone is only asked for when the 🎤 is used (Settings → Permissions)
   },
   modal() {
     modal(`<h3>🔐 ${TE('pm_title')}</h3><p class="muted small">${TE('pm_intro')}</p><div id="permBox"></div>
@@ -7545,6 +7660,7 @@ const PERM = {
 };
 
 /* ---------- Local file sync (File System Access API) ---------- */
+const isAppMode = () => { try { return matchMedia('(display-mode: standalone)').matches || /; wv\)|Electron/i.test(navigator.userAgent); } catch (e) { return false; } };
 const LF = {
   timer: null, busy: false, status: '',
   ok: () => 'showSaveFilePicker' in window && 'showOpenFilePicker' in window,
@@ -7897,10 +8013,26 @@ const TR = {
   async detect(text) { try { if ('LanguageDetector' in self) { this.det = this.det || await LanguageDetector.create(); const r = await this.det.detect(text); if (r && r[0] && r[0].confidence > 0.4) return String(r[0].detectedLanguage).split('-')[0]; } } catch (e) {} return this.heur(text); },
   async status(from, to) { if ('Translator' in self) { try { return await Translator.availability({ sourceLanguage: from, targetLanguage: to }); } catch (e) { return 'unavailable'; } } return 'unavailable'; },
   async get(from, to) { const k = from + '>' + to; if (!this.tcache[k]) this.tcache[k] = await Translator.create({ sourceLanguage: from, targetLanguage: to }); return this.tcache[k]; },
+  wpipes: {}, WL: ['en', 'de', 'es', 'fr', 'it'],
+  wasmOk(from, to) { return typeof WebAssembly === 'object' && from !== to && this.WL.includes(from) && this.WL.includes(to); },
+  async wpipe(from, to) {
+    const k = from + '-' + to;
+    if (!this.wpipes[k]) this.wpipes[k] = (async () => {
+      const tf = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2'); tf.env.allowLocalModels = false;
+      return tf.pipeline('translation', 'Xenova/opus-mt-' + k, { progress_callback: d => { const b = document.getElementById('trProg') || document.getElementById('mlProg') || document.getElementById('saveState'); if (b && d && d.status === 'progress') b.textContent = T('tr_dl') + ' ' + Math.round(d.progress || 0) + ' %'; } });
+    })().catch(e => { delete this.wpipes[k]; throw e; });
+    return this.wpipes[k];
+  },
+  async wasm(text, from, to) {                                     // runs on the device; other pairs go through English
+    if (from !== 'en' && to !== 'en') return this.wasm(await this.wasm(text, from, 'en'), 'en', to);
+    const pipe = await this.wpipe(from, to), out = [];
+    for (const part of String(text).match(/[\s\S]{1,350}(?:\s|$)|[\s\S]+/g) || [text]) { const r = await pipe(part.trim()); out.push((r[0] && r[0].translation_text) || part); }
+    return out.join(' ');
+  },
   async run(text, from, to, ext) {
     if (!text || !String(text).trim() || from === to) return text || '';
-    const k = from + '>' + to + '>' + (ext ? 'x' : 'l') + '>' + text; if (this.cache.has(k)) return this.cache.get(k);
-    const out = (!ext && 'Translator' in self) ? await (await this.get(from, to)).translate(text) : await this.ext(text, from, to);
+    const k = from + '>' + to + '>' + (ext === 'wasm' ? 'w' : ext ? 'x' : 'l') + '>' + text; if (this.cache.has(k)) return this.cache.get(k);
+    const out = ext === 'wasm' ? await this.wasm(text, from, to) : (!ext && 'Translator' in self) ? await (await this.get(from, to)).translate(text) : await this.ext(text, from, to);
     this.cache.set(k, out); return out;
   },
   /* online fallback chain: persistent cache -> MyMemory (optionally with an e-mail = ~10x daily quota) -> Lingva mirrors.
@@ -7965,13 +8097,14 @@ const TR = {
     const st = await this.status(from, to);
     if (st === 'available' || st === 'readily') return 'local';
     if (st === 'downloadable' || st === 'downloading' || st === 'after-download') return (await this.prime(from, to)) ? 'local' : null;
+    if (this.wasmOk(from, to) && await confirmBox(T('tr_wasm_q'), T('tr_wasm_ok'))) return 'wasm';
     if (listId && prefs.mlExt && prefs.mlExt[listId]) return 'ext';
     return (await confirmBox(T('tr_ext_q'), T('tr_ext_ok'))) ? 'ext' : null;
   }
 };
 const trProgress = (box, n, m) => { if (box) box.textContent = T('tr_progress', { n, m }); };
 async function mlTranslate(l, cfg, langs, engine, box) {
-  const ts = state.tasks.filter(t => t.title || t.notes), ext = engine === 'ext'; let n = 0; const total = ts.length * langs.length + langs.length;
+  const ts = state.tasks.filter(t => t.title || t.notes), ext = engine === 'wasm' ? 'wasm' : engine === 'ext'; let n = 0; const total = ts.length * langs.length + langs.length;
   for (const lang of langs) {
     for (const t of ts) {
       const cur = t.data && t.data._tr && t.data._tr[lang], h = trHash(t);
@@ -8064,7 +8197,7 @@ function trLocalModal() {
       try {
         const engine = await TR.plan(from, to, state.cur && state.cur.id); if (!engine) return; $('#trGo', m).disabled = true;
         const ov = {}, ts = state.tasks.filter(t => t.title || t.notes); let n = 0;
-        for (const t of ts) { ov[t.id] = { t: await TR.runRich(t.title || '', from, to, engine === 'ext'), n: await TR.runRich(t.notes || '', from, to, engine === 'ext') }; trProgress($('#trProg', m), ++n, ts.length); }
+        for (const t of ts) { ov[t.id] = { t: await TR.runRich(t.title || '', from, to, engine === 'wasm' ? 'wasm' : engine === 'ext'), n: await TR.runRich(t.notes || '', from, to, engine === 'wasm' ? 'wasm' : engine === 'ext') }; trProgress($('#trProg', m), ++n, ts.length); }
         state.roleReal = state.roleReal || state.role; state.role = 'view'; state.ov = ov; state.ovInfo = { from, to };
         close(); drawList(); drawTable();
       } catch (e) { toast(errText(e), true); $('#trGo', m).disabled = false; }
