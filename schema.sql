@@ -1,13 +1,10 @@
 -- =====================================================================
--- TPC2Do – Datenbank-Schema für Supabase (komplett, Stand: alle Funktionen)
--- Supabase-Dashboard → SQL Editor → New query → alles einfügen → Run
+-- TPC2Do – database schema for Supabase (complete, all features)
+-- Supabase dashboard → SQL Editor → New query → paste everything → Run
 --
--- Das ist die EINZIGE Datei, die für eine neue Installation nötig ist.
--- (Du hast schon eine ältere Version laufen? Dann stattdessen die fehlenden migration_round*.sql der Reihe nach ausführen:
--- zuletzt 13d, 14, 18, 18b, 19, 20 und 20b. Diese Datei enthält bereits alles bis einschließlich Runde 21
--- (Runde 21 – lokale Listen, Sprache als Standard – brauchte keine Datenbank-Änderung).)
--- Die SQL-Editor-Einträge ("Snippets") darfst du nach dem Ausführen löschen –
--- die Tabellen/Funktionen bleiben in der Datenbank bestehen.
+-- This is the ONLY file needed for a new installation.
+-- (Already running an older version? Then run the missing migration files in order instead.)
+-- You may delete the SQL editor snippets after running them; tables and functions stay in the database.
 -- =====================================================================
 
 -- ---------- Tabellen -------------------------------------------------
