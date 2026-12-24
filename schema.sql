@@ -1789,6 +1789,7 @@ create table if not exists public.task_history (
 create index if not exists task_history_task_idx on public.task_history (task_id, changed_at desc);
 create index if not exists task_history_age_idx  on public.task_history (changed_at);
 alter table public.task_history enable row level security;
+grant select on public.task_history to authenticated;   -- Verlauf lesen (RLS filtert auf sichtbare Listen)
 drop policy if exists task_history_select on public.task_history;
 create policy task_history_select on public.task_history for select to authenticated
   using (public.can_view_list(list_id));

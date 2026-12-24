@@ -656,6 +656,15 @@ ins{background:color-mix(in srgb,#30a46c 26%,transparent);text-decoration:none;b
 body.panning,body.panning *{cursor:grabbing!important;user-select:none!important}
 .hlflash{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px;animation:hlf 1.2s ease-in-out 3}
 @keyframes hlf{0%,100%{background:transparent}50%{background:color-mix(in srgb,var(--accent) 25%,transparent)}}
+/* round 29: subtask tree + notes, always-visible delete */
+.stitem .stx{opacity:.75}
+.stlist.tree{gap:0;margin:4px 0 4px 6px;padding-left:14px;border-left:2px solid var(--line)}
+.stnode{position:relative;padding:3px 0}
+.stnode::before{content:"";position:absolute;left:-14px;top:50%;width:11px;border-top:2px solid var(--line)}
+.stnode.dn .stitem input[type=text]{text-decoration:line-through;opacity:.6}
+.stn{display:block;width:calc(100% - 24px);margin:2px 0 0 24px;border:0;border-bottom:1px dashed var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:2px}
+.stn:focus{outline:0;border-bottom-color:var(--accent);color:inherit}
+:root[data-family="read"] body, :root[data-family="read"] input, :root[data-family="read"] textarea, :root[data-family="read"] select, :root[data-family="read"] button{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -778,7 +787,9 @@ en: {
   an_title:"Arrow keys in the table", an_text:"Move the cursor inside the text (Ctrl + arrows jump between cells)", an_cells:"Jump between cells (like Excel; F2 or double-click edits the text)", an_hint:"“Cells” mode: ← → ↑ ↓ move to the neighbouring cell. Press F2 or double-click a cell to move the cursor inside its text; leaving the cell ends that.",
   sub_add:"＋ Link another list", ns_label:"Sort open tasks by this number", ns_none:"No sorting", ns_desc:"Highest first", ns_asc:"Lowest first", row_num_hint:"This list is sorted by a number column: rows can only be moved within the same number (or turn sorting off in the column settings).",
   mute_user:"Mute {n}", report_user:"Report {n}", mute_q:"Mute {n}? You leave all their lists, and they can no longer share lists with you or send you notifications.", mute_btn:"Mute", mute_done:"{n} is muted.", mute_title:"Muted accounts", mute_intro:"Muted accounts cannot share lists with you or send you notifications. They are not told.", mute_none:"You have not muted anyone.", unmute:"Unmute",
-  rp_title:"Report {n}", rp_intro:"Reports go to the operator of this TPC2Do server. Misusing the report function can lead to restrictions.", rp_reason:"Reason", rp_spam:"Spam / unwanted lists", rp_harassment:"Harassment", rp_illegal:"Illegal content", rp_other:"Other", rp_details:"Details (optional)", rp_also_mute:"Also mute this account", rp_send:"Send report", rp_done:"Report sent. Thank you.", rp_admin_title:"Reports (admin)", rp_hint:"Only you can see this because you are an admin. To remove an account use the Supabase dashboard (Authentication → Users).", rp_none:"No open reports.", rp_handled:"Mark as handled"
+  rp_title:"Report {n}", rp_intro:"Reports go to the operator of this TPC2Do server. Misusing the report function can lead to restrictions.", rp_reason:"Reason", rp_spam:"Spam / unwanted lists", rp_harassment:"Harassment", rp_illegal:"Illegal content", rp_other:"Other", rp_details:"Details (optional)", rp_also_mute:"Also mute this account", rp_send:"Send report", rp_done:"Report sent. Thank you.", rp_admin_title:"Reports (admin)", rp_hint:"Only you can see this because you are an admin. To remove an account use the Supabase dashboard (Authentication → Users).", rp_none:"No open reports.", rp_handled:"Mark as handled",
+  /* round 29 keys */
+  st_sub_menu:"Subtasks …",st_note_ph:"Note for this subtask …",vc_newtask_prefix:"new task ",pref_family:"Font",fam_std:"Standard",fam_read:"Easy to read (Atkinson Hyperlegible)",diag_btn:"Diagnostics",diag_title:"Diagnostics",diag_intro:"Checks features that often fail in some browsers.",diag_tr:"Browser translator",diag_mic:"Microphone (voice input)",diag_files:"Local files (folder access)",diag_notif:"Notifications",diag_ok:"Available",diag_no:"Not available or not allowed",diag_where:"Setting",
 },
 de: {
   loading:"Lade …", cancel:"Abbrechen", create:"Erstellen", save:"Speichern", delete:"Löschen", undo:"Rückgängig", done:"Fertig", add:"Hinzufügen", back:"Zurück", copy:"Kopieren", you:"Du",
@@ -860,7 +871,9 @@ de: {
   an_title:"Pfeiltasten in der Tabelle", an_text:"Cursor im Text bewegen (Strg + Pfeile springen zwischen Zellen)", an_cells:"Zwischen Zellen springen (wie Excel; F2 oder Doppelklick bearbeitet den Text)", an_hint:"Modus „Zellen“: ← → ↑ ↓ wechseln in die Nachbarzelle. Mit F2 oder Doppelklick auf eine Zelle bewegst du den Cursor im Text; das endet, sobald du die Zelle verlässt.",
   sub_add:"＋ Weitere Liste verknüpfen", ns_label:"Offene Aufgaben nach dieser Zahl sortieren", ns_none:"Nicht sortieren", ns_desc:"Größte zuerst", ns_asc:"Kleinste zuerst", row_num_hint:"Diese Liste ist nach einer Zahlenspalte sortiert: Zeilen lassen sich nur innerhalb derselben Zahl verschieben (oder die Sortierung in den Spalteneinstellungen ausschalten).",
   mute_user:"{n} stummschalten", report_user:"{n} melden", mute_q:"{n} stummschalten? Du verlässt alle Listen dieser Person, sie kann dir keine Listen mehr teilen und keine Benachrichtigungen mehr schicken.", mute_btn:"Stummschalten", mute_done:"{n} ist stummgeschaltet.", mute_title:"Stummgeschaltete Konten", mute_intro:"Stummgeschaltete Konten können dir keine Listen teilen und keine Benachrichtigungen schicken. Sie erfahren davon nichts.", mute_none:"Du hast niemanden stummgeschaltet.", unmute:"Aufheben",
-  rp_title:"{n} melden", rp_intro:"Meldungen gehen an den Betreiber dieses TPC2Do-Servers. Missbrauch der Meldefunktion kann zu Einschränkungen führen.", rp_reason:"Grund", rp_spam:"Spam / unerwünschte Listen", rp_harassment:"Belästigung", rp_illegal:"Illegale Inhalte", rp_other:"Sonstiges", rp_details:"Details (optional)", rp_also_mute:"Dieses Konto auch stummschalten", rp_send:"Meldung senden", rp_done:"Meldung gesendet. Danke dir.", rp_admin_title:"Meldungen (Admin)", rp_hint:"Das siehst nur du als Admin. Zum Entfernen eines Kontos nutze das Supabase-Dashboard (Authentication → Users).", rp_none:"Keine offenen Meldungen.", rp_handled:"Als erledigt markieren"
+  rp_title:"{n} melden", rp_intro:"Meldungen gehen an den Betreiber dieses TPC2Do-Servers. Missbrauch der Meldefunktion kann zu Einschränkungen führen.", rp_reason:"Grund", rp_spam:"Spam / unerwünschte Listen", rp_harassment:"Belästigung", rp_illegal:"Illegale Inhalte", rp_other:"Sonstiges", rp_details:"Details (optional)", rp_also_mute:"Dieses Konto auch stummschalten", rp_send:"Meldung senden", rp_done:"Meldung gesendet. Danke dir.", rp_admin_title:"Meldungen (Admin)", rp_hint:"Das siehst nur du als Admin. Zum Entfernen eines Kontos nutze das Supabase-Dashboard (Authentication → Users).", rp_none:"Keine offenen Meldungen.", rp_handled:"Als erledigt markieren",
+  /* round 29 keys */
+  st_sub_menu:"Unteraufgaben …",st_note_ph:"Notiz zur Unteraufgabe …",vc_newtask_prefix:"neue Aufgabe ",pref_family:"Schriftart",fam_std:"Standard",fam_read:"Gut lesbar (Atkinson Hyperlegible)",diag_btn:"Diagnose",diag_title:"Diagnose",diag_intro:"Prüft Funktionen, die in manchen Browsern oft fehlen.",diag_tr:"Browser-Übersetzer",diag_mic:"Mikrofon (Spracheingabe)",diag_files:"Lokale Dateien (Ordnerzugriff)",diag_notif:"Benachrichtigungen",diag_ok:"Verfügbar",diag_no:"Nicht verfügbar oder nicht erlaubt",diag_where:"Einstellung",
 },
 es: {
   loading:"Cargando …", cancel:"Cancelar", create:"Crear", save:"Guardar", delete:"Eliminar", undo:"Deshacer", done:"Listo", add:"Añadir", back:"Volver", copy:"Copiar", you:"Tú",
@@ -1317,6 +1330,8 @@ es: {
   vol_notif:"Notificación",
   pm_notif:"Notificaciones",
   pm_mic:"Micrófono",
+  /* round 29 keys */
+  st_sub_menu:"Subtareas …",st_note_ph:"Nota para esta subtarea …",vc_newtask_prefix:"nueva tarea ",pref_family:"Fuente",fam_std:"Estándar",fam_read:"Fácil de leer (Atkinson Hyperlegible)",diag_btn:"Diagnóstico",diag_title:"Diagnóstico",diag_intro:"Comprueba funciones que a menudo fallan en algunos navegadores.",diag_tr:"Traductor del navegador",diag_mic:"Micrófono (entrada de voz)",diag_files:"Archivos locales (acceso a carpetas)",diag_notif:"Notificaciones",diag_ok:"Disponible",diag_no:"No disponible o no permitido",diag_where:"Ajuste",
 },
 it: {
   loading:"Caricamento …", cancel:"Annulla", create:"Crea", save:"Salva", delete:"Elimina", undo:"Annulla azione", done:"Fine", add:"Aggiungi", back:"Indietro", copy:"Copia", you:"Tu",
@@ -1773,6 +1788,8 @@ it: {
   vol_notif:"Notifica",
   pm_notif:"Notifiche",
   pm_mic:"Microfono",
+  /* round 29 keys */
+  st_sub_menu:"Sottoattività …",st_note_ph:"Nota per questa sottoattività …",vc_newtask_prefix:"nuova attività ",pref_family:"Carattere",fam_std:"Standard",fam_read:"Facile da leggere (Atkinson Hyperlegible)",diag_btn:"Diagnostica",diag_title:"Diagnostica",diag_intro:"Verifica le funzioni che spesso non funzionano in alcuni browser.",diag_tr:"Traduttore del browser",diag_mic:"Microfono (input vocale)",diag_files:"File locali (accesso alle cartelle)",diag_notif:"Notifiche",diag_ok:"Disponibile",diag_no:"Non disponibile o non consentito",diag_where:"Impostazione",
 },
 fr: {
   loading:"Chargement …", cancel:"Annuler", create:"Créer", save:"Enregistrer", delete:"Supprimer", undo:"Annuler", done:"Terminé", add:"Ajouter", back:"Retour", copy:"Copier", you:"Vous",
@@ -2229,17 +2246,24 @@ fr: {
   vol_notif:"Notification",
   pm_notif:"Notifications",
   pm_mic:"Microphone",
+  /* round 29 keys */
+  st_sub_menu:"Sous-tâches …",st_note_ph:"Note pour cette sous-tâche …",vc_newtask_prefix:"nouvelle tâche ",pref_family:"Police",fam_std:"Standard",fam_read:"Facile à lire (Atkinson Hyperlegible)",diag_btn:"Diagnostic",diag_title:"Diagnostic",diag_intro:"Vérifie les fonctions qui échouent souvent dans certains navigateurs.",diag_tr:"Traducteur du navigateur",diag_mic:"Microphone (saisie vocale)",diag_files:"Fichiers locaux (accès aux dossiers)",diag_notif:"Notifications",diag_ok:"Disponible",diag_no:"Indisponible ou non autorisé",diag_where:"Réglage",
 }};
 
 /* ---------- Preferences (language etc.) ---------- */
 const PREF_KEY = 'tpc2do_prefs';
-const prefs = { lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
+const prefs = { lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
   contrast: false, betaMulti: false, betaTrans: false, deepl: true, labels: {}, labelDefs: [], vcOn: true, expWhisper: false, whModel: 'base', ntClearedAt: 0, ntDueGone: {}, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, mention: true, browser: false } };
 prefs.haptic = true; prefs.autoDark = { on: false, from: '19:00', to: '07:00' }; prefs.opened = {}; prefs.pins = []; prefs.listAccent = {};
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
 const firstEmoji = x => { x = String(x || '').trim(); if (!x) return ''; let g = ''; try { for (const y of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(x)) { g = y.segment; break; } } catch (e) { g = Array.from(x)[0] || ''; } return /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(g) ? g.slice(0, 16) : ''; };
 const cleanDefs = a => { const seen = new Set(); return (Array.isArray(a) ? a : []).map(d => ({ n: String(d && d.n || '').replace(/[<>"'&]/g, '').trim().slice(0, 24), e: firstEmoji(d && d.e) })).filter(d => d.n && !seen.has(d.n) && seen.add(d.n)).slice(0, 40); };
 const cleanLabels = a => [...new Set((Array.isArray(a) ? a : []).map(x => String(x).replace(/[<>"'&]/g, '').trim().slice(0, 24)).filter(Boolean))].slice(0, 12);
+const FAM = { load() {                                          // readable font: stylesheet fetched only when chosen
+  if (prefs.family !== 'read' || document.getElementById('famRead')) return;
+  const l = document.createElement('link'); l.id = 'famRead'; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap'; document.head.appendChild(l);
+} };
 const devBadge = () => `<span class="badge devb" title="${TE('dev_only_d')}" style="margin-left:6px">💻 ${TE('dev_only')}</span>`;
 const DEVICE_KEYS = ['listAccent', 'haptic', 'opened', 'sound', 'volume', 'vols', 'lowfx', 'contrast', 'skipIntro', 'expWhisper', 'whModel'];   // stored only in this browser, never in the account
 const remotePrefs = () => { const o = Object.assign({}, prefs); DEVICE_KEYS.forEach(k => { delete o[k]; }); o.notif = Object.assign({}, prefs.notif); delete o.notif.browser; return o; };
@@ -2260,6 +2284,7 @@ function adoptPrefs(src, remote) {
   if (typeof src.accent === 'string' && (src.accent === '' || /^#[0-9a-f]{6}$/i.test(src.accent))) prefs.accent = src.accent;
   if (DENSITIES.includes(src.density)) prefs.density = src.density;
   if (FONTS.includes(src.fontsize)) prefs.fontsize = src.fontsize;
+  if (['std', 'read'].includes(src.family)) prefs.family = src.family;
   if (typeof src.lowfx === 'boolean') prefs.lowfx = src.lowfx;
   if (typeof src.skipIntro === 'boolean') prefs.skipIntro = src.skipIntro;
   if (typeof src.collapseDone === 'boolean') prefs.collapseDone = src.collapseDone;
@@ -2308,7 +2333,7 @@ const effTheme = () => (prefs.autoDark && prefs.autoDark.on && prefs.theme === '
 setInterval(() => { if (prefs.autoDark && prefs.autoDark.on && prefs.theme === 'default') applyAppearance(); }, 60000);
 function applyAppearance() {
   const r = document.documentElement;
-  r.dataset.theme = effTheme(); r.dataset.density = prefs.density; r.dataset.font = prefs.fontsize;
+  r.dataset.theme = effTheme(); r.dataset.density = prefs.density; r.dataset.font = prefs.fontsize; r.dataset.family = prefs.family; FAM.load();
   r.classList.toggle('lowfx', prefs.lowfx || prefs.contrast);
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.classList.toggle('refract', (prefs.theme === 'glass' || prefs.theme === 'darkglass') && CHROMIUM && !prefs.lowfx && !prefs.contrast && !calm);
@@ -2653,6 +2678,21 @@ const BIRD_VB = '0 0 759 533';
 const birdSVG = cls => `<svg class="${cls}" viewBox="${BIRD_VB}" aria-hidden="true"><use href="#birdp"/></svg>`;
 /* one consistent icon set (outline + soft fill + accent dot, follows the theme colours) */
 const ICONS = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  arrowup: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+  arrowdown: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  chevup: '<path d="M18 15l-6-6-6 6"/>',
+  chevdown: '<path d="M6 9l6 6 6-6"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  comment: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  goto: '<path d="M7 17 17 7M8 7h9v9"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  unlink: '<path d="M18 6 6 18M6 6l12 12"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  tree: '<path d="M6 4v16M6 12h10M6 18h10"/>',
+  offline: '<path d="M2 2l20 20"/><path d="M17.5 17.5H7a5 5 0 0 1-.9-9.9A7 7 0 0 1 19 9.5a4.5 4.5 0 0 1-1.5 8z"/>',
   settings: '<path class="fs" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle class="a" cx="12" cy="12" r="3"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
   today: '<circle class="fs" cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -3643,7 +3683,7 @@ function ovSortedRaw(arr) {
 function cardHTML(l, custom) {
   const r = roleOf(l), pr = state.prog[l.id];
   const total = pr ? pr.open + pr.done : 0, pct = total ? Math.round(pr.done / total * 100) : 0;
-  return `<div class="card ${custom ? 'drag' : ''}" data-id="${l.id}">${custom ? `<span class="cgrip" title="${TE('ov_drag_tip')}">⋮⋮</span>` : ''}<h3>${(prefs.pins || []).includes(l.id) ? '📌' : '📋'} ${esc(l.title)}${LDB.isList(l.id) ? ` <span class="badge locb" title="${TE('loc_badge_d')}">📴 ${TE('loc_badge')}</span>` : ''}</h3>${labelsOf(l.id).length ? `<div class="lbls">${lblChips(l.id)}</div>` : ''}
+  return `<div class="card ${custom ? 'drag' : ''}" data-id="${l.id}">${custom ? `<span class="cgrip" title="${TE('ov_drag_tip')}">⋮⋮</span>` : ''}<h3>${(prefs.pins || []).includes(l.id) ? '📌' : '📋'} ${esc(l.title)}${LDB.isList(l.id) ? ` <span class="badge locb" title="${TE('loc_badge_d')}">${ico('offline', 13)} ${TE('loc_badge')}</span>` : ''}</h3>${labelsOf(l.id).length ? `<div class="lbls">${lblChips(l.id)}</div>` : ''}
     ${l.owner_id === state.user.id ? '' : `<div class="muted small">${esc(ownerName(l))}${r === 'owner' ? '' : ' · ' + esc(roleLabel(r))}</div>`}
     <div class="muted small prog">${pr ? (total ? TE('prog', { done: pr.done, total }) : TE('prog_none')) : '&nbsp;'}</div>
     <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
@@ -4315,7 +4355,7 @@ function drawList() {
         <button class="btn" id="lblBtn">${ico('tag', 16)} ${TE('lbl_btn')}</button>
         <button class="btn" id="csvBtn">${TE('csv_btn')}</button>
         ${state.role !== 'view' && pOK('add_cols') ? `<button class="btn" id="colsBtn">${TE('columns_btn')}</button>` : ''}
-        ${LDB.isList(l.id) ? `<span class="badge locb" title="${TE('loc_badge_d')}">📴 ${TE('loc_badge')}</span>` : owner ? `<button class="btn" id="shareBtn">${TE('share')}</button>` : ''}</div>
+        ${LDB.isList(l.id) ? `<span class="badge locb" title="${TE('loc_badge_d')}">${ico('offline', 13)} ${TE('loc_badge')}</span>` : owner ? `<button class="btn" id="shareBtn">${TE('share')}</button>` : ''}</div>
     </div>
     <div class="row between toolrow"><span class="muted small" id="counter"></span><input type="search" id="tfilter" class="tfilter" placeholder="${TE('tf_ph')}" value="${esc(state.q || '')}" aria-label="${TE('tf_ph')}" autocomplete="off"><button class="btn small" id="sfBtn"></button>${beta('Kanban') ? '<button class="btn small" id="kbBtn"></button>' : ''}<button class="btn small" id="rndBtn" title="${TE('rnd_btn')}">${ico('dice', 16)} ${TE('rnd_btn')}</button>${mlCfg() ? `<label class="small row gap" style="margin-left:12px">${TE('ml_view')} <select id="viewLang">${[mlCfg().src, ...mlCfg().langs].map(c => `<option value="${c}" ${c === (state.viewLang || mlCfg().src) ? 'selected' : ''}>${esc(langName(c))}</option>`).join('')}</select></label>` : ''}${beta('Trans') && !state.ov ? `<button class="btn small" id="trBtn" style="margin-left:8px">${TE('tr_btn')}</button>` : ''}${personCols().length ? `<label class="check small" style="margin:0 0 0 auto"><input type="checkbox" id="onlyMine" ${state.onlyMine ? 'checked' : ''}>${TE('pe_mine')}</label>` : ''}${state.role !== 'view' ? `<button class="btn small" id="addTop">${TE('add_task')}</button>` : ''}</div>
     ${state.ov ? `<div class="trbanner">🌐 ${TE('tr_banner', { f: esc(langName(state.ovInfo.from)), t: esc(langName(state.ovInfo.to)) })} <button class="btn small" id="trExit">${TE('tr_orig')}</button></div>` : ''}
@@ -4833,26 +4873,27 @@ function openCtx(x, y, task) {
   const ro = state.role === 'view' || rowLocked(task) || permNoEdit(task), items = [];
   const sub = task.sub_list_id ? state.lists.find(l => l.id === task.sub_list_id) : null;
   if (!ro) {
-    items.push({ ic: task.done ? '↩' : '✓', k: task.done ? 'cm_open' : 'cm_done', fn: () => toggleDone(task) });
+    items.push({ ic: task.done ? '↩' : '✓', av: task.done ? ico('undo', 16) : ico('check', 16), k: task.done ? 'cm_open' : 'cm_done', fn: () => toggleDone(task) });
     if (!task.done) items.push(
-      { ic: '↑', k: 'cm_above', fn: () => addTask(task.id, 'above') },
-      { ic: '↓', k: 'cm_below', fn: () => addTask(task.id, 'below') },
-      { ic: '⧉', k: 'cm_dup', fn: () => duplicateTask(task) },
-      { ic: '🔁', k: 'cm_repeat', fn: () => repeatModal(task) },
-      { ic: '▲', k: 'cm_up', fn: () => moveRow(task, -1) },
-      { ic: '▼', k: 'cm_down', fn: () => moveRow(task, 1) });
+      { ic: '↑', av: ico('arrowup', 16), k: 'cm_above', fn: () => addTask(task.id, 'above') },
+      { ic: '↓', av: ico('arrowdown', 16), k: 'cm_below', fn: () => addTask(task.id, 'below') },
+      { ic: '⧉', av: ico('copy', 16), k: 'cm_dup', fn: () => duplicateTask(task) },
+      { ic: '🔁', av: ico('repeat', 16), k: 'cm_repeat', fn: () => repeatModal(task) },
+      { ic: '▲', av: ico('chevup', 16), k: 'cm_up', fn: () => moveRow(task, -1) },
+      { ic: '▼', av: ico('chevdown', 16), k: 'cm_down', fn: () => moveRow(task, 1) });
     items.push('-');
   } else if (state.role !== 'view' && !rowLocked(task) && permNoEdit(task) && pOK('check')) {
-    items.push({ ic: task.done ? '↩' : '✓', k: task.done ? 'cm_open' : 'cm_done', fn: () => toggleDone(task) });
+    items.push({ ic: task.done ? '↩' : '✓', av: task.done ? ico('undo', 16) : ico('check', 16), k: task.done ? 'cm_open' : 'cm_done', fn: () => toggleDone(task) });
   }
-  if (!LDB.isList(task.list_id)) items.push({ ic: '💬', k: 'cmt_menu', fn: () => CM.open(task) }, { ic: '🕘', av: ico('history', 16), k: 'hist_menu', fn: () => histModal(task) });
-  if (sub) items.push({ ic: '↗', k: 'cm_goto', fn: () => openSub(sub.id) });
+  if (!LDB.isList(task.list_id)) items.push({ ic: '💬', av: ico('comment', 16), k: 'cmt_menu', fn: () => CM.open(task) }, { ic: '🕘', av: ico('history', 16), k: 'hist_menu', fn: () => histModal(task) });
+  if (sub) items.push({ ic: '↗', av: ico('goto', 16), k: 'cm_goto', fn: () => openSub(sub.id) });
   if (!ro) {
-    items.push({ ic: '🔗', k: 'cm_link', fn: () => subModal(task) });
-    if (subIds(task).length) items.push({ ic: '✕', k: 'cm_unlink', fn: () => unlinkSub(task) });
-    if (!permNoDelete(task)) items.push('-', { ic: '🗑', k: 'cm_delete', danger: true, fn: () => askDeleteTask(task) });
+    items.push({ ic: '☰', av: ico('tree', 16), k: 'st_sub_menu', fn: () => stModal(task) });
+    items.push({ ic: '🔗', av: ico('link', 16), k: 'cm_link', fn: () => subModal(task) });
+    if (subIds(task).length) items.push({ ic: '✕', av: ico('unlink', 16), k: 'cm_unlink', fn: () => unlinkSub(task) });
+    if (!permNoDelete(task)) items.push('-', { ic: '🗑', av: ico('trash', 16), k: 'cm_delete', danger: true, fn: () => askDeleteTask(task) });
   }
-  if (state.cur && state.cur.own_rows && canManage(state.role)) items.push({ ic: '👤', k: 'cm_owner', fn: () => ownerModal(task) });
+  if (state.cur && state.cur.own_rows && canManage(state.role)) items.push({ ic: '👤', av: ico('user', 16), k: 'cm_owner', fn: () => ownerModal(task) });
   return showMenu(x, y, items, task.id);
 }
 document.addEventListener('pointerdown', e => { if (ctxEl && !ctxEl.contains(e.target)) closeCtx(); }, true);
@@ -4897,7 +4938,7 @@ function openDetail(id) {
     return `<label class="mf"><span>${esc(colName(c))}</span>${inner}</label>`;
   };
   modal(`<div class="md-head"><button class="btn small" data-x aria-label="${TE('md_close')}">← ${TE('md_close')}</button><button class="btn small nav" data-nav="-1" title="${TE('md_prev')}" aria-label="${TE('md_prev')}">‹</button><button class="btn small nav" data-nav="1" title="${TE('md_next')}" aria-label="${TE('md_next')}">›</button><span class="spacer"></span>${ro ? '' : `<button class="btn small" data-new title="${TE('md_new')}" aria-label="${TE('md_new')}">＋</button><label class="check md-done"><input type="checkbox" data-df ${t.done ? 'checked' : ''}>${TE('done')}</label><button class="icon" data-del title="${TE('cm_delete')}">🗑</button>`}</div>
-    <div class="md-body">${cols.map(field).join('')}<div class="mf"><span>${TE('st_add')}</span>${stHTML(t, ro)}</div><div class="mf cmts" id="cmtBox"></div></div>`, (m, close) => {
+    <div class="md-body">${cols.map(field).join('')}${stOf(t).length ? `<div class="mf"><span>${TE('st_sub_menu').replace(' …', '')}</span>${stHTML(t, ro)}</div>` : ''}<div class="mf cmts" id="cmtBox"></div></div>`, (m, close) => {
     $('[data-x]', m).onclick = () => { close(); mlFlush(); };
     const order = () => [...undoneTasks(), ...doneTasks()].map(x => x.id);
     const go = d => { const o = order(), i = o.indexOf(t.id), nx = o[i + d]; if (!nx) return; close(); mlFlush(); setTimeout(() => openDetail(nx), 0); };
@@ -6757,18 +6798,24 @@ const KB = {
 /* ---------- Inline subtasks (checklist inside a row, parent completes itself) ---------- */
 const STO = new Set();                                          // rows whose checklist is open (this session)
 const stOf = t => (t && t.data && Array.isArray(t.data._st)) ? t.data._st : [];
-function stInner(t, ro) {
-  const a = stOf(t), open = STO.has(t.id) || (!a.length && STO.has(t.id));
-  if (!a.length && ro) return '';
-  const dn = a.filter(x => x.d).length;
-  const head = a.length ? `${open ? '▾' : '▸'} ${TE('st_n', { d: dn, n: a.length })}` : `＋ ${TE('st_add')}`;
-  const list = open ? `<div class="stlist">${a.map(x => `<div class="stitem ${x.d ? 'dn' : ''}"><input type="checkbox" data-stc="${x.id}" ${x.d ? 'checked' : ''} ${ro ? 'disabled' : ''}><input type="text" data-stt="${x.id}" value="${esc(x.t)}" ${ro ? 'readonly' : ''}>${ro ? '' : `<button type="button" class="stx" data-stmv="-1" data-sti="${x.id}" aria-label="↑">↑</button><button type="button" class="stx" data-stmv="1" data-sti="${x.id}" aria-label="↓">↓</button><button type="button" class="stx" data-stx="${x.id}" title="${TE('st_del')}" aria-label="${TE('st_del')}">×</button>`}</div>`).join('')}${ro ? '' : `<div class="stitem add"><span style="width:16px"></span><input type="text" data-sta="1" placeholder="${TE('st_ph')}"></div>`}</div>` : '';
-  return `<button type="button" class="sttog" data-sttog="1">${head}</button>${list}`;
+function stInner(t, ro, force) {
+  const a = stOf(t);
+  if (!a.length && (ro || !force)) return '';
+  const items = a.map(x => `<div class="stnode ${x.d ? 'dn' : ''}"><div class="stitem ${x.d ? 'dn' : ''}"><input type="checkbox" data-stc="${x.id}" ${x.d ? 'checked' : ''} ${ro ? 'disabled' : ''}><input type="text" data-stt="${x.id}" value="${esc(x.t)}" ${ro ? 'readonly' : ''}>${ro ? '' : `<button type="button" class="stx" data-stmv="-1" data-sti="${x.id}" aria-label="↑">↑</button><button type="button" class="stx" data-stmv="1" data-sti="${x.id}" aria-label="↓">↓</button><button type="button" class="stx" data-stx="${x.id}" title="${TE('st_del')}" aria-label="${TE('st_del')}">×</button>`}</div>${(x.n || !ro) ? `<input type="text" class="stn" data-stn="${x.id}" value="${esc(x.n || '')}" ${ro ? 'readonly' : ''} placeholder="${TE('st_note_ph')}">` : ''}</div>`).join('');
+  const add = ro ? '' : `<div class="stnode"><div class="stitem add"><input type="text" data-sta="1" placeholder="${TE('st_ph')}"></div></div>`;
+  return `<div class="stlist tree">${items}${add}</div>`;
 }
 const stHTML = (t, ro) => `<div class="stbox" data-stid="${t.id}">${stInner(t, ro)}</div>`;
+function stModal(t) {                                             // subtasks from the row menu (long press / right click)
+  const ro = state.role === 'view' || rowLocked(t) || permNoEdit(t);
+  modal(`<h3>${ico('tree', 18)} ${TE('st_sub_menu').replace(' …', '')}</h3><p class="muted small cmtask">${esc(rtStrip(TT(t) || '').slice(0, 120))}</p>
+    <div class="stbox" data-stid="${t.id}" data-force="1">${stInner(t, ro, true)}</div>
+    <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('close')}</button></div>`,
+  (m, close) => { stBind(m, b => (b.dataset.stid === t.id ? { t: taskById(t.id), ro } : null)); $('[data-x]', m).onclick = close; });
+}
 function stBind(root, resolve) {                                // resolve(el) -> {t, ro}
   const ctx = el => { const b = el.closest('.stbox'); if (!b) return null; const r = resolve(b); return r && r.t ? { b, t: r.t, ro: r.ro } : null; };
-  const paint = (c, focusAdd) => { c.b.innerHTML = stInner(c.t, c.ro); if (focusAdd) { const i = c.b.querySelector('[data-sta]'); if (i) i.focus(); } };
+  const paint = (c, focusAdd) => { c.b.innerHTML = stInner(c.t, c.ro, c.b.dataset.force === '1'); if (focusAdd) { const i = c.b.querySelector('[data-sta]'); if (i) i.focus(); } };
   const save = (t, arr, delay) => { t.data = Object.assign({}, t.data || {}, { _st: arr }); queueSave(t.id, { data: t.data }, delay); };
   const stop = e => { e.stopPropagation(); };
   root.addEventListener('click', e => {
@@ -6790,8 +6837,8 @@ function stBind(root, resolve) {                                // resolve(el) -
     else paint(c, false);
   }, true);
   root.addEventListener('input', e => {
-    const tx = e.target.closest && e.target.closest('[data-stt]'); if (!tx) return; const c = ctx(tx); if (!c || c.ro) return; stop(e);
-    save(c.t, stOf(c.t).map(i => i.id === tx.dataset.stt ? Object.assign({}, i, { t: tx.value }) : i), 700);
+    const tx = e.target.closest && e.target.closest('[data-stt],[data-stn]'); if (!tx) return; const c = ctx(tx); if (!c || c.ro) return; stop(e);
+    const isN = tx.hasAttribute('data-stn'), idv = isN ? tx.dataset.stn : tx.dataset.stt; save(c.t, stOf(c.t).map(i => i.id === idv ? Object.assign({}, i, isN ? { n: tx.value } : { t: tx.value }) : i), 700);
   }, true);
   root.addEventListener('keydown', e => {
     const tx = e.target.closest && e.target.closest('[data-sta],[data-stt]'); if (!tx) return; const c = ctx(tx); if (!c || c.ro) return;
@@ -6853,12 +6900,25 @@ const REM = {
 setInterval(() => { try { REM.tick(); } catch (e) {} }, 30000);
 setTimeout(() => { try { REM.tick(); } catch (e) {} }, 8000);
 
+/* ---------- Diagnostics (beta testers): checks features that often fail in some browsers ---------- */
+function diagModal() {
+  const rows = [
+    ['diag_tr', 'Translator' in self || 'translation' in self, 'chrome://settings/languages'],
+    ['diag_mic', !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), 'chrome://settings/content/microphone'],
+    ['diag_files', 'showDirectoryPicker' in window, 'chrome://settings/content'],
+    ['diag_notif', 'Notification' in window && Notification.permission === 'granted', 'chrome://settings/content/notifications']];
+  modal(`<h3>${TE('diag_title')}</h3><p class="muted small">${TE('diag_intro')}</p>
+    ${rows.map(([k, ok, where]) => `<div class="permrow"><span class="permtx"><b>${TE(k)}</b><span class="small">${ok ? TE('diag_ok') : TE('diag_no')}${ok ? '' : ` · ${TE('diag_where')}: <code>${where}</code>`}</span></span></div>`).join('')}
+    <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('close')}</button></div>`,
+  (m, close) => { $('[data-x]', m).onclick = close; }, null, 'small-modal');
+}
+
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.22-r27';
+const APP_VERSION = '2026.12.24-r29';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   newsHTML() { return `<ul style="margin:6px 0 0 18px;padding:0">${[1, 2, 3].map(i => `<li style="margin:4px 0">${TE('wn_' + i)}</li>`).join('')}</ul>`; },
-  show() { modal(`<h3>${TE('wn_title')} · ${esc(APP_VERSION)}</h3>${this.newsHTML()}<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" data-x>${TE('close')}</button></div>`, () => {}); },
+  show() { modal(`<h3>${TE('wn_title')} · ${esc(APP_VERSION)}</h3>${this.newsHTML()}<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" data-x>${TE('close')}</button></div>`, (m, close) => { $('[data-x]', m).onclick = close; }); },
   maybeShow() {
     let seen = null; try { seen = localStorage.getItem(this.K); localStorage.setItem(this.K, APP_VERSION); } catch (e) { return; }
     if (seen && seen !== APP_VERSION && state.user && !document.querySelector('.overlay')) this.show();
@@ -7018,6 +7078,8 @@ function renderSettings() {
       <p class="muted small hint">${TE('pref_haptic_d')}</p>
       <div class="setrow"><span>${TE('pref_font')}</span>
         <select id="prefFont">${FONTS.map(k => `<option value="${k}" ${k === prefs.fontsize ? 'selected' : ''}>${TE('font_' + k)}</option>`).join('')}</select></div>
+      <div class="setrow"><span>${TE('pref_family')}</span><select id="prefFamily"><option value="std" ${prefs.family !== 'read' ? 'selected' : ''}>${TE('fam_std')}</option><option value="read" ${prefs.family === 'read' ? 'selected' : ''}>${TE('fam_read')}</option></select></div>
+      <div class="setrow"><button class="btn" id="prefDiag" type="button">${TE('diag_btn')} ${devBadge()}</button></div>
       <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefLowfx" ${prefs.lowfx ? 'checked' : ''}>${TE('pref_lowfx')} ${devBadge()}</label>
       <p class="muted small hint">${TE('pref_lowfx_d')}</p>
       <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefContrast" ${prefs.contrast ? 'checked' : ''}>${TE('pref_contrast')} ${devBadge()}</label>
@@ -7084,6 +7146,8 @@ function renderSettings() {
   $('#accentReset').onclick = e => { prefs.accent = ''; change(); e.target.disabled = true; $('#prefAccent').value = '#2563eb'; };
   $('#prefDensity').onchange = e => { prefs.density = e.target.value; change(); };
   $('#prefFont').onchange = e => { prefs.fontsize = e.target.value; change(); };
+  $('#prefFamily').onchange = e => { prefs.family = e.target.value; change(); };
+  $('#prefDiag').onclick = () => diagModal();
   $('#prefLowfx').onchange = e => { prefs.lowfx = e.target.checked; change(); };
   $('#prefHaptic').onchange = e => { prefs.haptic = e.target.checked; if (e.target.checked && navigator.vibrate) navigator.vibrate(20); change(); };
   const adSave = () => { prefs.autoDark = { on: $('#prefAutoDark').checked, from: $('#adFrom').value || '19:00', to: $('#adTo').value || '07:00' }; change(); };
@@ -7367,7 +7431,7 @@ const VC = {
       || x.match(/^(?:in|on)\s+(?:the\s+)?list\s+(.+?)\s*[,:]?\s+(?:create|add|make|write)\s+(?:me\s+)?(?:a\s+)?(?:new\s+)?task\s*[:,]?\s+(.+)$/i);
     if (inl) { const p = this.taskPlan(inl[2], inl[1].trim(), null, cond, condTxt, guard); if (p) return p; }
     // add task (optional: "to list X", due date, priority)
-    if ((m = x.match(/^(?:add|new|create)\s+(?:a\s+)?(?:new\s+)?task(?:\s+(?:called|named))?[:\s]\s*(.+)$/i)) || (m = x.match(/^(?:neue aufgabe|aufgabe (?:hinzufügen|anlegen|erstellen)|erstelle (?:eine )?(?:neue )?aufgabe)[:\s]\s*(.+)$/i)) || (m = x.match(/^füge (?:die )?aufgabe (.+?) hinzu$/i)) || (m = x.match(/^add\s+(.+?)\s+to\s+(?:the\s+)?list\s+.+$/i))) {
+    if ((m = x.match(/^(?:add|new|create)\s+(?:a\s+)?(?:new\s+)?task(?:\s+(?:called|named))?[:\s]\s*(.+)$/i)) || (m = x.match(/^(?:neue aufgabe|aufgabe (?:hinzufügen|anlegen|erstellen)|erstelle (?:eine )?(?:neue )?aufgabe)[:\s]\s*(.+)$/i)) || (m = x.match(/^füge (?:die )?aufgabe (.+?) hinzu$/i)) || (m = x.match(/^add\s+(.+?)\s+to\s+(?:the\s+)?list\s+.+$/i)) || (m = x.match(/^(?:nueva tarea|crear tarea|nuova attivit[àa]|crea attivit[àa]|nouvelle t[âa]che|cr[ée]er? (?:une )?t[âa]che)[:\s]\s*(.+)$/i))) {
       const body = m[0].match(/^add\s+(.+?)\s+to\s+(?:the\s+)?list\s+/i) && !/task/i.test(m[0].split(/\s+to\s+/i)[0]) ? m[1] + m[0].slice(m[0].toLowerCase().lastIndexOf(' to ')) : m[1];
       const p = this.taskPlan(body, null, null, cond, condTxt, guard); if (p) return p;
     }
@@ -7386,7 +7450,7 @@ const VC = {
       const show = () => {
         msg.textContent = ''; plan = this.parse(inp.value); run.disabled = !plan;
         prev.innerHTML = !inp.value.trim() ? '' : plan ? `<b>→</b> ${esc(plan.text)}` : `<span class="muted">${esc(T('vc_nu'))}</span>${state.cur && !vwRo() ? ` <button type="button" class="linkbtn small" id="vcAsTask">${esc(T('vc_asktask'))}</button>` : ''}`;
-        const b = $('#vcAsTask', m); if (b) b.onclick = () => { inp.value = (prefs.lang === 'de' ? 'neue Aufgabe ' : 'new task ') + inp.value; show(); };
+        const b = $('#vcAsTask', m); if (b) b.onclick = () => { inp.value = T('vc_newtask_prefix') + inp.value; show(); };
       };
       const exec = async () => { if (!plan) return; run.disabled = true; try { await plan.run(); toast(T('vc_done')); stopAll(); close(); } catch (e) { msg.textContent = errText(e); run.disabled = false; } };
       inp.addEventListener('input', show); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); exec(); } });
