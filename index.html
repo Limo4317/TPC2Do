@@ -748,6 +748,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  cl33e:"Voice commands forgive misheard words, glued words and missing punctuation.",cl33f:"Text and notes columns are appended to instead of overwritten.",
   bt_chain:"Several commands in one sentence",bt_chain_d:"Join commands with “and then”. You still check them before running.",vx_later:"checked after the steps before",vx_then:"and then",vx_stepfail:"Step {n} failed: {e}",cl34a:"Account suggestions only show people you have already shared with.",cl34b:"Beta: several commands in one sentence.",
   vx_choose:"— choose —",vx_list:"List",vx_nolist:"No list (only create)",vx_column:"Column",vx_value:"Value",vx_type:"Type",vx_opts:"Choices (comma separated)",vx_newname:"New name",vx_role:"Permission",vx_subtask:"Subtask",vx_oneline:"One task per line",vx_similar:"Similar accounts …",vx_need:"Please fill in: {f}",vx_kit:"Word kit",vx_cmds:"Commands",vx_people:"People",vx_dates:"Dates",vx_p_cell:"Fill in a column",vx_p_append:"Add to a column",vx_p_col:"Create column",vx_p_label:"Create label",vx_p_invite:"Share list",vx_p_newlist:"Create list",vx_p_renlist:"Rename list",vx_p_open:"Open list",vx_p_many:"Create several tasks",vx_p_sub:"Add subtask",vx_p_rentask:"Rename task",vx_p_del:"Delete task",vx_p_reopen:"Reopen task",vx_p_done:"Complete task",st_fold:"Show or hide subtasks",cl33a:"Voice and typed commands can fill columns, invite people, create labels and columns, and much more.",cl33b:"Check and correct names and values before running a command.",cl33c:"Word kit: build commands by tapping.",cl33d:"Phone list: fold subtasks and see the progress.",
   st_drag:"Drag to reorder",wh_get:"Download speech model now",wh_ready:"Speech model is ready.",cl_title:"Update history",cl_old:"Earlier",cl32a:"Choose your translator: browser, MyMemory, DeepL or on the device.",cl32b:"Subtasks can be dragged into a new order and also appear in the phone list.",cl32c:"Type a subtask’s note right below it.",cl32d:"Voice input works in the apps; the speech model can be downloaded in advance.",cl32e:"Settings pages have a clickable path at the top.",cl32f:"New icons in the list menu.",cl31a:"Sign-in with GitHub or Discord returns to the app.",cl31b:"Android app: back button, notifications and downloads fixed.",cl30a:"Move lists between this device and the server.",cl30b:"Local lists stay visible offline; live backup inside the app.",cl30c:"On-device translation and Discord sign-in.",cl29a:"Subtasks in the row menu, shown as a tree with notes.",cl29b:"Easy-to-read font as an option.",cl28a:"Fully translated into Spanish, Italian and French.",
@@ -837,6 +838,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  cl33e:"Sprachbefehle verzeihen Verhörer, zusammengezogene Wörter und fehlende Satzzeichen.",cl33f:"Text- und Notizspalten werden ergänzt statt überschrieben.",
   bt_chain:"Mehrere Befehle in einem Satz",bt_chain_d:"Befehle mit „und dann“ verbinden. Du prüfst sie weiterhin vor dem Ausführen.",vx_later:"wird nach den Schritten davor geprüft",vx_then:"und dann",vx_stepfail:"Schritt {n} hat nicht geklappt: {e}",cl34a:"Kontovorschläge zeigen nur Leute, mit denen du schon geteilt hast.",cl34b:"Beta: mehrere Befehle in einem Satz.",
   vx_choose:"— wählen —",vx_list:"Liste",vx_nolist:"Keine Liste (nur anlegen)",vx_column:"Spalte",vx_value:"Wert",vx_type:"Typ",vx_opts:"Auswahlwerte (mit Komma)",vx_newname:"Neuer Name",vx_role:"Berechtigung",vx_subtask:"Unteraufgabe",vx_oneline:"Eine Aufgabe pro Zeile",vx_similar:"Ähnliche Konten …",vx_need:"Bitte ausfüllen: {f}",vx_kit:"Wortbaukasten",vx_cmds:"Befehle",vx_people:"Personen",vx_dates:"Termine",vx_p_cell:"Spalte ausfüllen",vx_p_append:"An Spalte anhängen",vx_p_col:"Spalte anlegen",vx_p_label:"Label anlegen",vx_p_invite:"Liste teilen",vx_p_newlist:"Liste anlegen",vx_p_renlist:"Liste umbenennen",vx_p_open:"Liste öffnen",vx_p_many:"Mehrere Aufgaben anlegen",vx_p_sub:"Unteraufgabe hinzufügen",vx_p_rentask:"Aufgabe umbenennen",vx_p_del:"Aufgabe löschen",vx_p_reopen:"Aufgabe wieder öffnen",vx_p_done:"Aufgabe abhaken",st_fold:"Unteraufgaben ein- oder ausblenden",cl33a:"Sprach- und Textbefehle füllen Spalten, laden Leute ein, legen Labels und Spalten an und mehr.",cl33b:"Namen und Werte vor dem Ausführen prüfen und korrigieren.",cl33c:"Wortbaukasten: Befehle zusammenklicken.",cl33d:"Handy-Liste: Unteraufgaben einklappen mit Fortschritt.",
   st_drag:"Zum Sortieren ziehen",wh_get:"Sprachmodell jetzt herunterladen",wh_ready:"Sprachmodell ist bereit.",cl_title:"Update-Verlauf",cl_old:"Früher",cl32a:"Übersetzer wählbar: Browser, MyMemory, DeepL oder lokal.",cl32b:"Unteraufgaben lassen sich ziehen und erscheinen auch in der Handy-Liste.",cl32c:"Notiz einer Unteraufgabe direkt darunter schreiben.",cl32d:"Spracheingabe in den Apps; das Sprachmodell kann vorab geladen werden.",cl32e:"Einstellungsseiten haben oben einen anklickbaren Pfad.",cl32f:"Neue Symbole im Listenmenü.",cl31a:"Anmeldung mit GitHub oder Discord führt zurück in die App.",cl31b:"Android-App: Zurück-Taste, Benachrichtigungen und Downloads repariert.",cl30a:"Listen zwischen Gerät und Server verschieben.",cl30b:"Lokale Listen auch offline sichtbar; Live-Backup in der App.",cl30c:"Übersetzen auf dem Gerät und Discord-Login.",cl29a:"Unteraufgaben im Zeilenmenü, als Baum mit Notizen.",cl29b:"Gut lesbare Schrift wählbar.",cl28a:"Vollständig auf Spanisch, Italienisch und Französisch übersetzt.",
@@ -926,6 +928,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  cl33e:"Los comandos toleran palabras mal entendidas o unidas y la falta de puntuación.",cl33f:"Las columnas de texto y notas se amplían en lugar de sobrescribirse.",
   bt_chain:"Varios comandos en una frase",bt_chain_d:"Une comandos con «y luego». Los revisas antes de ejecutar.",vx_later:"se comprueba después de los pasos anteriores",vx_then:"y luego",vx_stepfail:"El paso {n} falló: {e}",cl34a:"Las sugerencias de cuentas muestran solo personas con las que ya has compartido.",cl34b:"Beta: varios comandos en una frase.",
   vx_choose:"— elegir —",vx_list:"Lista",vx_nolist:"Ninguna lista (solo crear)",vx_column:"Columna",vx_value:"Valor",vx_type:"Tipo",vx_opts:"Opciones (separadas por comas)",vx_newname:"Nombre nuevo",vx_role:"Permiso",vx_subtask:"Subtarea",vx_oneline:"Una tarea por línea",vx_similar:"Cuentas parecidas …",vx_need:"Rellena: {f}",vx_kit:"Caja de palabras",vx_cmds:"Comandos",vx_people:"Personas",vx_dates:"Fechas",vx_p_cell:"Rellenar una columna",vx_p_append:"Añadir a una columna",vx_p_col:"Crear columna",vx_p_label:"Crear etiqueta",vx_p_invite:"Compartir lista",vx_p_newlist:"Crear lista",vx_p_renlist:"Renombrar lista",vx_p_open:"Abrir lista",vx_p_many:"Crear varias tareas",vx_p_sub:"Añadir subtarea",vx_p_rentask:"Renombrar tarea",vx_p_del:"Eliminar tarea",vx_p_reopen:"Reabrir tarea",vx_p_done:"Completar tarea",st_fold:"Mostrar u ocultar subtareas",cl33a:"Los comandos rellenan columnas, invitan personas, crean etiquetas y columnas, y más.",cl33b:"Revisa y corrige nombres y valores antes de ejecutar.",cl33c:"Caja de palabras: crea comandos tocando.",cl33d:"Lista móvil: pliega subtareas y ve el progreso.",
   st_drag:"Arrastra para ordenar",wh_get:"Descargar el modelo de voz ahora",wh_ready:"El modelo de voz está listo.",cl_title:"Historial de cambios",cl_old:"Anteriores",cl32a:"Elige traductor: navegador, MyMemory, DeepL o en el dispositivo.",cl32b:"Las subtareas se pueden arrastrar y aparecen también en la lista del móvil.",cl32c:"Escribe la nota de una subtarea justo debajo.",cl32d:"La entrada por voz funciona en las apps; el modelo se puede descargar antes.",cl32e:"Los ajustes muestran una ruta en la que se puede hacer clic.",cl32f:"Nuevos iconos en el menú de listas.",cl31a:"El inicio de sesión con GitHub o Discord vuelve a la app.",cl31b:"App Android: botón atrás, notificaciones y descargas corregidos.",cl30a:"Mueve listas entre este dispositivo y el servidor.",cl30b:"Las listas locales se ven sin conexión; copia en vivo en la app.",cl30c:"Traducción en el dispositivo e inicio con Discord.",cl29a:"Subtareas en el menú de fila, en árbol y con notas.",cl29b:"Fuente de fácil lectura opcional.",cl28a:"Traducido por completo al español, italiano y francés.",
@@ -1389,6 +1392,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  cl33e:"I comandi tollerano parole fraintese o unite e la punteggiatura mancante.",cl33f:"Le colonne di testo e note vengono ampliate invece che sovrascritte.",
   bt_chain:"Più comandi in una frase",bt_chain_d:"Unisci i comandi con “e poi”. Li controlli prima di eseguirli.",vx_later:"verificato dopo i passaggi precedenti",vx_then:"e poi",vx_stepfail:"Passaggio {n} non riuscito: {e}",cl34a:"I suggerimenti mostrano solo persone con cui hai già condiviso.",cl34b:"Beta: più comandi in una frase.",
   vx_choose:"— scegli —",vx_list:"Lista",vx_nolist:"Nessuna lista (solo crea)",vx_column:"Colonna",vx_value:"Valore",vx_type:"Tipo",vx_opts:"Opzioni (separate da virgole)",vx_newname:"Nuovo nome",vx_role:"Autorizzazione",vx_subtask:"Sottoattività",vx_oneline:"Un’attività per riga",vx_similar:"Account simili …",vx_need:"Compila: {f}",vx_kit:"Kit di parole",vx_cmds:"Comandi",vx_people:"Persone",vx_dates:"Date",vx_p_cell:"Compila una colonna",vx_p_append:"Aggiungi a una colonna",vx_p_col:"Crea colonna",vx_p_label:"Crea etichetta",vx_p_invite:"Condividi lista",vx_p_newlist:"Crea lista",vx_p_renlist:"Rinomina lista",vx_p_open:"Apri lista",vx_p_many:"Crea più attività",vx_p_sub:"Aggiungi sottoattività",vx_p_rentask:"Rinomina attività",vx_p_del:"Elimina attività",vx_p_reopen:"Riapri attività",vx_p_done:"Completa attività",st_fold:"Mostra o nascondi le sottoattività",cl33a:"I comandi compilano colonne, invitano persone, creano etichette e colonne e altro.",cl33b:"Controlla e correggi nomi e valori prima di eseguire.",cl33c:"Kit di parole: componi i comandi toccando.",cl33d:"Elenco su telefono: comprimi le sottoattività e vedi i progressi.",
   st_drag:"Trascina per ordinare",wh_get:"Scarica ora il modello vocale",wh_ready:"Il modello vocale è pronto.",cl_title:"Cronologia aggiornamenti",cl_old:"Precedenti",cl32a:"Scegli il traduttore: browser, MyMemory, DeepL o sul dispositivo.",cl32b:"Le sottoattività si possono trascinare e compaiono anche nell’elenco su telefono.",cl32c:"Scrivi la nota di una sottoattività subito sotto.",cl32d:"L’input vocale funziona nelle app; il modello si può scaricare in anticipo.",cl32e:"Le impostazioni hanno un percorso cliccabile in alto.",cl32f:"Nuove icone nel menu delle liste.",cl31a:"L’accesso con GitHub o Discord torna all’app.",cl31b:"App Android: tasto indietro, notifiche e download corretti.",cl30a:"Sposta le liste tra dispositivo e server.",cl30b:"Le liste locali sono visibili offline; backup live nell’app.",cl30c:"Traduzione sul dispositivo e accesso con Discord.",cl29a:"Sottoattività nel menu della riga, ad albero con note.",cl29b:"Carattere ad alta leggibilità opzionale.",cl28a:"Tradotto completamente in spagnolo, italiano e francese.",
@@ -1852,6 +1856,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  cl33e:"Les commandes tolèrent les mots mal compris ou collés et l’absence de ponctuation.",cl33f:"Les colonnes de texte et de notes sont complétées au lieu d’être écrasées.",
   bt_chain:"Plusieurs commandes en une phrase",bt_chain_d:"Reliez les commandes avec « et puis ». Vous les vérifiez avant d’exécuter.",vx_later:"vérifié après les étapes précédentes",vx_then:"et puis",vx_stepfail:"Échec de l’étape {n} : {e}",cl34a:"Les suggestions ne montrent que les personnes avec qui vous avez déjà partagé.",cl34b:"Bêta : plusieurs commandes en une phrase.",
   vx_choose:"— choisir —",vx_list:"Liste",vx_nolist:"Aucune liste (créer seulement)",vx_column:"Colonne",vx_value:"Valeur",vx_type:"Type",vx_opts:"Choix (séparés par des virgules)",vx_newname:"Nouveau nom",vx_role:"Autorisation",vx_subtask:"Sous-tâche",vx_oneline:"Une tâche par ligne",vx_similar:"Comptes similaires …",vx_need:"Veuillez remplir : {f}",vx_kit:"Boîte à mots",vx_cmds:"Commandes",vx_people:"Personnes",vx_dates:"Dates",vx_p_cell:"Remplir une colonne",vx_p_append:"Ajouter à une colonne",vx_p_col:"Créer une colonne",vx_p_label:"Créer une étiquette",vx_p_invite:"Partager la liste",vx_p_newlist:"Créer une liste",vx_p_renlist:"Renommer la liste",vx_p_open:"Ouvrir la liste",vx_p_many:"Créer plusieurs tâches",vx_p_sub:"Ajouter une sous-tâche",vx_p_rentask:"Renommer la tâche",vx_p_del:"Supprimer la tâche",vx_p_reopen:"Rouvrir la tâche",vx_p_done:"Terminer la tâche",st_fold:"Afficher ou masquer les sous-tâches",cl33a:"Les commandes remplissent des colonnes, invitent, créent étiquettes et colonnes, et plus.",cl33b:"Vérifiez et corrigez noms et valeurs avant d’exécuter.",cl33c:"Boîte à mots : composez les commandes en touchant.",cl33d:"Liste mobile : repliez les sous-tâches et voyez l’avancement.",
   st_drag:"Glisser pour réordonner",wh_get:"Télécharger le modèle vocal maintenant",wh_ready:"Le modèle vocal est prêt.",cl_title:"Historique des mises à jour",cl_old:"Plus anciennes",cl32a:"Choisissez le traducteur : navigateur, MyMemory, DeepL ou sur l’appareil.",cl32b:"Les sous-tâches se déplacent par glisser et s’affichent aussi dans la liste mobile.",cl32c:"Saisissez la note d’une sous-tâche juste en dessous.",cl32d:"La saisie vocale fonctionne dans les applis ; le modèle peut être téléchargé à l’avance.",cl32e:"Les réglages ont un chemin cliquable en haut.",cl32f:"Nouvelles icônes dans le menu des listes.",cl31a:"La connexion GitHub ou Discord revient dans l’appli.",cl31b:"Appli Android : bouton retour, notifications et téléchargements corrigés.",cl30a:"Déplacez des listes entre l’appareil et le serveur.",cl30b:"Listes locales visibles hors ligne ; sauvegarde en direct dans l’appli.",cl30c:"Traduction sur l’appareil et connexion Discord.",cl29a:"Sous-tâches dans le menu de ligne, en arborescence avec notes.",cl29b:"Police facile à lire en option.",cl28a:"Entièrement traduit en espagnol, italien et français.",
@@ -7180,10 +7185,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.25-r33';
+const APP_VERSION = '2026.12.25-r33b';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.25-r33b', ['cl33e', 'cl33f']],
     ['2026.12.25-r33', ['cl33a', 'cl33b', 'cl33c', 'cl33d', 'cl34a', 'cl34b']],
     ['2026.12.25-r32', ['cl32a', 'cl32b', 'cl32c', 'cl32d', 'cl32e', 'cl32f']],
     ['2026.12.24-r31', ['cl31a', 'cl31b']],
@@ -7651,10 +7657,9 @@ const VX = {
     const C = '(?<c>' + names.map(n => n[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')';
     for (const [mode, src] of this.CELL) {
       const m = x.match(new RegExp('^' + src.replace('{C}', C) + '$', 'i')); if (!m) continue;
-      const g = m.groups, cid = names.find(n => this.fold(n[0]) === this.fold(g.c))[1], cols = this.cols(), col = cols.find(c => c.id === cid);
-      const append = mode === 'add' && ['text', 'notes', 'task'].includes(col.type);
-      return { text: T(append ? 'vx_p_append' : 'vx_p_cell'), fields: [this.taskField(g.t), { k: 'col', label: T('vx_column'), type: 'select', value: cid, options: cols.map(c => [c.id, colName(c)]) }, this.valueField(col, g.v)],
-        run: async v => { const t = this.task(v), c = this.cols().find(z => z.id === v.col); if (!c) throw new Error(T('vx_need', { f: T('vx_column') })); await this.write(t, c, v.val, append); } };
+      const g = m.groups, cid = names.find(n => this.fold(n[0]) === this.fold(g.c))[1];
+      const isSet = mode === 'set' && this.near(x.split(' ')[0], this.VERB_SET, 0.99);
+      return this.cellPlan(g.t, cid, g.v, isSet);
     }
     return null;
   },
@@ -7735,6 +7740,106 @@ const VX = {
     if ((g = this.match(R.reopen, x))) return { text: T('vx_p_reopen'), fields: [this.taskField(g.t, t => t.done)], run: async v => { setDone(this.task(v), false); } };
     if ((g = this.match(R.done, x))) return { text: T('vx_p_done'), fields: [this.taskField(g.t, t => !t.done)], run: async v => { setDone(this.task(v), true); } };
     return null;
+  },
+  /* ----- forgiving layer for spoken text: misheard or glued words, any word order, no punctuation needed ----- */
+  sim(a, b) { a = this.fold(a); b = this.fold(b); return a && b ? 1 - this.lev(a, b) / Math.max(a.length, b.length) : 0; },
+  near(w, list, min) { return list.some(k => this.sim(w, k) >= (min || (k.length >= 8 ? 0.74 : k.length >= 5 ? 0.79 : 0.99))); },
+  VERB_SET: ['setze', 'setz', 'set', 'pon', 'imposta', 'mets', 'ändere', 'change'],
+  VERB_ADD: ['schreibe', 'schreib', 'packe', 'pack', 'trage', 'trag', 'füge', 'füg', 'notiere', 'ergänze', 'mache', 'write', 'put', 'add', 'escribe', 'añade', 'scrivi', 'aggiungi', 'écris', 'ajoute', 'notiz', 'note', 'nota'],
+  FILL: new Set(('bei beim von vom für zu zur zum in im an auf die das der den dem eine ein einen rein hinein hinzu dazu spalte aufgabe mit als bitte mal und ' +
+    'of for to the a into in on column task with as please and de la el en para a columna tarea di il su per colonna attività à le dans pour colonne tâche').split(' ')),
+  KEYS: ['neue', 'aufgabe', 'aufgaben', 'liste', 'spalte', 'label', 'erledige', 'lösche', 'benenne', 'öffne', 'unteraufgabe', 'notiz', 'setze', 'schreibe', 'teile', 'erstelle', 'optionen', 'column', 'delete', 'rename', 'complete', 'subtask', 'invite', 'share'],
+  toks: x => x.split(/\s+/).map(w => w.replace(/^[„“"'(]+|[„“"'),.;:!?]+$/g, '')).filter(Boolean),
+  span(tk, used, items, name, max, score) {                        // best run of free words that names one of the items
+    let best = null;
+    for (let i = 0; i < tk.length; i++) for (let j = i; j < Math.min(tk.length, i + max); j++) {
+      if (used.has(j)) break; const q = tk.slice(i, j + 1).join(' ');
+      for (const it of items) { const s = score(q, name(it)); if (s && (!best || s > best.s || (s === best.s && j - i > best.j - best.i))) best = { s, i, j, it, q }; }
+    }
+    return best;
+  },
+  taskScore(q, title) {                                            // full title, or some of its words, possibly misheard
+    const full = this.sim(q, title); const qw = this.fold(q).split(' '), tw = this.fold(title).split(/\s+/);
+    if (qw.every(w => this.FILL.has(w))) return 0;
+    const part = qw.every(w => w.length >= 3 && !this.FILL.has(w) && tw.some(t => this.sim(w, t) >= 0.75 || (w.length >= 4 && t.startsWith(w)))) ? 0.62 + 0.3 * Math.min(1, qw.length / tw.length) : 0;
+    const s = Math.max(full, part); return s >= 0.62 ? s : 0;
+  },
+  fuzzyCell(tk) {
+    if (!state.cur) return null;
+    const names = this.colNames(), verbSet = tk.some(w => this.near(w, this.VERB_SET, 0.8)), verbAdd = tk.some(w => this.near(w, this.VERB_ADD, 0.8)), used = new Set();
+    const col = this.span(tk, used, names, n => n[0], 3, (q, n) => { if (q.length < 3 || this.FILL.has(q.toLowerCase())) return 0; const s = this.sim(q, n); return s >= 0.74 ? s : 0; });
+    if (!col || !(verbSet || verbAdd || col.i === 0)) return null;
+    for (let k = col.i; k <= col.j; k++) used.add(k);
+    tk.forEach((w, i) => { if (this.near(w, this.VERB_SET.concat(this.VERB_ADD), 0.8) && (i === 0 || i === tk.length - 1) && !used.has(i)) used.add(i); });
+    const task = this.span(tk, used, state.tasks.filter(t => TT(t)), this.taskName, 8, (q, n) => this.taskScore(q, n));
+    if (!task) return null;
+    for (let k = task.i; k <= task.j; k++) used.add(k);
+    // drop little words that only connect the parts; what is left in one piece is the value
+    for (let again = true; again;) { again = false; tk.forEach((w, i) => { if (!used.has(i) && this.FILL.has(w.toLowerCase()) && (i === 0 || i === tk.length - 1 || used.has(i - 1) || used.has(i + 1))) { used.add(i); again = true; } }); }
+    const value = tk.filter((w, i) => !used.has(i)).join(' ');
+    return this.cellPlan(this.taskName(task.it), col.it[1], value, verbSet, task.it.id);
+  },
+  cellPlan(taskQ, cid, value, isSet, taskId) {
+    const cols = this.cols(), col = cols.find(c => c.id === cid), append = !isSet && ['text', 'notes'].includes(col.type);
+    const tf = this.taskField(taskQ); if (taskId) tf.value = String(taskId);
+    return { text: T(append ? 'vx_p_append' : 'vx_p_cell'), fields: [tf, { k: 'col', label: T('vx_column'), type: 'select', value: cid, options: cols.map(c => [c.id, colName(c)]) }, this.valueField(col, value)],
+      run: async v => { const t = this.task(v), c = this.cols().find(z => z.id === v.col); if (!c) throw new Error(T('vx_need', { f: T('vx_column') })); await this.write(t, c, v.val, append); } };
+  },
+  fuzzyInvite(tk) {
+    const t = tk.slice(), verbs = ['lade', 'lad', 'teile', 'invite', 'share', 'invita', 'comparte', 'condividi', 'partage', 'einladen'];
+    const glued = t[0] && this.fold(t[0]).match(/^(lade|lad|teile|invite|share)(.{3,})$/);
+    const tail = t.length > 1 && this.near(t[t.length - 1], ['ein', 'einladen'], 0.99);
+    const listWord = t.some(w => this.near(w, ['liste', 'list', 'lista'], 0.75));
+    let head = false;
+    if (t[0] && this.near(t[0], verbs, 0.75)) { t.shift(); head = true; }
+    else if (glued && (tail || listWord)) { t[0] = t[0].slice(glued[1].length); head = true; }
+    if (!(head && (tail || listWord)) && !(tail && listWord)) return null;
+    if (tail) t.pop();
+    let role = 'edit';
+    const ri = t.findIndex(w => /^(admin|ansicht|betrachter|zuschauer|lesen|viewer|view|lector|lettore|lecteur|bearbeiter|editor)$/i.test(w));
+    if (ri >= 0) { role = this.role(t[ri]); t.splice(ri - (ri > 0 && /^(als|as|como|come|comme)$/i.test(t[ri - 1]) ? 1 : 0), ri > 0 && /^(als|as|como|come|comme)$/i.test(t[ri - 1]) ? 2 : 1); }
+    const used = new Set(), l = this.span(t, used, this.lists(), z => String(z.title), 4, (q, n) => { const s = this.sim(q, n); return !this.FILL.has(q.toLowerCase()) && s >= 0.7 ? s : 0; });
+    if (l) for (let k = l.i; k <= l.j; k++) used.add(k);
+    const user = t.filter((w, i) => !used.has(i) && !this.FILL.has(w.toLowerCase()) && !this.near(w, ['liste', 'list', 'lista', 'mit', 'with'], 0.75)).map((w, i) => i && VC.NUM[w.toLowerCase()] ? String(VC.NUM[w.toLowerCase()]) : w).join('');
+    if (!user) return null;
+    return this.invitePlan(l ? l.it.id : (state.cur && state.cur.id) || '', user, role);
+  },
+  invitePlan(listId, user, role) {
+    return { text: T('vx_p_invite'), fields: [{ k: 'user', label: T('user_ph'), type: 'user', value: user, load: q => this.people(q) },
+      { k: 'list', label: T('vx_list'), type: 'select', value: listId || '', options: [['', T('vx_choose')]].concat(this.lists().map(l => [l.id, l.title])) },
+      { k: 'role', label: T('vx_role'), type: 'select', value: role, options: [['edit', T('r_edit')], ['view', T('r_view')], ['admin', T('r_admin')]] }],
+      run: async v => { const l = this.list(v); if (!v.user.trim()) throw new Error(T('vx_need', { f: T('user_ph') })); await this.share(l, v.user.trim(), v.role); } };
+  },
+  fuzzyColumn(tk) {
+    const i = tk.findIndex(w => this.near(w, ['spalte', 'column', 'columna', 'colonna', 'colonne'], 0.74) || this.fold(w).length > 8 && this.sim(this.fold(w).slice(-6), 'spalte') >= 0.8);
+    if (i < 0 || !tk.slice(0, i + 1).some(w => this.near(w, ['neue', 'neu', 'erstelle', 'füge', 'new', 'create', 'add', 'nueva', 'crea', 'nuova', 'nouvelle'], 0.74))) return null;
+    const glued = !this.near(tk[i], ['spalte', 'column', 'columna', 'colonna', 'colonne'], 0.74) ? tk[i].slice(0, -6) : '';
+    let ty = this.fuzzyType(glued); for (let k = 0; k < i && !ty; k++) ty = this.fuzzyType(tk[k]);
+    let rest = tk.slice(i + 1).join(' '), opts = '', m;
+    if ((m = rest.match(/\s+(?:mit|with|con|avec)\s+(?:den\s+|the\s+|las\s+|le\s+|les\s+)?(?:opt\w*|opz\w*|opci\w*|auswahl\w*|werte\w*|choices)\s+(.+)$/i))) { opts = m[1]; rest = rest.slice(0, m.index); }
+    if ((m = rest.match(/\s+(?:als|as|como|come|comme|vom typ|typ)\s+(\S+)$/i))) { ty = this.fuzzyType(m[1]) || ty; rest = rest.slice(0, m.index); }
+    rest = rest.replace(/^(?:namens|genannt|mit dem namen|called|named)\s+/i, '').replace(/\s+(?:hinzu|an)$/i, '');
+    if (!rest) return null;
+    return this.columnPlan(rest.charAt(0).toUpperCase() + rest.slice(1), ty || (opts ? 'select' : 'text'), opts);
+  },
+  fuzzyType(w) {
+    if (!w) return null; w = String(w).replace(/[-\s]+$/, ''); const exact = this.typeOf(w) || this.typeOf(w.replace(/[sn]$/i, '')); if (exact) return exact;
+    const words = { text: ['text'], number: ['zahlen', 'nummer', 'number', 'numero'], date: ['datum', 'date'], due: ['fälligkeit', 'deadline'], priority: ['priorität', 'priority'], person: ['person', 'personen'], checkbox: ['checkbox', 'häkchen'], select: ['auswahl', 'dropdown', 'select'], stars: ['sterne', 'bewertung'], link: ['link'] };
+    return Object.keys(words).find(k => words[k].some(z => this.sim(w, z) >= 0.75)) || null;
+  },
+  columnPlan(name, ty, rawOpts) {
+    const types = Object.keys(COL_TYPES).filter(k => k !== 'formula'), opts = String(rawOpts || '').split(/\s*[,;]\s*|\s+(?:and|und|y|e|et|oder|or)\s+/i).filter(Boolean).join(', ');
+    return { text: T('vx_p_col'), fields: [{ k: 'name', label: T('name'), type: 'text', value: name }, { k: 'type', label: T('vx_type'), type: 'select', value: ty, options: types.map(k => [k, T(COL_TYPES[k])]) }, { k: 'opts', label: T('vx_opts'), type: 'text', value: opts }],
+      run: async v => { this.needList(); const n = v.name.trim().slice(0, 40); if (!n) throw new Error(T('vx_need', { f: T('name') })); const c = { id: newColId(), name: n, type: v.type };
+        if (v.type === 'select') { c.opts = [...new Set(v.opts.split(/[,;\n]/).map(s => s.trim().slice(0, 40)).filter(Boolean))].slice(0, 30); if (!c.opts.length) throw new Error(T('vx_need', { f: T('vx_opts') })); }
+        await saveColumns([...cloneCols(), c]); } };
+  },
+  fuzzy(x) {
+    const tk = this.toks(x); if (tk.length < 2) return null;
+    const newTask = tk.slice(0, 3).some(w => this.near(w, ['neue', 'erstelle', 'new', 'create'], 0.79)) && tk.slice(0, 4).some(w => this.near(w, ['aufgabe', 'task'], 0.79));
+    const p = this.fuzzyInvite(tk) || this.fuzzyColumn(tk) || (newTask ? null : this.fuzzyCell(tk)); if (p) return p;
+    const fixed = tk.map((w, i) => { if (i > 3 || w.length < 4) return w; const k = this.KEYS.find(k => Math.abs(k.length - w.length) <= 1 && this.lev(this.fold(w), this.fold(k)) === 1); return k && !this.KEYS.some(z => this.fold(z) === this.fold(w)) ? k : w; }).join(' ');
+    return fixed !== tk.join(' ') ? this.parse(fixed) : null;
   },
   /* ----- word kit: build a command by tapping ----- */
   TPL: {
@@ -7912,7 +8017,7 @@ const VC = {
       const body = m[0].match(/^add\s+(.+?)\s+to\s+(?:the\s+)?list\s+/i) && !/task/i.test(m[0].split(/\s+to\s+/i)[0]) ? m[1] + m[0].slice(m[0].toLowerCase().lastIndexOf(' to ')) : m[1];
       const p = this.taskPlan(body, null, null, cond, condTxt, guard); if (p) return p;
     }
-    return this.flex(x, cond, condTxt, guard);
+    return (!cond && VX.fuzzy(x)) || this.flex(x, cond, condTxt, guard);
   },
   speech() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; },
   modal() {
