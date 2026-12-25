@@ -21,4 +21,13 @@ if 'android:scheme="io.github.limo4317.tpc2do"' not in xml:
     assert '</activity>' in xml
     xml = xml.replace('</activity>', link, 1)
 
+if 'android.permission.WRITE_EXTERNAL_STORAGE' not in xml:      # Documents folder on Android 10 and older
+    old = ('    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />\n'
+           '    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />\n')
+    xml = xml.replace('</manifest>', old + '</manifest>')
+
+if 'requestLegacyExternalStorage' not in xml:
+    assert '<application' in xml
+    xml = xml.replace('<application', '<application android:requestLegacyExternalStorage="true"', 1)
+
 open(path, 'w', encoding='utf-8').write(xml)

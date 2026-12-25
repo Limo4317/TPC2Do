@@ -748,6 +748,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  wh_small:"Not enough memory for that speech model, switched to the small one.",lb_folder:"Backup folder: {d}",lb_ext:"Also save to Documents/TPC2Do on this device",lb_ext_d:"Other apps and people with your device can read this file. Turn on encryption to protect it.",rem_day:"Due today: {t}",rem_due_sum:"{n} tasks are due or overdue.",rem_test:"Send test notification",rem_test_msg:"Notifications work.",rem_test_sent:"Test sent. If nothing appears, check the system settings for notifications.",cl34c:"Only one password window after signing in; you stay signed in when the network drops.",cl34d:"Template dates count from today, nothing starts overdue.",cl34e:"Live backup fixed on desktop; on Android it can also save to Documents.",cl34f:"Better reminders and speech recognition on Android.",
   cl33e:"Voice commands forgive misheard words, glued words and missing punctuation.",cl33f:"Text and notes columns are appended to instead of overwritten.",
   bt_chain:"Several commands in one sentence",bt_chain_d:"Join commands with “and then”. You still check them before running.",vx_later:"checked after the steps before",vx_then:"and then",vx_stepfail:"Step {n} failed: {e}",cl34a:"Account suggestions only show people you have already shared with.",cl34b:"Beta: several commands in one sentence.",
   vx_choose:"— choose —",vx_list:"List",vx_nolist:"No list (only create)",vx_column:"Column",vx_value:"Value",vx_type:"Type",vx_opts:"Choices (comma separated)",vx_newname:"New name",vx_role:"Permission",vx_subtask:"Subtask",vx_oneline:"One task per line",vx_similar:"Similar accounts …",vx_need:"Please fill in: {f}",vx_kit:"Word kit",vx_cmds:"Commands",vx_people:"People",vx_dates:"Dates",vx_p_cell:"Fill in a column",vx_p_append:"Add to a column",vx_p_col:"Create column",vx_p_label:"Create label",vx_p_invite:"Share list",vx_p_newlist:"Create list",vx_p_renlist:"Rename list",vx_p_open:"Open list",vx_p_many:"Create several tasks",vx_p_sub:"Add subtask",vx_p_rentask:"Rename task",vx_p_del:"Delete task",vx_p_reopen:"Reopen task",vx_p_done:"Complete task",st_fold:"Show or hide subtasks",cl33a:"Voice and typed commands can fill columns, invite people, create labels and columns, and much more.",cl33b:"Check and correct names and values before running a command.",cl33c:"Word kit: build commands by tapping.",cl33d:"Phone list: fold subtasks and see the progress.",
@@ -838,6 +839,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  wh_small:"Zu wenig Speicher für dieses Sprachmodell, ich nehme das kleine.",lb_folder:"Sicherungsordner: {d}",lb_ext:"Zusätzlich in Dokumente/TPC2Do auf dem Gerät speichern",lb_ext_d:"Andere Apps und Personen mit deinem Gerät können diese Datei lesen. Schalte die Verschlüsselung ein, um sie zu schützen.",rem_day:"Heute fällig: {t}",rem_due_sum:"{n} Aufgaben sind fällig oder überfällig.",rem_test:"Testbenachrichtigung senden",rem_test_msg:"Benachrichtigungen funktionieren.",rem_test_sent:"Test gesendet. Erscheint nichts, prüfe die Benachrichtigungen in den Systemeinstellungen.",cl34c:"Nur noch ein Passwortfenster beim Anmelden; bei Netzausfall bleibst du angemeldet.",cl34d:"Vorlagen rechnen ab heute, nichts ist sofort überfällig.",cl34e:"Live-Backup am Desktop repariert; unter Android auch in Dokumente.",cl34f:"Bessere Erinnerungen und Spracherkennung unter Android.",
   cl33e:"Sprachbefehle verzeihen Verhörer, zusammengezogene Wörter und fehlende Satzzeichen.",cl33f:"Text- und Notizspalten werden ergänzt statt überschrieben.",
   bt_chain:"Mehrere Befehle in einem Satz",bt_chain_d:"Befehle mit „und dann“ verbinden. Du prüfst sie weiterhin vor dem Ausführen.",vx_later:"wird nach den Schritten davor geprüft",vx_then:"und dann",vx_stepfail:"Schritt {n} hat nicht geklappt: {e}",cl34a:"Kontovorschläge zeigen nur Leute, mit denen du schon geteilt hast.",cl34b:"Beta: mehrere Befehle in einem Satz.",
   vx_choose:"— wählen —",vx_list:"Liste",vx_nolist:"Keine Liste (nur anlegen)",vx_column:"Spalte",vx_value:"Wert",vx_type:"Typ",vx_opts:"Auswahlwerte (mit Komma)",vx_newname:"Neuer Name",vx_role:"Berechtigung",vx_subtask:"Unteraufgabe",vx_oneline:"Eine Aufgabe pro Zeile",vx_similar:"Ähnliche Konten …",vx_need:"Bitte ausfüllen: {f}",vx_kit:"Wortbaukasten",vx_cmds:"Befehle",vx_people:"Personen",vx_dates:"Termine",vx_p_cell:"Spalte ausfüllen",vx_p_append:"An Spalte anhängen",vx_p_col:"Spalte anlegen",vx_p_label:"Label anlegen",vx_p_invite:"Liste teilen",vx_p_newlist:"Liste anlegen",vx_p_renlist:"Liste umbenennen",vx_p_open:"Liste öffnen",vx_p_many:"Mehrere Aufgaben anlegen",vx_p_sub:"Unteraufgabe hinzufügen",vx_p_rentask:"Aufgabe umbenennen",vx_p_del:"Aufgabe löschen",vx_p_reopen:"Aufgabe wieder öffnen",vx_p_done:"Aufgabe abhaken",st_fold:"Unteraufgaben ein- oder ausblenden",cl33a:"Sprach- und Textbefehle füllen Spalten, laden Leute ein, legen Labels und Spalten an und mehr.",cl33b:"Namen und Werte vor dem Ausführen prüfen und korrigieren.",cl33c:"Wortbaukasten: Befehle zusammenklicken.",cl33d:"Handy-Liste: Unteraufgaben einklappen mit Fortschritt.",
@@ -928,6 +930,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  wh_small:"No hay memoria suficiente para ese modelo; se usa el pequeño.",lb_folder:"Carpeta de copia: {d}",lb_ext:"Guardar también en Documentos/TPC2Do",lb_ext_d:"Otras apps y personas con tu dispositivo pueden leer este archivo. Activa el cifrado para protegerlo.",rem_day:"Vence hoy: {t}",rem_due_sum:"{n} tareas vencen o están atrasadas.",rem_test:"Enviar notificación de prueba",rem_test_msg:"Las notificaciones funcionan.",rem_test_sent:"Prueba enviada. Si no aparece nada, revisa los ajustes del sistema.",cl34c:"Una sola ventana de contraseña; sigues conectado si falla la red.",cl34d:"Las plantillas cuentan desde hoy; nada empieza atrasado.",cl34e:"Copia en vivo corregida en escritorio; en Android también en Documentos.",cl34f:"Mejores recordatorios y voz en Android.",
   cl33e:"Los comandos toleran palabras mal entendidas o unidas y la falta de puntuación.",cl33f:"Las columnas de texto y notas se amplían en lugar de sobrescribirse.",
   bt_chain:"Varios comandos en una frase",bt_chain_d:"Une comandos con «y luego». Los revisas antes de ejecutar.",vx_later:"se comprueba después de los pasos anteriores",vx_then:"y luego",vx_stepfail:"El paso {n} falló: {e}",cl34a:"Las sugerencias de cuentas muestran solo personas con las que ya has compartido.",cl34b:"Beta: varios comandos en una frase.",
   vx_choose:"— elegir —",vx_list:"Lista",vx_nolist:"Ninguna lista (solo crear)",vx_column:"Columna",vx_value:"Valor",vx_type:"Tipo",vx_opts:"Opciones (separadas por comas)",vx_newname:"Nombre nuevo",vx_role:"Permiso",vx_subtask:"Subtarea",vx_oneline:"Una tarea por línea",vx_similar:"Cuentas parecidas …",vx_need:"Rellena: {f}",vx_kit:"Caja de palabras",vx_cmds:"Comandos",vx_people:"Personas",vx_dates:"Fechas",vx_p_cell:"Rellenar una columna",vx_p_append:"Añadir a una columna",vx_p_col:"Crear columna",vx_p_label:"Crear etiqueta",vx_p_invite:"Compartir lista",vx_p_newlist:"Crear lista",vx_p_renlist:"Renombrar lista",vx_p_open:"Abrir lista",vx_p_many:"Crear varias tareas",vx_p_sub:"Añadir subtarea",vx_p_rentask:"Renombrar tarea",vx_p_del:"Eliminar tarea",vx_p_reopen:"Reabrir tarea",vx_p_done:"Completar tarea",st_fold:"Mostrar u ocultar subtareas",cl33a:"Los comandos rellenan columnas, invitan personas, crean etiquetas y columnas, y más.",cl33b:"Revisa y corrige nombres y valores antes de ejecutar.",cl33c:"Caja de palabras: crea comandos tocando.",cl33d:"Lista móvil: pliega subtareas y ve el progreso.",
@@ -1392,6 +1395,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  wh_small:"Memoria insufficiente per quel modello; uso quello piccolo.",lb_folder:"Cartella di backup: {d}",lb_ext:"Salva anche in Documenti/TPC2Do",lb_ext_d:"Altre app e persone con il tuo dispositivo possono leggere il file. Attiva la crittografia per proteggerlo.",rem_day:"Scade oggi: {t}",rem_due_sum:"{n} attività sono in scadenza o in ritardo.",rem_test:"Invia notifica di prova",rem_test_msg:"Le notifiche funzionano.",rem_test_sent:"Prova inviata. Se non appare nulla, controlla le impostazioni di sistema.",cl34c:"Una sola finestra password; resti connesso se cade la rete.",cl34d:"I modelli contano da oggi; nulla parte già scaduto.",cl34e:"Backup live corretto su desktop; su Android anche in Documenti.",cl34f:"Promemoria e voce migliorati su Android.",
   cl33e:"I comandi tollerano parole fraintese o unite e la punteggiatura mancante.",cl33f:"Le colonne di testo e note vengono ampliate invece che sovrascritte.",
   bt_chain:"Più comandi in una frase",bt_chain_d:"Unisci i comandi con “e poi”. Li controlli prima di eseguirli.",vx_later:"verificato dopo i passaggi precedenti",vx_then:"e poi",vx_stepfail:"Passaggio {n} non riuscito: {e}",cl34a:"I suggerimenti mostrano solo persone con cui hai già condiviso.",cl34b:"Beta: più comandi in una frase.",
   vx_choose:"— scegli —",vx_list:"Lista",vx_nolist:"Nessuna lista (solo crea)",vx_column:"Colonna",vx_value:"Valore",vx_type:"Tipo",vx_opts:"Opzioni (separate da virgole)",vx_newname:"Nuovo nome",vx_role:"Autorizzazione",vx_subtask:"Sottoattività",vx_oneline:"Un’attività per riga",vx_similar:"Account simili …",vx_need:"Compila: {f}",vx_kit:"Kit di parole",vx_cmds:"Comandi",vx_people:"Persone",vx_dates:"Date",vx_p_cell:"Compila una colonna",vx_p_append:"Aggiungi a una colonna",vx_p_col:"Crea colonna",vx_p_label:"Crea etichetta",vx_p_invite:"Condividi lista",vx_p_newlist:"Crea lista",vx_p_renlist:"Rinomina lista",vx_p_open:"Apri lista",vx_p_many:"Crea più attività",vx_p_sub:"Aggiungi sottoattività",vx_p_rentask:"Rinomina attività",vx_p_del:"Elimina attività",vx_p_reopen:"Riapri attività",vx_p_done:"Completa attività",st_fold:"Mostra o nascondi le sottoattività",cl33a:"I comandi compilano colonne, invitano persone, creano etichette e colonne e altro.",cl33b:"Controlla e correggi nomi e valori prima di eseguire.",cl33c:"Kit di parole: componi i comandi toccando.",cl33d:"Elenco su telefono: comprimi le sottoattività e vedi i progressi.",
@@ -1856,6 +1860,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  wh_small:"Mémoire insuffisante pour ce modèle ; le petit est utilisé.",lb_folder:"Dossier de sauvegarde : {d}",lb_ext:"Enregistrer aussi dans Documents/TPC2Do",lb_ext_d:"D’autres applis et personnes ayant votre appareil peuvent lire ce fichier. Activez le chiffrement.",rem_day:"À faire aujourd’hui : {t}",rem_due_sum:"{n} tâches sont à faire ou en retard.",rem_test:"Envoyer une notification d’essai",rem_test_msg:"Les notifications fonctionnent.",rem_test_sent:"Essai envoyé. Si rien ne s’affiche, vérifiez les réglages du système.",cl34c:"Une seule fenêtre de mot de passe ; vous restez connecté sans réseau.",cl34d:"Les modèles comptent à partir d’aujourd’hui ; rien n’est en retard.",cl34e:"Sauvegarde en direct réparée ; sur Android aussi dans Documents.",cl34f:"Rappels et voix améliorés sur Android.",
   cl33e:"Les commandes tolèrent les mots mal compris ou collés et l’absence de ponctuation.",cl33f:"Les colonnes de texte et de notes sont complétées au lieu d’être écrasées.",
   bt_chain:"Plusieurs commandes en une phrase",bt_chain_d:"Reliez les commandes avec « et puis ». Vous les vérifiez avant d’exécuter.",vx_later:"vérifié après les étapes précédentes",vx_then:"et puis",vx_stepfail:"Échec de l’étape {n} : {e}",cl34a:"Les suggestions ne montrent que les personnes avec qui vous avez déjà partagé.",cl34b:"Bêta : plusieurs commandes en une phrase.",
   vx_choose:"— choisir —",vx_list:"Liste",vx_nolist:"Aucune liste (créer seulement)",vx_column:"Colonne",vx_value:"Valeur",vx_type:"Type",vx_opts:"Choix (séparés par des virgules)",vx_newname:"Nouveau nom",vx_role:"Autorisation",vx_subtask:"Sous-tâche",vx_oneline:"Une tâche par ligne",vx_similar:"Comptes similaires …",vx_need:"Veuillez remplir : {f}",vx_kit:"Boîte à mots",vx_cmds:"Commandes",vx_people:"Personnes",vx_dates:"Dates",vx_p_cell:"Remplir une colonne",vx_p_append:"Ajouter à une colonne",vx_p_col:"Créer une colonne",vx_p_label:"Créer une étiquette",vx_p_invite:"Partager la liste",vx_p_newlist:"Créer une liste",vx_p_renlist:"Renommer la liste",vx_p_open:"Ouvrir la liste",vx_p_many:"Créer plusieurs tâches",vx_p_sub:"Ajouter une sous-tâche",vx_p_rentask:"Renommer la tâche",vx_p_del:"Supprimer la tâche",vx_p_reopen:"Rouvrir la tâche",vx_p_done:"Terminer la tâche",st_fold:"Afficher ou masquer les sous-tâches",cl33a:"Les commandes remplissent des colonnes, invitent, créent étiquettes et colonnes, et plus.",cl33b:"Vérifiez et corrigez noms et valeurs avant d’exécuter.",cl33c:"Boîte à mots : composez les commandes en touchant.",cl33d:"Liste mobile : repliez les sous-tâches et voyez l’avancement.",
@@ -3223,7 +3228,11 @@ function renderSetup() {
 async function setSession(session) {
   state.user = session ? session.user : null;
   state.profile = null; state.links = []; state.lists = []; state.memberRoles = {}; state.owners = {}; state.cur = null;
-  if (state.user && state.user.local) {
+  state.offline = false;
+  if (session && session.offline) {                               // signed in, but the server cannot be reached right now
+    state.offline = true; state.profile = { id: state.user.id, username: state.user.email };
+    LDB.load(state.user.id); state.lists = LDB.lists.map(x => LDB.clone(x)); toast(T('off_local'));
+  } else if (state.user && state.user.local) {
     state.profile = { id: state.user.id, username: T('lm_name') };
     LDB.load(state.user.id); state.lists = LDB.lists.map(x => LDB.clone(x));
   } else if (state.user) {
@@ -3233,7 +3242,7 @@ async function setSession(session) {
     const { data, error: pErr } = await sb.from('profiles').select('id,username,avatar').eq('id', state.user.id).maybeSingle();
     if (pErr && isNetErr(pErr)) {                                 // offline but the app still thinks it is online
       state.profile = { id: state.user.id, username: state.user.email };
-      LDB.load(state.user.id); state.lists = LDB.lists.map(x => LDB.clone(x)); state.ready = true; toast(T('off_local')); return;
+      LDB.load(state.user.id); state.lists = LDB.lists.map(x => LDB.clone(x)); state.offline = true; state.ready = true; toast(T('off_local')); return;
     }
     state.profile = data || { id: state.user.id, username: state.user.email };
     try { if (!(await KEYS.init(state.user, { quiet: recoveryMode })) && !KEYS.disabled() && !recoveryMode) { state.user = null; state.ready = true; return; } }
@@ -3252,17 +3261,37 @@ function savePrefs() {
 if (!sb) {
   renderSetup(); appReady();
 } else {
+  // Several auth events arrive for one login (and again on focus). They are handled one after another and only
+  // once per account, otherwise every event opened its own password window.
+  let authFor, authRun = Promise.resolve();
+  const storedUser = () => { try { const k = Object.keys(localStorage).find(k => /^sb-.+-auth-token$/.test(k)); return k ? JSON.parse(localStorage.getItem(k)).user || null : null; } catch (e) { return null; } };
+  const applyAuth = session => {
+    authFor = session ? session.user.id : null;
+    authRun = authRun.then(async () => {
+      try { await setSession(session); await route(); } catch (e) { authFor = undefined; console.warn('auth', e); } finally { appReady(); }
+    });
+  };
   sb.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') { recoveryMode = true; if (state.ready) setTimeout(route, 0); }
     // don't await Supabase calls inside this callback → defer to the next tick
-    setTimeout(async () => {
-      const next = session ? session.user.id : null;
-      const prev = state.user ? state.user.id : null;
-      if (state.ready && prev === next) return;
-      await setSession(session);
-      try { await route(); } finally { appReady(); }
+    setTimeout(() => {
+      if (!session && event !== 'SIGNED_OUT') {                   // no network is not a logout
+        if (state.ready && state.user) return;
+        const u = storedUser(); if (u) session = { user: u, offline: true };
+      }
+      const next = session ? session.user.id : null, back = state.offline && session && !session.offline;
+      if (!back && state.ready && (state.user ? state.user.id : null) === next) { authFor = next; return; }
+      if (!back && next === authFor) return;
+      applyAuth(session);
     }, 0);
   });
+  let retrying = false;
+  const reconnect = async () => {
+    if (!state.offline || retrying || navigator.onLine === false) return; retrying = true;
+    try { const r = await sb.auth.getSession(); if (r.data && r.data.session) { const t = await sb.from('profiles').select('id').eq('id', r.data.session.user.id).maybeSingle(); if (!t.error && state.offline) applyAuth(r.data.session); } } catch (e) {}
+    retrying = false;
+  };
+  window.addEventListener('online', reconnect); setInterval(reconnect, 20000);
   window.addEventListener('hashchange', route);
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushAll(); else refreshCur(true); });
   window.addEventListener('pagehide', flushAll);
@@ -3775,7 +3804,7 @@ async function loadProgress() {
   const pcol = {}; state.lists.forEach(l => { const c = (l.columns || []).find(x => x.type === 'priority'); if (c) pcol[l.id] = c.id; });
   const dcol = {}, perc = {}; state.lists.forEach(l => { const c = (l.columns || []).find(x => x.type === 'due' && !x.hidden); if (c) dcol[l.id] = c.id; const q = (l.columns || []).find(x => x.type === 'person'); if (q) perc[l.id] = q.id; });
   const tcol = {}; state.lists.forEach(l => { const c = (l.columns || []).find(x => x.type === 'due' && x.time && !x.hidden); if (c) tcol[l.id] = c.id; });
-  REM.items.clear();
+  REM.items.clear(); REM.days.clear();
   const dues = [], today = todayStr(), lt = {}; state.lists.forEach(l => { lt[l.id] = l.title; });
   const out = {}; ids.forEach(i => { out[i] = { open: 0, done: 0, max: 0, sum: 0, n: 0 }; });
   for (let from = 0; from < 20000; from += 1000) {
@@ -3787,14 +3816,17 @@ async function loadProgress() {
       if (t.done) o.done++; else if (t.data && typeof t.data._show === 'string' && t.data._show > todayStr()) { /* scheduled recurrence: not open yet */ } else {
         const dv = dcol[t.list_id] && t.data && t.data[dcol[t.list_id]], who = perc[t.list_id] && t.data && t.data[perc[t.list_id]];
         if (dv && dv <= today && (!who || who === state.user.id)) dues.push({ id: 'due:' + t.id + ':' + dv, kind: 'due', list_id: t.list_id, task_id: t.id, title: t.title, due: dv, created_at: dv });
-        { const tc = tcol[t.list_id], dv2 = tc && t.data && t.data[tc], tm2 = tc && t.data && t.data[tc + '_t']; if (dv2 && tm2) REM.put(t, dv2, tm2); }
+        { const tc = tcol[t.list_id], dv2 = tc && t.data && t.data[tc], tm2 = tc && t.data && t.data[tc + '_t']; if (dv2 && tm2) REM.put(t, dv2, tm2); else if (dv && dv > today && (!who || who === state.user.id)) REM.days.set(t.id, { id: t.id, title: t.title, day: String(dv).slice(0, 10) }); }
         o.open++; const v = Number(t.data && pcol[t.list_id] && t.data[pcol[t.list_id]]) || 0;
         if (v > 0) { o.max = Math.max(o.max, v); o.sum += v; o.n++; }
       }
     });
     if ((r.data || []).length < 1000) break;
   }
-  state.prog = out; NT.setDue(dues);
+  state.prog = out; NT.setDue(dues); REM.plan();
+  if (dues.length && REM.cfg().on && window.Notification && Notification.permission === 'granted' && localStorage.getItem('tpc2do_due_sys') !== today) {   // once a day
+    try { localStorage.setItem('tpc2do_due_sys', today); new Notification('TPC2Do', { body: T('rem_due_sum', { n: dues.length }) }); } catch (e) {}
+  }
 }
 function ovSorted(arr) {
   const pin = x => (prefs.pins || []).includes(x.id) ? 0 : 1;
@@ -3922,13 +3954,21 @@ const tplName = id => { const b = TPL.find(x => x.id === id); if (b) return tplP
 async function tplApply(list, id) {
   const base = [{ id: 'task', type: 'task' }, { id: 'notes', type: 'notes' }, { id: 'sub', type: 'sub' }], b = TPL.find(x => x.id === id);
   let cols, rows;
+  // dates are counted from the day the list is created; if the template reaches back, everything moves so the first date is tomorrow
+  const lift = offs => offs.length && Math.min(...offs) < 1 ? 1 - Math.min(...offs) : 0;
+  const dayPlus = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymdOf(d.getFullYear(), d.getMonth(), d.getDate()); };
   if (b) {
+    const shift = lift(b.t.filter(x => x.d != null).map(x => x.d));
     const dueC = (b.due || b.t.some(x => x.d != null)) ? { id: newColId(), name: T('ty_due'), type: 'due' } : null, prioC = (b.prio || b.t.some(x => x.p)) ? { id: newColId(), name: T('ty_priority'), type: 'priority' } : null;
     cols = base.concat([dueC, prioC].filter(Boolean), (b.c || []).map(c => ({ id: newColId(), name: tplPick(c.n), type: c.ty })));
-    rows = b.t.map((x, i) => { const data = {}; if (dueC && x.d != null) { const d = new Date(); d.setDate(d.getDate() + x.d); data[dueC.id] = ymdOf(d.getFullYear(), d.getMonth(), d.getDate()); } if (prioC && x.p) data[prioC.id] = x.p; return { list_id: list.id, position: i + 1, done: false, done_at: null, title: tplPick(x), notes: '', data }; });
+    rows = b.t.map((x, i) => { const data = {}; if (dueC && x.d != null) data[dueC.id] = dayPlus(x.d + shift); if (prioC && x.p) data[prioC.id] = x.p; return { list_id: list.id, position: i + 1, done: false, done_at: null, title: tplPick(x), notes: '', data }; });
   } else {
     const u = userTpls().find(x => x.id === id); if (!u) return;
-    cols = u.cols; rows = u.tasks.map((x, i) => ({ list_id: list.id, position: i + 1, done: false, done_at: null, title: x.t || '', notes: x.n || '', data: Object.assign({}, x.data || {}, Object.fromEntries(Object.entries(x.rd || {}).map(([k, v]) => { const d = new Date(); d.setDate(d.getDate() + v.o); return [k, ymdOf(d.getFullYear(), d.getMonth(), d.getDate()) + v.r]; }))) }));
+    cols = u.cols;
+    const dueIds = cols.filter(c => c.type === 'due').map(c => c.id), today = todayStr();
+    const fixed = v => Math.round((Date.parse(String(v).slice(0, 10)) - Date.parse(today)) / 864e5);   // older templates stored plain dates
+    const shift = lift(u.tasks.flatMap(x => Object.values(x.rd || {}).map(v => v.o).concat(dueIds.filter(k => x.data && /^\d{4}-\d\d-\d\d/.test(x.data[k] || '')).map(k => fixed(x.data[k])))));
+    rows = u.tasks.map((x, i) => ({ list_id: list.id, position: i + 1, done: false, done_at: null, title: x.t || '', notes: x.n || '', data: Object.assign({}, x.data || {}, Object.fromEntries(dueIds.filter(k => x.data && /^\d{4}-\d\d-\d\d/.test(x.data[k] || '')).map(k => [k, dayPlus(fixed(x.data[k]) + shift) + x.data[k].slice(10)])), Object.fromEntries(Object.entries(x.rd || {}).map(([k, v]) => [k, dayPlus(v.o + shift) + v.r]))) }));
   }
   await setColumnsFor(list, cols); await insertRowsFor(list, rows);
 }
@@ -6848,13 +6888,26 @@ const LB = {
   forget(kind, ids) {                                           // a deliberate delete on this device also removes the entry from the backup
     try { if (!this.cfg().on) return; const t = this.tomb(); t[kind] = [...new Set(t[kind].concat(ids))].slice(-20000); localStorage.setItem(this.D, JSON.stringify(t)); } catch (e) {}
   },
-  supported: () => !!window.showDirectoryPicker,
+  supported: () => !!window.tpcDesk || !!window.showDirectoryPicker,
+  deskDir: () => ({ async getFileHandle(n, o) {                   // desktop app: the app itself reads and writes the file
+    const txt = await window.tpcDesk.read(); if (txt == null && !(o && o.create)) throw Object.assign(new Error('not found'), { name: 'NotFoundError' });
+    return { async getFile() { return { async text() { return txt; } }; }, async createWritable() { let buf = ''; return { async write(x) { buf += x; }, async close() { await window.tpcDesk.write(buf); } }; } };
+  } }),
+  async toDocuments(out) {                                        // Android: a second copy outside the app, readable with any file manager
+    const fs = CAP.Filesystem, data = JSON.stringify(out); try { await fs.requestPermissions(); } catch (e) {}
+    const put = name => fs.writeFile({ path: 'TPC2Do/' + name, data, directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
+    let name = localStorage.getItem('tpc2do_lb_doc') || this.FILE;
+    try { await put(name); } catch (e) { name = this.FILE.replace('.json', '-' + todayStr() + '.json'); await put(name); }   // a file left by an earlier install may be locked
+    localStorage.setItem('tpc2do_lb_doc', name);
+  },
   async handle(ask) {
+    if (window.tpcDesk) return this.deskDir();
     let h = await _bkdb('readonly', st => st.get('live')).catch(() => null); if (!h) return null;
     let p = await h.queryPermission({ mode: 'readwrite' }); if (p !== 'granted' && ask) p = await h.requestPermission({ mode: 'readwrite' });
     return p === 'granted' ? h : null;
   },
   async pick() {
+    if (window.tpcDesk) { const d = await window.tpcDesk.pick(); if (d) toast(T('lb_folder', { d })); return this.deskDir(); }
     const h = await window.showDirectoryPicker({ mode: 'readwrite' }); await _bkdb('readwrite', st => st.put(h, 'live')); return h;
   },
   async seal(doc, pw) {
@@ -6911,6 +6964,7 @@ const LB = {
       let old = await _bkdb('readonly', st => st.get('snap')).catch(() => null); if (old) old = await this.openOld(old);
       const merged = this.merge(old, cur), out = c.enc ? await this.seal(merged, this.pw) : merged;
       await _bkdb('readwrite', st => st.put(out, 'snap'));
+      if (c.ext && CAP && CAP.Filesystem) await this.toDocuments(out);
       try { localStorage.setItem(this.D, JSON.stringify({ lists: [], tasks: [] })); localStorage.setItem(this.L, new Date().toISOString()); } catch (e) {}
       const st = $('#lbStat'); if (st) st.textContent = this.lastText(); if (manual) toast(T('lb_ok'));
     } catch (e) { if (e.code === 'wrongpw') { this.pw = null; toast(T('lb_wrong_pw'), true); } else toast(T('lb_fail', { msg: errText(e) }), true); }
@@ -6933,6 +6987,9 @@ const LB = {
     if (!this.supported()) return `<section class="panel" id="lbPanel"><h3>${ico('backup', 20)} ${TE('lb_title')}</h3><p class="muted small">${TE('lb_inapp')}</p>
       <label class="check" style="margin:6px 0"><input type="checkbox" id="lbOn" ${c.on ? 'checked' : ''}>${TE('lb_on')}</label>
       <label class="check small" style="margin:6px 0"><input type="checkbox" id="lbShared" ${c.shared ? 'checked' : ''}>${TE('lb_shared')}</label>
+      ${CAP && CAP.Filesystem ? `<label class="check small" style="margin:6px 0"><input type="checkbox" id="lbExt" ${c.ext ? 'checked' : ''}>${TE('lb_ext')}</label><p class="muted small" style="margin:0 0 4px">${TE('lb_ext_d')}</p>` : ''}
+      <label class="check small" style="margin:6px 0"><input type="checkbox" id="lbEnc" ${c.enc ? 'checked' : ''}>${TE('lb_enc')}</label>
+      <label id="lbPwRow" ${c.enc ? '' : 'hidden'}>${TE('lb_pw')}<input type="password" id="lbPw" autocomplete="new-password" value="${esc(this.pw || '')}"></label>
       <div class="row gap wrapx" style="margin:6px 0"><button class="btn" id="lbNow">${TE('lb_now')}</button><button class="btn" id="lbSave">${TE('lb_savefile')}</button></div>
       <p class="muted small" id="lbStat">${esc(this.lastText())}</p></section>`;
     return `<section class="panel" id="lbPanel"><h3>${ico('backup', 20)} ${TE('lb_title')}</h3><p class="muted small">${TE('lb_intro')}</p>
@@ -6949,7 +7006,10 @@ const LB = {
     const on = $('#lbOn'); if (!on) return;
     const upd = patch => { this.save(Object.assign(this.cfg(), patch)); };
     if (!this.supported()) {
-      on.onchange = () => { upd({ on: on.checked, enc: false }); if (on.checked) this.run(true); };
+      on.onchange = () => { upd({ on: on.checked }); if (on.checked) this.run(true); };
+      const ext = $('#lbExt'); if (ext) ext.onchange = () => { upd({ ext: ext.checked }); if (ext.checked && this.cfg().on) this.run(true); };
+      $('#lbEnc').onchange = e => { upd({ enc: e.target.checked }); $('#lbPwRow').hidden = !e.target.checked; };
+      $('#lbPw').oninput = e => { this.pw = e.target.value || null; };
       $('#lbShared').onchange = e => upd({ shared: e.target.checked });
       $('#lbNow').onclick = () => { if (!this.cfg().on) { on.checked = true; on.onchange(); } else this.run(true); };
       $('#lbSave').onclick = () => this.saveFile(); return;
@@ -6957,12 +7017,12 @@ const LB = {
     on.onchange = async () => {
       if (on.checked) {
         let h = await this.handle(true).catch(() => null);
-        if (!h) { try { h = await this.pick(); } catch (e) { on.checked = false; return; } }
+        if (!h) { try { h = await this.pick(); } catch (e) { on.checked = false; if (e.name !== 'AbortError') toast(T('lb_fail', { msg: errText(e) }), true); return; } }
         if (this.cfg().enc && !this.pw) { on.checked = false; return toast(T('lb_pw_need'), true); }
         upd({ on: true }); this.run(true);
       } else upd({ on: false });
     };
-    $('#lbPick').onclick = async () => { try { await this.pick(); } catch (e) {} };
+    $('#lbPick').onclick = async () => { try { await this.pick(); } catch (e) { if (e.name !== 'AbortError') toast(T('lb_fail', { msg: errText(e) }), true); } };
     $('#lbMins').onchange = e => upd({ mins: +e.target.value });
     $('#lbShared').onchange = e => upd({ shared: e.target.checked });
     $('#lbEnc').onchange = e => { upd({ enc: e.target.checked }); $('#lbPwRow').hidden = !e.target.checked; };
@@ -7127,7 +7187,29 @@ function stBind(root, resolve) {                                // resolve(el) -
 
 /* ---------- Reminders before due times (while the page is open) ---------- */
 const REM = {
-  K: 'tpc2do_rem', F: 'tpc2do_rem_fired', items: new Map(), lastSync: 0,
+  K: 'tpc2do_rem', F: 'tpc2do_rem_fired', items: new Map(), days: new Map(), lastSync: 0, planned: '',
+  async plan() {                                                  // Android: hand the coming reminders to the system, so they also arrive when the app is closed
+    const LN = CAP && CAP.LocalNotifications; if (!LN) return;
+    const c = this.cfg(), now = Date.now(), list = [];
+    const add = (key, at, body) => { if (at > now + 60000) list.push({ id: 1000000 + [...key].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 900000000, 7), title: 'TPC2Do', body, schedule: { at: new Date(at), allowWhileIdle: true } }); };
+    if (c.on && state.user) {
+      this.items.forEach(it => add(it.id + '@' + it.at, it.at - c.lead * 60000, T('rem_fire', { t: it.title || '…', time: it.tm })));
+      this.days.forEach(it => add(it.id + '@' + it.day, new Date(it.day + 'T09:00').getTime(), T('rem_day', { t: it.title || '…' })));
+    }
+    list.sort((a, b) => a.schedule.at - b.schedule.at); list.length = Math.min(list.length, 60);
+    const sig = list.map(x => x.id + ':' + x.schedule.at.getTime()).join(); if (sig === this.planned) return;
+    try {
+      const old = JSON.parse(localStorage.getItem('tpc2do_rem_sched') || '[]'); if (old.length) await LN.cancel({ notifications: old.map(id => ({ id })) });
+      if (list.length) await LN.schedule({ notifications: list });
+      localStorage.setItem('tpc2do_rem_sched', JSON.stringify(list.map(x => x.id))); this.planned = sig;
+    } catch (e) { console.warn('reminders', e); }
+  },
+  async test() {
+    if (!window.Notification) return toast(T('rem_denied'), true);
+    try { await Notification.requestPermission(); } catch (e) {}
+    if (Notification.permission !== 'granted') return toast(T('rem_denied'), true);
+    new Notification('TPC2Do', { body: T('rem_test_msg') }); toast(T('rem_test_sent'));
+  },
   cfg() { let c = {}; try { c = JSON.parse(localStorage.getItem(this.K) || '{}'); } catch (e) {} return Object.assign({ on: true, lead: 15 }, c); },
   save(c) { try { localStorage.setItem(this.K, JSON.stringify(c)); } catch (e) {} },
   put(t, dv, tm) { const at = new Date(dv + 'T' + tm).getTime(); if (!isNaN(at)) this.items.set(t.id, { id: t.id, title: t.title, at, tm }); },
@@ -7146,7 +7228,7 @@ const REM = {
       if (done[key] || now < it.at - c.lead * 60000 || now > it.at + 6 * 3600000) return;
       done[key] = now; dirty = true;
       const msg = T('rem_fire', { t: it.title || '…', time: it.tm }); toast(msg);
-      try { if (window.Notification && Notification.permission === 'granted') new Notification('TPC2Do', { body: msg, tag: key }); } catch (e) {}
+      try { if (!CAP && window.Notification && Notification.permission === 'granted') new Notification('TPC2Do', { body: msg, tag: key }); } catch (e) {}
     });
     if (dirty) { Object.keys(done).forEach(k => { if (now - done[k] > 3 * 86400000) delete done[k]; }); try { localStorage.setItem(this.F, JSON.stringify(done)); } catch (e) {} }
   },
@@ -7155,7 +7237,7 @@ const REM = {
     return `<section class="panel" id="remPanel"><h3>${ico('bell', 20)} ${TE('rem_title')}</h3><p class="muted small">${TE('rem_intro')}</p>
       <label class="check" style="margin:6px 0"><input type="checkbox" id="remOn" ${c.on ? 'checked' : ''}>${TE('rem_on')}</label>
       <label class="small" style="display:block;margin:6px 0">${TE('rem_lead')} <select id="remLead">${leads.map(n => `<option value="${n}" ${c.lead === n ? 'selected' : ''}>${lab(n)}</option>`).join('')}</select></label>
-      <div class="row gap wrapx"><button class="btn" id="remAllow">${TE('rem_allow')}</button></div>
+      <div class="row gap wrapx"><button class="btn" id="remAllow">${TE('rem_allow')}</button><button class="btn" id="remTest">${TE('rem_test')}</button></div>
       <p class="muted small" id="remStat" style="margin-top:6px"></p><p class="muted small">${TE('rem_note')}</p></section>`;
   },
   bind() {
@@ -7163,6 +7245,7 @@ const REM = {
     const stat = () => { const e = $('#remStat'); if (e) e.textContent = !window.Notification ? '' : Notification.permission === 'granted' ? T('rem_ok') : Notification.permission === 'denied' ? T('rem_denied') : ''; };
     on.onchange = () => this.save(Object.assign(this.cfg(), { on: on.checked }));
     $('#remLead').onchange = e => this.save(Object.assign(this.cfg(), { lead: +e.target.value }));
+    $('#remTest').onclick = () => this.test();
     $('#remAllow').onclick = async () => { try { await Notification.requestPermission(); } catch (e) {} stat(); };
     stat();
   }
@@ -7185,10 +7268,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.25-r33b';
+const APP_VERSION = '2026.12.25-r34';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.25-r34', ['cl34c', 'cl34d', 'cl34e', 'cl34f']],
     ['2026.12.25-r33b', ['cl33e', 'cl33f']],
     ['2026.12.25-r33', ['cl33a', 'cl33b', 'cl33c', 'cl33d', 'cl34a', 'cl34b']],
     ['2026.12.25-r32', ['cl32a', 'cl32b', 'cl32c', 'cl32d', 'cl32e', 'cl32f']],
@@ -7579,17 +7663,27 @@ const WH = {                                                       // offline sp
     if (!this.loading[id]) this.loading[id] = (async () => {
       const tf = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
       tf.env.allowLocalModels = false;
+      if (CAP) tf.env.backends.onnx.wasm.numThreads = 1;
       this.pipes[id] = await tf.pipeline('automatic-speech-recognition', id, { progress_callback: d => { if (d && d.status === 'progress' && onp) onp(Math.round(d.progress || 0)); } });
       return this.pipes[id];
     })().catch(e => { this.loading[id] = null; throw e; });
     return this.loading[id];
   },
   async transcribe(blob, onp) {
+    try { return await this.run(blob, onp); }
+    catch (e) {                                                   // e.g. "failed to call OrtRun(). error code = 6": usually not enough memory
+      if (this.id() === this.models.tiny) throw e;
+      const old = this.id(); try { await this.pipes[old].dispose(); } catch (x) {} delete this.pipes[old]; this.loading[old] = null;
+      prefs.whModel = 'tiny'; savePrefs(); toast(T('wh_small'));
+      return this.run(blob, onp);
+    }
+  },
+  async run(blob, onp) {
     const pipe = await this.load(onp), AC = window.AudioContext || window.webkitAudioContext, ac = new AC({ sampleRate: 16000 });
     let data; try { const buf = await ac.decodeAudioData(await blob.arrayBuffer()); data = Float32Array.from(buf.getChannelData(0)); } finally { try { ac.close(); } catch (e) {} }
     let peak = 0; for (let i = 0; i < data.length; i++) { const v = Math.abs(data[i]); if (v > peak) peak = v; }
     if (peak > 0.001 && peak < 0.5) { const g = 0.7 / peak; for (let i = 0; i < data.length; i++) data[i] *= g; }       // quiet microphones: normalise the level
-    const out = await pipe(data, { language: ({ de: 'german', es: 'spanish', it: 'italian', fr: 'french' })[prefs.lang] || 'english', task: 'transcribe', num_beams: 3, chunk_length_s: 30 });
+    const out = await pipe(data, { language: ({ de: 'german', es: 'spanish', it: 'italian', fr: 'french' })[prefs.lang] || 'english', task: 'transcribe', num_beams: CAP ? 1 : 3, chunk_length_s: 30 });
     return String((out && out.text) || '').trim().replace(/^[\s"„“]+|[\s.!?"”“]+$/g, '');
   }
 };
@@ -8069,6 +8163,7 @@ const VC = {
       const startWh = async () => {
         if (recorder) { recorder.stop(); return; }
         let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { msg.textContent = T('vc_err_perm') + ' (' + e.name + ')' + (CAP ? ' ' + T('pm_app_hint') : ''); return; }
+        try { localStorage.setItem('tpc2do_mic_ok', '1'); } catch (e) {}
         const chunks = []; const r = new MediaRecorder(stream); recorder = r; r._s = stream;
         r.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
         r.onstop = async () => {
@@ -8106,6 +8201,7 @@ const PERM = {
     o.notif = !('Notification' in window) ? 'na' : Notification.permission === 'granted' ? 'ok' : Notification.permission === 'denied' ? 'blocked' : 'ask';
     o.mic = !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? 'na' : 'ask';
     try { const q = await navigator.permissions.query({ name: 'microphone' }); o.mic = q.state === 'granted' ? 'ok' : q.state === 'denied' ? 'blocked' : 'ask'; } catch (e) {}
+    if (o.mic === 'ask' && localStorage.getItem('tpc2do_mic_ok') === '1') o.mic = 'ok';
     o.files = LF.ok() ? 'ok' : 'blocked';
     return o;
   },
@@ -8115,7 +8211,7 @@ const PERM = {
       playSoundNow(); this.unlocked = c ? c.state === 'running' : true;
       if (this.unlocked) { try { localStorage.setItem(this.SND, '1'); } catch (e) {} } else toast(T('pm_sound_fail'), true);
     } else if (k === 'notif') { try { await Notification.requestPermission(); } catch (e) {} }
-    else if (k === 'mic') { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); } catch (e) { toast(T('pm_mic_fail', { e: e.name }) + (CAP ? ' ' + T('pm_app_hint') : ''), true); } }
+    else if (k === 'mic') { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); localStorage.setItem('tpc2do_mic_ok', '1'); } catch (e) { localStorage.removeItem('tpc2do_mic_ok'); toast(T('pm_mic_fail', { e: e.name }) + (CAP ? ' ' + T('pm_app_hint') : ''), true); } }
     else if (k === 'files') LF.helpModal();
   },
   async render(el) {

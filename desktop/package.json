@@ -9,7 +9,7 @@
   "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.1.8" },
   "build": {
     "appId": "io.github.limo4317.tpc2do",
-    "files": ["main.js", "app/**"],
+    "files": ["main.js", "preload.js", "app/**"],
     "win": { "target": ["nsis", "portable"], "icon": "app/icons/icon-512.png" },
     "nsis": { "artifactName": "TPC2Do-Setup.${ext}" },
     "portable": { "artifactName": "TPC2Do-Portable.${ext}" },

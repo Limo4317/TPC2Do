@@ -1,5 +1,5 @@
 // TPC2Do desktop shell: serves the bundled web app on a fixed localhost port (a fixed origin keeps local lists).
-const { app, BrowserWindow, shell, dialog } = require('electron');
+const { app, BrowserWindow, shell, dialog, ipcMain } = require('electron');
 const http = require('http'), fs = require('fs'), path = require('path');
 const PORT = 47821, ROOT = path.join(__dirname, 'app');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
@@ -30,8 +30,24 @@ function external(url) {
   if (/authorize|oauth/i.test(url)) loginUntil = Date.now() + 10 * 60000;
   shell.openExternal(url);
 }
+/* live backup: the page only gets "read", "write" and "choose folder" for this one file */
+const BACKUP = 'tpc2do-live-backup.json';
+const cfgFile = () => path.join(app.getPath('userData'), 'backup-folder.json');
+function backupDir() { try { return JSON.parse(fs.readFileSync(cfgFile(), 'utf8')).dir; } catch (e) { return path.join(app.getPath('documents'), 'TPC2Do'); } }
+function mine(e) { if (!win || e.sender !== win.webContents || !e.senderFrame.url.startsWith(origin + '/')) throw new Error('not allowed'); }
+ipcMain.handle('backup:read', async e => { mine(e); try { return await fs.promises.readFile(path.join(backupDir(), BACKUP), 'utf8'); } catch (x) { if (x.code === 'ENOENT') return null; throw x; } });
+ipcMain.handle('backup:write', async (e, text) => {
+  mine(e); const dir = backupDir(), file = path.join(dir, BACKUP);
+  await fs.promises.mkdir(dir, { recursive: true });
+  await fs.promises.writeFile(file + '.tmp', String(text), 'utf8'); await fs.promises.rename(file + '.tmp', file);   // never leaves half a file
+});
+ipcMain.handle('backup:pick', async e => {
+  mine(e); const r = await dialog.showOpenDialog(win, { defaultPath: backupDir(), properties: ['openDirectory', 'createDirectory'] });
+  if (r.canceled || !r.filePaths[0]) { return null; }
+  fs.writeFileSync(cfgFile(), JSON.stringify({ dir: r.filePaths[0] })); return r.filePaths[0];
+});
 function open() {
-  win = new BrowserWindow({ width: 1280, height: 860, autoHideMenuBar: true });
+  win = new BrowserWindow({ width: 1280, height: 860, autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js') } });
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith(origin)) return { action: 'allow' };
     external(url);
