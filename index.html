@@ -699,6 +699,12 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 .stmt{min-width:0;word-break:break-word}
 .stnode.dn .stmt{text-decoration:line-through;opacity:.6}
 .clog{margin:4px 0;border-bottom:1px solid var(--line);padding-bottom:4px}.clog summary{cursor:pointer;font-weight:600}
+#vcIn{resize:none;overflow-y:auto;min-height:38px;line-height:1.4}
+.vxf{display:flex;flex-direction:column;gap:6px;margin:8px 0}.vxf label{display:block}.vxf :is(input,select,textarea){display:block;width:100%;box-sizing:border-box;margin-top:2px}
+#vcKit{margin-top:8px}#vcKit summary{cursor:pointer;font-weight:600}
+#vcWords{max-height:30vh;overflow-y:auto}.vxg{margin:6px 0}.vxg>div{display:flex;flex-wrap:wrap;gap:4px}
+.vxw{cursor:pointer;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px;border-radius:99px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stfold{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--muted);cursor:pointer;padding:2px 6px 2px 0;font-size:12px;min-height:24px}
 </style>
 </head>
 <body>
@@ -742,6 +748,8 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  bt_chain:"Several commands in one sentence",bt_chain_d:"Join commands with “and then”. You still check them before running.",vx_later:"checked after the steps before",vx_then:"and then",vx_stepfail:"Step {n} failed: {e}",cl34a:"Account suggestions only show people you have already shared with.",cl34b:"Beta: several commands in one sentence.",
+  vx_choose:"— choose —",vx_list:"List",vx_nolist:"No list (only create)",vx_column:"Column",vx_value:"Value",vx_type:"Type",vx_opts:"Choices (comma separated)",vx_newname:"New name",vx_role:"Permission",vx_subtask:"Subtask",vx_oneline:"One task per line",vx_similar:"Similar accounts …",vx_need:"Please fill in: {f}",vx_kit:"Word kit",vx_cmds:"Commands",vx_people:"People",vx_dates:"Dates",vx_p_cell:"Fill in a column",vx_p_append:"Add to a column",vx_p_col:"Create column",vx_p_label:"Create label",vx_p_invite:"Share list",vx_p_newlist:"Create list",vx_p_renlist:"Rename list",vx_p_open:"Open list",vx_p_many:"Create several tasks",vx_p_sub:"Add subtask",vx_p_rentask:"Rename task",vx_p_del:"Delete task",vx_p_reopen:"Reopen task",vx_p_done:"Complete task",st_fold:"Show or hide subtasks",cl33a:"Voice and typed commands can fill columns, invite people, create labels and columns, and much more.",cl33b:"Check and correct names and values before running a command.",cl33c:"Word kit: build commands by tapping.",cl33d:"Phone list: fold subtasks and see the progress.",
   st_drag:"Drag to reorder",wh_get:"Download speech model now",wh_ready:"Speech model is ready.",cl_title:"Update history",cl_old:"Earlier",cl32a:"Choose your translator: browser, MyMemory, DeepL or on the device.",cl32b:"Subtasks can be dragged into a new order and also appear in the phone list.",cl32c:"Type a subtask’s note right below it.",cl32d:"Voice input works in the apps; the speech model can be downloaded in advance.",cl32e:"Settings pages have a clickable path at the top.",cl32f:"New icons in the list menu.",cl31a:"Sign-in with GitHub or Discord returns to the app.",cl31b:"Android app: back button, notifications and downloads fixed.",cl30a:"Move lists between this device and the server.",cl30b:"Local lists stay visible offline; live backup inside the app.",cl30c:"On-device translation and Discord sign-in.",cl29a:"Subtasks in the row menu, shown as a tree with notes.",cl29b:"Easy-to-read font as an option.",cl28a:"Fully translated into Spanish, Italian and French.",
   tre_title:"Translator",tre_auto:"Automatic",tre_browser:"Browser translator",tre_na:"not available",tre_wasm:"On the device (simple)",tre_hint:"MyMemory and DeepL send the text to that service. The on-device model keeps it private but translates less accurately.",tre_browser_na:"This browser cannot translate these languages. Choose another translator.",tre_deepl_na:"DeepL is not available right now (not set up or limit reached).",tre_wasm_na:"The on-device model only knows English, German, Spanish, French and Italian.",pm_mic_fail:"No access to the microphone ({e}).",pm_app_hint:"Check Android Settings → Apps → TPC2Do → Permissions.",lf_app:"In the app your local lists are stored inside the app itself, so no permission is needed. Linking a file on the device is not possible here; use the backup to save or share a copy.",
   loading:"Loading …", cancel:"Cancel", create:"Create", save:"Save", delete:"Delete", undo:"Undo", done:"Done", add:"Add", back:"Back", copy:"Copy", you:"You",
@@ -829,6 +837,8 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  bt_chain:"Mehrere Befehle in einem Satz",bt_chain_d:"Befehle mit „und dann“ verbinden. Du prüfst sie weiterhin vor dem Ausführen.",vx_later:"wird nach den Schritten davor geprüft",vx_then:"und dann",vx_stepfail:"Schritt {n} hat nicht geklappt: {e}",cl34a:"Kontovorschläge zeigen nur Leute, mit denen du schon geteilt hast.",cl34b:"Beta: mehrere Befehle in einem Satz.",
+  vx_choose:"— wählen —",vx_list:"Liste",vx_nolist:"Keine Liste (nur anlegen)",vx_column:"Spalte",vx_value:"Wert",vx_type:"Typ",vx_opts:"Auswahlwerte (mit Komma)",vx_newname:"Neuer Name",vx_role:"Berechtigung",vx_subtask:"Unteraufgabe",vx_oneline:"Eine Aufgabe pro Zeile",vx_similar:"Ähnliche Konten …",vx_need:"Bitte ausfüllen: {f}",vx_kit:"Wortbaukasten",vx_cmds:"Befehle",vx_people:"Personen",vx_dates:"Termine",vx_p_cell:"Spalte ausfüllen",vx_p_append:"An Spalte anhängen",vx_p_col:"Spalte anlegen",vx_p_label:"Label anlegen",vx_p_invite:"Liste teilen",vx_p_newlist:"Liste anlegen",vx_p_renlist:"Liste umbenennen",vx_p_open:"Liste öffnen",vx_p_many:"Mehrere Aufgaben anlegen",vx_p_sub:"Unteraufgabe hinzufügen",vx_p_rentask:"Aufgabe umbenennen",vx_p_del:"Aufgabe löschen",vx_p_reopen:"Aufgabe wieder öffnen",vx_p_done:"Aufgabe abhaken",st_fold:"Unteraufgaben ein- oder ausblenden",cl33a:"Sprach- und Textbefehle füllen Spalten, laden Leute ein, legen Labels und Spalten an und mehr.",cl33b:"Namen und Werte vor dem Ausführen prüfen und korrigieren.",cl33c:"Wortbaukasten: Befehle zusammenklicken.",cl33d:"Handy-Liste: Unteraufgaben einklappen mit Fortschritt.",
   st_drag:"Zum Sortieren ziehen",wh_get:"Sprachmodell jetzt herunterladen",wh_ready:"Sprachmodell ist bereit.",cl_title:"Update-Verlauf",cl_old:"Früher",cl32a:"Übersetzer wählbar: Browser, MyMemory, DeepL oder lokal.",cl32b:"Unteraufgaben lassen sich ziehen und erscheinen auch in der Handy-Liste.",cl32c:"Notiz einer Unteraufgabe direkt darunter schreiben.",cl32d:"Spracheingabe in den Apps; das Sprachmodell kann vorab geladen werden.",cl32e:"Einstellungsseiten haben oben einen anklickbaren Pfad.",cl32f:"Neue Symbole im Listenmenü.",cl31a:"Anmeldung mit GitHub oder Discord führt zurück in die App.",cl31b:"Android-App: Zurück-Taste, Benachrichtigungen und Downloads repariert.",cl30a:"Listen zwischen Gerät und Server verschieben.",cl30b:"Lokale Listen auch offline sichtbar; Live-Backup in der App.",cl30c:"Übersetzen auf dem Gerät und Discord-Login.",cl29a:"Unteraufgaben im Zeilenmenü, als Baum mit Notizen.",cl29b:"Gut lesbare Schrift wählbar.",cl28a:"Vollständig auf Spanisch, Italienisch und Französisch übersetzt.",
   tre_title:"Übersetzer",tre_auto:"Automatisch",tre_browser:"Browser-Übersetzer",tre_na:"nicht verfügbar",tre_wasm:"Lokal auf dem Gerät (einfach)",tre_hint:"MyMemory und DeepL senden den Text an den Dienst. Das lokale Modell bleibt privat, übersetzt aber ungenauer.",tre_browser_na:"Dieser Browser kann diese Sprachen nicht übersetzen. Wähle einen anderen Übersetzer.",tre_deepl_na:"DeepL ist gerade nicht verfügbar (nicht eingerichtet oder Limit erreicht).",tre_wasm_na:"Das lokale Modell kann nur Deutsch, Englisch, Spanisch, Französisch und Italienisch.",pm_mic_fail:"Kein Zugriff auf das Mikrofon ({e}).",pm_app_hint:"Prüfe Android-Einstellungen → Apps → TPC2Do → Berechtigungen.",lf_app:"In der App werden lokale Listen direkt in der App gespeichert, dafür braucht es keine Berechtigung. Eine Datei auf dem Gerät verknüpfen geht hier nicht; über das Backup kannst du eine Kopie speichern oder teilen.",
   loading:"Lade …", cancel:"Abbrechen", create:"Erstellen", save:"Speichern", delete:"Löschen", undo:"Rückgängig", done:"Fertig", add:"Hinzufügen", back:"Zurück", copy:"Kopieren", you:"Du",
@@ -916,6 +926,8 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  bt_chain:"Varios comandos en una frase",bt_chain_d:"Une comandos con «y luego». Los revisas antes de ejecutar.",vx_later:"se comprueba después de los pasos anteriores",vx_then:"y luego",vx_stepfail:"El paso {n} falló: {e}",cl34a:"Las sugerencias de cuentas muestran solo personas con las que ya has compartido.",cl34b:"Beta: varios comandos en una frase.",
+  vx_choose:"— elegir —",vx_list:"Lista",vx_nolist:"Ninguna lista (solo crear)",vx_column:"Columna",vx_value:"Valor",vx_type:"Tipo",vx_opts:"Opciones (separadas por comas)",vx_newname:"Nombre nuevo",vx_role:"Permiso",vx_subtask:"Subtarea",vx_oneline:"Una tarea por línea",vx_similar:"Cuentas parecidas …",vx_need:"Rellena: {f}",vx_kit:"Caja de palabras",vx_cmds:"Comandos",vx_people:"Personas",vx_dates:"Fechas",vx_p_cell:"Rellenar una columna",vx_p_append:"Añadir a una columna",vx_p_col:"Crear columna",vx_p_label:"Crear etiqueta",vx_p_invite:"Compartir lista",vx_p_newlist:"Crear lista",vx_p_renlist:"Renombrar lista",vx_p_open:"Abrir lista",vx_p_many:"Crear varias tareas",vx_p_sub:"Añadir subtarea",vx_p_rentask:"Renombrar tarea",vx_p_del:"Eliminar tarea",vx_p_reopen:"Reabrir tarea",vx_p_done:"Completar tarea",st_fold:"Mostrar u ocultar subtareas",cl33a:"Los comandos rellenan columnas, invitan personas, crean etiquetas y columnas, y más.",cl33b:"Revisa y corrige nombres y valores antes de ejecutar.",cl33c:"Caja de palabras: crea comandos tocando.",cl33d:"Lista móvil: pliega subtareas y ve el progreso.",
   st_drag:"Arrastra para ordenar",wh_get:"Descargar el modelo de voz ahora",wh_ready:"El modelo de voz está listo.",cl_title:"Historial de cambios",cl_old:"Anteriores",cl32a:"Elige traductor: navegador, MyMemory, DeepL o en el dispositivo.",cl32b:"Las subtareas se pueden arrastrar y aparecen también en la lista del móvil.",cl32c:"Escribe la nota de una subtarea justo debajo.",cl32d:"La entrada por voz funciona en las apps; el modelo se puede descargar antes.",cl32e:"Los ajustes muestran una ruta en la que se puede hacer clic.",cl32f:"Nuevos iconos en el menú de listas.",cl31a:"El inicio de sesión con GitHub o Discord vuelve a la app.",cl31b:"App Android: botón atrás, notificaciones y descargas corregidos.",cl30a:"Mueve listas entre este dispositivo y el servidor.",cl30b:"Las listas locales se ven sin conexión; copia en vivo en la app.",cl30c:"Traducción en el dispositivo e inicio con Discord.",cl29a:"Subtareas en el menú de fila, en árbol y con notas.",cl29b:"Fuente de fácil lectura opcional.",cl28a:"Traducido por completo al español, italiano y francés.",
   tre_title:"Traductor",tre_auto:"Automático",tre_browser:"Traductor del navegador",tre_na:"no disponible",tre_wasm:"En el dispositivo (sencillo)",tre_hint:"MyMemory y DeepL envían el texto a ese servicio. El modelo local es privado, pero traduce con menos precisión.",tre_browser_na:"Este navegador no puede traducir estos idiomas. Elige otro traductor.",tre_deepl_na:"DeepL no está disponible ahora (sin configurar o límite alcanzado).",tre_wasm_na:"El modelo local solo conoce inglés, alemán, español, francés e italiano.",pm_mic_fail:"Sin acceso al micrófono ({e}).",pm_app_hint:"Revisa Ajustes de Android → Aplicaciones → TPC2Do → Permisos.",lf_app:"En la aplicación las listas locales se guardan dentro de la propia aplicación, sin permisos. Aquí no se puede vincular un archivo; usa la copia de seguridad para guardar o compartir una copia.",
   loading:"Cargando …", cancel:"Cancelar", create:"Crear", save:"Guardar", delete:"Eliminar", undo:"Deshacer", done:"Listo", add:"Añadir", back:"Volver", copy:"Copiar", you:"Tú",
@@ -1377,6 +1389,8 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  bt_chain:"Più comandi in una frase",bt_chain_d:"Unisci i comandi con “e poi”. Li controlli prima di eseguirli.",vx_later:"verificato dopo i passaggi precedenti",vx_then:"e poi",vx_stepfail:"Passaggio {n} non riuscito: {e}",cl34a:"I suggerimenti mostrano solo persone con cui hai già condiviso.",cl34b:"Beta: più comandi in una frase.",
+  vx_choose:"— scegli —",vx_list:"Lista",vx_nolist:"Nessuna lista (solo crea)",vx_column:"Colonna",vx_value:"Valore",vx_type:"Tipo",vx_opts:"Opzioni (separate da virgole)",vx_newname:"Nuovo nome",vx_role:"Autorizzazione",vx_subtask:"Sottoattività",vx_oneline:"Un’attività per riga",vx_similar:"Account simili …",vx_need:"Compila: {f}",vx_kit:"Kit di parole",vx_cmds:"Comandi",vx_people:"Persone",vx_dates:"Date",vx_p_cell:"Compila una colonna",vx_p_append:"Aggiungi a una colonna",vx_p_col:"Crea colonna",vx_p_label:"Crea etichetta",vx_p_invite:"Condividi lista",vx_p_newlist:"Crea lista",vx_p_renlist:"Rinomina lista",vx_p_open:"Apri lista",vx_p_many:"Crea più attività",vx_p_sub:"Aggiungi sottoattività",vx_p_rentask:"Rinomina attività",vx_p_del:"Elimina attività",vx_p_reopen:"Riapri attività",vx_p_done:"Completa attività",st_fold:"Mostra o nascondi le sottoattività",cl33a:"I comandi compilano colonne, invitano persone, creano etichette e colonne e altro.",cl33b:"Controlla e correggi nomi e valori prima di eseguire.",cl33c:"Kit di parole: componi i comandi toccando.",cl33d:"Elenco su telefono: comprimi le sottoattività e vedi i progressi.",
   st_drag:"Trascina per ordinare",wh_get:"Scarica ora il modello vocale",wh_ready:"Il modello vocale è pronto.",cl_title:"Cronologia aggiornamenti",cl_old:"Precedenti",cl32a:"Scegli il traduttore: browser, MyMemory, DeepL o sul dispositivo.",cl32b:"Le sottoattività si possono trascinare e compaiono anche nell’elenco su telefono.",cl32c:"Scrivi la nota di una sottoattività subito sotto.",cl32d:"L’input vocale funziona nelle app; il modello si può scaricare in anticipo.",cl32e:"Le impostazioni hanno un percorso cliccabile in alto.",cl32f:"Nuove icone nel menu delle liste.",cl31a:"L’accesso con GitHub o Discord torna all’app.",cl31b:"App Android: tasto indietro, notifiche e download corretti.",cl30a:"Sposta le liste tra dispositivo e server.",cl30b:"Le liste locali sono visibili offline; backup live nell’app.",cl30c:"Traduzione sul dispositivo e accesso con Discord.",cl29a:"Sottoattività nel menu della riga, ad albero con note.",cl29b:"Carattere ad alta leggibilità opzionale.",cl28a:"Tradotto completamente in spagnolo, italiano e francese.",
   tre_title:"Traduttore",tre_auto:"Automatico",tre_browser:"Traduttore del browser",tre_na:"non disponibile",tre_wasm:"Sul dispositivo (semplice)",tre_hint:"MyMemory e DeepL inviano il testo al servizio. Il modello locale è privato, ma traduce in modo meno preciso.",tre_browser_na:"Questo browser non può tradurre queste lingue. Scegli un altro traduttore.",tre_deepl_na:"DeepL non è disponibile al momento (non configurato o limite raggiunto).",tre_wasm_na:"Il modello locale conosce solo inglese, tedesco, spagnolo, francese e italiano.",pm_mic_fail:"Nessun accesso al microfono ({e}).",pm_app_hint:"Controlla Impostazioni Android → App → TPC2Do → Autorizzazioni.",lf_app:"Nell’app le liste locali sono salvate nell’app stessa, senza autorizzazioni. Qui non si può collegare un file; usa il backup per salvare o condividere una copia.",
   loading:"Caricamento …", cancel:"Annulla", create:"Crea", save:"Salva", delete:"Elimina", undo:"Annulla azione", done:"Fine", add:"Aggiungi", back:"Indietro", copy:"Copia", you:"Tu",
@@ -1838,6 +1852,8 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  bt_chain:"Plusieurs commandes en une phrase",bt_chain_d:"Reliez les commandes avec « et puis ». Vous les vérifiez avant d’exécuter.",vx_later:"vérifié après les étapes précédentes",vx_then:"et puis",vx_stepfail:"Échec de l’étape {n} : {e}",cl34a:"Les suggestions ne montrent que les personnes avec qui vous avez déjà partagé.",cl34b:"Bêta : plusieurs commandes en une phrase.",
+  vx_choose:"— choisir —",vx_list:"Liste",vx_nolist:"Aucune liste (créer seulement)",vx_column:"Colonne",vx_value:"Valeur",vx_type:"Type",vx_opts:"Choix (séparés par des virgules)",vx_newname:"Nouveau nom",vx_role:"Autorisation",vx_subtask:"Sous-tâche",vx_oneline:"Une tâche par ligne",vx_similar:"Comptes similaires …",vx_need:"Veuillez remplir : {f}",vx_kit:"Boîte à mots",vx_cmds:"Commandes",vx_people:"Personnes",vx_dates:"Dates",vx_p_cell:"Remplir une colonne",vx_p_append:"Ajouter à une colonne",vx_p_col:"Créer une colonne",vx_p_label:"Créer une étiquette",vx_p_invite:"Partager la liste",vx_p_newlist:"Créer une liste",vx_p_renlist:"Renommer la liste",vx_p_open:"Ouvrir la liste",vx_p_many:"Créer plusieurs tâches",vx_p_sub:"Ajouter une sous-tâche",vx_p_rentask:"Renommer la tâche",vx_p_del:"Supprimer la tâche",vx_p_reopen:"Rouvrir la tâche",vx_p_done:"Terminer la tâche",st_fold:"Afficher ou masquer les sous-tâches",cl33a:"Les commandes remplissent des colonnes, invitent, créent étiquettes et colonnes, et plus.",cl33b:"Vérifiez et corrigez noms et valeurs avant d’exécuter.",cl33c:"Boîte à mots : composez les commandes en touchant.",cl33d:"Liste mobile : repliez les sous-tâches et voyez l’avancement.",
   st_drag:"Glisser pour réordonner",wh_get:"Télécharger le modèle vocal maintenant",wh_ready:"Le modèle vocal est prêt.",cl_title:"Historique des mises à jour",cl_old:"Plus anciennes",cl32a:"Choisissez le traducteur : navigateur, MyMemory, DeepL ou sur l’appareil.",cl32b:"Les sous-tâches se déplacent par glisser et s’affichent aussi dans la liste mobile.",cl32c:"Saisissez la note d’une sous-tâche juste en dessous.",cl32d:"La saisie vocale fonctionne dans les applis ; le modèle peut être téléchargé à l’avance.",cl32e:"Les réglages ont un chemin cliquable en haut.",cl32f:"Nouvelles icônes dans le menu des listes.",cl31a:"La connexion GitHub ou Discord revient dans l’appli.",cl31b:"Appli Android : bouton retour, notifications et téléchargements corrigés.",cl30a:"Déplacez des listes entre l’appareil et le serveur.",cl30b:"Listes locales visibles hors ligne ; sauvegarde en direct dans l’appli.",cl30c:"Traduction sur l’appareil et connexion Discord.",cl29a:"Sous-tâches dans le menu de ligne, en arborescence avec notes.",cl29b:"Police facile à lire en option.",cl28a:"Entièrement traduit en espagnol, italien et français.",
   tre_title:"Traducteur",tre_auto:"Automatique",tre_browser:"Traducteur du navigateur",tre_na:"non disponible",tre_wasm:"Sur l’appareil (simple)",tre_hint:"MyMemory et DeepL envoient le texte à ce service. Le modèle local reste privé, mais traduit moins précisément.",tre_browser_na:"Ce navigateur ne peut pas traduire ces langues. Choisissez un autre traducteur.",tre_deepl_na:"DeepL n’est pas disponible (non configuré ou limite atteinte).",tre_wasm_na:"Le modèle local ne connaît que l’anglais, l’allemand, l’espagnol, le français et l’italien.",pm_mic_fail:"Pas d’accès au microphone ({e}).",pm_app_hint:"Vérifiez Paramètres Android → Applications → TPC2Do → Autorisations.",lf_app:"Dans l’application, les listes locales sont enregistrées dans l’application, sans autorisation. Lier un fichier n’est pas possible ici ; utilisez la sauvegarde pour enregistrer ou partager une copie.",
   loading:"Chargement …", cancel:"Annuler", create:"Créer", save:"Enregistrer", delete:"Supprimer", undo:"Annuler", done:"Terminé", add:"Ajouter", back:"Retour", copy:"Copier", you:"Vous",
@@ -2340,7 +2356,7 @@ function adoptPrefs(src, remote) {
   if (typeof src.skipIntro === 'boolean') prefs.skipIntro = src.skipIntro;
   if (typeof src.collapseDone === 'boolean') prefs.collapseDone = src.collapseDone;
   if (['text', 'cells'].includes(src.arrowNav)) prefs.arrowNav = src.arrowNav;
-  ['contrast', 'betaMulti', 'betaTrans', 'deepl', 'betaReview', 'betaKanban', 'betaReplace', 'betaDup', 'betaRows', 'betaFreeze'].forEach(k => { if (typeof src[k] === 'boolean') prefs[k] = src[k]; });
+  ['contrast', 'betaMulti', 'betaTrans', 'deepl', 'betaReview', 'betaKanban', 'betaReplace', 'betaDup', 'betaRows', 'betaFreeze', 'betaChain'].forEach(k => { if (typeof src[k] === 'boolean') prefs[k] = src[k]; });
   if (Number.isFinite(Number(src.volume))) prefs.volume = Math.max(0, Math.min(100, Math.round(Number(src.volume))));
   if (src.vols && typeof src.vols === 'object') ['intro', 'tick', 'notif'].forEach(k => { if (Number.isFinite(Number(src.vols[k]))) prefs.vols[k] = Math.max(0, Math.min(100, Math.round(Number(src.vols[k])))); });
   if (Array.isArray(src.recent)) prefs.recent = src.recent.filter(x => typeof x === 'string' && x.length <= 24).slice(0, 8);
@@ -5266,7 +5282,7 @@ function bindSheet(wrap) {
   wrap.addEventListener('click', e => { if (state.selSwallow) { state.selSwallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sel && state.sel.size && !document.querySelector('.overlay') && !ctxEl) clearSel(); });
   wrap.addEventListener('click', e => {
-    if (e.target.closest('.c-mtask .stbox input')) return;
+    if (e.target.closest('.c-mtask .stbox input, .c-mtask .stbox button')) return;
     const mt = e.target.closest('.c-mtask'); if (mt) { openDetail(mt.closest('tr').dataset.id); return; }
     const td = e.target.closest('tbody td');      // click anywhere in a cell -> edit it (not only on the first text line)
     if (td && td.closest('tr[data-id]') && !e.target.closest('textarea,input,select,button,a,label,.rted') && state.role !== 'view') {
@@ -7013,7 +7029,11 @@ function stInner(t, ro, force) {
   const add = ro ? '' : `<div class="stnode"><div class="stitem add"><input type="text" data-sta="1" placeholder="${TE('st_ph')}"></div></div>`;
   return `<div class="stlist tree">${items}${add}</div>`;
 }
-const stMob = (t, ro) => `<div class="stlist tree compact">${stOf(t).map(x => `<div class="stnode ${x.d ? 'dn' : ''}"><div class="stitem ${x.d ? 'dn' : ''}"><input type="checkbox" data-stc="${x.id}" ${x.d ? 'checked' : ''} ${ro ? 'disabled' : ''} aria-label="${esc(x.t)}"><span class="stmt">${esc(x.t)}</span></div></div>`).join('')}</div>`;
+const ST_FOLD = new Set((() => { try { return JSON.parse(localStorage.getItem('tpc2do_stfold') || '[]'); } catch (e) { return []; } })());
+const stMob = (t, ro) => {
+  const a = stOf(t), shut = ST_FOLD.has(t.id);
+  return `<button type="button" class="stfold" data-stfold="1" aria-expanded="${!shut}" title="${TE('st_fold')}">${ico(shut ? 'chevdown' : 'chevup', 14)}${shut ? `<span>${a.filter(x => x.d).length}/${a.length}</span>` : ''}</button>${shut ? '' : `<div class="stlist tree compact">${a.map(x => `<div class="stnode ${x.d ? 'dn' : ''}"><div class="stitem ${x.d ? 'dn' : ''}"><input type="checkbox" data-stc="${x.id}" ${x.d ? 'checked' : ''} ${ro ? 'disabled' : ''} aria-label="${esc(x.t)}"><span class="stmt">${esc(x.t)}</span></div></div>`).join('')}</div>`}`;
+};
 const stHTML = (t, ro) => `<div class="stbox" data-stid="${t.id}">${stInner(t, ro)}</div>`;
 function stModal(t) {                                             // subtasks from the row menu (long press / right click)
   const ro = state.role === 'view' || rowLocked(t) || permNoEdit(t);
@@ -7029,6 +7049,7 @@ function stBind(root, resolve) {                                // resolve(el) -
   const stop = e => { e.stopPropagation(); };
   root.addEventListener('click', e => {
     const c = ctx(e.target); if (!c) return;
+    if (e.target.closest('[data-stfold]')) { e.preventDefault(); e.stopPropagation(); if (!ST_FOLD.delete(c.t.id)) ST_FOLD.add(c.t.id); try { localStorage.setItem('tpc2do_stfold', JSON.stringify([...ST_FOLD].slice(-500))); } catch (x) {} paint(c, false); return; }
     const tg = e.target.closest('[data-sttog]'), x = e.target.closest('[data-stx]'), mv = e.target.closest('[data-stmv]');
     if (tg) { e.preventDefault(); e.stopPropagation(); if (STO.has(c.t.id)) STO.delete(c.t.id); else STO.add(c.t.id); paint(c, !stOf(c.t).length || STO.has(c.t.id)); }
     else if (mv && !c.ro) {
@@ -7159,10 +7180,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.25-r32';
+const APP_VERSION = '2026.12.25-r33';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.25-r33', ['cl33a', 'cl33b', 'cl33c', 'cl33d', 'cl34a', 'cl34b']],
     ['2026.12.25-r32', ['cl32a', 'cl32b', 'cl32c', 'cl32d', 'cl32e', 'cl32f']],
     ['2026.12.24-r31', ['cl31a', 'cl31b']],
     ['2026.12.24-r30', ['cl30a', 'cl30b', 'cl30c']],
@@ -7392,7 +7414,7 @@ function renderSettings() {
     ${hasBetaList() ? `<section class="panel beta" data-sk="beta"><h3>🧪 ${TE('set_beta')}</h3><p class="muted small hint">${TE('beta_desc')}</p>
       <label class="check" style="margin-bottom:2px"><input type="checkbox" id="prefBetaRv" ${prefs.betaReview ? 'checked' : ''}>${TE('rv_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('rv_beta_d')}</p>
       ${['Replace', 'Dup', 'Rows', 'Freeze'].map(k => `<label class="check"><input type="checkbox" data-beta="${k}" ${prefs['beta' + k] ? 'checked' : ''}>${TE('bt_' + k.toLowerCase())}</label>`).join('')}
-      <label class="check" style="margin:8px 0 2px"><input type="checkbox" id="prefBetaKb" ${prefs.betaKanban ? 'checked' : ''}>${TE('kb_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('kb_beta_d')}</p><button class="btn small" id="prefDiag" type="button">${TE('diag_btn')}</button></section>` : ''}
+      <label class="check" style="margin:8px 0 2px"><input type="checkbox" id="prefBetaKb" ${prefs.betaKanban ? 'checked' : ''}>${TE('kb_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('kb_beta_d')}</p><label class="check" style="margin:8px 0 2px"><input type="checkbox" data-beta="Chain" ${prefs.betaChain ? 'checked' : ''}>${TE('bt_chain')}</label><p class="muted small hint" style="margin-top:0">${TE('bt_chain_d')}</p><button class="btn small" id="prefDiag" type="button">${TE('diag_btn')}</button></section>` : ''}
   </main>`;
   bindTop();
   const change = () => { applyAppearance(); savePrefs(); };
@@ -7565,20 +7587,187 @@ const WH = {                                                       // offline sp
     return String((out && out.text) || '').trim().replace(/^[\s"„“]+|[\s.!?"”“]+$/g, '');
   }
 };
+/* ---------- Voice / typed commands: cells, people, labels, columns, subtasks … (5 languages) with editable fields ---------- */
+const VX = {
+  fold: s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(),
+  lev(a, b) { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; },
+  score(q, name) {                                                // 1 = same, 0 = nothing in common
+    const a = this.fold(q), b = this.fold(name); if (!a || !b) return 0; if (a === b) return 1;
+    if (b.startsWith(a)) return 0.9; if (b.includes(a)) return 0.8;
+    const words = b.split(/\s+/); return Math.max(1 - this.lev(a, b) / Math.max(a.length, b.length), ...words.map(w => (1 - this.lev(a, w) / Math.max(a.length, w.length)) * 0.85));
+  },
+  rank(q, items, name) { return items.map(it => ({ it, s: this.score(q, name(it)) })).sort((x, y) => y.s - x.s); },
+  pick(key, label, q, items, name, id, empty) {                    // drop-down sorted by similarity; a weak match is not preselected
+    const r = this.rank(q, items, name).slice(0, 40), sure = r[0] && r[0].s >= 0.5;
+    return { k: key, label, type: 'select', value: sure ? String(id(r[0].it)) : '', options: (sure && !empty ? [] : [['', empty || T('vx_choose')]]).concat(r.map(x => [String(id(x.it)), name(x.it)])) };
+  },
+  taskName: t => rtStrip(TT(t) || '').slice(0, 80),
+  taskField(q, filter) { const ts = state.cur ? state.tasks.filter(filter || (() => true)).filter(t => TT(t)) : []; return this.pick('task', T('c_task'), q, ts, this.taskName, t => t.id); },
+  lists: () => state.lists.filter(l => !l.locked),
+  listField(q, label) { return this.pick('list', label || T('vx_list'), q, this.lists(), l => String(l.title), l => l.id); },
+  needList() { if (!state.cur) throw new Error(T('vc_nolist')); if (vwRo()) throw new Error(T('vc_readonly')); },
+  task(v) { this.needList(); const t = v.task && taskById(v.task); if (!t) throw new Error(T('vx_need', { f: T('c_task') })); if (rowLocked(t) || permNoEdit(t)) throw new Error(T('vc_readonly')); return t; },
+  list(v) { const l = state.lists.find(x => x.id === v.list); if (!l) throw new Error(T('vx_need', { f: T('vx_list') })); return l; },
+  async openList(l) { if (state.cur && state.cur.id === l.id && $('#sheetWrap')) return; location.hash = '#/list/' + l.id; for (let i = 0; i < 80 && !(state.cur && state.cur.id === l.id && $('#sheetWrap')); i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 300)); },
+  cols: () => state.cur ? effCols().filter(c => !c.hidden && !['sub', 'formula', 'ml'].includes(c.type)) : [],
+  SYN: { task: ['task', 'title', 'name', 'aufgabe', 'titel', 'tarea', 'título', 'attività', 'titolo', 'tâche', 'titre'], notes: ['notes', 'note', 'notizen', 'notiz', 'hinweise', 'notas', 'nota', 'appunti'], due: ['due', 'deadline', 'fälligkeit', 'frist', 'abgabetermin', 'vencimiento', 'scadenza', 'échéance'], priority: ['priority', 'priorität', 'prio', 'prioridad', 'priorità', 'priorité'], person: ['person', 'persona', 'personne'] },
+  colNames() { const m = []; this.cols().forEach(c => { [colName(c), c.name].concat(this.SYN[c.type] || []).forEach(n => { if (n) m.push([String(n), c.id]); }); }); return m.sort((a, b) => b[0].length - a[0].length); },
+  words: { yes: /^(yes|true|done|checked|on|ja|an|erledigt|abgehakt|sí|si|sì|oui|x|✓)$/i, prio: { 'muy alta': 5, 'molto alta': 5, 'très haute': 5, alta: 4, haute: 4, media: 3, moyenne: 3, baja: 2, bassa: 2, basse: 2, 'muy baja': 1, 'molto bassa': 1, 'très basse': 1 } },
+  TYPES: { text: /^(text|texto|testo|texte)$/i, number: /^(numbers?|zahl(en)?|nummer|n[úu]meros?|numer(o|i|ico)|nombres?|num[ée]rique)$/i, date: /^(date|datum|fecha|data)$/i, due: /^(due( date)?|deadline|f[äa]lligkeit(sdatum)?|frist|abgabetermin|vencimiento|scadenza|[ée]ch[ée]ance)$/i, priority: /^(priority|priorit[äa]t|prio|prioridad|priorit[àé])$/i, person: /^(person|persona|personne)$/i, checkbox: /^(checkbox|check|h[äa]kchen|kontrollk[äa]stchen|casilla|casella|case [àa] cocher)$/i, select: /^(select|selection|choice|dropdown|auswahl|selecci[óo]n|scelta|selezione|choix|liste d[ée]roulante)$/i, stars: /^(stars?|rating|sterne|bewertung|estrellas|stelle|[ée]toiles)$/i, link: /^(link|url|enlace|collegamento|lien)$/i, expire: /^(expiry|expire|ablauf(datum)?|caducidad|scadenza automatica|expiration)$/i },
+  typeOf(w) { return w ? Object.keys(this.TYPES).find(k => this.TYPES[k].test(String(w).trim())) || null : null; },
+  role(w) { const s = this.fold(w); return /^(view|viewer|read|lesen|ansicht|zuschauer|betrachter|ver|lectura|lector|lettura|lettore|visualizz|lecture|lecteur)/.test(s) ? 'view' : /^(admin)/.test(s) ? 'admin' : 'edit'; },
+  match(res, x) { for (const re of res) { const m = x.match(re); if (m) return m.groups; } return null; },
+  R: {
+    newList: [/^(?:create|make|add|new)\s+(?:a\s+)?(?:new\s+)?list(?:\s+(?:called|named))?\s+(?<n>.+)$/i, /^(?:neue liste|erstelle (?:eine )?(?:neue )?liste|lege (?:eine )?(?:neue )?liste an)\s+(?<n>.+)$/i, /^(?:nueva lista|crear? (?:una )?(?:nueva )?lista)\s+(?<n>.+)$/i, /^(?:nuova lista|crea (?:una )?(?:nuova )?lista)\s+(?<n>.+)$/i, /^(?:nouvelle liste|cr[ée]er? (?:une )?(?:nouvelle )?liste)\s+(?<n>.+)$/i],
+    openList: [/^(?:open|go to|show)\s+(?:the\s+)?list\s+(?<l>.+)$/i, /^(?:öffne|zeige|gehe zu)\s+(?:die\s+|der\s+)?liste\s+(?<l>.+)$/i, /^(?:abre|muestra)\s+(?:la\s+)?lista\s+(?<l>.+)$/i, /^(?:apri|mostra)\s+(?:la\s+)?lista\s+(?<l>.+)$/i, /^(?:ouvre|affiche)\s+(?:la\s+)?liste\s+(?<l>.+)$/i],
+    renameList: [/^rename\s+(?:the\s+)?list\s+(?<l>.+?)\s+to\s+(?<n>.+)$/i, /^(?:benenne\s+)?(?:die\s+)?liste\s+(?<l>.+?)\s+(?:um\s+)?in\s+(?<n>.+?)(?:\s+um(?:benennen)?)?$/i, /^(?:renombra|cambia el nombre de)\s+(?:la\s+)?lista\s+(?<l>.+?)\s+(?:a|por)\s+(?<n>.+)$/i, /^rinomina\s+(?:la\s+)?lista\s+(?<l>.+?)\s+in\s+(?<n>.+)$/i, /^renomme\s+(?:la\s+)?liste\s+(?<l>.+?)\s+en\s+(?<n>.+)$/i],
+    invite: [/^(?:invite|add member)\s+(?<u>\S+)(?:\s+to\s+(?:the\s+)?(?:list\s+)?(?<l>.+?))?(?:\s+as\s+(?<r>\w+))?$/i, /^share\s+(?:the\s+)?(?:list\s+)?(?<l>.+?)\s+with\s+(?<u>\S+)(?:\s+as\s+(?<r>\w+))?$/i,
+      /^lade\s+(?<u>\S+)(?:\s+(?:zur|zu der|in die|auf die)\s+(?:liste\s+)?(?<l>.+?))?(?:\s+als\s+(?<r>\S+))?\s+ein$/i, /^teile\s+(?:die\s+)?(?:liste\s+)?(?<l>.+?)\s+mit\s+(?<u>\S+)(?:\s+als\s+(?<r>\S+))?$/i,
+      /^invita\s+a\s+(?<u>\S+)(?:\s+a\s+la\s+lista\s+(?<l>.+?))?(?:\s+como\s+(?<r>\S+))?$/i, /^comparte\s+(?:la\s+lista\s+)?(?<l>.+?)\s+con\s+(?<u>\S+)(?:\s+como\s+(?<r>\S+))?$/i,
+      /^invita\s+(?<u>\S+)(?:\s+(?:alla|nella)\s+lista\s+(?<l>.+?))?(?:\s+come\s+(?<r>\S+))?$/i, /^condividi\s+(?:la\s+lista\s+)?(?<l>.+?)\s+con\s+(?<u>\S+)(?:\s+come\s+(?<r>\S+))?$/i,
+      /^invite\s+(?<u>\S+)(?:\s+[àa]\s+la\s+liste\s+(?<l>.+?))?(?:\s+comme\s+(?<r>\S+))?$/i, /^partage\s+(?:la\s+liste\s+)?(?<l>.+?)\s+avec\s+(?<u>\S+)(?:\s+comme\s+(?<r>\S+))?$/i],
+    label: [/^(?:create|add|new)\s+(?:a\s+)?(?:new\s+)?label\s+(?<n>.+?)(?:\s+(?:to|for|on)\s+(?:the\s+)?list\s+(?<l>.+))?$/i, /^(?:neues label|erstelle (?:das |ein )?(?:neues )?label|label (?:anlegen|erstellen)|füge (?:das )?label)\s+(?<n>.+?)(?:\s+(?:zur|an die|bei|für|zu der)\s+liste\s+(?<l>.+?))?(?:\s+hinzu)?$/i, /^(?:nueva etiqueta|crear? (?:una )?etiqueta|a[ñn]ade (?:la )?etiqueta)\s+(?<n>.+?)(?:\s+(?:a|para|en) la lista\s+(?<l>.+))?$/i, /^(?:nuova etichetta|crea (?:una )?etichetta|aggiungi (?:l')?etichetta)\s+(?<n>.+?)(?:\s+(?:alla|per la|nella) lista\s+(?<l>.+))?$/i, /^(?:nouvelle [ée]tiquette|cr[ée]er? (?:une )?[ée]tiquette|ajoute (?:l')?[ée]tiquette)\s+(?<n>.+?)(?:\s+(?:[àa] la|pour la) liste\s+(?<l>.+))?$/i],
+    column: [/^(?:create|make|add|new)\s+(?:a\s+)?(?:new\s+)?(?:(?<ty>\w+)\s+)?column(?:\s+(?:called|named))?\s+(?<n>.+?)(?:\s+(?:as|of type|type)\s+(?<ty2>\w+))?(?:\s+with\s+(?:the\s+)?(?:options|choices)\s+(?<o>.+))?$/i,
+      /^(?:neue|erstelle(?: eine)?(?: neue)?|füge(?: eine)?(?: neue)?)\s+(?:(?<ty>[a-zäöü]+?)[\s-]*)??spalte\s+(?<n>.+?)(?:\s+(?:als|vom typ|typ)\s+(?<ty2>[a-zäöü]+))?(?:\s+mit\s+(?:den\s+)?(?:optionen|auswahlen|auswahl|werten)\s+(?<o>.+?))?(?:\s+hinzu)?$/i,
+      /^(?:nueva|crear?(?: una)?|a[ñn]ade(?: una)?)\s+columna(?:\s+de\s+(?<ty>\S+))?\s+(?<n>.+?)(?:\s+como\s+(?<ty2>\S+))?(?:\s+con\s+(?:las\s+)?opciones\s+(?<o>.+))?$/i,
+      /^(?:nuova|crea(?: una)?|aggiungi(?: una)?)\s+colonna(?:\s+di\s+(?<ty>\S+))?\s+(?<n>.+?)(?:\s+come\s+(?<ty2>\S+))?(?:\s+con\s+(?:le\s+)?opzioni\s+(?<o>.+))?$/i,
+      /^(?:nouvelle|cr[ée]er?(?: une)?|ajoute(?: une)?)\s+colonne(?:\s+de\s+(?<ty>\S+))?\s+(?<n>.+?)(?:\s+comme\s+(?<ty2>\S+))?(?:\s+avec\s+(?:les\s+)?options\s+(?<o>.+))?$/i],
+    subtask: [/^add\s+(?:a\s+)?subtask\s+(?<s>.+?)\s+to\s+(?<t>.+)$/i, /^(?:füge\s+(?:die\s+)?)?unteraufgabe\s+(?<s>.+?)\s+(?:zu|bei|für)\s+(?<t>.+?)(?:\s+hinzu)?$/i, /^(?:a[ñn]ade\s+(?:la\s+)?)?subtarea\s+(?<s>.+?)\s+a\s+(?<t>.+)$/i, /^(?:aggiungi\s+(?:la\s+)?)?sottoattivit[àa]\s+(?<s>.+?)\s+a\s+(?<t>.+)$/i, /^(?:ajoute\s+(?:la\s+)?)?sous[- ]t[âa]che\s+(?<s>.+?)\s+[àa]\s+(?<t>.+)$/i],
+    many: [/^(?:add|new|create)\s+tasks\s*:?\s+(?<s>.+)$/i, /^(?:neue aufgaben|erstelle (?:die )?aufgaben)\s*:?\s+(?<s>.+)$/i, /^(?:nuevas tareas|crear tareas)\s*:?\s+(?<s>.+)$/i, /^(?:nuove attivit[àa]|crea attivit[àa] multiple)\s*:?\s+(?<s>.+)$/i, /^(?:nouvelles t[âa]ches|cr[ée]er? des t[âa]ches)\s*:?\s+(?<s>.+)$/i],
+    rename: [/^rename\s+(?:the\s+)?(?:task\s+)?(?<t>.+?)\s+to\s+(?<n>.+)$/i, /^benenne\s+(?:die\s+)?(?:aufgabe\s+)?(?<t>.+?)\s+(?:um\s+)?in\s+(?<n>.+?)(?:\s+um)?$/i, /^renombra\s+(?:la\s+tarea\s+)?(?<t>.+?)\s+(?:a|como)\s+(?<n>.+)$/i, /^rinomina\s+(?:l'attivit[àa]\s+)?(?<t>.+?)\s+in\s+(?<n>.+)$/i, /^renomme\s+(?:la\s+t[âa]che\s+)?(?<t>.+?)\s+en\s+(?<n>.+)$/i],
+    del: [/^(?:delete|remove)\s+(?:the\s+)?(?:task\s+)?(?<t>.+)$/i, /^(?:lösche|entferne)\s+(?:die\s+)?(?:aufgabe\s+)?(?<t>.+)$/i, /^(?:borra|elimina la tarea)\s+(?<t>.+)$/i, /^(?:elimina|cancella)\s+(?:l'attivit[àa]\s+)?(?<t>.+)$/i, /^supprime\s+(?:la\s+t[âa]che\s+)?(?<t>.+)$/i],
+    reopen: [/^reopen\s+(?<t>.+)$/i, /^(?:öffne\s+(?<t>.+?)\s+wieder)$/i, /^reabre\s+(?<t>.+)$/i, /^riapri\s+(?<t>.+)$/i, /^rouvre\s+(?<t>.+)$/i],
+    done: [/^(?:complete|finish|check off|mark(?: as)? done|done)\s+(?<t>.+)$/i, /^(?:erledige|hake ab|schließe ab|abhaken)\s+(?<t>.+)$/i, /^(?:completa|termina|marca como hecha)\s+(?<t>.+)$/i, /^(?:spunta|segna come fatta)\s+(?<t>.+)$/i, /^(?:termine|coche)\s+(?<t>.+)$/i]
+  },
+  CELL: [                                                          // {C} = a column of the open list, t = task, v = value
+    ['set', 'set\\s+(?:the\\s+)?{C}\\s+(?:of|for)\\s+(?<t>.+?)\\s+to\\s+(?<v>.+)'], ['set', '(?:write|put)\\s+(?<v>.+?)\\s+(?:in|into)\\s+(?:the\\s+)?(?:column\\s+)?{C}\\s+(?:of|for)\\s+(?<t>.+)'], ['add', 'add\\s+(?<v>.+?)\\s+to\\s+(?:the\\s+)?{C}\\s+(?:of|for)\\s+(?<t>.+)'], ['set', '{C}\\s+(?:of|for)\\s+(?<t>.+?)\\s*:\\s*(?<v>.+)'],
+    ['set', 'setze\\s+(?:die\\s+|das\\s+|den\\s+)?{C}\\s+(?:von|bei|für)\\s+(?<t>.+?)\\s+auf\\s+(?<v>.+)'], ['set', 'setze\\s+(?:bei|für)\\s+(?<t>.+?)\\s+(?:die\\s+|das\\s+|den\\s+)?{C}\\s+auf\\s+(?<v>.+)'], ['set', 'schreibe?\\s+(?:in|bei)\\s+(?:die\\s+|der\\s+)?(?:spalte\\s+)?{C}\\s+(?:von|bei|zu|für)\\s+(?<t>.+?)\\s*[:,]\\s*(?<v>.+)'], ['set', 'schreibe?\\s+(?:bei|zu|für)\\s+(?<t>.+?)\\s+(?:in|bei)\\s+(?:die\\s+)?(?:spalte\\s+)?{C}\\s*[:,]?\\s+(?<v>.+)'], ['add', 'füge\\s+(?:bei|zu)\\s+(?<t>.+?)\\s+(?:in|bei|zu)\\s+(?:den\\s+|die\\s+)?{C}\\s+(?<v>.+?)\\s+hinzu'], ['set', '{C}\\s+(?:von|bei|zu|für)\\s+(?<t>.+?)\\s*:\\s*(?<v>.+)'],
+    ['set', 'pon\\s+(?:la\\s+|el\\s+)?{C}\\s+de\\s+(?<t>.+?)\\s+(?:en|a)\\s+(?<v>.+)'], ['set', 'escribe\\s+en\\s+{C}\\s+de\\s+(?<t>.+?)\\s*[:,]\\s*(?<v>.+)'], ['add', 'a[ñn]ade\\s+(?<v>.+?)\\s+a\\s+{C}\\s+de\\s+(?<t>.+)'], ['set', '{C}\\s+(?:de|para)\\s+(?<t>.+?)\\s*:\\s*(?<v>.+)'],
+    ['set', 'imposta\\s+(?:la\\s+|il\\s+)?{C}\\s+di\\s+(?<t>.+?)\\s+(?:su|a)\\s+(?<v>.+)'], ['set', 'scrivi\\s+in\\s+{C}\\s+di\\s+(?<t>.+?)\\s*[:,]\\s*(?<v>.+)'], ['add', 'aggiungi\\s+(?<v>.+?)\\s+a\\s+{C}\\s+di\\s+(?<t>.+)'], ['set', '{C}\\s+(?:di|per)\\s+(?<t>.+?)\\s*:\\s*(?<v>.+)'],
+    ['set', 'mets\\s+(?:la\\s+|le\\s+)?{C}\\s+de\\s+(?<t>.+?)\\s+[àa]\\s+(?<v>.+)'], ['set', '[ée]cris\\s+dans\\s+{C}\\s+de\\s+(?<t>.+?)\\s*[:,]\\s*(?<v>.+)'], ['add', 'ajoute\\s+(?<v>.+?)\\s+[àa]\\s+{C}\\s+de\\s+(?<t>.+)'], ['set', '{C}\\s+(?:de|pour)\\s+(?<t>.+?)\\s*:\\s*(?<v>.+)']
+  ],
+  cell(x) {
+    const names = this.colNames(); if (!names.length) return null;
+    const C = '(?<c>' + names.map(n => n[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')';
+    for (const [mode, src] of this.CELL) {
+      const m = x.match(new RegExp('^' + src.replace('{C}', C) + '$', 'i')); if (!m) continue;
+      const g = m.groups, cid = names.find(n => this.fold(n[0]) === this.fold(g.c))[1], cols = this.cols(), col = cols.find(c => c.id === cid);
+      const append = mode === 'add' && ['text', 'notes', 'task'].includes(col.type);
+      return { text: T(append ? 'vx_p_append' : 'vx_p_cell'), fields: [this.taskField(g.t), { k: 'col', label: T('vx_column'), type: 'select', value: cid, options: cols.map(c => [c.id, colName(c)]) }, this.valueField(col, g.v)],
+        run: async v => { const t = this.task(v), c = this.cols().find(z => z.id === v.col); if (!c) throw new Error(T('vx_need', { f: T('vx_column') })); await this.write(t, c, v.val, append); } };
+    }
+    return null;
+  },
+  valueField(col, raw) {
+    const f = { k: 'val', label: T('vx_value'), type: 'text', value: raw };
+    if (col.type === 'select' && (col.opts || []).length) return Object.assign(this.pick('val', T('vx_value'), raw, col.opts, o => o, o => o));
+    if (col.type === 'person') return this.pick('val', T('vx_value'), raw, state.people || [], p => p.username, p => p.username);
+    if (col.type === 'date' || col.type === 'due' || col.type === 'expire') return Object.assign(f, { type: 'date', value: VC.date(raw) || '' });
+    if (col.type === 'priority') { const w = String(raw).toLowerCase(), n = VC.PRIO[w] || this.words.prio[w] || VC.num(w) || ''; return Object.assign(f, { type: 'select', value: n >= 1 && n <= 5 ? String(n) : '', options: [['', T('vx_choose')]].concat([5, 4, 3, 2, 1].map(i => [String(i), T('prio_' + i)])) }); }
+    if (col.type === 'checkbox') return Object.assign(f, { type: 'select', value: this.words.yes.test(raw.trim()) ? '1' : '0', options: [['1', '✓'], ['0', '–']] });
+    if (col.type === 'number' || col.type === 'stars') { const n = VC.num(raw); if (n != null) f.value = String(n); }
+    return f;
+  },
+  async write(t, c, val, append) {
+    if (c.type === 'task' || c.type === 'notes') {
+      const k = c.type === 'task' ? 'title' : 'notes'; if (!String(val).trim()) return;
+      t[k] = append && t[k] ? t[k] + (k === 'notes' ? '\n' : ' ') + val : val; queueSave(t.id, { [k]: t[k] }, 0); drawTable(); return;
+    }
+    let v = c.type === 'person' ? ((state.people || []).find(p => p.username === val) || {}).id : c.type === 'date' || c.type === 'due' || c.type === 'expire' ? val || undefined : coerceCell(c, String(val));
+    if (c.type === 'select' && !(c.opts || []).includes(v)) v = undefined;
+    if (v === undefined) throw new Error(T('bulk_bad'));
+    if (append && c.type === 'text' && t.data && t.data[c.id]) v = t.data[c.id] + ' ' + v;
+    vwSetData(t, c.id, v);
+  },
+  async people(q) {                                               // only people lists have already been shared with
+    const me = state.profile && state.profile.username, known = new Set(prefs.recent || []);
+    if (!LOCAL.on) try {
+      const mine = state.lists.filter(l => state.user && l.owner_id === state.user.id && !LDB.isList(l.id)).map(l => l.id);
+      if (mine.length) { const m = await sb.from('list_members').select('user_id').in('list_id', mine.slice(0, 200)), ids = [...new Set((m.data || []).map(x => x.user_id))];
+        if (ids.length) { const r = await sb.from('profiles').select('username').in('id', ids.slice(0, 200)); (r.data || []).forEach(x => known.add(x.username)); } }
+    } catch (e) {}
+    return this.rank(q, [...known].filter(n => n && n !== me), n => n).filter(x => x.s >= 0.34).slice(0, 8).map(x => x.it);
+  },
+  async share(l, name, role) {
+    if (LDB.isList(l.id)) throw new Error(T('loc_no_share'));
+    const { error } = await sb.rpc('share_with_username', { lid: l.id, uname: name, r: role, subs: false }); if (error) throw error;
+    prefs.recent = [name, ...prefs.recent.filter(n => n.toLowerCase() !== name.toLowerCase())].slice(0, 8); savePrefs();
+    if (KEYS.ok && l.enc) { try { const pr = await sb.from('profiles').select('username,pubkey').ilike('username', name.replace(/[%_\\]/g, '\\$&')).maybeSingle(); if (pr.data && !pr.data.pubkey) toast(T('share_nokey_user', { name }), true); else await KEYS.healKeys(); } catch (e) {} }
+  },
+  parse(x) {
+    const R = this.R, F = (k, label, value, type) => ({ k, label, value: value || '', type: type || 'text' }), cap = s => s.charAt(0).toUpperCase() + s.slice(1); let g;
+    if ((g = this.match(R.column, x))) {
+      const ty = this.typeOf(g.ty2) || this.typeOf(g.ty) || (g.o ? 'select' : 'text'), types = Object.keys(COL_TYPES).filter(k => k !== 'formula');
+      const opts = (g.o || '').split(/\s*[,;]\s*|\s+(?:and|und|y|e|et|oder|or)\s+/i).filter(Boolean).join(', ');
+      return { text: T('vx_p_col'), fields: [F('name', T('name'), cap(g.n)), { k: 'type', label: T('vx_type'), type: 'select', value: ty, options: types.map(k => [k, T(COL_TYPES[k])]) }, F('opts', T('vx_opts'), opts)],
+        run: async v => { this.needList(); const name = v.name.trim().slice(0, 40); if (!name) throw new Error(T('vx_need', { f: T('name') })); const c = { id: newColId(), name, type: v.type };
+          if (v.type === 'select') { c.opts = [...new Set(v.opts.split(/[,;\n]/).map(s => s.trim().slice(0, 40)).filter(Boolean))].slice(0, 30); if (!c.opts.length) throw new Error(T('vx_need', { f: T('vx_opts') })); }
+          await saveColumns([...cloneCols(), c]); } };
+    }
+    if ((g = this.match(R.label, x))) {
+      const here = state.cur && state.cur.id;
+      const lf = g.l ? this.listField(g.l) : { k: 'list', label: T('vx_list'), type: 'select', value: here || '', options: [['', T('vx_nolist')]].concat(this.lists().map(l => [l.id, l.title])) };
+      return { text: T('vx_p_label'), fields: [F('name', T('name'), cap(g.n)), F('emo', T('lbl_emoji')), lf],
+        run: async v => { const n = cleanLabels([v.name])[0]; if (!n) throw new Error(T('vx_need', { f: T('name') }));
+          const old = (prefs.labelDefs || []).find(d => d.n === n), e = firstEmoji(v.emo) || (old && old.e) || '', defs = (prefs.labelDefs || []).filter(d => d.n !== n); if (defs.length >= 40) throw new Error(T('lbl_toomany'));
+          prefs.labelDefs = defs.concat([{ n, e }]);
+          if (v.list) { prefs.labels = prefs.labels || {}; const a = prefs.labels[v.list] || []; if (!a.includes(n) && a.length >= 12) throw new Error(T('lbl_max')); prefs.labels[v.list] = cleanLabels(a.concat([n])); }
+          savePrefs(); const l = state.lists.find(z => z.id === v.list); if (l && state.cur && state.cur.id === l.id) paintLblLine(l); if ($('#gridMine')) renderHome(); } };
+    }
+    if ((g = this.match(R.invite, x))) {
+      const lf = g.l ? this.listField(g.l) : { k: 'list', label: T('vx_list'), type: 'select', value: (state.cur && state.cur.id) || '', options: [['', T('vx_choose')]].concat(this.lists().map(l => [l.id, l.title])) };
+      return { text: T('vx_p_invite'), fields: [Object.assign(F('user', T('user_ph'), g.u, 'user'), { load: q => this.people(q) }), lf, { k: 'role', label: T('vx_role'), type: 'select', value: g.r ? this.role(g.r) : 'edit', options: [['edit', T('r_edit')], ['view', T('r_view')], ['admin', T('r_admin')]] }],
+        run: async v => { const l = this.list(v); if (!v.user.trim()) throw new Error(T('vx_need', { f: T('user_ph') })); await this.share(l, v.user.trim(), v.role); } };
+    }
+    if ((g = this.match(R.newList, x)) && !/[,;]|\b(?:aufgabe|task)\b/i.test(g.n)) return { text: T('vx_p_newlist'), fields: [F('name', T('name'), cap(g.n))], run: async v => { const n = v.name.trim(); if (!n) return; const l = await createList(n.slice(0, 120)); if (l) await this.openList(l); } };
+    if ((g = this.match(R.renameList, x))) return { text: T('vx_p_renlist'), fields: [this.listField(g.l), F('name', T('vx_newname'), cap(g.n))],
+      run: async v => { const l = this.list(v), n = v.name.trim().slice(0, 120); if (!n) return; if (!canManage(roleOf(l))) throw new Error(T('vc_readonly')); const er = await saveTitle(l, n); if (er) throw er; l.title = n; if ($('#gridMine')) drawGrids(); else if (state.cur && state.cur.id === l.id) { state.cur.title = n; route(); } } };
+    if ((g = this.match(R.openList, x))) return { text: T('vx_p_open'), fields: [this.listField(g.l)], run: async v => { await this.openList(this.list(v)); } };
+    if ((g = this.match(R.many, x))) {
+      const items = g.s.split(/\s*[,;]\s*|\s+(?:and|und|y|e|et)\s+/i).filter(Boolean).map(cap).slice(0, 30);
+      return { text: T('vx_p_many'), fields: [F('items', T('vx_oneline'), items.join('\n'), 'area')], run: async v => { this.needList(); for (const title of v.items.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 30)) await insertTask({ id: uuid(), list_id: state.cur.id, done: false, title, notes: '', sub_list_id: null, data: {}, created_at: new Date().toISOString(), done_at: null, position: state.tasks.reduce((mx, y) => Math.max(mx, y.position), 0) + 1 }, false); } };
+    }
+    if ((g = this.match(R.subtask, x))) return { text: T('vx_p_sub'), fields: [F('sub', T('vx_subtask'), cap(g.s)), this.taskField(g.t)],
+      run: async v => { const t = this.task(v), s = v.sub.trim(); if (!s) return; t.data = Object.assign({}, t.data, { _st: stOf(t).concat([{ id: uuid(), t: s, d: false }]) }); queueSave(t.id, { data: t.data }, 0); if (t.done) setDone(t, false); else drawTable(); } };
+    const c = this.cell(x); if (c) return c;
+    if ((g = this.match(R.rename, x))) return { text: T('vx_p_rentask'), fields: [this.taskField(g.t), F('name', T('vx_newname'), cap(g.n))], run: async v => { const t = this.task(v), n = v.name.trim(); if (!n) return; t.title = n; queueSave(t.id, { title: n }, 0); drawTable(); } };
+    if ((g = this.match(R.del, x))) return { text: T('vx_p_del'), fields: [this.taskField(g.t)], run: async v => { await askDeleteTask(this.task(v)); } };
+    if ((g = this.match(R.reopen, x))) return { text: T('vx_p_reopen'), fields: [this.taskField(g.t, t => t.done)], run: async v => { setDone(this.task(v), false); } };
+    if ((g = this.match(R.done, x))) return { text: T('vx_p_done'), fields: [this.taskField(g.t, t => !t.done)], run: async v => { setDone(this.task(v), true); } };
+    return null;
+  },
+  /* ----- word kit: build a command by tapping ----- */
+  TPL: {
+    en: ['new task …', 'new tasks …, …', 'set … of … to …', 'note for …: …', 'add subtask … to …', 'complete …', 'delete …', 'rename … to …', 'new list …', 'new number column …', 'new column … with options …, …', 'new label …', 'invite … to list …', 'open list …'],
+    de: ['neue Aufgabe …', 'neue Aufgaben …, …', 'setze … von … auf …', 'Notiz zu …: …', 'Unteraufgabe … zu …', 'erledige …', 'lösche …', 'benenne … in … um', 'neue Liste …', 'neue Zahlenspalte …', 'neue Spalte … mit Optionen …, …', 'neues Label …', 'lade … zur Liste … ein', 'öffne Liste …'],
+    es: ['nueva tarea …', 'nuevas tareas …, …', 'pon … de … en …', 'nota para …: …', 'subtarea … a …', 'completa …', 'borra …', 'renombra … a …', 'nueva lista …', 'nueva columna de número …', 'nueva columna … con opciones …, …', 'nueva etiqueta …', 'invita a … a la lista …', 'abre la lista …'],
+    it: ['nuova attività …', 'nuove attività …, …', 'imposta … di … su …', 'nota per …: …', 'sottoattività … a …', 'completa …', 'elimina …', 'rinomina … in …', 'nuova lista …', 'nuova colonna di numero …', 'nuova colonna … con opzioni …, …', 'nuova etichetta …', 'invita … alla lista …', 'apri la lista …'],
+    fr: ['nouvelle tâche …', 'nouvelles tâches …, …', 'mets … de … à …', 'note pour … : …', 'sous-tâche … à …', 'termine …', 'supprime …', 'renomme … en …', 'nouvelle liste …', 'nouvelle colonne de nombre …', 'nouvelle colonne … avec options …, …', 'nouvelle étiquette …', 'invite … à la liste …', 'ouvre la liste …']
+  },
+  kit() {
+    const group = (label, arr) => arr.length ? `<div class="vxg"><span class="muted small">${esc(label)}</span><div>${arr.map(a => `<button type="button" class="chip vxw" data-w="${esc(a)}">${esc(a)}</button>`).join('')}</div></div>` : '';
+    const dates = ({ en: ['today', 'tomorrow', 'friday'], de: ['heute', 'morgen', 'Freitag'], es: ['hoy', 'mañana', 'viernes'], it: ['oggi', 'domani', 'venerdì'], fr: ['aujourd’hui', 'demain', 'vendredi'] })[prefs.lang] || [];
+    return group(T('vx_cmds'), this.TPL[prefs.lang] || this.TPL.en) + group(T('c_task'), state.cur ? state.tasks.filter(t => !t.done && TT(t)).slice(0, 8).map(this.taskName) : []) +
+      group(T('vx_column'), this.cols().map(colName)) + group(T('vx_list'), this.lists().slice(0, 10).map(l => l.title)) +
+      group(T('vx_people'), (prefs.recent || []).slice(0, 8)) +
+      group(T('lbl_title'), (prefs.labelDefs || []).slice(0, 10).map(d => d.n)) + group(T('vx_dates'), dates);
+  }
+};
 const VC = {
   NUM: { one: 1, eins: 1, ein: 1, eine: 1, two: 2, zwei: 2, three: 3, drei: 3, four: 4, vier: 4, five: 5, fünf: 5, fuenf: 5, six: 6, sechs: 6, seven: 7, sieben: 7, eight: 8, acht: 8, nine: 9, neun: 9, ten: 10, zehn: 10 },
-  WD: { sunday: 0, sonntag: 0, monday: 1, montag: 1, tuesday: 2, dienstag: 2, wednesday: 3, mittwoch: 3, thursday: 4, donnerstag: 4, friday: 5, freitag: 5, saturday: 6, samstag: 6, sonnabend: 6 },
+  WD: { sunday: 0, sonntag: 0, monday: 1, montag: 1, tuesday: 2, dienstag: 2, wednesday: 3, mittwoch: 3, thursday: 4, donnerstag: 4, friday: 5, freitag: 5, saturday: 6, samstag: 6, sonnabend: 6,
+    domingo: 0, lunes: 1, martes: 2, miércoles: 3, jueves: 4, viernes: 5, sábado: 6, domenica: 0, lunedì: 1, martedì: 2, mercoledì: 3, giovedì: 4, venerdì: 5, sabato: 6, dimanche: 0, lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5, samedi: 6 },
   TYPES: { text: 'text', number: 'number', zahl: 'number', nummer: 'number', zahlen: 'number', date: 'date', datum: 'date', due: 'due', fälligkeit: 'due', fälligkeitsdatum: 'due', deadline: 'due', abgabetermin: 'due', frist: 'due', priority: 'priority', priorität: 'priority', prio: 'priority', person: 'person', checkbox: 'checkbox', häkchen: 'checkbox', kontrollkästchen: 'checkbox' },
   PRIO: { 'very high': 5, 'sehr hoch': 5, high: 4, hoch: 4, medium: 3, mittel: 3, normal: 3, low: 2, niedrig: 2, 'very low': 1, 'sehr niedrig': 1 },
   num(w) { w = String(w || '').toLowerCase(); return /^\d+$/.test(w) ? Number(w) : this.NUM[w]; },
   date(str) {                                                     // → YYYY-MM-DD or null
     const x = String(str || '').toLowerCase().trim().replace(/[.!?]+$/, ''), now = new Date(), add = n => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + n); return ymdOf(d.getFullYear(), d.getMonth(), d.getDate()); };
     let m;
-    if (/^(today|heute)$/.test(x)) return add(0);
-    if (/^(tomorrow|morgen)$/.test(x)) return add(1);
+    if (/^(today|heute|hoy|oggi|aujourd.hui)$/.test(x)) return add(0);
+    if (/^(tomorrow|morgen|mañana|domani|demain)$/.test(x)) return add(1);
     if (/^(day after tomorrow|übermorgen|uebermorgen)$/.test(x)) return add(2);
     if (/^(next week|nächste woche|naechste woche)$/.test(x)) return add(((8 - now.getDay()) % 7) || 7);
-    if ((m = x.match(/^(?:next |nächsten |nächste |kommenden |am |on |this |diesen )?([a-zäöü]+)$/)) && this.WD[m[1]] != null) { let n = (this.WD[m[1]] - now.getDay() + 7) % 7; if (n === 0) n = 7; return add(n); }
+    if ((m = x.match(/^(?:next |nächsten |nächste |kommenden |am |on |this |diesen )?([a-zäöüéì]+)$/)) && this.WD[m[1]] != null) { let n = (this.WD[m[1]] - now.getDay() + 7) % 7; if (n === 0) n = 7; return add(n); }
     if ((m = x.match(/^(?:in )?(\w+) (day|days|tag|tagen|tage)$/)) && this.num(m[1])) return add(this.num(m[1]));
     if ((m = x.match(/^(?:in )?(\w+) (week|weeks|woche|wochen)$/)) && this.num(m[1])) return add(this.num(m[1]) * 7);
     if ((m = x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return ymdOf(+m[1], +m[2] - 1, +m[3]);
@@ -7613,19 +7802,21 @@ const VC = {
     body = body.trim().replace(/^[:,\s]+|[,\s]+$/g, ''); if (!body) return null;
     const title = body.charAt(0).toUpperCase() + body.slice(1);
     if (newList && cond) cond.global = true;                      // a brand-new list has no tasks → count in the other lists
-    return { text: (newList ? T('vc_p_list', { n: newList.name }) + ' → ' : '') + T('vc_p_task', { t: title }) + (listName ? T('vc_p_inlist', { n: listName }) : '') + (due ? T('vc_p_due', { d: due }) : '') + (prio ? T('vc_p_prio', { p: T('prio_' + prio) }) : '') + (due && !newList && state.cur && !dueCol() ? T('vc_p_newdue') : '') + condTxt(),
-      run: async () => {
+    const fields = [{ k: 'title', label: T('c_task'), type: 'text', value: title }].concat(newList ? [{ k: 'nlist', label: T('vx_list'), type: 'text', value: newList.name }] : listName ? [VX.listField(listName)] : []);
+    return { fields, text: (newList ? T('vc_p_list', { n: newList.name }) + ' → ' : '') + T('vc_p_task', { t: title }) + (listName ? T('vc_p_inlist', { n: listName }) : '') + (due ? T('vc_p_due', { d: due }) : '') + (prio ? T('vc_p_prio', { p: T('prio_' + prio) }) : '') + (due && !newList && state.cur && !dueCol() ? T('vc_p_newdue') : '') + condTxt(),
+      run: async v => {
+        const tt = (v && v.title && v.title.trim()) || title; if (newList && v && v.nlist && v.nlist.trim()) newList = { name: v.nlist.trim().slice(0, 120) };
         const early = cond && (cond.global || newList); if (early) await guard();
         let target = null;
         if (newList) { target = await createList(newList.name); if (!target) throw new Error(T('vc_nolistn', { n: newList.name })); }
-        else if (listName) { target = this.findList(listName); if (!target) throw new Error(T('vc_nolistn', { n: listName })); }
+        else if (listName) { target = v && v.list ? state.lists.find(z => z.id === v.list) : this.findList(listName); if (!target) throw new Error(T('vc_nolistn', { n: listName })); }
         if (target && (!state.cur || state.cur.id !== target.id)) { location.hash = '#/list/' + target.id; for (let i = 0; i < 80 && !(state.cur && state.cur.id === target.id && $('#sheetWrap') && state.tasks); i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 300)); }
         if (!state.cur) throw new Error(T('vc_nolist')); if (vwRo()) throw new Error(T('vc_readonly'));
         if (!early) await guard();
         const data = {};
         if (due) { let dc = dueCol(); if (!dc) { dc = { id: newColId(), name: T('ty_due'), type: 'due' }; await saveColumns([...cloneCols(), dc]); } data[dc.id] = due; }
         if (prio) { let pc = prioCol(); if (!pc) { pc = { id: newColId(), name: T('ty_priority'), type: 'priority' }; await saveColumns([...cloneCols(), pc]); } data[pc.id] = prio; }
-        const t = Object.assign({ id: uuid(), list_id: state.cur.id, done: false, title, notes: '', sub_list_id: null, data, created_at: new Date().toISOString(), done_at: null }, { position: state.tasks.reduce((mx, y) => Math.max(mx, y.position), 0) + 1 });
+        const t = Object.assign({ id: uuid(), list_id: state.cur.id, done: false, title: tt, notes: '', sub_list_id: null, data, created_at: new Date().toISOString(), done_at: null }, { position: state.tasks.reduce((mx, y) => Math.max(mx, y.position), 0) + 1 });
         await insertTask(t, false);
       } };
   },
@@ -7659,12 +7850,32 @@ const VC = {
     return open.find(t => name(t) === s) || open.filter(t => name(t).includes(s)).sort((a, b) => name(a).length - name(b).length)[0] || null;
   },
   findList(q) { const s = String(q).toLowerCase().trim(); const ls = state.lists.filter(l => !l.locked); return ls.find(l => String(l.title).toLowerCase() === s) || ls.find(l => String(l.title).toLowerCase().includes(s)) || null; },
+  SPLIT: /\s*[,;]?\s+(?:und dann|und danach|and then|y luego|y después|e poi|et puis|et ensuite)\s+/i,
+  parseChain(raw) {                                               // beta: "… and then …" runs step by step, each step is read again when it is its turn
+    const parts = String(raw || '').trim().replace(/[.!]+$/, '').split(this.SPLIT).filter(Boolean);
+    if (!(prefs.betaChain && hasBetaList()) || parts.length < 2) return this.parse(raw);
+    const plans = parts.map(x => this.parse(x)); if (!plans[0]) return null;
+    const fields = [], first = {};
+    plans.forEach((q, i) => ((q && q.fields) || []).forEach(f => { const k = i + ':' + f.k; first[k] = f.value; fields.push(Object.assign({}, f, { k, label: (i + 1) + ' · ' + f.label })); }));
+    return { fields, steps: parts.map((x, i) => (i + 1) + '. ' + (plans[i] ? plans[i].text : x + ' – ' + T('vx_later'))),
+      run: async v => {
+        for (let i = 0; i < parts.length; i++) {
+          try {
+            const q = this.parse(parts[i]); if (!q) throw new Error(T('vc_nu'));
+            const vals = {}; (q.fields || []).forEach(f => { const k = i + ':' + f.k; vals[f.k] = v[k] !== undefined && v[k] !== first[k] ? v[k] : f.value; });
+            await q.run(vals);
+          } catch (e) { const er = new Error(T('vx_stepfail', { n: i + 1, e: errText(e) })); er.rest = parts.slice(i).join(' ' + T('vx_then') + ' '); throw er; }
+        }
+      } };
+  },
   parse(raw) {                                                    // → { text, run } or null
     let x = String(raw || '').trim().replace(/\s+/g, ' ').replace(/[.!]+$/, ''); if (!x) return null;
     let m; const ec = this.extractCond(x); const cond = ec.cond; x = ec.x;
     const condTxt = () => cond ? T(cond.global ? 'vc_p_cond_all' : 'vc_p_cond', { n: cond.n }) : '';
     const guard = async () => { if (cond) { const c = cond.global ? await this.urgentAll() : this.urgent(); if (c >= cond.n) throw new Error(T('vc_cond_fail', { c, n: cond.n })); } };
     const needList = () => { if (!state.cur) throw new Error(T('vc_nolist')); if (vwRo()) throw new Error(T('vc_readonly')); };
+    if (x.includes('…')) return null;                             // unfilled word-kit blank
+    if (!cond) { const p = VX.parse(x); if (p) return p; }
     // new list
     if (((m = x.match(/^(?:create|make|add|new)\s+(?:a\s+)?(?:new\s+)?list(?:\s+(?:called|named))?\s+(.+)$/i)) || (m = x.match(/^(?:neue liste|liste (?:anlegen|erstellen)|erstelle (?:eine )?(?:neue )?liste|lege (?:eine )?(?:neue )?liste an)\s+(.+)$/i))) && !/[,;]|\b(?:aufgabe|task)\b/i.test(m[1])) {
       const name = m[1].trim(); return { text: T('vc_p_list', { n: name }), run: async () => { const l = await createList(name); if (l) { location.hash = '#/list/' + l.id; } } };
@@ -7707,19 +7918,39 @@ const VC = {
   modal() {
     if (!prefs.vcOn) return;
     const inApp = !!CAP || ELECTRON, SR = inApp ? null : this.speech(), WHok = !!((prefs.expWhisper || inApp) && window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); let rec = null, plan = null, recorder = null, preferWh = false;
-    modal(`<h3>🎤 ${TE('vc_title')}</h3><div class="row gap"><input id="vcIn" style="flex:1" placeholder="${TE('vc_ph')}" autocomplete="off" aria-label="${TE('vc_ph')}"><button type="button" class="btn iconbtn" id="vcMic" ${SR || WHok ? '' : 'disabled'} title="${TE('vc_mic')}" aria-label="${TE('vc_mic')}">🎤</button></div>
-      <p class="muted small">${SR || WHok ? '' : TE('vc_nomic') + ' '}${TE('vc_ex')}</p><div id="vcPrev" class="vcprev" aria-live="polite"></div><div class="msg" id="vcMsg"></div>
+    modal(`<h3>${ico('mic', 20)} ${TE('vc_title')}</h3><div class="row gap" style="align-items:flex-start"><textarea id="vcIn" rows="1" style="flex:1" placeholder="${TE('vc_ph')}" autocomplete="off" aria-label="${TE('vc_ph')}"></textarea><button type="button" class="btn iconbtn" id="vcMic" ${SR || WHok ? '' : 'disabled'} title="${TE('vc_mic')}" aria-label="${TE('vc_mic')}">${ico('mic', 18)}</button></div>
+      <p class="muted small">${SR || WHok ? '' : TE('vc_nomic') + ' '}${TE('vc_ex')}</p><div id="vcPrev" class="vcprev" aria-live="polite"></div><div id="vcFields" class="vxf"></div><div class="msg" id="vcMsg"></div>
+      <details id="vcKit" ${localStorage.getItem('tpc2do_kit') === '0' ? '' : 'open'}><summary>${TE('vx_kit')}</summary><div id="vcWords"></div></details>
       <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('close')}</button><button class="btn primary" id="vcRun" disabled>${TE('vc_run')}</button></div>`,
     (m, close) => {
       const inp = $('#vcIn', m), prev = $('#vcPrev', m), msg = $('#vcMsg', m), run = $('#vcRun', m);
       const stopAll = () => { if (rec) rec.stop(); if (recorder) { recorder.onstop = null; try { recorder.stop(); } catch (e) {} try { recorder._s.getTracks().forEach(t => t.stop()); } catch (e) {} recorder = null; } };
+      const box = $('#vcFields', m), grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight + 2, window.innerHeight * 0.4) + 'px'; };
+      const drawFields = () => {
+        const fs = (plan && plan.fields) || [];
+        box.innerHTML = fs.map(f => `<label class="small">${esc(f.label)}${f.type === 'select' ? `<select data-f="${f.k}">${f.options.map(([val, n]) => `<option value="${esc(val)}" ${val === f.value ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : f.type === 'area' ? `<textarea data-f="${f.k}" rows="4">${esc(f.value)}</textarea>` : `<input data-f="${f.k}" type="${f.type === 'date' ? 'date' : 'text'}" value="${esc(f.value)}" autocomplete="off">`}</label>${f.type === 'user' ? '<select class="vxsim" hidden></select>' : ''}`).join('');
+        fs.filter(f => f.type === 'user').forEach(f => {
+          const i = box.querySelector(`[data-f="${f.k}"]`), sel = i.closest('label').nextElementSibling; let seq = 0;
+          const fill = async first => { const n = ++seq, names = await f.load(i.value); if (n !== seq || !sel.isConnected) return;
+            if (first && names[0] && VX.score(i.value, names[0]) >= 0.6) i.value = names[0];
+            sel.hidden = !names.length; sel.innerHTML = `<option value="">${TE('vx_similar')}</option>` + names.map(x => `<option>${esc(x)}</option>`).join(''); };
+          i.addEventListener('input', () => fill(false)); sel.onchange = () => { if (sel.value) i.value = sel.value; }; fill(true);
+        });
+      };
       const show = () => {
-        msg.textContent = ''; plan = this.parse(inp.value); run.disabled = !plan;
-        prev.innerHTML = !inp.value.trim() ? '' : plan ? `<b>→</b> ${esc(plan.text)}` : `<span class="muted">${esc(T('vc_nu'))}</span>${state.cur && !vwRo() ? ` <button type="button" class="linkbtn small" id="vcAsTask">${esc(T('vc_asktask'))}</button>` : ''}`;
+        msg.textContent = ''; grow(); plan = this.parseChain(inp.value); run.disabled = !plan; drawFields();
+        prev.innerHTML = !inp.value.trim() ? '' : plan ? (plan.steps ? plan.steps.map(esc).join('<br>') : `<b>→</b> ${esc(plan.text)}`) : `<span class="muted">${esc(T('vc_nu'))}</span>${state.cur && !vwRo() ? ` <button type="button" class="linkbtn small" id="vcAsTask">${esc(T('vc_asktask'))}</button>` : ''}`;
         const b = $('#vcAsTask', m); if (b) b.onclick = () => { inp.value = T('vc_newtask_prefix') + inp.value; show(); };
       };
-      const exec = async () => { if (!plan) return; run.disabled = true; try { await plan.run(); toast(T('vc_done')); stopAll(); close(); } catch (e) { msg.textContent = errText(e); run.disabled = false; } };
-      inp.addEventListener('input', show); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); exec(); } });
+      const exec = async () => { if (!plan) return; run.disabled = true; const vals = {}; box.querySelectorAll('[data-f]').forEach(e => { vals[e.dataset.f] = e.value; }); try { await plan.run(vals); toast(T('vc_done')); stopAll(); close(); } catch (e) { if (e.rest) { inp.value = e.rest; show(); } msg.textContent = errText(e); run.disabled = !plan; } };   // keep only the steps that are still open
+      inp.addEventListener('input', show); inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); exec(); } });
+      const words = $('#vcWords', m), kit = $('#vcKit', m); words.innerHTML = VX.kit();
+      kit.addEventListener('toggle', () => { try { localStorage.setItem('tpc2do_kit', kit.open ? '1' : '0'); } catch (e) {} });
+      words.addEventListener('click', e => {                       // tap a word: fills the next blank, otherwise appends
+        const b = e.target.closest('[data-w]'); if (!b) return; const w = b.dataset.w, tpl = w.includes('…');
+        inp.value = tpl ? w : inp.value.includes('…') ? inp.value.replace('…', () => w) : (inp.value ? inp.value.replace(/\s+$/, '') + ' ' : '') + w;
+        show(); const i = inp.value.indexOf('…'); if (i >= 0) { inp.focus(); inp.setSelectionRange(i, i + 1); }
+      });
       run.onclick = exec; $('[data-x]', m).onclick = () => { stopAll(); close(); }; inp.focus();
       const mic = $('#vcMic', m);
       const startSR = () => {
