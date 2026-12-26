@@ -759,6 +759,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  ml_title_tr:"Translate the list title too", ml_title_run:"Run the translation once more so the title gets translated.", cl37f:"The list title stays as it is unless you choose to translate it.",
   road_btn:"TPC2Do to-do list", road_open:"Open in browser", cl37e:"The project’s own to-do list, reachable from the settings.",
   cl37d:"Embed: no app popups, “Powered by” in the intro.",
   emb_lang:"Language of the embed", emb_auto:"Visitor’s language", emb_picker:"Show the language menu", emb_js:"The embedding page can also switch the language without reloading:", ty_bday:"Birthday / anniversary", bd_today:"today", bd_in:"in {n} days", bd_years:"turns {n}", hol_title:"Holidays", hol_none:"none", cl37a:"Public view and embed: language menu, or set the language from outside.", cl37b:"Subtasks with date and person; add cards in the Kanban view.", cl37c:"Birthday column and German public holidays in the calendar.",
@@ -855,6 +856,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  ml_title_tr:"Listentitel mit übersetzen", ml_title_run:"Starte die Übersetzung noch einmal, damit der Titel übersetzt wird.", cl37f:"Der Listentitel bleibt unverändert, außer du lässt ihn mit übersetzen.",
   road_btn:"TPC2Do To-do-Liste", road_open:"Im Browser öffnen", cl37e:"Die To-do-Liste des Projekts ist über die Einstellungen erreichbar.",
   cl37d:"Embed: keine App-Popups, „Powered by“ im Intro.",
   emb_lang:"Sprache des Embeds", emb_auto:"Sprache des Besuchers", emb_picker:"Sprachauswahl anzeigen", emb_js:"Die einbindende Seite kann die Sprache auch ohne Neuladen umschalten:", ty_bday:"Geburtstag / Jahrestag", bd_today:"heute", bd_in:"in {n} Tagen", bd_years:"wird {n}", hol_title:"Feiertage", hol_none:"keine", cl37a:"Öffentliche Ansicht und Embed: Sprachauswahl oder Sprache von außen festlegen.", cl37b:"Unteraufgaben mit Datum und Person; Karten direkt im Kanban anlegen.", cl37c:"Geburtstagsspalte und deutsche Feiertage im Kalender.",
@@ -951,6 +953,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  ml_title_tr:"Traducir también el título de la lista", ml_title_run:"Vuelve a ejecutar la traducción para traducir el título.", cl37f:"El título de la lista no cambia salvo que elijas traducirlo.",
   road_btn:"Lista de tareas de TPC2Do", road_open:"Abrir en el navegador", cl37e:"La lista de tareas del proyecto, accesible desde los ajustes.",
   cl37d:"Incrustado: sin ventanas de la app, «Powered by» en la intro.",
   emb_lang:"Idioma del código incrustado", emb_auto:"Idioma del visitante", emb_picker:"Mostrar el menú de idioma", emb_js:"La página que lo incrusta también puede cambiar el idioma sin recargar:", ty_bday:"Cumpleaños / aniversario", bd_today:"hoy", bd_in:"en {n} días", bd_years:"cumple {n}", hol_title:"Festivos", hol_none:"ninguno", cl37a:"Vista pública e incrustada: menú de idioma o idioma fijado desde fuera.", cl37b:"Subtareas con fecha y persona; añade tarjetas en la vista Kanban.", cl37c:"Columna de cumpleaños y festivos alemanes en el calendario.",
@@ -1421,6 +1424,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  ml_title_tr:"Traduci anche il titolo della lista", ml_title_run:"Esegui di nuovo la traduzione per tradurre il titolo.", cl37f:"Il titolo della lista resta invariato, a meno che tu non scelga di tradurlo.",
   road_btn:"Lista delle cose da fare di TPC2Do", road_open:"Apri nel browser", cl37e:"La lista delle cose da fare del progetto, dalle impostazioni.",
   cl37d:"Incorporamento: niente popup dell’app, «Powered by» nell’intro.",
   emb_lang:"Lingua dell’incorporamento", emb_auto:"Lingua del visitatore", emb_picker:"Mostra il menu della lingua", emb_js:"La pagina che incorpora può cambiare lingua anche senza ricaricare:", ty_bday:"Compleanno / anniversario", bd_today:"oggi", bd_in:"tra {n} giorni", bd_years:"compie {n}", hol_title:"Festività", hol_none:"nessuna", cl37a:"Vista pubblica e incorporata: menu lingua o lingua impostata da fuori.", cl37b:"Sottoattività con data e persona; aggiungi schede nel Kanban.", cl37c:"Colonna compleanni e festività tedesche nel calendario.",
@@ -1891,6 +1895,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  ml_title_tr:"Traduire aussi le titre de la liste", ml_title_run:"Relancez la traduction pour traduire le titre.", cl37f:"Le titre de la liste reste inchangé sauf si vous choisissez de le traduire.",
   road_btn:"Liste de tâches de TPC2Do", road_open:"Ouvrir dans le navigateur", cl37e:"La liste de tâches du projet, accessible depuis les réglages.",
   cl37d:"Intégration : pas de fenêtres de l’appli, « Powered by » dans l’intro.",
   emb_lang:"Langue de l’intégration", emb_auto:"Langue du visiteur", emb_picker:"Afficher le menu des langues", emb_js:"La page qui intègre la liste peut aussi changer la langue sans recharger :", ty_bday:"Anniversaire", bd_today:"aujourd’hui", bd_in:"dans {n} jours", bd_years:"fête ses {n} ans", hol_title:"Jours fériés", hol_none:"aucun", cl37a:"Vue publique et intégrée : menu des langues ou langue imposée de l’extérieur.", cl37b:"Sous-tâches avec date et personne ; cartes ajoutées dans le Kanban.", cl37c:"Colonne anniversaires et jours fériés allemands dans le calendrier.",
@@ -3505,7 +3510,7 @@ async function renderPublic(arg0, seq, embed) {
   const lt = !!d.local_tick, lsK = 'tpc2do_pt_' + tok; let pt = {}; try { pt = JSON.parse(localStorage.getItem(lsK) || '{}') || {}; } catch (e) {}
   const rv = id => ((d.tick_reset || {})['*'] || '') + '|' + ((d.tick_reset || {})[id] || ''), ptOn = id => pt[id] === rv(id);
   const cell = (t, c) => { const v = val(t, c); if (v == null || v === '') return ''; if (c.type === 'checkbox') return `<input type="checkbox" disabled ${v ? 'checked' : ''}>`; return rtHTML(v); };
-  app.innerHTML = head() + `<main class="wrap wide"><div class="pubhead"><h2>📋 ${esc(names._title || d.title)}</h2>${lang && q.get('picker') !== '0' ? PUB.select(ml, lang) : ''}</div>${embed ? '' : `<p class="muted small">${TE('pub_title')}</p>`}${embed ? '' : copyBtn}
+  app.innerHTML = head() + `<main class="wrap wide"><div class="pubhead"><h2>📋 ${esc((ml && ml.trTitle && names._title) || d.title)}</h2>${lang && q.get('picker') !== '0' ? PUB.select(ml, lang) : ''}</div>${embed ? '' : `<p class="muted small">${TE('pub_title')}</p>`}${embed ? '' : copyBtn}
     <div class="sheetwrap"><table class="sheet" style="width:100%"><thead><tr><th class="c-chk" style="width:46px">✓</th>${showCols.map(c => `<th>${esc(nm(c))}</th>`).join('')}</tr></thead>
     <tbody>${(d.tasks || []).map(t => `<tr class="${t.done ? 'done' : ''}${lt && ptOn(t.id) ? ' ltk' : ''}"><td class="c-chk"><input type="checkbox" ${lt && !t.done ? `data-lt="${t.id}"` : 'disabled'} ${t.done || (lt && ptOn(t.id)) ? 'checked' : ''}></td>${showCols.map(c => `<td style="padding:8px 10px;vertical-align:top;white-space:pre-wrap">${cell(t, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></main>`;
   if (embed) { const mn = app.querySelector('main'); if (mn) mn.insertAdjacentHTML('beforeend', `<p class="muted small embby"><a href="${esc(pageUrl())}" target="_blank" rel="noopener">${TE('emb_by')}</a></p>`); }
@@ -5950,7 +5955,14 @@ const PUB = {
     const inp = $('#embCode', box), ml = mlCfg(l); if (!inp) return;
     const base = inp.value, langs = ml && ml.langs.length ? [ml.src, ...ml.langs] : [];
     if (!langs.length) return;
-    inp.closest('.linkrow').insertAdjacentHTML('beforebegin', `<div class="row gap wrapx"><label class="small">${TE('emb_lang')}<select id="embLang"><option value="">${TE('emb_auto')}</option>${langs.map(c => `<option value="${esc(c)}">${esc(this.name(c))}</option>`).join('')}</select></label><label class="check small"><input type="checkbox" id="embPick" checked>${TE('emb_picker')}</label></div>`);
+    inp.closest('.linkrow').insertAdjacentHTML('beforebegin', `<div class="row gap wrapx"><label class="small">${TE('emb_lang')}<select id="embLang"><option value="">${TE('emb_auto')}</option>${langs.map(c => `<option value="${esc(c)}">${esc(this.name(c))}</option>`).join('')}</select></label><label class="check small"><input type="checkbox" id="embPick" checked>${TE('emb_picker')}</label><label class="check small"><input type="checkbox" id="embTitle" ${ml.trTitle ? 'checked' : ''}>${TE('ml_title_tr')}</label></div>`);
+    $('#embTitle', box).onchange = async e => {
+      const el = e.target, on = el.checked;
+      try {
+        await mlSave(l, Object.assign({}, mlCfg(l), { trTitle: on }));
+        if (on && langs.slice(1).some(c => !((mlCfg(l).names || {})[c] || {})._title)) toast(T('ml_title_run'));
+      } catch (x) { el.checked = !on; toast(errText(x), true); }
+    };
     const upd = () => { const q = [$('#embLang', box).value && 'lang=' + $('#embLang', box).value, !$('#embPick', box).checked && 'picker=0'].filter(Boolean).join('&'); inp.value = base.replace(/(#\/embed\/[^"?]+)/, (m, u) => u + (q ? '?' + q : '')); };
     $('#embLang', box).onchange = upd; $('#embPick', box).onchange = upd;
     inp.closest('.linkrow').insertAdjacentHTML('afterend', `<p class="muted small">${TE('emb_js')}<br><code>iframe.contentWindow.postMessage({ type: 'tpc2do:lang', lang: 'de' }, '*')</code></p>`);
@@ -7780,10 +7792,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.27-r37b';
+const APP_VERSION = '2026.12.27-r37b-hotfix';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.27-r37b-hotfix', ['cl37f']],
     ['2026.12.27-r37b', ['cl37d', 'cl37e']],
     ['2026.12.26-r37', ['cl37a', 'cl37b', 'cl37c']],
     ['2026.12.26-r36', ['cl36a', 'cl36b', 'cl36c']],
@@ -9223,7 +9236,7 @@ async function mlTranslate(l, cfg, langs, engine, box) {
       trProgress(box, ++n, total);
     }
     cfg.names = cfg.names || {}; cfg.names[lang] = cfg.names[lang] || {};
-    if (cfg.names[lang]._titleSrc !== l.title) { cfg.names[lang]._title = await TR.run(l.title, cfg.src, lang, ext); cfg.names[lang]._titleSrc = l.title; }
+    if (cfg.trTitle && cfg.names[lang]._titleSrc !== l.title) { cfg.names[lang]._title = await TR.run(l.title, cfg.src, lang, ext); cfg.names[lang]._titleSrc = l.title; }
     for (const c of (l.columns || [])) if (c.id !== '_ml' && c.name && !cfg.names[lang][c.id]) cfg.names[lang][c.id] = await TR.run(c.name, cfg.src, lang, ext);
     trProgress(box, ++n, total);
   }
@@ -9272,6 +9285,7 @@ function mlModal(l, hl) {
     <div class="mf"><span>${TE('ml_targets')}</span><div class="mlgrid" id="mlLangs"></div></div>
     ${canTr ? `<label class="check"><input type="checkbox" id="mlAuto" ${cfg.auto ? 'checked' : ''}>${TE('ml_auto')}</label>` : `<p class="muted small">${TE('ml_manual')}</p>`}
     ${canTr ? `<label class="check small"><input type="checkbox" id="mlExt" ${prefs.mlExt && prefs.mlExt[l.id] ? 'checked' : ''}>${TE('ml_ext')}</label>` : ''}
+    <label class="check"><input type="checkbox" id="mlTitle" ${cfg.trTitle ? 'checked' : ''}>${TE('ml_title_tr')}</label>
     ${trEngineRow()}
     ${canTr ? `<label class="small">${TE('ml_email')}<input type="email" id="mlMail" value="${esc(prefs.mmEmail || '')}" placeholder="name@example.com" autocomplete="email"></label><p class="muted small">${TE('ml_email_h')}</p>` : ''}
     <p class="muted small" id="mlEng"></p><p class="muted small">⚠️ ${TE('tr_warn')}</p><p class="small" id="mlProg" role="status"></p>
@@ -9284,6 +9298,7 @@ function mlModal(l, hl) {
     bindTrEngine(m);
     const ex = $('#mlExt', m); if (ex) ex.onchange = () => { prefs.mlExt = prefs.mlExt || {}; if (ex.checked) prefs.mlExt[l.id] = true; else delete prefs.mlExt[l.id]; savePrefs(); };
     $('#mlSrc', m).onchange = e => { cfg.src = e.target.value; cfg.langs = cfg.langs.filter(x => x !== cfg.src); drawLangs(); };
+    $('#mlTitle', m).onchange = e => { cfg.trTitle = e.target.checked; };
     const au = $('#mlAuto', m); if (au) au.onchange = () => { cfg.auto = au.checked; };
     $('[data-x]', m).onclick = close;
     const rm = $('#mlRm', m); if (rm) rm.onclick = async () => { cfg.remove = true; await mlSave(l, cfg); state.viewLang = null; close(); drawList(); drawTable(); };
