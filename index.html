@@ -467,6 +467,7 @@ body.picking .sheet th[data-col]:hover,body.picking .sheet tbody td:hover{outlin
 .c-mtask .mm{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px} .mchip{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mchip.over{background:#fde2e1;color:#a11;border-color:#e9a9a5} .mchip.today{background:#fff1c9;color:#7a5600;border-color:#e3c36c}
 .mchip.p4,.mchip.p5{border-color:#e58;color:#b0224f} .mchip.p3{border-color:#d9a300;color:#8a6800}
+.grpbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px;position:sticky;left:0}tr.hasvn td.c-chk{box-shadow:inset 3px 0 0 var(--accent,#2b7)}.msheet tr[data-sw=done]{background:rgba(40,160,80,.22)}.msheet tr[data-sw=del]{background:rgba(220,60,60,.22)}.msheet tr[data-id]{touch-action:pan-y}
 .msheet td.c-chk{vertical-align:middle;text-align:center}
 .modal.mdetail{width:min(560px,100vw);max-width:100vw;min-height:min(70vh,640px)}
 @media (max-width:700px){.modal.mdetail{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.overlay:has(.mdetail){padding:0;align-items:stretch}}
@@ -748,6 +749,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  lib_fail:"Could not load the extra component (internet?).", grp_label:"Column group (optional)", rule_title:"Rules …", rule_hint:"When this happens to a row, it moves to the other list. Applies to your own actions.", rule_done:"Row is ticked off", rule_when:"When", rule_to:"Move to", rule_none:"There is no suitable list. Encrypted rows only move to encrypted lists.", rule_cols:"Not moved: “{n}” lacks a matching column.", rule_moved:"Moved to “{n}”.", ocr_title:"Photo to rows …", ocr_hint:"The text is read on your device. Printed text works well, handwriting often does not.", ocr_busy:"Reading the photo …", ocr_check:"Check the lines, then add them.", ocr_none:"No text found.", ocr_fail:"Reading failed: {e}", vn_title:"Voice note", vn_hint:"Stored only on this device, not uploaded.", vn_rec:"Record", vn_stop:"Stop", vn_text:"Write into notes", vn_added:"Added to the notes.", n2s_item:"Note list → subtasks", n2s_none:"No new list lines in the note.", n2s_done:"{n} subtasks added", csv_subs:"Subtasks", fill_item:"Fill down …", share_title_in:"Add shared text", share_nolist:"There is no list you can write to.", qr_btn:"Show QR code", bug_btn:"Error report", bug_hint:"Contains version, browser and recent errors. Check it before you share it.", cl35a:"Rules move rows to another list automatically.", cl35b:"Turn a photo of a list into rows; record voice notes.", cl35c:"Column groups, fill down, subtasks from notes and in CSV.", cl35d:"Swipe on phones, share text to the web app, recovery code as QR.",
   wh_small:"Not enough memory for that speech model, switched to the small one.",lb_folder:"Backup folder: {d}",lb_ext:"Also save to Documents/TPC2Do on this device",lb_ext_d:"Other apps and people with your device can read this file. Turn on encryption to protect it.",rem_day:"Due today: {t}",rem_due_sum:"{n} tasks are due or overdue.",rem_test:"Send test notification",rem_test_msg:"Notifications work.",rem_test_sent:"Test sent. If nothing appears, check the system settings for notifications.",cl34c:"Only one password window after signing in; you stay signed in when the network drops.",cl34d:"Template dates count from today, nothing starts overdue.",cl34e:"Live backup fixed on desktop; on Android it can also save to Documents.",cl34f:"Better reminders and speech recognition on Android.",
   cl33e:"Voice commands forgive misheard words, glued words and missing punctuation.",cl33f:"Text and notes columns are appended to instead of overwritten.",
   bt_chain:"Several commands in one sentence",bt_chain_d:"Join commands with “and then”. You still check them before running.",vx_later:"checked after the steps before",vx_then:"and then",vx_stepfail:"Step {n} failed: {e}",cl34a:"Account suggestions only show people you have already shared with.",cl34b:"Beta: several commands in one sentence.",
@@ -839,6 +841,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  lib_fail:"Zusatzbaustein konnte nicht geladen werden (Internet?).", grp_label:"Spaltengruppe (optional)", rule_title:"Regeln …", rule_hint:"Passiert das mit einer Zeile, wandert sie in die andere Liste. Gilt für deine eigenen Aktionen.", rule_done:"Zeile wird abgehakt", rule_when:"Wenn", rule_to:"Verschieben nach", rule_none:"Es gibt keine passende Liste. Verschlüsselte Zeilen wandern nur in verschlüsselte Listen.", rule_cols:"Nicht verschoben: In „{n}“ fehlt eine passende Spalte.", rule_moved:"Nach „{n}“ verschoben.", ocr_title:"Foto zu Zeilen …", ocr_hint:"Der Text wird auf deinem Gerät gelesen. Gedrucktes klappt gut, Handschrift oft nicht.", ocr_busy:"Foto wird gelesen …", ocr_check:"Zeilen prüfen, dann hinzufügen.", ocr_none:"Kein Text gefunden.", ocr_fail:"Lesen fehlgeschlagen: {e}", vn_title:"Sprachnotiz", vn_hint:"Nur auf diesem Gerät gespeichert, nicht hochgeladen.", vn_rec:"Aufnehmen", vn_stop:"Stopp", vn_text:"In Notizen schreiben", vn_added:"Zu den Notizen hinzugefügt.", n2s_item:"Aufzählung → Unteraufgaben", n2s_none:"Keine neuen Aufzählungszeilen in der Notiz.", n2s_done:"{n} Unteraufgaben hinzugefügt", csv_subs:"Unteraufgaben", fill_item:"Nach unten ausfüllen …", share_title_in:"Geteilten Text hinzufügen", share_nolist:"Es gibt keine Liste, in die du schreiben kannst.", qr_btn:"QR-Code anzeigen", bug_btn:"Fehlerbericht", bug_hint:"Enthält Version, Browser und letzte Fehler. Vor dem Weitergeben prüfen.", cl35a:"Regeln verschieben Zeilen automatisch in eine andere Liste.", cl35b:"Foto einer Liste wird zu Zeilen; Sprachnotizen aufnehmen.", cl35c:"Spaltengruppen, nach unten ausfüllen, Unteraufgaben aus Notizen und in CSV.", cl35d:"Wischen am Handy, Text an die Web-App teilen, Wiederherstellungscode als QR.",
   wh_small:"Zu wenig Speicher für dieses Sprachmodell, ich nehme das kleine.",lb_folder:"Sicherungsordner: {d}",lb_ext:"Zusätzlich in Dokumente/TPC2Do auf dem Gerät speichern",lb_ext_d:"Andere Apps und Personen mit deinem Gerät können diese Datei lesen. Schalte die Verschlüsselung ein, um sie zu schützen.",rem_day:"Heute fällig: {t}",rem_due_sum:"{n} Aufgaben sind fällig oder überfällig.",rem_test:"Testbenachrichtigung senden",rem_test_msg:"Benachrichtigungen funktionieren.",rem_test_sent:"Test gesendet. Erscheint nichts, prüfe die Benachrichtigungen in den Systemeinstellungen.",cl34c:"Nur noch ein Passwortfenster beim Anmelden; bei Netzausfall bleibst du angemeldet.",cl34d:"Vorlagen rechnen ab heute, nichts ist sofort überfällig.",cl34e:"Live-Backup am Desktop repariert; unter Android auch in Dokumente.",cl34f:"Bessere Erinnerungen und Spracherkennung unter Android.",
   cl33e:"Sprachbefehle verzeihen Verhörer, zusammengezogene Wörter und fehlende Satzzeichen.",cl33f:"Text- und Notizspalten werden ergänzt statt überschrieben.",
   bt_chain:"Mehrere Befehle in einem Satz",bt_chain_d:"Befehle mit „und dann“ verbinden. Du prüfst sie weiterhin vor dem Ausführen.",vx_later:"wird nach den Schritten davor geprüft",vx_then:"und dann",vx_stepfail:"Schritt {n} hat nicht geklappt: {e}",cl34a:"Kontovorschläge zeigen nur Leute, mit denen du schon geteilt hast.",cl34b:"Beta: mehrere Befehle in einem Satz.",
@@ -930,6 +933,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  lib_fail:"No se pudo cargar el componente adicional (¿internet?).", grp_label:"Grupo de columnas (opcional)", rule_title:"Reglas …", rule_hint:"Cuando esto ocurre con una fila, pasa a la otra lista. Se aplica a tus propias acciones.", rule_done:"Se marca la fila como hecha", rule_when:"Cuando", rule_to:"Mover a", rule_none:"No hay ninguna lista adecuada. Las filas cifradas solo pasan a listas cifradas.", rule_cols:"No se movió: en «{n}» falta una columna equivalente.", rule_moved:"Movida a «{n}».", ocr_title:"Foto a filas …", ocr_hint:"El texto se lee en tu dispositivo. El texto impreso funciona bien; la letra a mano, a menudo no.", ocr_busy:"Leyendo la foto …", ocr_check:"Revisa las líneas y añádelas.", ocr_none:"No se encontró texto.", ocr_fail:"Error al leer: {e}", vn_title:"Nota de voz", vn_hint:"Se guarda solo en este dispositivo, no se sube.", vn_rec:"Grabar", vn_stop:"Parar", vn_text:"Escribir en notas", vn_added:"Añadido a las notas.", n2s_item:"Lista de la nota → subtareas", n2s_none:"No hay líneas de lista nuevas en la nota.", n2s_done:"{n} subtareas añadidas", csv_subs:"Subtareas", fill_item:"Rellenar hacia abajo …", share_title_in:"Añadir texto compartido", share_nolist:"No hay ninguna lista en la que puedas escribir.", qr_btn:"Mostrar código QR", bug_btn:"Informe de errores", bug_hint:"Incluye versión, navegador y errores recientes. Revísalo antes de compartirlo.", cl35a:"Las reglas mueven filas automáticamente a otra lista.", cl35b:"Convierte la foto de una lista en filas; graba notas de voz.", cl35c:"Grupos de columnas, rellenar hacia abajo, subtareas desde notas y en CSV.", cl35d:"Deslizar en el móvil, compartir texto con la web y código de recuperación en QR.",
   wh_small:"No hay memoria suficiente para ese modelo; se usa el pequeño.",lb_folder:"Carpeta de copia: {d}",lb_ext:"Guardar también en Documentos/TPC2Do",lb_ext_d:"Otras apps y personas con tu dispositivo pueden leer este archivo. Activa el cifrado para protegerlo.",rem_day:"Vence hoy: {t}",rem_due_sum:"{n} tareas vencen o están atrasadas.",rem_test:"Enviar notificación de prueba",rem_test_msg:"Las notificaciones funcionan.",rem_test_sent:"Prueba enviada. Si no aparece nada, revisa los ajustes del sistema.",cl34c:"Una sola ventana de contraseña; sigues conectado si falla la red.",cl34d:"Las plantillas cuentan desde hoy; nada empieza atrasado.",cl34e:"Copia en vivo corregida en escritorio; en Android también en Documentos.",cl34f:"Mejores recordatorios y voz en Android.",
   cl33e:"Los comandos toleran palabras mal entendidas o unidas y la falta de puntuación.",cl33f:"Las columnas de texto y notas se amplían en lugar de sobrescribirse.",
   bt_chain:"Varios comandos en una frase",bt_chain_d:"Une comandos con «y luego». Los revisas antes de ejecutar.",vx_later:"se comprueba después de los pasos anteriores",vx_then:"y luego",vx_stepfail:"El paso {n} falló: {e}",cl34a:"Las sugerencias de cuentas muestran solo personas con las que ya has compartido.",cl34b:"Beta: varios comandos en una frase.",
@@ -1395,6 +1399,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  lib_fail:"Impossibile caricare il componente aggiuntivo (internet?).", grp_label:"Gruppo di colonne (facoltativo)", rule_title:"Regole …", rule_hint:"Quando succede a una riga, passa nell’altra lista. Vale per le tue azioni.", rule_done:"La riga viene spuntata", rule_when:"Quando", rule_to:"Sposta in", rule_none:"Non c’è una lista adatta. Le righe cifrate passano solo in liste cifrate.", rule_cols:"Non spostata: in «{n}» manca una colonna corrispondente.", rule_moved:"Spostata in «{n}».", ocr_title:"Da foto a righe …", ocr_hint:"Il testo viene letto sul tuo dispositivo. Lo stampato va bene, la scrittura a mano spesso no.", ocr_busy:"Lettura della foto …", ocr_check:"Controlla le righe, poi aggiungile.", ocr_none:"Nessun testo trovato.", ocr_fail:"Lettura non riuscita: {e}", vn_title:"Nota vocale", vn_hint:"Salvata solo su questo dispositivo, non caricata.", vn_rec:"Registra", vn_stop:"Ferma", vn_text:"Scrivi nelle note", vn_added:"Aggiunto alle note.", n2s_item:"Elenco nella nota → sottoattività", n2s_none:"Nessuna nuova riga di elenco nella nota.", n2s_done:"{n} sottoattività aggiunte", csv_subs:"Sottoattività", fill_item:"Riempi verso il basso …", share_title_in:"Aggiungi testo condiviso", share_nolist:"Non c’è una lista in cui puoi scrivere.", qr_btn:"Mostra codice QR", bug_btn:"Segnalazione errori", bug_hint:"Contiene versione, browser ed errori recenti. Controlla prima di condividerla.", cl35a:"Le regole spostano automaticamente le righe in un’altra lista.", cl35b:"La foto di un elenco diventa righe; registra note vocali.", cl35c:"Gruppi di colonne, riempimento, sottoattività dalle note e nel CSV.", cl35d:"Scorrimento sul telefono, condivisione di testo con la web app, codice di recupero in QR.",
   wh_small:"Memoria insufficiente per quel modello; uso quello piccolo.",lb_folder:"Cartella di backup: {d}",lb_ext:"Salva anche in Documenti/TPC2Do",lb_ext_d:"Altre app e persone con il tuo dispositivo possono leggere il file. Attiva la crittografia per proteggerlo.",rem_day:"Scade oggi: {t}",rem_due_sum:"{n} attività sono in scadenza o in ritardo.",rem_test:"Invia notifica di prova",rem_test_msg:"Le notifiche funzionano.",rem_test_sent:"Prova inviata. Se non appare nulla, controlla le impostazioni di sistema.",cl34c:"Una sola finestra password; resti connesso se cade la rete.",cl34d:"I modelli contano da oggi; nulla parte già scaduto.",cl34e:"Backup live corretto su desktop; su Android anche in Documenti.",cl34f:"Promemoria e voce migliorati su Android.",
   cl33e:"I comandi tollerano parole fraintese o unite e la punteggiatura mancante.",cl33f:"Le colonne di testo e note vengono ampliate invece che sovrascritte.",
   bt_chain:"Più comandi in una frase",bt_chain_d:"Unisci i comandi con “e poi”. Li controlli prima di eseguirli.",vx_later:"verificato dopo i passaggi precedenti",vx_then:"e poi",vx_stepfail:"Passaggio {n} non riuscito: {e}",cl34a:"I suggerimenti mostrano solo persone con cui hai già condiviso.",cl34b:"Beta: più comandi in una frase.",
@@ -1860,6 +1865,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  lib_fail:"Impossible de charger le module supplémentaire (internet ?).", grp_label:"Groupe de colonnes (facultatif)", rule_title:"Règles …", rule_hint:"Quand cela arrive à une ligne, elle passe dans l’autre liste. S’applique à vos propres actions.", rule_done:"La ligne est cochée", rule_when:"Quand", rule_to:"Déplacer vers", rule_none:"Aucune liste ne convient. Les lignes chiffrées ne vont que dans des listes chiffrées.", rule_cols:"Non déplacée : il manque une colonne correspondante dans « {n} ».", rule_moved:"Déplacée vers « {n} ».", ocr_title:"Photo vers lignes …", ocr_hint:"Le texte est lu sur votre appareil. L’imprimé fonctionne bien, l’écriture manuscrite souvent moins.", ocr_busy:"Lecture de la photo …", ocr_check:"Vérifiez les lignes puis ajoutez-les.", ocr_none:"Aucun texte trouvé.", ocr_fail:"Échec de la lecture : {e}", vn_title:"Note vocale", vn_hint:"Enregistrée uniquement sur cet appareil, non envoyée.", vn_rec:"Enregistrer", vn_stop:"Arrêter", vn_text:"Écrire dans les notes", vn_added:"Ajouté aux notes.", n2s_item:"Liste de la note → sous-tâches", n2s_none:"Aucune nouvelle ligne de liste dans la note.", n2s_done:"{n} sous-tâches ajoutées", csv_subs:"Sous-tâches", fill_item:"Recopier vers le bas …", share_title_in:"Ajouter le texte partagé", share_nolist:"Aucune liste dans laquelle vous pouvez écrire.", qr_btn:"Afficher le code QR", bug_btn:"Rapport d’erreur", bug_hint:"Contient la version, le navigateur et les erreurs récentes. Vérifiez avant de partager.", cl35a:"Les règles déplacent automatiquement des lignes vers une autre liste.", cl35b:"La photo d’une liste devient des lignes ; notes vocales.", cl35c:"Groupes de colonnes, recopie vers le bas, sous-tâches depuis les notes et en CSV.", cl35d:"Balayage sur mobile, partage de texte vers l’appli web, code de récupération en QR.",
   wh_small:"Mémoire insuffisante pour ce modèle ; le petit est utilisé.",lb_folder:"Dossier de sauvegarde : {d}",lb_ext:"Enregistrer aussi dans Documents/TPC2Do",lb_ext_d:"D’autres applis et personnes ayant votre appareil peuvent lire ce fichier. Activez le chiffrement.",rem_day:"À faire aujourd’hui : {t}",rem_due_sum:"{n} tâches sont à faire ou en retard.",rem_test:"Envoyer une notification d’essai",rem_test_msg:"Les notifications fonctionnent.",rem_test_sent:"Essai envoyé. Si rien ne s’affiche, vérifiez les réglages du système.",cl34c:"Une seule fenêtre de mot de passe ; vous restez connecté sans réseau.",cl34d:"Les modèles comptent à partir d’aujourd’hui ; rien n’est en retard.",cl34e:"Sauvegarde en direct réparée ; sur Android aussi dans Documents.",cl34f:"Rappels et voix améliorés sur Android.",
   cl33e:"Les commandes tolèrent les mots mal compris ou collés et l’absence de ponctuation.",cl33f:"Les colonnes de texte et de notes sont complétées au lieu d’être écrasées.",
   bt_chain:"Plusieurs commandes en une phrase",bt_chain_d:"Reliez les commandes avec « et puis ». Vous les vérifiez avant d’exécuter.",vx_later:"vérifié après les étapes précédentes",vx_then:"et puis",vx_stepfail:"Échec de l’étape {n} : {e}",cl34a:"Les suggestions ne montrent que les personnes avec qui vous avez déjà partagé.",cl34b:"Bêta : plusieurs commandes en une phrase.",
@@ -2327,7 +2333,7 @@ fr: {
 
 /* ---------- Preferences (language etc.) ---------- */
 const PREF_KEY = 'tpc2do_prefs';
-const prefs = { lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
+const prefs = { rules: {}, lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
   contrast: false, betaMulti: false, betaTrans: false, deepl: true, trEngine: 'auto', labels: {}, labelDefs: [], vcOn: true, expWhisper: false, whModel: 'base', ntClearedAt: 0, ntDueGone: {}, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, mention: true, browser: false } };
 prefs.haptic = true; prefs.autoDark = { on: false, from: '19:00', to: '07:00' }; prefs.opened = {}; prefs.pins = []; prefs.listAccent = {};
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
@@ -2620,10 +2626,11 @@ const KEYS = (() => {
         let done = false;
         modal(`<h3>🔑 ${TE(team ? 'rc_title_team' : 'rc_title')}</h3>${team ? `<p><b>${TE('rc_team_note')}</b></p>` : ''}<p class="muted">${TE('rc_text')}</p>
           <div class="rccode" id="rcC" style="font:700 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-align:center;padding:14px 8px;margin:10px 0;border:1px dashed var(--line);border-radius:10px;user-select:all;word-break:break-all">${esc(code)}</div>
-          <div class="row gap wrapx"><button class="btn" id="rcCp">${TE('rc_copy')}</button><button class="btn" id="rcDl">${TE('rc_download')}</button></div>
+          <div class="row gap wrapx"><button class="btn" id="rcCp">${TE('rc_copy')}</button><button class="btn" id="rcDl">${TE('rc_download')}</button><button class="btn" id="rcQr">${TE('qr_btn')}</button></div><div id="rcQrB"></div>
           <label class="check small" style="margin:12px 0"><input type="checkbox" id="rcOk">${TE('rc_saved')}</label>
           <div class="actions"><span class="spacer"></span><button class="btn primary" id="rcGo" disabled>${TE('rc_continue')}</button></div>`,
         (m, close) => {
+          $('#rcQr', m).onclick = () => showQr(code, $('#rcQrB', m));
           $('#rcOk', m).onchange = e => { $('#rcGo', m).disabled = !e.target.checked; };
           $('#rcCp', m).onclick = () => { try { navigator.clipboard.writeText(code); toast('✓'); } catch (e) {} };
           $('#rcDl', m).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['TPC2Do recovery code\n' + code + '\n'], { type: 'text/plain' })); a.download = 'tpc2do-recovery-code.txt'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
@@ -4725,7 +4732,7 @@ const MQ = window.matchMedia ? matchMedia('(max-width: 700px)') : { matches: fal
 const isMobile = () => prefs.mobile === 'on' || (prefs.mobile === 'auto' && MQ.matches);
 try { MQ.addEventListener('change', () => { if ($('#sheetWrap')) drawTable(); }); } catch (e) {}
 function mrowHTML(t) {
-  const cols = visibleCols(), lk = rowLocked(t), ro0 = state.role === 'view', pne = !ro0 && permNoEdit(t), ro = ro0 || lk || pne, rc = ro0 || lk || (pne && !pOK('check')), chips = [];
+  const cols = GRP.cols(visibleCols()), lk = rowLocked(t), ro0 = state.role === 'view', pne = !ro0 && permNoEdit(t), ro = ro0 || lk || pne, rc = ro0 || lk || (pne && !pOK('check')), chips = [];
   cols.forEach(c => {
     if (c.type === 'task') return;
     const v = t.data ? t.data[c.id] : undefined;
@@ -4742,7 +4749,7 @@ function mrowHTML(t) {
 function tableHTML() {
   fmMemo.clear();
   if (isMobile()) return mTableHTML();
-  const cols = visibleCols(), ro = state.role === 'view', noCols = !!state.perms && !state.perms.add_cols, noAdd = !!state.perms && !state.perms.add_rows;
+  const cols = GRP.cols(visibleCols()), ro = state.role === 'view', noCols = !!state.perms && !state.perms.add_cols, noAdd = !!state.perms && !state.perms.add_rows;
   const cw = (k, d) => Math.max(50, Math.min(900, (state.widths && state.widths[k]) || d));
   const W = { chk: 46, task: 330, notes: 280, sub: 220, custom: 170, add: 46 };
   const widths = [cw('chk', W.chk), ...cols.map(c => cw(c.id, W[c.type] || W.custom)), ...(ro ? [] : [W.add])];
@@ -4916,7 +4923,8 @@ function drawTable() {
     let s0 = null, s1 = null; if (!isW) try { s0 = ae.selectionStart; s1 = ae.selectionEnd; } catch (e) {}
     keep = tae ? { id: ae.closest('tr[data-id]').dataset.id, f: tae.dataset.f, cf: tae.dataset.cf, s0, s1, w: isW, off: isW ? caretOffset(ae) : 0 } : null;
   }
-  wrap.innerHTML = tableHTML();
+  wrap.innerHTML = GRP.bar() + tableHTML();
+  VNOTE.paint(wrap);
   wrap.scrollLeft = sl; wrap.scrollTop = st;
   wrap.querySelectorAll('textarea').forEach(fit);
   if (keep && (keep.f || keep.cf)) {
@@ -5036,7 +5044,7 @@ function multiMenu(x, y) {
         { title: t.title, notes: t.notes, sub_list_id: t.sub_list_id, data: JSON.parse(JSON.stringify(t.data || {})) }, { position: posFor(t.id, 'below') }), false); } },
     { ic: '🔁', k: 'cm_repeat', fn: () => repeatModal(tasks) },
     { ic: '🔗', k: 'cm_link', fn: () => subModal(tasks) },
-    ...(state.role !== 'view' ? [{ ic: '✎', k: 'bulk_set', fn: () => bulkSet(tasks) }] : []),
+    ...(state.role !== 'view' ? [{ ic: '✎', k: 'bulk_set', fn: () => bulkSet(tasks) }, { ic: '↓', av: ico('arrowdown', 16), k: 'fill_item', fn: () => fillDown(tasks) }] : []),
     '-',
     { ic: '🗑', k: 'cm_delete', danger: true, fn: async () => {
       if (prefs.confirmDelete && !(await confirmBox(T('confirm_tasks', { n })))) return;
@@ -5066,6 +5074,8 @@ function openCtx(x, y, task) {
   if (sub) items.push({ ic: '↗', av: ico('goto', 16), k: 'cm_goto', fn: () => openSub(sub.id) });
   if (!ro) {
     items.push({ ic: '☰', av: ico('tree', 16), k: 'st_sub_menu', fn: () => stModal(task) });
+    if (noteBullets(task).length) items.push({ ic: '☰', av: ico('tree', 16), k: 'n2s_item', fn: () => noteToSubs(task) });
+    items.push({ ic: '', av: ico('mic', 16), k: 'vn_title', fn: () => VNOTE.modal(task) });
     items.push({ ic: '🔗', av: ico('link', 16), k: 'cm_link', fn: () => subModal(task) });
     if (subIds(task).length) items.push({ ic: '✕', av: ico('unlink', 16), k: 'cm_unlink', fn: () => unlinkSub(task) });
     if (!permNoDelete(task)) items.push('-', { ic: '🗑', av: ico('trash', 16), k: 'cm_delete', danger: true, fn: () => askDeleteTask(task) });
@@ -5450,6 +5460,7 @@ function updateStatus() {
   s.textContent = (pending.size || inflight) ? T('saving') : T('saved');
 }
 function queueSave(id, patch, delay = 600) {
+  if (patch.data || patch.done) RULES.check(id, patch);
   const p = pending.get(id) || { patch: {}, timer: null, list: state.cur && state.cur.id };
   Object.assign(p.patch, patch); clearTimeout(p.timer);
   p.timer = setTimeout(() => flush(id), delay);
@@ -5546,6 +5557,235 @@ function subModal(t0) {
     };
   });
 }
+
+/* ---------- Round 35: rules, photo import, column groups, voice notes, swipe, fill down, share target, QR, bug report ---------- */
+const lazyScript = src => new Promise((res, rej) => { if (document.querySelector(`script[data-lazy="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.dataset.lazy = src; s.onload = () => res(); s.onerror = () => { s.remove(); rej(new Error(T('lib_fail'))); }; document.head.appendChild(s); });
+
+/* column groups: the name is part of the column, open/closed is remembered per device */
+const GRP = {
+  key: () => 'tpc2do_grp_' + state.cur.id,
+  closed() { try { return new Set(JSON.parse(localStorage.getItem(this.key()) || '[]')); } catch (e) { return new Set(); } },
+  cols(cols) { const c = this.closed(); return cols.filter(x => x.type === 'task' || !x.group || !c.has(x.group)); },
+  bar() {
+    const names = [...new Set(visibleCols().filter(c => c.type !== 'task' && c.group).map(c => c.group))]; if (!names.length) return '';
+    const c = this.closed();
+    return `<div class="grpbar">${names.map(n => `<button class="btn small" data-grp="${esc(n)}" aria-expanded="${!c.has(n)}">${c.has(n) ? '▸' : '▾'} ${esc(n)}</button>`).join('')}</div>`;
+  },
+  toggle(n) { const c = this.closed(); if (c.has(n)) c.delete(n); else c.add(n); try { localStorage.setItem(this.key(), JSON.stringify([...c])); } catch (e) {} drawTable(); }
+};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-grp]'); if (b) GRP.toggle(b.dataset.grp); });
+
+/* rules: "when a row is ticked (or gets a choice value), move it to list X" – only for your own actions */
+const RULES = {
+  hash: s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.codePointAt(0)) | 0; return h; },     // choice texts are not stored in readable form
+  of: lid => ((prefs.rules || {})[lid] || []),
+  targets: l => state.lists.filter(x => x.id !== l.id && LDB.isList(x.id) === LDB.isList(l.id) && !(l.enc && !x.enc) && roleOk(x)),
+  queued: new Set(),
+  check(id, patch) {
+    if (!state.cur) return; const t = taskById(id); if (!t || (t.data && t.data._rec)) return;
+    const rule = this.of(state.cur.id).find(r => r.col ? (patch.data && t.data && t.data[r.col] != null && this.hash(t.data[r.col]) === r.val) : patch.done === true);
+    if (!rule || this.queued.has(id)) return;
+    this.queued.add(id); setTimeout(() => this.move(id, rule.to).finally(() => this.queued.delete(id)), 900);
+  },
+  async move(id, to) {
+    const from = state.cur, t = from && taskById(id), l = state.lists.find(x => x.id === to);
+    if (!t || !l || !this.targets(from).some(x => x.id === to) || rowLocked(t) || permNoDelete(t)) return;
+    try {
+      await flushAllWait();
+      const src = effCols(), data = {};
+      for (const [k, v] of Object.entries(t.data || {})) {
+        if (k.startsWith('_')) { if (k !== '_rec' && k !== '_show') data[k] = v; continue; }
+        const a = src.find(c => c.id === k), b = a && (l.columns || []).find(c => c.type === a.type && c.name === a.name);
+        if (b) data[b.id] = v; else if (a && v !== '' && v != null) return toast(T('rule_cols', { n: l.title }), true);   // never drop a value silently
+      }
+      const r = await sb.from('tasks').select('position').eq('list_id', to); if (r.error) throw r.error;
+      const nt = { id: uuid(), list_id: to, position: (r.data || []).reduce((m, x) => Math.max(m, x.position), 0) + 1, done: t.done, done_at: t.done_at, title: t.title, notes: t.notes, sub_list_id: t.sub_list_id, data };
+      const row = listEnc(to) ? Object.assign({}, nt, await E2E.encPatch(to, { title: nt.title, notes: nt.notes, data: nt.data })) : nt;
+      const ins = await sb.from('tasks').insert(row); if (ins.error) throw ins.error;
+      await VNOTE.rekey(t.id, nt.id);
+      await deleteTask(t); toast(T('rule_moved', { n: l.title }));
+    } catch (e) { toast(T('save_fail', { msg: errText(e) }), true); }
+  },
+  modal() {
+    const l = state.cur, targets = this.targets(l), sels = effCols().filter(c => c.type === 'select');
+    const conds = [['', T('rule_done')], ...sels.flatMap(c => (c.opts || []).map(o => [c.id + '|' + this.hash(o), colName(c) + ' = ' + o]))];
+    const label = r => (conds.find(c => c[0] === (r.col ? r.col + '|' + r.val : '')) || ['', '?'])[1];
+    modal(`<h3>${TE('rule_title')}</h3><p class="muted small">${TE('rule_hint')}</p><div id="rlL"></div>
+      ${targets.length ? `<label>${TE('rule_when')}<select id="rlC">${conds.map(c => `<option value="${esc(c[0])}">${esc(c[1])}</option>`).join('')}</select></label>
+      <label>${TE('rule_to')}<select id="rlT">${targets.map(x => `<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label>` : `<p>${TE('rule_none')}</p>`}
+      <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('close')}</button>${targets.length ? `<button class="btn primary" id="rlA">${TE('add')}</button>` : ''}</div>`, (m, close) => {
+      const save = list => { prefs.rules = Object.assign({}, prefs.rules); if (list.length) prefs.rules[l.id] = list; else delete prefs.rules[l.id]; savePrefs(); draw(); };
+      const draw = () => {
+        $('#rlL', m).innerHTML = this.of(l.id).map((r, i) => { const x = state.lists.find(z => z.id === r.to); return `<div class="row gap"><span>${esc(label(r))} → ${esc(x ? x.title : '?')}</span><span class="spacer"></span><button class="btn small" data-del="${i}">${TE('remove')}</button></div>`; }).join('');
+        m.querySelectorAll('[data-del]').forEach(b => b.onclick = () => save(this.of(l.id).filter((_, i) => i !== +b.dataset.del)));
+      };
+      draw(); $('[data-x]', m).onclick = close;
+      const add = $('#rlA', m); if (add) add.onclick = () => { const [col, val] = $('#rlC', m).value.split('|'), to = $('#rlT', m).value; save([...this.of(l.id).filter(r => (r.col ? r.col + '|' + r.val : '') !== $('#rlC', m).value), col ? { col, val: +val, to } : { to }]); };
+    });
+  }
+};
+const roleOk = x => roleOf(x) !== 'view';
+
+/* photo of a list -> rows (text recognition in the browser) */
+const stripBullet = s => String(s).replace(/^\s*(?:[-*•+·–]|\d{1,3}[.)]|\[[ xX]?\]|[☐☑□])\s*/, '').trim();
+function ocrModal() {
+  modal(`<h3>${TE('ocr_title')}</h3><p class="muted small">${TE('ocr_hint')}</p><input type="file" id="ocF" accept="image/*"><div class="msg" id="ocM"></div>
+    <textarea id="ocT" rows="8" hidden></textarea><div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" id="ocOk" disabled>${TE('add')}</button></div>`, (m, close) => {
+    $('[data-x]', m).onclick = close;
+    $('#ocF', m).onchange = async e => {
+      const f = e.target.files[0]; if (!f) return; const msg = $('#ocM', m); msg.textContent = T('ocr_busy');
+      try {
+        await lazyScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+        const lang = ({ de: 'deu', es: 'spa', it: 'ita', fr: 'fra' })[prefs.lang] || 'eng';
+        const r = await Tesseract.recognize(f, lang);
+        const text = r.data.text.split('\n').map(stripBullet).filter(Boolean).join('\n');
+        msg.textContent = text ? T('ocr_check') : T('ocr_none'); const ta = $('#ocT', m); ta.value = text; ta.hidden = !text; $('#ocOk', m).disabled = !text;
+      } catch (x) { msg.textContent = T('ocr_fail', { e: (x && x.message) || String(x) }); }
+    };
+    $('#ocOk', m).onclick = async () => {
+      const lines = $('#ocT', m).value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 100); close();
+      let pos = state.tasks.reduce((mx, x) => Math.max(mx, x.position), 0);
+      for (const title of lines) await insertTask({ id: uuid(), list_id: state.cur.id, done: false, done_at: null, title, notes: '', sub_list_id: null, data: {}, position: ++pos, created_at: new Date().toISOString(), created_by: state.user ? state.user.id : null }, false);
+    };
+  });
+}
+
+/* voice notes: stored only on this device, never uploaded */
+const VNOTE = {
+  db() { return new Promise((res, rej) => { const r = indexedDB.open('tpc2do_voice', 1); r.onupgradeneeded = () => r.result.createObjectStore('n'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async op(mode, fn) { const db = await this.db(); return new Promise((res, rej) => { const tx = db.transaction('n', mode), q = fn(tx.objectStore('n')); tx.oncomplete = () => { db.close(); res(q && q.result); }; tx.onerror = () => { db.close(); rej(tx.error); }; }); },
+  ids() { try { return new Set(JSON.parse(localStorage.getItem('tpc2do_vn') || '[]')); } catch (e) { return new Set(); } },
+  mark(id, on) { const s = this.ids(); if (on) s.add(id); else s.delete(id); try { localStorage.setItem('tpc2do_vn', JSON.stringify([...s])); } catch (e) {} },
+  async rekey(a, b) { if (!this.ids().has(a)) return; const blob = await this.op('readonly', s => s.get(a)); if (blob) { await this.op('readwrite', s => s.put(blob, b)); this.mark(b, true); } await this.op('readwrite', s => s.delete(a)); this.mark(a, false); },
+  paint(wrap) { const s = this.ids(); if (s.size) wrap.querySelectorAll('tr[data-id]').forEach(tr => tr.classList.toggle('hasvn', s.has(tr.dataset.id))); },
+  async modal(task) {
+    let blob = null, rec = null, url = '';
+    try { blob = await this.op('readonly', s => s.get(task.id)) || null; } catch (e) {}
+    const canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    modal(`<h3>${TE('vn_title')}</h3><p class="muted small">${TE('vn_hint')}</p><audio id="vnA" controls style="width:100%" hidden></audio>
+      <div class="row gap wrapx">${canRec ? `<button class="btn primary" id="vnR">${ico('mic', 16)} <span>${TE('vn_rec')}</span></button>` : `<span>${TE('vc_nomic')}</span>`}<button class="btn" id="vnT" hidden>${TE('vn_text')}</button><button class="btn danger" id="vnD" hidden>${TE('delete')}</button></div>
+      <div class="msg" id="vnM"></div><div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('close')}</button></div>`, (m, close) => {
+      const msg = x => { $('#vnM', m).textContent = x || ''; };
+      const show = () => { const a = $('#vnA', m); if (url) URL.revokeObjectURL(url); url = blob ? URL.createObjectURL(blob) : ''; a.hidden = !blob; if (blob) a.src = url; else a.removeAttribute('src'); $('#vnD', m).hidden = !blob; $('#vnT', m).hidden = !blob || state.role === 'view' || rowLocked(task) || permNoEdit(task); };
+      show(); $('[data-x]', m).onclick = close;
+      const rb = $('#vnR', m); if (rb) rb.onclick = async () => {
+        if (rec) { rec.stop(); return; }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), chunks = [];
+          if (!m.isConnected) return stream.getTracks().forEach(x => x.stop());
+          rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+          rec.onstop = async () => {
+            stream.getTracks().forEach(x => x.stop()); const b = new Blob(chunks, { type: rec.mimeType }); rec = null; $('span', rb).textContent = T('vn_rec');
+            try { await this.op('readwrite', s => s.put(b, task.id)); this.mark(task.id, true); blob = b; if (m.isConnected) show(); drawTable(); } catch (e) { toast(T('save_fail', { msg: e.message }), true); }
+          };
+          rec.start(); $('span', rb).textContent = T('vn_stop'); setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 120000);
+        } catch (e) { msg(T('pm_mic_fail', { e: e.name })); }
+      };
+      $('#vnD', m).onclick = async () => { await this.op('readwrite', s => s.delete(task.id)); this.mark(task.id, false); blob = null; show(); drawTable(); };
+      $('#vnT', m).onclick = async () => {
+        msg(T('vc_wh_working'));
+        try { const text = await WH.transcribe(blob); const t = taskById(task.id); if (t && text) { t.notes = (t.notes ? t.notes + '\n' : '') + text; queueSave(t.id, { notes: t.notes }, 0); drawTable(); } msg(text ? T('vn_added') : T('vc_err_nospeech')); }
+        catch (e) { msg(T('vc_wh_fail', { e: e.message })); }
+      };
+    }, () => { if (rec && rec.state === 'recording') rec.stop(); if (url) URL.revokeObjectURL(url); });
+  }
+};
+
+/* bullet lines in a note -> subtasks */
+const noteBullets = t => String(NN(t) || '').replace(/<br\s*\/?>/gi, '\n').split(/\r?\n/).map(l => rtStrip(l)).filter(l => /^\s*(?:[-*•+–]|\d{1,3}[.)]|\[[ xX]?\])\s+\S/.test(l));
+function noteToSubs(t) {
+  const have = new Set(stOf(t).map(x => x.t));
+  const add = noteBullets(t).map(l => ({ t: stripBullet(l).slice(0, 200), d: /^\s*(?:[-*]\s*)?\[[xX]\]/.test(l) })).filter(x => x.t && !have.has(x.t));
+  if (!add.length) return toast(T('n2s_none'));
+  t.data = Object.assign({}, t.data, { _st: [...stOf(t), ...add] }); queueSave(t.id, { data: t.data }, 0); drawTable(); toast(T('n2s_done', { n: add.length }));
+}
+/* subtasks in CSV: one "[x] text" line per subtask in its own column */
+const SUB_HEADS = ['subtasks', 'unteraufgaben', 'subtareas', 'sottoattività', 'sous-tâches'];
+const csvSubs = t => stOf(t).map(x => (x.d ? '[x] ' : '[ ] ') + String(x.t).replace(/\n/g, ' ')).join('\n');
+function csvTakeSubs(rows) {
+  const hr = rows.findIndex((r, i) => i < 10 && r.some(v => SUB_HEADS.includes(norm(v)))); if (hr < 0) return rows;
+  const i = rows[hr].findIndex(v => SUB_HEADS.includes(norm(v)));
+  rows.forEach((r, n) => { const [v] = r.splice(i, 1); if (n > hr && v) r._st = csvUnsafe(String(v)).split('\n').map(l => ({ d: /^\s*\[[xX]\]/.test(l), t: l.replace(/^\s*\[[ xX]?\]\s*/, '').trim() })).filter(x => x.t); });
+  return rows;
+}
+
+/* fill down: copy the value of the topmost selected row into the others */
+function fillDown(tasks) {
+  const order = [...undoneTasks(), ...doneTasks()], list = [...tasks].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const cols = visibleCols().filter(c => !['sub', 'formula'].includes(c.type));
+  modal(`<h3>${TE('fill_item')}</h3><label>${TE('bulk_col')}<select id="flC">${cols.map(c => `<option value="${esc(c.id)}">${esc(colName(c))}</option>`).join('')}</select></label>
+    <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" id="flOk">${TE('bulk_ok')}</button></div>`, (m, close) => {
+    $('[data-x]', m).onclick = close;
+    $('#flOk', m).onclick = () => {
+      const c = cols.find(x => x.id === $('#flC', m).value), src = list[0], rest = list.slice(1).filter(t => !rowLocked(t) && !permNoEdit(t));
+      rest.forEach(t => {
+        if (c.type === 'task' || c.type === 'notes') { const f = c.type === 'task' ? 'title' : 'notes'; t[f] = src[f]; queueSave(t.id, { [f]: t[f] }, 0); }
+        else { const d = Object.assign({}, t.data || {}), v = (src.data || {})[c.id]; if (v === undefined) delete d[c.id]; else d[c.id] = v; t.data = d; queueSave(t.id, { data: d }, 0); }
+      });
+      close(); drawTable(); toast(T('bulk_done', { n: rest.length }));
+    };
+  });
+}
+
+/* phone list: swipe right = done, swipe left = delete */
+(() => {
+  let s = null, block = 0;
+  document.addEventListener('touchstart', e => { const tr = e.target.closest && e.target.closest('.msheet tr[data-id]'); s = tr && e.touches.length === 1 && !e.target.closest('input,.stbox,button') ? { tr, x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, on: false } : null; }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!s) return; const dx = e.touches[0].clientX - s.x, dy = e.touches[0].clientY - s.y;
+    if (!s.on) { if (Math.abs(dy) > 12) { s = null; return; } if (Math.abs(dx) < 16) return; s.on = true; }
+    s.dx = dx; s.tr.style.transform = `translateX(${Math.max(-120, Math.min(120, dx))}px)`; s.tr.dataset.sw = dx > 80 ? 'done' : dx < -80 ? 'del' : '';
+  }, { passive: true });
+  const end = cancel => {
+    if (!s) return; const { tr, dx, on } = s; s = null; tr.style.transform = ''; delete tr.dataset.sw; if (!on) return; block = Date.now() + 500;
+    const t = taskById(tr.dataset.id); if (cancel || !t || Math.abs(dx) <= 80 || state.role === 'view' || rowLocked(t)) return;
+    if (dx > 0) { if (!permNoEdit(t) || pOK('check')) toggleDone(t); } else if (!permNoEdit(t) && !permNoDelete(t)) askDeleteTask(t);
+  };
+  document.addEventListener('touchend', () => end(false)); document.addEventListener('touchcancel', () => end(true));
+  document.addEventListener('click', e => { if (Date.now() < block && e.target.closest('.msheet')) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+
+/* text shared to the installed web app (share_target in the manifest) */
+(() => {
+  const q = new URLSearchParams(location.search), text = ['st', 'sx', 'su'].map(k => (q.get(k) || '').trim()).filter(Boolean).join(' ').slice(0, 2000);
+  if (!text) return; history.replaceState(null, '', location.pathname + location.hash);
+  const wait = setInterval(() => {
+    if (!state.ready || !state.user || document.querySelector('.overlay')) return;
+    clearInterval(wait); const lists = state.lists.filter(roleOk); if (!lists.length) return toast(T('share_nolist'), true);
+    modal(`<h3>${TE('share_title_in')}</h3><textarea id="shT" rows="3">${esc(text)}</textarea><label>${TE('vx_list')}<select id="shL">${lists.map(l => `<option value="${l.id}">${esc(l.title)}</option>`).join('')}</select></label>
+      <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" id="shOk">${TE('add')}</button></div>`, (m, close) => {
+      $('[data-x]', m).onclick = close;
+      $('#shOk', m).onclick = async () => {
+        const to = $('#shL', m).value, title = $('#shT', m).value.trim(); if (!title) return;
+        try {
+          const r = await sb.from('tasks').select('position').eq('list_id', to); if (r.error) throw r.error;
+          const t = { id: uuid(), list_id: to, position: (r.data || []).reduce((a, x) => Math.max(a, x.position), 0) + 1, done: false, title, notes: '', data: {} };
+          const ins = await sb.from('tasks').insert(listEnc(to) ? Object.assign(t, await E2E.encPatch(to, { title, notes: '', data: {} })) : t); if (ins.error) throw ins.error;
+          close(); location.hash = '#/list/' + to; toast(T('cal_added'));
+        } catch (e) { toast(T('save_fail', { msg: errText(e) }), true); }
+      };
+    });
+  }, 500);
+})();
+
+async function showQr(code, box) {
+  try { await lazyScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'); const q = qrcode(0, 'M'); q.addData(code); q.make(); box.innerHTML = `<div style="background:#fff;padding:8px;width:max-content;margin:8px auto">${q.createSvgTag(5, 4)}</div>`; }
+  catch (e) { toast((e && e.message) || String(e), true); }
+}
+
+/* error report for beta testers: technical data only, quoted texts are removed */
+const ERRLOG = [];
+const logErr = m => { ERRLOG.push(String(m).replace(/(["'„“«»])[^"'„“”«»]{0,200}(["'”“«»])/g, '$1…$2').slice(0, 200)); if (ERRLOG.length > 10) ERRLOG.shift(); };
+window.addEventListener('error', e => logErr(e.message + ' @' + e.lineno));
+window.addEventListener('unhandledrejection', e => logErr((e.reason && e.reason.message) || e.reason));
+function bugModal() {
+  const text = ['TPC2Do ' + APP_VERSION, navigator.userAgent, 'lang ' + prefs.lang + ', theme ' + prefs.theme + ', ' + innerWidth + 'x' + innerHeight + (LOCAL.on ? ', local mode' : '') + (navigator.onLine ? '' : ', offline'), '', ...(ERRLOG.length ? ERRLOG : ['no errors recorded'])].join('\n');
+  modal(`<h3>${TE('bug_btn')}</h3><p class="muted small">${TE('bug_hint')}</p><textarea id="bgT" rows="10" spellcheck="false">${esc(text)}</textarea>
+    <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('close')}</button><button class="btn primary" id="bgC">${TE('copy')}</button></div>`, (m, close) => {
+    $('[data-x]', m).onclick = close; $('#bgC', m).onclick = () => { const a = $('#bgT', m); a.select(); try { navigator.clipboard.writeText(a.value); toast('✓'); } catch (e) {} };
+  });
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#bugBtn')) bugModal(); });
 
 /* ---------- Custom columns ---------- */
 const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link' };
@@ -5680,6 +5920,7 @@ function colModal(col, forceType) {
   const curType = forceType || (col ? col.type : 'text');
   modal(`<h3>${TE(col ? 'col_edit' : 'col_new')}</h3>
     <label>${TE('col_name')}<input id="cn" maxlength="40" value="${esc(col ? (col.name || (builtin ? colName(col) : '')) : '')}"></label>
+    ${col && col.type === 'task' ? '' : `<label>${TE('grp_label')}<input id="cgrp" maxlength="30" list="cgrpL" autocomplete="off" value="${esc(col && col.group || '')}"><datalist id="cgrpL">${[...new Set(others.map(c => c.group).filter(Boolean))].map(g => `<option value="${esc(g)}">`).join('')}</datalist></label>`}
     ${builtin ? '' : `<label>${TE('col_type')}<select id="ct">${typesFor(curType).map(k =>
       `<option value="${k}" ${curType === k ? 'selected' : ''} ${(k === 'priority' && hasPrio) ? 'disabled' : ''}>${TE(COL_TYPES[k])}</option>`).join('')}</select></label>
     <div id="fmBox" hidden><label>${TE('fm_label')}<textarea id="cf" rows="2" spellcheck="false" placeholder="{Amount} / 64">${esc(col && col.formula || '')}</textarea></label>
@@ -5757,6 +5998,7 @@ function colModal(col, forceType) {
         if (type === 'priority' && !$('#csort', m).checked) c.sort = false;
         cols.push(c);
       }
+      const gi = $('#cgrp', m); if (gi) { const c = col ? cols.find(x => x.id === col.id) : cols[cols.length - 1], g = gi.value.trim(); if (g) c.group = g; else delete c.group; }
       close(); await saveColumns(cols);
       changes.forEach(ch => { ch.t.data = ch.data; queueSave(ch.t.id, { data: ch.data }, 0); }); if (changes.length) drawTable();
     };
@@ -5911,6 +6153,7 @@ function csvItems() {
   if (imp.length) items.push({ ic: '', av: ico('arrowup', 16), k: 'grp_import', sub: imp });
   items.push('-');
   if (edit) { items.push(mk('tpl_save', 'copy', saveAsTemplate)); if (!local) items.push(mk('lf_item', 'backup', () => LF.modal())); }
+  if (edit) { items.push(mk('ocr_title', 'arrowup', ocrModal)); items.push(mk('rule_title', 'repeat', () => RULES.modal())); }
   items.push(mk('la_item', 'tag', listAccentModal));
   if (edit && beta('Replace')) items.push(mk('fr_item', 'repeat', replaceModal));
   if (edit && beta('Dup')) items.push(mk('dup_item', 'copy', dupModal));
@@ -5999,7 +6242,7 @@ function exportCsv() {
   fmMemo.clear();
   const en = prefs.lang === 'en', d = en ? ',' : ';', cols = visibleCols();
   const dec = v => en ? String(v) : String(v).replace('.', ',');
-  const head = [T('done'), ...cols.map(colName)];
+  const hasSt = state.tasks.some(t => stOf(t).length), head = [T('done'), ...cols.map(colName), ...(hasSt ? [T('csv_subs')] : [])];
   const cell = (t, c) => {
     const v = t.data ? t.data[c.id] : undefined;
     if (c.type === 'task') return csvSafe(t.title);
@@ -6013,7 +6256,7 @@ function exportCsv() {
     if (c.type === 'date' || c.type === 'due' || c.type === 'expire') return v || '';
     return csvSafe(v);
   };
-  const rows = [...undoneTasks(), ...doneTasks()].map(t => [t.done ? 'TRUE' : 'FALSE', ...cols.map(c => cell(t, c))]);
+  const rows = [...undoneTasks(), ...doneTasks()].map(t => [t.done ? 'TRUE' : 'FALSE', ...cols.map(c => cell(t, c)), ...(hasSt ? [csvSafe(csvSubs(t))] : [])]);
   const text = '﻿' + [head, ...rows].map(r => r.map(v => csvQuote(v, d)).join(d)).join('\r\n') + '\r\n';
   const name = (state.cur.title.replace(/[\\/:*?"<>|]+/g, '_').trim() || 'TPC2Do') + '.csv';
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name;
@@ -6113,7 +6356,7 @@ function importDialog(rows, hr0) {
   }, null, 'wide');
 }
 async function importCsvText(text) {
-  const rows = parseCsv(text);
+  const rows = csvTakeSubs(parseCsv(text));
   if (rows.length < 2) return toast(T('csv_empty'), true);
   const hr = findHeaderRow(rows);
   if (hr >= 0) {
@@ -6149,6 +6392,7 @@ async function doImport(rows, hr, map, skipped) {
       else if (k.startsWith('col:')) { const c = colOf(k.slice(4)); if (!c) return; const val = coerceCell(c, v); if (val !== undefined) t.data[c.id] = val; }
     });
     if (t.done) t.done_at = now;
+    if (r._st && r._st.length) t.data._st = r._st;
     return t;
   }).filter(t => t.title || t.notes || Object.keys(t.data).length).map(t => { t.position = ++pos; return t; });
   if (!made.length) return toast(T('csv_empty'), true);
@@ -7268,10 +7512,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.25-r34';
+const APP_VERSION = '2026.12.26-r35';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.26-r35', ['cl35a', 'cl35b', 'cl35c', 'cl35d']],
     ['2026.12.25-r34', ['cl34c', 'cl34d', 'cl34e', 'cl34f']],
     ['2026.12.25-r33b', ['cl33e', 'cl33f']],
     ['2026.12.25-r33', ['cl33a', 'cl33b', 'cl33c', 'cl33d', 'cl34a', 'cl34b']],
@@ -7504,7 +7749,7 @@ function renderSettings() {
     ${hasBetaList() ? `<section class="panel beta" data-sk="beta"><h3>🧪 ${TE('set_beta')}</h3><p class="muted small hint">${TE('beta_desc')}</p>
       <label class="check" style="margin-bottom:2px"><input type="checkbox" id="prefBetaRv" ${prefs.betaReview ? 'checked' : ''}>${TE('rv_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('rv_beta_d')}</p>
       ${['Replace', 'Dup', 'Rows', 'Freeze'].map(k => `<label class="check"><input type="checkbox" data-beta="${k}" ${prefs['beta' + k] ? 'checked' : ''}>${TE('bt_' + k.toLowerCase())}</label>`).join('')}
-      <label class="check" style="margin:8px 0 2px"><input type="checkbox" id="prefBetaKb" ${prefs.betaKanban ? 'checked' : ''}>${TE('kb_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('kb_beta_d')}</p><label class="check" style="margin:8px 0 2px"><input type="checkbox" data-beta="Chain" ${prefs.betaChain ? 'checked' : ''}>${TE('bt_chain')}</label><p class="muted small hint" style="margin-top:0">${TE('bt_chain_d')}</p><button class="btn small" id="prefDiag" type="button">${TE('diag_btn')}</button></section>` : ''}
+      <p><button class="btn small" id="bugBtn">${TE('bug_btn')}</button></p><label class="check" style="margin:8px 0 2px"><input type="checkbox" id="prefBetaKb" ${prefs.betaKanban ? 'checked' : ''}>${TE('kb_beta')}</label><p class="muted small hint" style="margin-top:0">${TE('kb_beta_d')}</p><label class="check" style="margin:8px 0 2px"><input type="checkbox" data-beta="Chain" ${prefs.betaChain ? 'checked' : ''}>${TE('bt_chain')}</label><p class="muted small hint" style="margin-top:0">${TE('bt_chain_d')}</p><button class="btn small" id="prefDiag" type="button">${TE('diag_btn')}</button></section>` : ''}
   </main>`;
   bindTop();
   const change = () => { applyAppearance(); savePrefs(); };
