@@ -188,11 +188,13 @@ table.sheet{border-collapse:separate;border-spacing:0;table-layout:fixed}
 /* embed: small frames, with a note above the logo */
 .roadbtn{float:right;margin-top:2px}.roadbtn+h2+.setmenu{clear:both}.modal.roadmodal{width:min(900px,94vw);max-width:none}.roadframe{width:100%;height:min(560px,68vh);border:1px solid #ccc;border-radius:8px}
 .sp-by{display:none}
-html.emb .sp-by{display:block;font:600 clamp(13px,4vmin,22px)/1.2 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+html.emb .sp-by{display:block;font:600 clamp(13px,4vmin,22px)/1.2 system-ui,sans-serif;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;text-align:center;opacity:0;margin-bottom:clamp(22px,8vmin,56px);animation:spBy .5s .9s forwards}
+@keyframes spBy{to{opacity:.7}}
 html.emb .sp-bird{width:min(54vw,320px,48vh)}
 html.emb .sp-word{font-size:clamp(34px,min(19vw,24vh),170px)}
 @media (prefers-reduced-motion:reduce){
   #splash *{animation:none!important;transform:none!important}
+  html.emb .sp-by{opacity:.7}
 }
 
 /* drag handles */
@@ -473,7 +475,7 @@ body.picking .sheet th[data-col]:hover,body.picking .sheet tbody td:hover{outlin
 .c-mtask .mm{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px} .mchip{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mchip.over{background:#fde2e1;color:#a11;border-color:#e9a9a5} .mchip.today{background:#fff1c9;color:#7a5600;border-color:#e3c36c}
 .mchip.p4,.mchip.p5{border-color:#e58;color:#b0224f} .mchip.p3{border-color:#d9a300;color:#8a6800}
-.pubhead{display:flex;align-items:center;gap:10px;justify-content:space-between}.pubhead h2{margin:4px 0}.publang{width:auto;flex:0 0 auto}.stf{display:flex;gap:6px;margin:2px 0 4px 26px}.stf input,.stf select{width:auto;font-size:12px;padding:2px 4px}.stmeta{font-size:11px;opacity:.65;margin-left:6px;white-space:nowrap}.stmeta.over{color:#d33;opacity:1}.c-bday small{display:block;opacity:.65;padding:0 6px}.c-bday.soon small{opacity:1;font-weight:600}.kbmv{margin-left:auto;white-space:nowrap}.kbnew{width:100%;box-sizing:border-box;margin-top:6px}.hol{font-size:10px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.holsel select{width:auto}.rowno{font-size:11px;opacity:.6;margin:0 4px;white-space:nowrap}.depw{opacity:.7;margin-right:4px}.grpbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px;position:sticky;left:0}tr.hasvn td.c-chk{box-shadow:inset 3px 0 0 var(--accent,#2b7)}.msheet tr[data-sw=done]{background:rgba(40,160,80,.22)}.msheet tr[data-sw=del]{background:rgba(220,60,60,.22)}.msheet tr[data-id]{touch-action:pan-y}
+.pubhead{display:flex;align-items:center;gap:10px;justify-content:space-between}.pubhead h2{margin:4px 0}.publang{width:auto;flex:0 0 auto}.stf{display:flex;gap:6px;margin:2px 0 4px 26px}.stf input,.stf select{width:auto;font-size:12px;padding:2px 4px}.stmeta{font-size:11px;opacity:.65;margin-left:6px;white-space:nowrap}.stmeta.over{color:#d33;opacity:1}.c-bday small{display:block;opacity:.65;padding:0 6px}.c-bday.soon small{opacity:1;font-weight:600}.kbmv{margin-left:auto;white-space:nowrap}.kbnew{width:100%;box-sizing:border-box;margin-top:6px}.hol{font-size:10px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.holsel select{width:auto}.goal{display:flex;align-items:center;justify-content:center;gap:4px}.goaln{background:none;border:0;color:inherit;font:inherit;cursor:pointer;min-width:3em}.goal.hit .goaln{font-weight:700;color:#2a9d55}.tl{max-height:60vh;overflow:auto}.tlh,.tlr{display:grid;grid-template-columns:minmax(90px,30%) 1fr;gap:8px;align-items:center}.tlh>div{display:flex;justify-content:space-between;font-size:11px;opacity:.65}.tln{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tlt{position:relative;height:20px}.tlt b{position:absolute;top:5px;height:10px;min-width:4px;border-radius:5px;background:var(--accent,#2563eb)}.tlt b.dn{opacity:.35}.tlnow{position:absolute;top:0;bottom:0;width:1px;background:#d33}.rowno{font-size:11px;opacity:.6;margin:0 4px;white-space:nowrap}.depw{opacity:.7;margin-right:4px}.grpbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px;position:sticky;left:0}tr.hasvn td.c-chk{box-shadow:inset 3px 0 0 var(--accent,#2b7)}.msheet tr[data-sw=done]{background:rgba(40,160,80,.22)}.msheet tr[data-sw=del]{background:rgba(220,60,60,.22)}.msheet tr[data-id]{touch-action:pan-y}
 .msheet td.c-chk{vertical-align:middle;text-align:center}
 .modal.mdetail{width:min(560px,100vw);max-width:100vw;min-height:min(70vh,640px)}
 @media (max-width:700px){.modal.mdetail{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.overlay:has(.mdetail){padding:0;align-items:stretch}}
@@ -759,6 +761,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  ty_goal:"Weekly goal", goal_set:"Times per week", tl_title:"Timeline", tl_hint:"Bars run from the first date column to the due date.", tl_empty:"No row has a date yet.", ics_export:"Calendar file (.ics)", ics_none:"No open row has a due date.", gh_title:"Import GitHub issues …", gh_hint:"Public repositories only, newest 100 entries. Run it again to add new issues and tick closed ones.", gh_go:"Import", gh_bad:"Please enter owner/repo.", gh_404:"Repository not found (or private).", gh_done:"{a} added, {c} ticked off", cl38a:"Timeline view and weekly goals with a counter.", cl38b:"Export due dates as a calendar file; import GitHub issues.", cl38c:"Embed intro: “Powered by” placed better.",
   cl37g:"The intro plays in the embed again.",
   ml_title_tr:"Translate the list title too", ml_title_run:"Run the translation once more so the title gets translated.", cl37f:"The list title stays as it is unless you choose to translate it.",
   road_btn:"TPC2Do to-do list", road_open:"Open in browser", cl37e:"The project’s own to-do list, reachable from the settings.",
@@ -857,6 +860,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  ty_goal:"Wochenziel", goal_set:"Mal pro Woche", tl_title:"Zeitleiste", tl_hint:"Die Balken laufen von der ersten Datumsspalte bis zur Fälligkeit.", tl_empty:"Noch keine Zeile hat ein Datum.", ics_export:"Kalenderdatei (.ics)", ics_none:"Keine offene Zeile hat eine Fälligkeit.", gh_title:"GitHub-Issues importieren …", gh_hint:"Nur öffentliche Repositorys, die neuesten 100 Einträge. Erneut ausführen ergänzt neue Issues und hakt geschlossene ab.", gh_go:"Importieren", gh_bad:"Bitte owner/repo eingeben.", gh_404:"Repository nicht gefunden (oder privat).", gh_done:"{a} hinzugefügt, {c} abgehakt", cl38a:"Zeitleiste und Wochenziele mit Zähler.", cl38b:"Fälligkeiten als Kalenderdatei exportieren; GitHub-Issues importieren.", cl38c:"Embed-Intro: „Powered by“ besser platziert.",
   cl37g:"Das Intro läuft im Embed wieder.",
   ml_title_tr:"Listentitel mit übersetzen", ml_title_run:"Starte die Übersetzung noch einmal, damit der Titel übersetzt wird.", cl37f:"Der Listentitel bleibt unverändert, außer du lässt ihn mit übersetzen.",
   road_btn:"TPC2Do To-do-Liste", road_open:"Im Browser öffnen", cl37e:"Die To-do-Liste des Projekts ist über die Einstellungen erreichbar.",
@@ -955,6 +959,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  ty_goal:"Meta semanal", goal_set:"Veces por semana", tl_title:"Cronología", tl_hint:"Las barras van desde la primera columna de fecha hasta el vencimiento.", tl_empty:"Ninguna fila tiene fecha todavía.", ics_export:"Archivo de calendario (.ics)", ics_none:"Ninguna fila abierta tiene vencimiento.", gh_title:"Importar issues de GitHub …", gh_hint:"Solo repositorios públicos, las 100 entradas más recientes. Al repetirlo se añaden los nuevos y se marcan los cerrados.", gh_go:"Importar", gh_bad:"Escribe owner/repo.", gh_404:"Repositorio no encontrado (o privado).", gh_done:"{a} añadidos, {c} marcados", cl38a:"Cronología y metas semanales con contador.", cl38b:"Exporta vencimientos como archivo de calendario; importa issues de GitHub.", cl38c:"Intro incrustada: «Powered by» mejor colocado.",
   cl37g:"La intro vuelve a mostrarse en la versión incrustada.",
   ml_title_tr:"Traducir también el título de la lista", ml_title_run:"Vuelve a ejecutar la traducción para traducir el título.", cl37f:"El título de la lista no cambia salvo que elijas traducirlo.",
   road_btn:"Lista de tareas de TPC2Do", road_open:"Abrir en el navegador", cl37e:"La lista de tareas del proyecto, accesible desde los ajustes.",
@@ -1427,6 +1432,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  ty_goal:"Obiettivo settimanale", goal_set:"Volte a settimana", tl_title:"Cronologia", tl_hint:"Le barre vanno dalla prima colonna data alla scadenza.", tl_empty:"Nessuna riga ha ancora una data.", ics_export:"File calendario (.ics)", ics_none:"Nessuna riga aperta ha una scadenza.", gh_title:"Importa issue di GitHub …", gh_hint:"Solo repository pubblici, le 100 voci più recenti. Ripetendo si aggiungono le nuove e si spuntano quelle chiuse.", gh_go:"Importa", gh_bad:"Inserisci owner/repo.", gh_404:"Repository non trovato (o privato).", gh_done:"{a} aggiunte, {c} spuntate", cl38a:"Cronologia e obiettivi settimanali con contatore.", cl38b:"Esporta le scadenze come file calendario; importa le issue di GitHub.", cl38c:"Intro incorporata: «Powered by» posizionato meglio.",
   cl37g:"L’intro torna a comparire nell’incorporamento.",
   ml_title_tr:"Traduci anche il titolo della lista", ml_title_run:"Esegui di nuovo la traduzione per tradurre il titolo.", cl37f:"Il titolo della lista resta invariato, a meno che tu non scelga di tradurlo.",
   road_btn:"Lista delle cose da fare di TPC2Do", road_open:"Apri nel browser", cl37e:"La lista delle cose da fare del progetto, dalle impostazioni.",
@@ -1899,6 +1905,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  ty_goal:"Objectif hebdomadaire", goal_set:"Fois par semaine", tl_title:"Chronologie", tl_hint:"Les barres vont de la première colonne de date à l’échéance.", tl_empty:"Aucune ligne n’a encore de date.", ics_export:"Fichier calendrier (.ics)", ics_none:"Aucune ligne ouverte n’a d’échéance.", gh_title:"Importer des issues GitHub …", gh_hint:"Dépôts publics uniquement, les 100 entrées les plus récentes. Relancer ajoute les nouvelles et coche les fermées.", gh_go:"Importer", gh_bad:"Saisissez owner/repo.", gh_404:"Dépôt introuvable (ou privé).", gh_done:"{a} ajoutées, {c} cochées", cl38a:"Chronologie et objectifs hebdomadaires avec compteur.", cl38b:"Exportez les échéances en fichier calendrier ; importez les issues GitHub.", cl38c:"Intro intégrée : « Powered by » mieux placé.",
   cl37g:"L’intro s’affiche de nouveau dans l’intégration.",
   ml_title_tr:"Traduire aussi le titre de la liste", ml_title_run:"Relancez la traduction pour traduire le titre.", cl37f:"Le titre de la liste reste inchangé sauf si vous choisissez de le traduire.",
   road_btn:"Liste de tâches de TPC2Do", road_open:"Ouvrir dans le navigateur", cl37e:"La liste de tâches du projet, accessible depuis les réglages.",
@@ -2373,7 +2380,7 @@ fr: {
 
 /* ---------- Preferences (language etc.) ---------- */
 const PREF_KEY = 'tpc2do_prefs';
-const prefs = { holState: '', rowNo: {}, rules: {}, lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
+const prefs = { ghRepo: {}, holState: '', rowNo: {}, rules: {}, lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
   contrast: false, betaMulti: false, betaTrans: false, deepl: true, trEngine: 'auto', labels: {}, labelDefs: [], vcOn: true, expWhisper: false, whModel: 'base', ntClearedAt: 0, ntDueGone: {}, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, mention: true, browser: false } };
 prefs.haptic = true; prefs.autoDark = { on: false, from: '19:00', to: '07:00' }; prefs.opened = {}; prefs.pins = []; prefs.listAccent = {};
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
@@ -4955,6 +4962,7 @@ function customCell(t, c, ro) {
     const o = c.opts || [], i = o.indexOf(v), known = !v || i >= 0;
     return `<td class="c-sel ${i >= 0 ? 'sc' + (i % 8) : ''}"><select data-cf="${c.id}" ${ro ? 'disabled' : ''} aria-label="${esc(c.name)}"><option value=""></option>${o.map(x => `<option value="${esc(x)}" ${v === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}${known ? '' : `<option value="${esc(v)}" selected>${esc(v)}</option>`}</select></td>`;
   }
+  if (c.type === 'goal') return goalCell(t, c, v, ro);
   if (c.type === 'birthday') { const b = bdayInfo(v); return `<td class="c-bday ${b && b.days <= 7 ? 'soon' : ''}"><input type="date" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}><small>${esc(bdayText(v))}</small></td>`; }
   if (c.type === 'stars') { const n = Math.max(0, Math.min(5, Number(v) || 0)); return `<td class="c-stars">${[1, 2, 3, 4, 5].map(k => `<button type="button" class="star ${k <= n ? 'on' : ''}" data-star="${k}" data-sc="${c.id}" ${ro ? 'disabled' : ''} aria-label="${k}">★</button>`).join('')}</td>`; }
   if (c.type === 'link') { const u = linkOf(v); return `<td class="c-link"><input type="text" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''} placeholder="https://">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="lnk" title="${esc(u)}">↗</a>` : ''}</td>`; }
@@ -6070,8 +6078,103 @@ document.addEventListener('click', e => {
   (m, close) => { $('[data-x]', m).onclick = close; }, null, 'roadmodal');
 });
 
+/* ---------- Round 38: timeline, weekly goals, calendar file, GitHub issues ---------- */
+const isoWeek = (d = new Date()) => { const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); x.setUTCDate(x.getUTCDate() + 4 - (x.getUTCDay() || 7)); const y = x.getUTCFullYear(); return y + '-W' + String(Math.ceil(((x - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7)).padStart(2, '0'); };
+/* a goal cell stores "week:count", so it starts at zero again every Monday */
+const goalCount = v => { const [w, n] = String(v || '').split(':'); return w === isoWeek() ? Number(n) || 0 : 0; };
+const goalTarget = c => Math.max(1, Math.min(99, Number(c.target) || 3));
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-goal],[data-goalset]'); if (!b || !state.cur) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.gc, c = effCols().find(x => x.id === id); if (!c) return;
+  if (b.dataset.goalset) {
+    if (!canManage(state.role)) return;
+    return modal(`<h3>${TE('goal_set')}</h3><input type="number" id="glN" min="1" max="99" value="${goalTarget(c)}"><div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" id="glOk">${TE('save')}</button></div>`, (m, close) => {
+      $('[data-x]', m).onclick = close;
+      $('#glOk', m).onclick = async () => { const n = Math.max(1, Math.min(99, parseInt($('#glN', m).value, 10) || 3)); close(); await saveColumns(cloneCols().map(x => x.id === id ? Object.assign({}, x, { target: n }) : x)); };
+    });
+  }
+  const holder = b.closest('[data-tid]'), t = holder && taskById(holder.dataset.tid); if (!t || state.role === 'view' || rowLocked(t) || permNoEdit(t)) return;
+  const n = Math.max(0, goalCount((t.data || {})[id]) + Number(b.dataset.goal));
+  t.data = Object.assign({}, t.data, { [id]: isoWeek() + ':' + n }); queueSave(t.id, { data: t.data }, 0);
+  holder.querySelector('.goaln').textContent = n + '/' + goalTarget(c); holder.classList.toggle('hit', n >= goalTarget(c));
+  if (+b.dataset.goal > 0 && n === goalTarget(c)) blip('tick');
+}, true);
+const goalCell = (t, c, v, ro) => {
+  const n = goalCount(v), max = goalTarget(c), btn = (d, s) => `<button type="button" class="icon" data-goal="${d}" data-gc="${c.id}" ${ro ? 'disabled' : ''} aria-label="${d > 0 ? '+1' : '-1'}">${s}</button>`;
+  return `<td class="c-goal"><div data-tid="${t.id}" class="goal ${n >= max ? 'hit' : ''}">${btn(-1, '−')}<button type="button" class="goaln" data-goalset="1" data-gc="${c.id}" title="${TE('goal_set')}">${n}/${max}</button>${btn(1, '+')}</div></td>`;
+};
+
+/* timeline: bar from the first date column to the due date */
+function timelineModal() {
+  const cols = effCols(), start = cols.find(c => c.type === 'date'), due = dueCol();
+  const iso = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? Date.parse(v + 'T00:00:00Z') / 864e5 : null;
+  const rows = [...undoneTasks(), ...doneTasks()].map(t => {
+    let a = start ? iso((t.data || {})[start.id]) : null, b = due ? iso((t.data || {})[due.id]) : null;
+    if (a == null) a = b; if (b == null) b = a; return a == null ? null : { t, a: Math.min(a, b), b: Math.max(a, b) };
+  }).filter(Boolean).sort((x, y) => x.a - y.a);
+  const day = n => new Date(n * 864e5).toLocaleDateString(prefs.lang, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  let body = `<p class="muted">${TE('tl_empty')}</p>`;
+  if (rows.length) {
+    const lo = rows[0].a, hi = Math.max(...rows.map(r => r.b)), span = hi - lo + 1, today = iso(todayStr());
+    const pct = n => (n / span * 100).toFixed(2) + '%';
+    body = `<div class="tl"><div class="tlh"><span></span><div><span>${esc(day(lo))}</span><span>${esc(day(hi))}</span></div></div>${rows.map(r => `<div class="tlr"><button type="button" class="linkbtn tln" data-o="${r.t.id}">${esc(rtStrip(String(TT(r.t) || '')).slice(0, 60) || T('hist_untitled'))}</button><div class="tlt">${today >= lo && today <= hi ? `<i class="tlnow" style="left:${pct(today - lo + 0.5)}"></i>` : ''}<b class="${r.t.done ? 'dn' : ''}" style="left:${pct(r.a - lo)};width:${pct(r.b - r.a + 1)}" title="${esc(day(r.a) + (r.b > r.a ? ' – ' + day(r.b) : ''))}"></b></div></div>`).join('')}</div>`;
+  }
+  modal(`<h3>${TE('tl_title')}</h3><p class="muted small">${TE('tl_hint')}</p>${body}<div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('close')}</button></div>`, (m, close) => {
+    $('[data-x]', m).onclick = close;
+    m.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { close(); openDetail(b.dataset.o); });
+  }, null, 'roadmodal');
+}
+
+/* calendar file with all open due dates (one-time export, not a subscription) */
+function icsText() {
+  const due = dueCol(), x = s => String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+  const fold = l => l.replace(/(.{60})(?=.)/gu, '$1\r\n ');
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), ev = [];
+  if (due) undoneTasks().forEach(t => {
+    const d = (t.data || {})[due.id]; if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return;
+    const tm = due.time && /^\d{2}:\d{2}$/.test((t.data || {})[due.id + '_t'] || '') ? t.data[due.id + '_t'].replace(':', '') + '00' : '';
+    const next = new Date(Date.parse(d + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10).replace(/-/g, ''), day = d.replace(/-/g, '');
+    ev.push('BEGIN:VEVENT', 'UID:' + t.id + '@tpc2do', 'DTSTAMP:' + stamp, ...(tm ? ['DTSTART:' + day + 'T' + tm, 'DURATION:PT30M'] : ['DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + next]), fold('SUMMARY:' + x(rtStrip(String(TT(t) || '')))), fold('DESCRIPTION:' + x(state.cur.title)), 'END:VEVENT');
+  });
+  return ev.length ? ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TPC2Do//EN', ...ev, 'END:VCALENDAR', ''].join('\r\n') : '';
+}
+function exportIcs() {
+  const text = icsText(); if (!text) return toast(T('ics_none'), true);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+  a.download = (state.cur.title.replace(/[\\/:*?"<>|]+/g, '_').trim() || 'TPC2Do') + '.ics'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
+}
+
+/* issues of a public GitHub repository as rows; running it again adds new ones and ticks closed ones */
+function ghModal() {
+  const lid = state.cur.id;
+  modal(`<h3>${TE('gh_title')}</h3><p class="muted small">${TE('gh_hint')}</p><input type="text" id="ghR" placeholder="owner/repo" autocapitalize="none" spellcheck="false" value="${esc((prefs.ghRepo || {})[lid] || '')}"><div class="msg" id="ghM"></div>
+    <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" id="ghOk">${TE('gh_go')}</button></div>`, (m, close) => {
+    $('[data-x]', m).onclick = close;
+    $('#ghOk', m).onclick = async () => {
+      const repo = $('#ghR', m).value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/(\.git)?\/*$/, '').split('/').slice(0, 2).join('/'), msg = $('#ghM', m);
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { msg.textContent = T('gh_bad'); return; }
+      $('#ghOk', m).disabled = true; msg.textContent = T('loading');
+      try {
+        const r = await fetch('https://api.github.com/repos/' + repo + '/issues?state=all&per_page=100');
+        if (!r.ok) throw new Error(r.status === 404 ? T('gh_404') : 'GitHub ' + r.status);
+        const issues = (await r.json()).filter(i => !i.pull_request);
+        if (!state.cur || state.cur.id !== lid) return;
+        let pos = state.tasks.reduce((a, t) => Math.max(a, t.position), 0), added = 0, ticked = 0;
+        for (const i of issues.reverse()) {
+          const have = state.tasks.find(t => t.data && t.data._gh === i.html_url);
+          if (have) { if (i.state === 'closed' && !have.done) { setDone(have, true); if (have.done) ticked++; } continue; }
+          if (i.state !== 'open') continue;
+          await insertTask({ id: uuid(), list_id: lid, done: false, done_at: null, title: '#' + i.number + ' ' + i.title, notes: i.html_url, sub_list_id: null, data: { _gh: i.html_url }, position: ++pos, created_at: new Date().toISOString(), created_by: state.user ? state.user.id : null }, false); added++;
+        }
+        prefs.ghRepo = Object.assign({}, prefs.ghRepo, { [lid]: repo }); savePrefs(); close(); drawTable(); toast(T('gh_done', { a: added, c: ticked }));
+      } catch (e) { msg.textContent = e.message; $('#ghOk', m).disabled = false; }
+    };
+  });
+}
+
 /* ---------- Custom columns ---------- */
-const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', birthday: 'ty_bday' };
+const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', birthday: 'ty_bday', goal: 'ty_goal' };
 const typesFor = cur => Object.keys(COL_TYPES);
 const AGGS = ['sum', 'avg', 'min', 'max', 'count'];
 const newColId = () => 'c' + Math.random().toString(36).slice(2, 8);
@@ -6430,13 +6533,14 @@ async function encOff(l) {
 }
 function csvItems() {
   const edit = state.role !== 'view', local = LDB.isList(state.cur.id), mk = (k, icon, fn) => ({ ic: '', av: ico(icon, 16), k, fn });
-  const exp = [mk('csv_export', 'arrowdown', exportCsv), mk('md_export', 'arrowdown', exportMd), ...(CAP ? [mk('print_file', 'arrowdown', () => printList())] : [mk('print_item', 'copy', () => printList()), mk('pdf_item', 'arrowdown', () => printList(true))])];
+  const exp = [mk('csv_export', 'arrowdown', exportCsv), mk('md_export', 'arrowdown', exportMd), mk('ics_export', 'arrowdown', exportIcs), ...(CAP ? [mk('print_file', 'arrowdown', () => printList())] : [mk('print_item', 'copy', () => printList()), mk('pdf_item', 'arrowdown', () => printList(true))])];
   const imp = edit ? [mk('csv_import', 'arrowup', importCsvPick), mk('gs_import', 'arrowup', importGoogleSheet)] : [];
   const items = [{ ic: '', av: ico('arrowdown', 16), k: 'grp_export', sub: exp }];
   if (imp.length) items.push({ ic: '', av: ico('arrowup', 16), k: 'grp_import', sub: imp });
   items.push('-');
   if (edit) { items.push(mk('tpl_save', 'copy', saveAsTemplate)); if (!local) items.push(mk('lf_item', 'backup', () => LF.modal())); }
-  if (edit) { items.push(mk('ocr_title', 'arrowup', ocrModal)); items.push(mk('rule_title', 'repeat', () => RULES.modal())); }
+  items.push(mk('tl_title', 'calendar', timelineModal));
+  if (edit) { items.push(mk('gh_title', 'arrowup', ghModal)); items.push(mk('ocr_title', 'arrowup', ocrModal)); items.push(mk('rule_title', 'repeat', () => RULES.modal())); }
   items.push(mk(ROWNO.on() ? 'no_off' : 'no_on', 'tag', () => ROWNO.toggle()));
   items.push(mk('la_item', 'tag', listAccentModal));
   if (edit && beta('Replace')) items.push(mk('fr_item', 'repeat', replaceModal));
@@ -7797,10 +7901,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.27-r37b-hotfix2';
+const APP_VERSION = '2026.12.27-r38';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.27-r38', ['cl38a', 'cl38b', 'cl38c']],
     ['2026.12.27-r37b-hotfix2', ['cl37g']],
     ['2026.12.27-r37b-hotfix', ['cl37f']],
     ['2026.12.27-r37b', ['cl37d', 'cl37e']],
