@@ -738,7 +738,7 @@ if (/^#\/?embed\//.test(location.hash)) document.documentElement.classList.add('
 /* Intro only on the start page, or when the app was not used for 30+ minutes (tab restored, browser reopened ...) */
 (function () { try {
   var h = location.hash.replace(/^#\/?/, ''), home = (h === ''), last = +localStorage.getItem('tpc2do_seen') || 0;
-  if (!home && Date.now() - last < 30 * 60 * 1000) { var sp = document.getElementById('splash'); if (sp) sp.remove(); }
+  if (!home && !/^embed\//.test(h) && Date.now() - last < 30 * 60 * 1000) { var sp = document.getElementById('splash'); if (sp) sp.remove(); }
 } catch (e) {} })();
 </script>
 <script src="config.js"></script>
@@ -759,6 +759,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  cl37g:"The intro plays in the embed again.",
   ml_title_tr:"Translate the list title too", ml_title_run:"Run the translation once more so the title gets translated.", cl37f:"The list title stays as it is unless you choose to translate it.",
   road_btn:"TPC2Do to-do list", road_open:"Open in browser", cl37e:"The project’s own to-do list, reachable from the settings.",
   cl37d:"Embed: no app popups, “Powered by” in the intro.",
@@ -856,6 +857,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  cl37g:"Das Intro läuft im Embed wieder.",
   ml_title_tr:"Listentitel mit übersetzen", ml_title_run:"Starte die Übersetzung noch einmal, damit der Titel übersetzt wird.", cl37f:"Der Listentitel bleibt unverändert, außer du lässt ihn mit übersetzen.",
   road_btn:"TPC2Do To-do-Liste", road_open:"Im Browser öffnen", cl37e:"Die To-do-Liste des Projekts ist über die Einstellungen erreichbar.",
   cl37d:"Embed: keine App-Popups, „Powered by“ im Intro.",
@@ -953,6 +955,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  cl37g:"La intro vuelve a mostrarse en la versión incrustada.",
   ml_title_tr:"Traducir también el título de la lista", ml_title_run:"Vuelve a ejecutar la traducción para traducir el título.", cl37f:"El título de la lista no cambia salvo que elijas traducirlo.",
   road_btn:"Lista de tareas de TPC2Do", road_open:"Abrir en el navegador", cl37e:"La lista de tareas del proyecto, accesible desde los ajustes.",
   cl37d:"Incrustado: sin ventanas de la app, «Powered by» en la intro.",
@@ -1424,6 +1427,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  cl37g:"L’intro torna a comparire nell’incorporamento.",
   ml_title_tr:"Traduci anche il titolo della lista", ml_title_run:"Esegui di nuovo la traduzione per tradurre il titolo.", cl37f:"Il titolo della lista resta invariato, a meno che tu non scelga di tradurlo.",
   road_btn:"Lista delle cose da fare di TPC2Do", road_open:"Apri nel browser", cl37e:"La lista delle cose da fare del progetto, dalle impostazioni.",
   cl37d:"Incorporamento: niente popup dell’app, «Powered by» nell’intro.",
@@ -1895,6 +1899,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  cl37g:"L’intro s’affiche de nouveau dans l’intégration.",
   ml_title_tr:"Traduire aussi le titre de la liste", ml_title_run:"Relancez la traduction pour traduire le titre.", cl37f:"Le titre de la liste reste inchangé sauf si vous choisissez de le traduire.",
   road_btn:"Liste de tâches de TPC2Do", road_open:"Ouvrir dans le navigateur", cl37e:"La liste de tâches du projet, accessible depuis les réglages.",
   cl37d:"Intégration : pas de fenêtres de l’appli, « Powered by » dans l’intro.",
@@ -3254,7 +3259,7 @@ else if (!reducedMotion) {
 }
 
 /* last-activity stamp (decides whether the intro plays again after a long break) */
-const touchSeen = () => { try { localStorage.setItem('tpc2do_seen', String(Date.now())); } catch (e) {} };
+const touchSeen = () => { if (EMBED) return; try { localStorage.setItem('tpc2do_seen', String(Date.now())); } catch (e) {} };
 touchSeen(); setInterval(() => { if (!document.hidden) touchSeen(); }, 20000);
 document.addEventListener('visibilitychange', touchSeen); window.addEventListener('pagehide', touchSeen);
 ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => { if (Date.now() - (window.__ts || 0) > 5000) { window.__ts = Date.now(); touchSeen(); } }, { passive: true }));
@@ -7792,10 +7797,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.27-r37b-hotfix';
+const APP_VERSION = '2026.12.27-r37b-hotfix2';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.27-r37b-hotfix2', ['cl37g']],
     ['2026.12.27-r37b-hotfix', ['cl37f']],
     ['2026.12.27-r37b', ['cl37d', 'cl37e']],
     ['2026.12.26-r37', ['cl37a', 'cl37b', 'cl37c']],
