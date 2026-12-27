@@ -1859,3 +1859,146 @@ begin
   end if;
   return l.id;
 end $$;
+
+-- Runde 40: Antworten und Reaktionen, Besitzerwechsel, Konto löschen mit 14 Tagen (mehrfach ausführbar)
+
+-- ---------- Antworten auf Kommentare ----------------------------------
+alter table public.task_comments add column if not exists parent_id uuid references public.task_comments(id) on delete set null;
+grant insert (parent_id) on public.task_comments to authenticated;
+
+create or replace function public.task_comments_parent_check() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.parent_id is not null and not exists (select 1 from public.task_comments c where c.id = new.parent_id and c.task_id = new.task_id) then
+    raise exception 'Antwort passt nicht zu dieser Aufgabe.';
+  end if;
+  return new;
+end $$;
+revoke all on function public.task_comments_parent_check() from public, anon, authenticated;
+drop trigger if exists task_comments_parent on public.task_comments;
+create trigger task_comments_parent before insert on public.task_comments for each row execute function public.task_comments_parent_check();
+
+-- ---------- Reaktionen (nur ein Kürzel, kein Text) ---------------------
+create table if not exists public.comment_reactions (
+  comment_id uuid not null references public.task_comments(id) on delete cascade,
+  list_id    uuid not null references public.lists(id) on delete cascade,
+  user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  kind       text not null check (kind in ('up','heart','check','eyes','star')),
+  primary key (comment_id, user_id, kind)
+);
+create index if not exists comment_reactions_list_idx on public.comment_reactions (list_id);
+alter table public.comment_reactions enable row level security;
+drop policy if exists cr_select on public.comment_reactions;
+drop policy if exists cr_insert on public.comment_reactions;
+drop policy if exists cr_delete on public.comment_reactions;
+create policy cr_select on public.comment_reactions for select to authenticated using (public.can_view_list(list_id));
+create policy cr_insert on public.comment_reactions for insert to authenticated
+  with check (user_id = auth.uid() and public.can_view_list(list_id)
+              and exists (select 1 from public.task_comments c where c.id = comment_id and c.list_id = comment_reactions.list_id));
+create policy cr_delete on public.comment_reactions for delete to authenticated using (user_id = auth.uid());
+revoke all on public.comment_reactions from anon, authenticated;
+grant select, delete on public.comment_reactions to authenticated;
+grant insert (comment_id, list_id, kind) on public.comment_reactions to authenticated;
+do $$ begin
+  alter publication supabase_realtime add table public.comment_reactions;
+exception when duplicate_object then null; when undefined_object then null;
+end $$;
+
+-- ---------- Liste an ein Mitglied übergeben ----------------------------
+create or replace function public.transfer_list(lid uuid, uid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); l public.lists%rowtype; k text;
+begin
+  select * into l from public.lists where id = lid for update;
+  if not found or me is null or l.owner_id <> me then raise exception 'Nur der Besitzer kann die Liste übergeben.'; end if;
+  if not exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = uid) then
+    raise exception 'Die Person muss zuerst Mitglied der Liste sein.';
+  end if;
+  if exists (select 1 from public.team_lists t where t.list_id = lid) then
+    raise exception 'Bitte die Liste zuerst aus dem Team entfernen.';
+  end if;
+  select wrapped into k from public.list_keys where list_id = lid and user_id = uid;
+  if l.enc is not null and k is null then
+    raise exception 'Die Person hat noch keinen Schlüssel für diese Liste. Sie muss sie einmal öffnen.';
+  end if;
+  delete from public.list_members where list_id = lid and user_id = uid;       -- entfernt auch den Schlüssel
+  update public.lists set owner_id = uid where id = lid;
+  if k is not null then
+    insert into public.list_keys (list_id, user_id, wrapped) values (lid, uid, k) on conflict (list_id, user_id) do update set wrapped = excluded.wrapped;
+  end if;
+  insert into public.list_members (list_id, user_id, role) values (lid, me, 'admin')
+    on conflict (list_id, user_id) do update set role = 'admin';
+end $$;
+revoke all on function public.transfer_list(uuid, uuid) from public, anon;
+grant execute on function public.transfer_list(uuid, uuid) to authenticated;
+
+-- ---------- Konto löschen mit 14 Tagen Bedenkzeit ----------------------
+create table if not exists public.account_deletions (
+  user_id      uuid primary key references auth.users(id) on delete cascade,
+  requested_at timestamptz not null default now()
+);
+alter table public.account_deletions enable row level security;
+revoke all on public.account_deletions from anon, authenticated;    -- nur über die Funktionen
+
+create or replace function public.account_deletion_state() returns timestamptz
+language sql stable security definer set search_path = public as $$
+  select requested_at from public.account_deletions where user_id = auth.uid();
+$$;
+
+create or replace function public.account_deletion_request() returns timestamptz
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); t timestamptz;
+begin
+  if me is null then raise exception 'Nicht angemeldet.'; end if;
+  if exists (select 1 from public.team_members m where m.managed and (m.member_id = me or m.manager_id = me)) then
+    raise exception 'Team-Konten: bitte zuerst das Team auflösen bzw. vom Team-Leiter löschen lassen.';
+  end if;
+  insert into public.account_deletions (user_id) values (me) on conflict (user_id) do nothing;
+  select requested_at into t from public.account_deletions where user_id = me;
+  return t;
+end $$;
+
+create or replace function public.account_deletion_cancel() returns void
+language sql security definer set search_path = public as $$
+  delete from public.account_deletions where user_id = auth.uid();
+$$;
+
+-- endgültiges Löschen eines fälligen Kontos (intern)
+create or replace function public.account_purge_one(u uuid) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.account_deletions d where d.user_id = u and d.requested_at < now() - interval '14 days') then
+    return false;
+  end if;
+  delete from auth.users where id = u;                       -- Listen, Schlüssel, Kommentare hängen per Kaskade daran
+  delete from public.trash where owner_id = u;               -- nichts im Papierkorb zurücklassen
+  return true;
+end $$;
+revoke all on function public.account_purge_one(uuid) from public, anon, authenticated;
+
+create or replace function public.account_purge_due() returns integer
+language plpgsql security definer set search_path = public as $$
+declare r record; n integer := 0;
+begin
+  for r in select user_id from public.account_deletions where requested_at < now() - interval '14 days' loop
+    if public.account_purge_one(r.user_id) then n := n + 1; end if;
+  end loop;
+  return n;
+end $$;
+revoke all on function public.account_purge_due() from public, anon, authenticated;
+
+create or replace function public.account_deletion_run_if_due() returns boolean
+language sql security definer set search_path = public as $$
+  select public.account_purge_one(auth.uid());
+$$;
+
+revoke all on function public.account_deletion_state(), public.account_deletion_request(), public.account_deletion_cancel(), public.account_deletion_run_if_due() from public, anon;
+grant execute on function public.account_deletion_state(), public.account_deletion_request(), public.account_deletion_cancel(), public.account_deletion_run_if_due() to authenticated;
+
+-- täglich um 03:17 Uhr (UTC) aufräumen; ohne pg_cron wird beim nächsten Anmelden gelöscht
+do $$ begin
+  create extension if not exists pg_cron;
+  perform cron.schedule('tpc2do-account-purge', '17 3 * * *', 'select public.account_purge_due()');
+exception when others then
+  raise notice 'pg_cron nicht verfügbar: %', sqlerrm;
+end $$;
