@@ -1819,3 +1819,43 @@ create trigger tasks_history after update on public.tasks
 
 revoke all on function public.trash_list(), public.trash_restore(uuid), public.trash_delete(uuid) from public, anon;
 grant execute on function public.trash_list(), public.trash_restore(uuid), public.trash_delete(uuid) to authenticated;
+
+-- Runde 39: Ablaufdatum für den Einladungslink (mehrfach ausführbar)
+alter table public.lists add column if not exists link_expires timestamptz;
+grant select (link_expires) on public.lists to authenticated;
+grant update (link_expires) on public.lists to authenticated;   -- die Update-Policy erlaubt das nur Verwaltern
+
+create or replace function public.join_list_by_token(tok uuid) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare l public.lists%rowtype;
+begin
+  if auth.uid() is null then
+    raise exception 'Nicht angemeldet.';
+  end if;
+  select * into l from public.lists where share_token = tok and link_role <> 'none';
+  if not found then
+    raise exception 'Link ungültig oder Freigabe deaktiviert.';
+  end if;
+  if l.owner_id <> auth.uid() then
+    if l.link_expires is not null and l.link_expires < now()
+       and not exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = auth.uid()) then
+      raise exception 'Link ungültig oder Freigabe deaktiviert.';
+    end if;
+    if l.link_expires is not null and l.link_expires < now() then
+      return l.id;                  -- schon Mitglied: öffnen, aber keine neuen Rechte
+    end if;
+    insert into public.list_members (list_id, user_id, role) values (l.id, auth.uid(), l.link_role)
+    on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role);
+    if l.link_subs then          -- verknüpfte Unterlisten des Besitzers ebenfalls (mit derselben Berechtigung)
+      insert into public.list_members (list_id, user_id, role)
+        select s.id, auth.uid(), l.link_role
+        from (with recursive s(id) as (
+                select t.sub_list_id from public.tasks t where t.list_id = l.id and t.sub_list_id is not null
+                union
+                select t.sub_list_id from public.tasks t join s on t.list_id = s.id where t.sub_list_id is not null)
+              select x.id from s join public.lists x on x.id = s.id where x.owner_id = l.owner_id and x.id <> l.id) s
+      on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role);
+    end if;
+  end if;
+  return l.id;
+end $$;
