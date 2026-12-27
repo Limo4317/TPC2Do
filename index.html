@@ -761,6 +761,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  ax_label:"Access", ax_forever:"unlimited", ax_until:"until {d}", ax_over:"expired", rq_title:"No access", rq_text:"The link no longer works for you. You can ask the owner of the list for access.", rq_send:"Ask for access", rq_sent:"Request sent. You get the list once the owner agrees.", rq_open:"Access requests", rq_no:"Decline", nt_reply:"{a} replied to your comment in “{l}”.", nt_request:"{a} asks for access to “{l}”.", nt_set_reply:"When someone replies to my comment", nt_set_request:"When someone asks for access to my list", at_pref:"Move overdue rows to today when I open a list", gd_title:"My data", gd_info:"Account, settings, lists with rows and your comments as one readable file. Encrypted content is decrypted on this device, so keep the file safe.", gd_btn:"Download my data", cl41a:"Give members access for a limited time.", cl41b:"Ask for access; notifications for replies.", cl41c:"Download all your data; move overdue rows to today.",
   ad_title:"Delete account", ad_info:"Your account is deleted after 14 days. Until then you can change your mind. All lists you own are then removed, also for people you share them with. Hand over lists you want to keep.", ad_go:"Delete account", ad_type:"Type your account name ({n}) to confirm", ad_pending:"Your account will be deleted on {d}.", ad_cancel:"Keep my account", ad_kept:"Deletion cancelled.", tf_btn:"Hand over", tf_q:"Make {name} the owner of this list? You stay as admin. Only the new owner can give it back.", tf_done:"{name} now owns the list.", rx_add:"React", rx_reply:"Reply", rx_to:"Reply to {n}", rx_up:"Agree", rx_heart:"Love", rx_check:"Done", rx_eyes:"Looking", rx_star:"Great", cl40a:"React to comments and reply to them.", cl40b:"Hand a list to another person; delete your account with 14 days to change your mind.", cl40c:"Embed: finished rows are folded away.",
   rw_title:"Row colours", rw_hint:"Rules apply only for you. The first matching rule wins.", rw_add:"+ Add rule", rw_del:"Remove rule", rw_is:"is", rw_has:"contains", rw_empty:"is empty", rw_over:"date is past", st_title:"Statistics", st_today:"Today", st_week:"This week", st_streak:"Days in a row", st_total:"Done in total", st_per_week:"Completed per week", st_note:"Counts rows that are ticked off now. Deleted rows and reopened repeats are not included.", af_title:"Activity", af_hint:"Latest changes to existing rows. Changes within five minutes by one person are grouped.", af_empty:"No changes recorded yet.", af_done:"ticked off", af_reopen:"reopened", af_name:"renamed", af_notes:"changed notes", af_fields:"changed fields", le_label:"Link expires", le_never:"never", le_days:"in {n} days (1 = one day)", le_until:"valid until {d}", le_past:"expired on {d}", cal_week:"Week", cal_month:"Month", out_all:"Sign out everywhere", out_all_d:"Sign out on all devices where this account is signed in?", cl39a:"Flag buttons for the language, row colours and statistics.", cl39b:"Activity feed, week view and expiring invite links.", cl39c:"Sign out on all devices.",
   ty_goal:"Weekly goal", goal_set:"Times per week", tl_title:"Timeline", tl_hint:"Bars run from the first date column to the due date.", tl_empty:"No row has a date yet.", ics_export:"Calendar file (.ics)", ics_none:"No open row has a due date.", gh_title:"Import GitHub issues …", gh_hint:"Public repositories only, newest 100 entries. Run it again to add new issues and tick closed ones.", gh_go:"Import", gh_bad:"Please enter owner/repo.", gh_404:"Repository not found (or private).", gh_done:"{a} added, {c} ticked off", cl38a:"Timeline view and weekly goals with a counter.", cl38b:"Export due dates as a calendar file; import GitHub issues.", cl38c:"Embed intro: “Powered by” placed better.",
@@ -862,6 +863,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  ax_label:"Zugriff", ax_forever:"unbegrenzt", ax_until:"bis {d}", ax_over:"abgelaufen", rq_title:"Kein Zugriff", rq_text:"Der Link funktioniert für dich nicht mehr. Du kannst beim Besitzer der Liste um Zugriff bitten.", rq_send:"Zugriff anfragen", rq_sent:"Anfrage gesendet. Du bekommst die Liste, sobald der Besitzer zustimmt.", rq_open:"Zugriffsanfragen", rq_no:"Ablehnen", nt_reply:"{a} hat in „{l}“ auf deinen Kommentar geantwortet.", nt_request:"{a} bittet um Zugriff auf „{l}“.", nt_set_reply:"Wenn jemand auf meinen Kommentar antwortet", nt_set_request:"Wenn jemand Zugriff auf meine Liste anfragt", at_pref:"Überfällige Zeilen beim Öffnen einer Liste auf heute verschieben", gd_title:"Meine Daten", gd_info:"Konto, Einstellungen, Listen mit Zeilen und deine Kommentare als eine lesbare Datei. Verschlüsselte Inhalte werden auf diesem Gerät entschlüsselt, bewahre die Datei also sicher auf.", gd_btn:"Meine Daten herunterladen", cl41a:"Mitgliedern Zugriff auf Zeit geben.", cl41b:"Zugriff anfragen; Benachrichtigung bei Antworten.", cl41c:"Alle eigenen Daten herunterladen; Überfälliges auf heute verschieben.",
   ad_title:"Konto löschen", ad_info:"Dein Konto wird nach 14 Tagen gelöscht. Bis dahin kannst du es dir anders überlegen. Dann werden alle Listen entfernt, die dir gehören, auch bei den Leuten, mit denen du sie teilst. Übergib Listen, die bleiben sollen.", ad_go:"Konto löschen", ad_type:"Zur Bestätigung deinen Kontonamen eingeben ({n})", ad_pending:"Dein Konto wird am {d} gelöscht.", ad_cancel:"Konto behalten", ad_kept:"Löschung abgebrochen.", tf_btn:"Übergeben", tf_q:"{name} zum Besitzer dieser Liste machen? Du bleibst Admin. Nur der neue Besitzer kann sie zurückgeben.", tf_done:"{name} gehört jetzt die Liste.", rx_add:"Reagieren", rx_reply:"Antworten", rx_to:"Antwort an {n}", rx_up:"Zustimmung", rx_heart:"Gefällt mir", rx_check:"Erledigt", rx_eyes:"Ich schaue", rx_star:"Super", cl40a:"Auf Kommentare reagieren und antworten.", cl40b:"Liste an eine andere Person übergeben; Konto löschen mit 14 Tagen Bedenkzeit.", cl40c:"Embed: Erledigtes ist eingeklappt.",
   rw_title:"Zeilenfarben", rw_hint:"Die Regeln gelten nur für dich. Die erste passende Regel gewinnt.", rw_add:"+ Regel hinzufügen", rw_del:"Regel entfernen", rw_is:"ist", rw_has:"enthält", rw_empty:"ist leer", rw_over:"Datum ist vorbei", st_title:"Statistik", st_today:"Heute", st_week:"Diese Woche", st_streak:"Tage in Folge", st_total:"Insgesamt erledigt", st_per_week:"Erledigt pro Woche", st_note:"Gezählt werden Zeilen, die jetzt abgehakt sind. Gelöschte Zeilen und wieder geöffnete Wiederholungen fehlen.", af_title:"Aktivität", af_hint:"Letzte Änderungen an vorhandenen Zeilen. Änderungen einer Person innerhalb von fünf Minuten sind zusammengefasst.", af_empty:"Noch keine Änderungen aufgezeichnet.", af_done:"hat abgehakt", af_reopen:"hat wieder geöffnet", af_name:"hat umbenannt", af_notes:"hat Notizen geändert", af_fields:"hat Felder geändert", le_label:"Link läuft ab", le_never:"nie", le_days:"in {n} Tagen (1 = ein Tag)", le_until:"gültig bis {d}", le_past:"abgelaufen am {d}", cal_week:"Woche", cal_month:"Monat", out_all:"Überall abmelden", out_all_d:"Auf allen Geräten abmelden, auf denen dieses Konto angemeldet ist?", cl39a:"Sprachwahl mit Flaggen, Zeilenfarben und Statistik.", cl39b:"Aktivitätsfeed, Wochenansicht und ablaufende Einladungslinks.", cl39c:"Auf allen Geräten abmelden.",
   ty_goal:"Wochenziel", goal_set:"Mal pro Woche", tl_title:"Zeitleiste", tl_hint:"Die Balken laufen von der ersten Datumsspalte bis zur Fälligkeit.", tl_empty:"Noch keine Zeile hat ein Datum.", ics_export:"Kalenderdatei (.ics)", ics_none:"Keine offene Zeile hat eine Fälligkeit.", gh_title:"GitHub-Issues importieren …", gh_hint:"Nur öffentliche Repositorys, die neuesten 100 Einträge. Erneut ausführen ergänzt neue Issues und hakt geschlossene ab.", gh_go:"Importieren", gh_bad:"Bitte owner/repo eingeben.", gh_404:"Repository nicht gefunden (oder privat).", gh_done:"{a} hinzugefügt, {c} abgehakt", cl38a:"Zeitleiste und Wochenziele mit Zähler.", cl38b:"Fälligkeiten als Kalenderdatei exportieren; GitHub-Issues importieren.", cl38c:"Embed-Intro: „Powered by“ besser platziert.",
@@ -963,6 +965,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  ax_label:"Acceso", ax_forever:"sin límite", ax_until:"hasta {d}", ax_over:"caducado", rq_title:"Sin acceso", rq_text:"El enlace ya no funciona para ti. Puedes pedir acceso al propietario de la lista.", rq_send:"Pedir acceso", rq_sent:"Solicitud enviada. Tendrás la lista cuando el propietario acepte.", rq_open:"Solicitudes de acceso", rq_no:"Rechazar", nt_reply:"{a} respondió a tu comentario en «{l}».", nt_request:"{a} pide acceso a «{l}».", nt_set_reply:"Cuando alguien responde a mi comentario", nt_set_request:"Cuando alguien pide acceso a mi lista", at_pref:"Mover las filas atrasadas a hoy al abrir una lista", gd_title:"Mis datos", gd_info:"Cuenta, ajustes, listas con filas y tus comentarios en un archivo legible. El contenido cifrado se descifra en este dispositivo, guarda bien el archivo.", gd_btn:"Descargar mis datos", cl41a:"Da acceso temporal a los miembros.", cl41b:"Solicitar acceso; avisos de respuestas.", cl41c:"Descarga tus datos; mueve lo atrasado a hoy.",
   ad_title:"Eliminar cuenta", ad_info:"Tu cuenta se elimina a los 14 días. Hasta entonces puedes cambiar de idea. Después se borran todas tus listas, también para quienes las compartes. Transfiere las que quieras conservar.", ad_go:"Eliminar cuenta", ad_type:"Escribe tu nombre de cuenta ({n}) para confirmar", ad_pending:"Tu cuenta se eliminará el {d}.", ad_cancel:"Conservar mi cuenta", ad_kept:"Eliminación cancelada.", tf_btn:"Transferir", tf_q:"¿Hacer a {name} propietario de esta lista? Seguirás como administrador. Solo el nuevo propietario puede devolverla.", tf_done:"{name} es ahora el propietario.", rx_add:"Reaccionar", rx_reply:"Responder", rx_to:"Respuesta a {n}", rx_up:"De acuerdo", rx_heart:"Me gusta", rx_check:"Hecho", rx_eyes:"Lo miro", rx_star:"Genial", cl40a:"Reacciona a los comentarios y respóndelos.", cl40b:"Transfiere una lista; elimina tu cuenta con 14 días para arrepentirte.", cl40c:"Incrustado: las completadas van plegadas.",
   rw_title:"Colores de filas", rw_hint:"Las reglas solo se aplican para ti. Gana la primera que coincida.", rw_add:"+ Añadir regla", rw_del:"Quitar regla", rw_is:"es", rw_has:"contiene", rw_empty:"está vacío", rw_over:"la fecha ha pasado", st_title:"Estadísticas", st_today:"Hoy", st_week:"Esta semana", st_streak:"Días seguidos", st_total:"Completadas en total", st_per_week:"Completadas por semana", st_note:"Cuenta las filas marcadas ahora. No incluye filas borradas ni repeticiones reabiertas.", af_title:"Actividad", af_hint:"Últimos cambios en filas existentes. Los cambios de una persona en cinco minutos se agrupan.", af_empty:"Aún no hay cambios.", af_done:"marcó", af_reopen:"reabrió", af_name:"renombró", af_notes:"cambió las notas", af_fields:"cambió campos", le_label:"El enlace caduca", le_never:"nunca", le_days:"en {n} días (1 = un día)", le_until:"válido hasta {d}", le_past:"caducó el {d}", cal_week:"Semana", cal_month:"Mes", out_all:"Cerrar sesión en todas partes", out_all_d:"¿Cerrar sesión en todos los dispositivos de esta cuenta?", cl39a:"Botones con banderas para el idioma, colores de filas y estadísticas.", cl39b:"Actividad, vista semanal y enlaces de invitación con caducidad.", cl39c:"Cerrar sesión en todos los dispositivos.",
   ty_goal:"Meta semanal", goal_set:"Veces por semana", tl_title:"Cronología", tl_hint:"Las barras van desde la primera columna de fecha hasta el vencimiento.", tl_empty:"Ninguna fila tiene fecha todavía.", ics_export:"Archivo de calendario (.ics)", ics_none:"Ninguna fila abierta tiene vencimiento.", gh_title:"Importar issues de GitHub …", gh_hint:"Solo repositorios públicos, las 100 entradas más recientes. Al repetirlo se añaden los nuevos y se marcan los cerrados.", gh_go:"Importar", gh_bad:"Escribe owner/repo.", gh_404:"Repositorio no encontrado (o privado).", gh_done:"{a} añadidos, {c} marcados", cl38a:"Cronología y metas semanales con contador.", cl38b:"Exporta vencimientos como archivo de calendario; importa issues de GitHub.", cl38c:"Intro incrustada: «Powered by» mejor colocado.",
@@ -1438,6 +1441,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  ax_label:"Accesso", ax_forever:"illimitato", ax_until:"fino al {d}", ax_over:"scaduto", rq_title:"Nessun accesso", rq_text:"Il link non funziona più per te. Puoi chiedere l’accesso al proprietario della lista.", rq_send:"Chiedi accesso", rq_sent:"Richiesta inviata. Avrai la lista quando il proprietario accetta.", rq_open:"Richieste di accesso", rq_no:"Rifiuta", nt_reply:"{a} ha risposto al tuo commento in «{l}».", nt_request:"{a} chiede l’accesso a «{l}».", nt_set_reply:"Quando qualcuno risponde al mio commento", nt_set_request:"Quando qualcuno chiede accesso alla mia lista", at_pref:"Sposta a oggi le righe scadute quando apro una lista", gd_title:"I miei dati", gd_info:"Account, impostazioni, liste con righe e i tuoi commenti in un file leggibile. I contenuti cifrati vengono decifrati su questo dispositivo, conserva bene il file.", gd_btn:"Scarica i miei dati", cl41a:"Accesso a tempo per i membri.", cl41b:"Richiesta di accesso; notifiche per le risposte.", cl41c:"Scarica i tuoi dati; sposta a oggi le righe scadute.",
   ad_title:"Elimina account", ad_info:"L’account viene eliminato dopo 14 giorni. Fino ad allora puoi ripensarci. Poi vengono rimosse tutte le tue liste, anche per chi le condivide con te. Trasferisci quelle da conservare.", ad_go:"Elimina account", ad_type:"Scrivi il nome dell’account ({n}) per confermare", ad_pending:"Il tuo account sarà eliminato il {d}.", ad_cancel:"Mantieni l’account", ad_kept:"Eliminazione annullata.", tf_btn:"Trasferisci", tf_q:"Rendere {name} proprietario di questa lista? Resti amministratore. Solo il nuovo proprietario può restituirla.", tf_done:"Ora la lista è di {name}.", rx_add:"Reagisci", rx_reply:"Rispondi", rx_to:"Risposta a {n}", rx_up:"D’accordo", rx_heart:"Mi piace", rx_check:"Fatto", rx_eyes:"Guardo", rx_star:"Ottimo", cl40a:"Reagisci ai commenti e rispondi.", cl40b:"Trasferisci una lista; elimina l’account con 14 giorni per ripensarci.", cl40c:"Incorporato: le completate sono chiuse.",
   rw_title:"Colori delle righe", rw_hint:"Le regole valgono solo per te. Vince la prima che corrisponde.", rw_add:"+ Aggiungi regola", rw_del:"Rimuovi regola", rw_is:"è", rw_has:"contiene", rw_empty:"è vuoto", rw_over:"la data è passata", st_title:"Statistiche", st_today:"Oggi", st_week:"Questa settimana", st_streak:"Giorni di fila", st_total:"Completate in totale", st_per_week:"Completate a settimana", st_note:"Conta le righe spuntate ora. Non include righe eliminate e ripetizioni riaperte.", af_title:"Attività", af_hint:"Ultime modifiche alle righe esistenti. Le modifiche di una persona entro cinque minuti sono raggruppate.", af_empty:"Nessuna modifica registrata.", af_done:"ha spuntato", af_reopen:"ha riaperto", af_name:"ha rinominato", af_notes:"ha modificato le note", af_fields:"ha modificato campi", le_label:"Scadenza del link", le_never:"mai", le_days:"tra {n} giorni (1 = un giorno)", le_until:"valido fino al {d}", le_past:"scaduto il {d}", cal_week:"Settimana", cal_month:"Mese", out_all:"Esci ovunque", out_all_d:"Uscire da tutti i dispositivi con questo account?", cl39a:"Pulsanti con bandiere per la lingua, colori delle righe e statistiche.", cl39b:"Attività, vista settimanale e link d’invito a scadenza.", cl39c:"Esci da tutti i dispositivi.",
   ty_goal:"Obiettivo settimanale", goal_set:"Volte a settimana", tl_title:"Cronologia", tl_hint:"Le barre vanno dalla prima colonna data alla scadenza.", tl_empty:"Nessuna riga ha ancora una data.", ics_export:"File calendario (.ics)", ics_none:"Nessuna riga aperta ha una scadenza.", gh_title:"Importa issue di GitHub …", gh_hint:"Solo repository pubblici, le 100 voci più recenti. Ripetendo si aggiungono le nuove e si spuntano quelle chiuse.", gh_go:"Importa", gh_bad:"Inserisci owner/repo.", gh_404:"Repository non trovato (o privato).", gh_done:"{a} aggiunte, {c} spuntate", cl38a:"Cronologia e obiettivi settimanali con contatore.", cl38b:"Esporta le scadenze come file calendario; importa le issue di GitHub.", cl38c:"Intro incorporata: «Powered by» posizionato meglio.",
@@ -1913,6 +1917,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  ax_label:"Accès", ax_forever:"illimité", ax_until:"jusqu’au {d}", ax_over:"expiré", rq_title:"Pas d’accès", rq_text:"Le lien ne fonctionne plus pour toi. Tu peux demander l’accès au propriétaire de la liste.", rq_send:"Demander l’accès", rq_sent:"Demande envoyée. Tu auras la liste dès que le propriétaire accepte.", rq_open:"Demandes d’accès", rq_no:"Refuser", nt_reply:"{a} a répondu à ton commentaire dans « {l} ».", nt_request:"{a} demande l’accès à « {l} ».", nt_set_reply:"Quand quelqu’un répond à mon commentaire", nt_set_request:"Quand quelqu’un demande l’accès à ma liste", at_pref:"Déplacer les lignes en retard à aujourd’hui à l’ouverture d’une liste", gd_title:"Mes données", gd_info:"Compte, réglages, listes avec leurs lignes et tes commentaires dans un fichier lisible. Le contenu chiffré est déchiffré sur cet appareil, garde bien le fichier.", gd_btn:"Télécharger mes données", cl41a:"Accès temporaire pour les membres.", cl41b:"Demande d’accès ; notifications de réponses.", cl41c:"Télécharge tes données ; les retards passent à aujourd’hui.",
   ad_title:"Supprimer le compte", ad_info:"Le compte est supprimé au bout de 14 jours. D’ici là tu peux changer d’avis. Toutes tes listes sont alors supprimées, aussi pour les personnes avec qui tu les partages. Transfère celles à garder.", ad_go:"Supprimer le compte", ad_type:"Saisis le nom du compte ({n}) pour confirmer", ad_pending:"Ton compte sera supprimé le {d}.", ad_cancel:"Garder mon compte", ad_kept:"Suppression annulée.", tf_btn:"Transférer", tf_q:"Faire de {name} le propriétaire de cette liste ? Tu restes administrateur. Seul le nouveau propriétaire peut la rendre.", tf_done:"La liste appartient maintenant à {name}.", rx_add:"Réagir", rx_reply:"Répondre", rx_to:"Réponse à {n}", rx_up:"D’accord", rx_heart:"J’aime", rx_check:"Fait", rx_eyes:"Je regarde", rx_star:"Super", cl40a:"Réagis aux commentaires et réponds-y.", cl40b:"Transfère une liste ; supprime ton compte avec 14 jours pour changer d’avis.", cl40c:"Intégré : les tâches terminées sont repliées.",
   rw_title:"Couleurs des lignes", rw_hint:"Les règles ne s’appliquent que pour toi. La première qui correspond l’emporte.", rw_add:"+ Ajouter une règle", rw_del:"Supprimer la règle", rw_is:"est", rw_has:"contient", rw_empty:"est vide", rw_over:"la date est passée", st_title:"Statistiques", st_today:"Aujourd’hui", st_week:"Cette semaine", st_streak:"Jours d’affilée", st_total:"Terminées au total", st_per_week:"Terminées par semaine", st_note:"Compte les lignes cochées actuellement. Les lignes supprimées et les répétitions rouvertes manquent.", af_title:"Activité", af_hint:"Dernières modifications des lignes existantes. Les changements d’une personne en cinq minutes sont regroupés.", af_empty:"Aucune modification enregistrée.", af_done:"a coché", af_reopen:"a rouvert", af_name:"a renommé", af_notes:"a modifié les notes", af_fields:"a modifié des champs", le_label:"Expiration du lien", le_never:"jamais", le_days:"dans {n} jours (1 = un jour)", le_until:"valable jusqu’au {d}", le_past:"expiré le {d}", cal_week:"Semaine", cal_month:"Mois", out_all:"Se déconnecter partout", out_all_d:"Se déconnecter de tous les appareils de ce compte ?", cl39a:"Boutons avec drapeaux pour la langue, couleurs des lignes et statistiques.", cl39b:"Fil d’activité, vue semaine et liens d’invitation à durée limitée.", cl39c:"Déconnexion sur tous les appareils.",
   ty_goal:"Objectif hebdomadaire", goal_set:"Fois par semaine", tl_title:"Chronologie", tl_hint:"Les barres vont de la première colonne de date à l’échéance.", tl_empty:"Aucune ligne n’a encore de date.", ics_export:"Fichier calendrier (.ics)", ics_none:"Aucune ligne ouverte n’a d’échéance.", gh_title:"Importer des issues GitHub …", gh_hint:"Dépôts publics uniquement, les 100 entrées les plus récentes. Relancer ajoute les nouvelles et coche les fermées.", gh_go:"Importer", gh_bad:"Saisissez owner/repo.", gh_404:"Dépôt introuvable (ou privé).", gh_done:"{a} ajoutées, {c} cochées", cl38a:"Chronologie et objectifs hebdomadaires avec compteur.", cl38b:"Exportez les échéances en fichier calendrier ; importez les issues GitHub.", cl38c:"Intro intégrée : « Powered by » mieux placé.",
@@ -2390,8 +2395,8 @@ fr: {
 
 /* ---------- Preferences (language etc.) ---------- */
 const PREF_KEY = 'tpc2do_prefs';
-const prefs = { rowRules: {}, ghRepo: {}, holState: '', rowNo: {}, rules: {}, lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
-  contrast: false, betaMulti: false, betaTrans: false, deepl: true, trEngine: 'auto', labels: {}, labelDefs: [], vcOn: true, expWhisper: false, whModel: 'base', ntClearedAt: 0, ntDueGone: {}, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, mention: true, browser: false } };
+const prefs = { autoToday: false, rowRules: {}, ghRepo: {}, holState: '', rowNo: {}, rules: {}, lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
+  contrast: false, betaMulti: false, betaTrans: false, deepl: true, trEngine: 'auto', labels: {}, labelDefs: [], vcOn: true, expWhisper: false, whModel: 'base', ntClearedAt: 0, ntDueGone: {}, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, mention: true, reply: true, request: true, browser: false } };
 prefs.haptic = true; prefs.autoDark = { on: false, from: '19:00', to: '07:00' }; prefs.opened = {}; prefs.pins = []; prefs.listAccent = {};
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
 const firstEmoji = x => { x = String(x || '').trim(); if (!x) return ''; let g = ''; try { for (const y of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(x)) { g = y.segment; break; } } catch (e) { g = Array.from(x)[0] || ''; } return /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(g) ? g.slice(0, 16) : ''; };
@@ -3570,7 +3575,7 @@ async function renderPublic(arg0, seq, embed) {
 async function doJoin(arg) {
   const [token, frag] = String(arg).split('~');
   const { data, error } = await sb.rpc('join_list_by_token', { tok: token });
-  if (error) { toast(T('err_join'), true); location.hash = '#/'; return; }
+  if (error) { toast(T('err_join'), true); location.hash = '#/'; if (!LOCAL.on && /Link|abgelaufen/i.test(error.message || '')) setTimeout(() => askAccessModal(token), 300); return; }
   await loadLists();
   if (KEYS.ok) {
     let keyed = false;
@@ -4235,7 +4240,7 @@ async function renderList(id, seq) {
   prefs.opened[list.id] = Date.now(); try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {}
   state.cur = list; state.role = roleOf(list); state.perms = canManage(state.role) ? null : ((state.memberPerms || {})[list.id] || null); if (mlCfg(list)) { const c = mlCfg(list); state.viewLang = state.viewLang || ([c.src, ...c.langs].includes(prefs.lang) ? prefs.lang : c.src); } state.tasks = list.enc ? await E2E.decRows(id, data) : (data || []); setTimeout(bdayRemind, 1500);
   document.title = list.title + ' – TPC2Do';
-  drawList(); startPolling(); loadParents(list, seq); expireSweep(); CM.counts(); LT.mine = new Set(); LT.all = {}; if (list.local_tick) LT.load();
+  drawList(); startPolling(); loadParents(list, seq); expireSweep(); setTimeout(autoToday, 0); CM.counts(); LT.mine = new Set(); LT.all = {}; if (list.local_tick) LT.load();
 }
 async function loadParents(l, seq) {            // "Sub-list of …"
   const r = await sb.from('tasks').select('list_id').eq('sub_list_id', l.id);
@@ -6367,6 +6372,81 @@ const REACT = {
   }
 };
 
+/* ---------- Round 41: temporary access, access requests, data export, overdue to today ---------- */
+const accessLeft = x => !x.expires_at ? '' : Date.parse(x.expires_at) <= Date.now() ? T('ax_over') : T('ax_until', { d: new Date(x.expires_at).toLocaleString(prefs.lang, { dateStyle: 'short', timeStyle: 'short' }) });
+const accessSelect = x => `<select data-mexp title="${TE('ax_label')}" aria-label="${TE('ax_label')}"><option value="keep">${esc(accessLeft(x) || T('ax_forever'))}</option>${x.expires_at ? `<option value="0">${TE('ax_forever')}</option>` : ''}${[1, 3, 7, 30].map(n => `<option value="${n}">${TE('le_days', { n })}</option>`).join('')}</select>`;
+async function setAccessDays(lid, uid, n) {
+  const r = await sb.rpc('member_set_expiry', { lid, uid, days: n || null });
+  if (r.error) toast(errText(r.error), true);
+  return !r.error;
+}
+
+/* open requests at the top of the share dialog */
+async function requestBox(l, m, reload) {
+  const box = $('#reqBox', m); if (!box) return;
+  const r = await sb.rpc('access_requests_of', { lid: l.id });
+  if (r.error || !box.isConnected) return;                         // not migrated or not a manager
+  box.innerHTML = (r.data || []).length ? `<h4>${TE('rq_open')}</h4>` + r.data.map(x => `<div class="member" data-uid="${x.user_id}"><span class="nm">${esc(x.username)}</span><button class="btn small primary" data-ok="view">${TE('r_view')}</button><button class="btn small primary" data-ok="edit">${TE('r_edit')}</button><button class="btn small" data-no>${TE('rq_no')}</button></div>`).join('') : '';
+  box.querySelectorAll('.member').forEach(row => row.querySelectorAll('button').forEach(b => b.onclick = async () => {
+    const ok = b.hasAttribute('data-ok');
+    const a = await sb.rpc('access_request_answer', { lid: l.id, uid: row.dataset.uid, ok, r: ok ? b.dataset.ok : 'view' });
+    if (a.error) return toast(errText(a.error), true);
+    if (ok && l.enc) { try { await KEYS.healKeys(); } catch (e) {} }
+    requestBox(l, m, reload); if (ok) reload();
+  }));
+}
+
+/* shown when a join link did not work */
+function askAccessModal(token) {
+  modal(`<h3>${TE('rq_title')}</h3><p>${TE('rq_text')}</p><div class="msg" id="rqMsg"></div><div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('close')}</button><button class="btn primary" id="rqGo">${TE('rq_send')}</button></div>`, (m, close) => {
+    $('[data-x]', m).onclick = close;
+    $('#rqGo', m).onclick = async () => {
+      const r = await sb.rpc('access_request', { tok: token });
+      if (r.error) { $('#rqMsg', m).textContent = errText(r.error); return; }
+      close(); toast(T('rq_sent'));
+    };
+  });
+}
+
+/* everything about this account in one readable file (decrypted on this device) */
+async function collectMyData() {
+  const me = state.user.id, out = { app: 'TPC2Do', exported: new Date().toISOString(), account: { id: me, email: state.user.email || null, username: (state.profile || {}).username || null }, settings: Object.assign({}, prefs, { mmEmail: undefined }), lists: [], myComments: [], skipped: [] };
+  for (const l of state.lists) {
+    if (l.locked) { out.skipped.push(l.id); continue; }
+    try {
+      const tasks = await allTaskRows(l.id, 'id,list_id,title,notes,data,done,done_at,created_at');
+      out.lists.push({ id: l.id, title: l.title, owner: l.owner_id === me, columns: l.columns || [], tasks: l.enc ? await Promise.all(tasks.map(t => E2E.decRow(l.id, t))) : tasks });
+    } catch (e) { out.skipped.push(l.title || l.id); }
+  }
+  if (!LOCAL.on) {
+    const r = await sb.from('task_comments').select('list_id,task_id,body,created_at').eq('author_id', me).order('created_at');
+    for (const c of r.data || []) { const l = state.lists.find(x => x.id === c.list_id); out.myComments.push(Object.assign({}, c, { body: l && l.enc ? await E2E.decText(c.list_id, c.body) : c.body })); }
+  }
+  return out;
+}
+async function exportMyData(btn) {
+  btn.disabled = true;
+  try {
+    const data = await collectMyData(), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'TPC2Do-data-' + todayStr() + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  } catch (e) { toast(errText(e), true); }
+  btn.disabled = false;
+}
+
+/* optional: move overdue rows of the open list to today */
+function autoToday() {
+  if (!prefs.autoToday || !state.cur || state.role === 'view') return;
+  const c = dueCol(); if (!c) return;
+  const today = todayStr(); let n = 0;
+  state.tasks.forEach(t => {
+    const d = (t.data || {})[c.id];
+    if (t.done || !/^\d{4}-\d{2}-\d{2}$/.test(d || '') || d >= today || rowLocked(t) || permNoEdit(t)) return;
+    t.data = Object.assign({}, t.data, { [c.id]: today }); queueSave(t.id, { data: t.data }); n++;
+  });
+  if (n) { drawTable(); toast(T('od_done', { n })); }
+}
+
 /* ---------- Custom columns ---------- */
 const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', birthday: 'ty_bday', goal: 'ty_goal' };
 const typesFor = cur => Object.keys(COL_TYPES);
@@ -6992,7 +7072,8 @@ async function doImport(rows, hr, map, skipped) {
 
 /* ---------- Sharing ---------- */
 async function loadMembers(lid) {
-  const r = await sb.from('list_members').select('user_id,role').eq('list_id', lid);
+  let r = await sb.from('list_members').select('user_id,role,expires_at').eq('list_id', lid);
+  if (r.error) r = await sb.from('list_members').select('user_id,role').eq('list_id', lid);        // before Migration41
   const rows = r.data || []; if (!rows.length) return [];
   const p = await sb.from('profiles').select('id,username,avatar').in('id', rows.map(x => x.user_id));
   const by = Object.fromEntries((p.data || []).map(x => [x.id, x]));
@@ -7036,6 +7117,7 @@ async function shareModal(l = state.cur) {
       <button class="btn primary" id="shAdd">${TE('add')}</button></div>
     <label class="check small" style="margin:12px 0 6px"><input type="checkbox" id="shSubs">${TE('share_subs')}</label>
     <div id="recentBox" class="recent"></div>
+    <div class="members" id="reqBox"></div>
     <div class="members" id="memberList"></div>
     <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('done')}</button></div>`,
   (m, close) => {
@@ -7117,11 +7199,13 @@ async function shareModal(l = state.cur) {
       };
     }
 
+    setTimeout(() => requestBox(l, m, async () => { members = await loadMembers(l.id); drawMembers(); }), 0);
+
     const drawMembers = () => {
       const box = $('#memberList', m);
       box.innerHTML = members.length ? members.map(x => `<div class="member" data-uid="${x.user_id}">${avatarHTML(x, 24)}<span class="nm">${esc(x.username)}</span>
         <select data-mrole><option value="edit" ${x.role === 'edit' ? 'selected' : ''}>${TE('r_edit')}</option><option value="view" ${x.role === 'view' ? 'selected' : ''}>${TE('r_view')}</option><option value="admin" ${x.role === 'admin' ? 'selected' : ''}>${TE('r_admin')}</option></select>
-        ${l.owner_id === state.user.id ? `<button class="linkbtn small" data-mtf>${TE('tf_btn')}</button>` : ''}<button class="icon" data-mrm title="${TE('remove')}">✕</button></div>`).join('')
+        ${'expires_at' in x && x.user_id !== state.user.id ? accessSelect(x) : ''}${l.owner_id === state.user.id ? `<button class="linkbtn small" data-mtf>${TE('tf_btn')}</button>` : ''}<button class="icon" data-mrm title="${TE('remove')}">✕</button></div>`).join('')
         : `<p class="muted small">${TE('nobody')}</p>`;
       box.querySelectorAll('.member').forEach(row => {
         const uid = row.dataset.uid;
@@ -7129,6 +7213,7 @@ async function shareModal(l = state.cur) {
           const { error } = await sb.from('list_members').update({ role: e.target.value }).eq('list_id', l.id).eq('user_id', uid);
           if (error) toast(errText(error), true); else members.find(x => x.user_id === uid).role = e.target.value;
         };
+        const ex = $('[data-mexp]', row); if (ex) ex.onchange = async () => { if (await setAccessDays(l.id, uid, +ex.value)) { members = await loadMembers(l.id); drawMembers(); } };
         const tf = $('[data-mtf]', row); if (tf) tf.onclick = async () => { if (await transferList(l, m, members.find(x => x.user_id === uid))) { close(); if (state.cur && state.cur.id === l.id) route(); } };
         $('[data-mrm]', row).onclick = async () => {
           const { error } = await sb.from('list_members').delete().eq('list_id', l.id).eq('user_id', uid);
@@ -7555,10 +7640,12 @@ function renderAccount() {
         <div class="actions"><button class="btn primary" type="submit">${TE('lk_go')}</button><span id="lkMsg" class="msg inline"></span></div>
       </form>
     </section>
+    <section class="panel"><h3>${TE('gd_title')}</h3><p class="muted small">${TE('gd_info')}</p><button type="button" class="btn" id="gdBtn">${TE('gd_btn')}</button></section>
     <section class="panel" id="delPanel" hidden></section>
   </main>`;
   bindTop();
   DEL.panel();
+  $('#gdBtn').onclick = e => exportMyData(e.currentTarget);
   const oa = $('#outAll'); if (oa) oa.onclick = async () => { if (!(await confirmBox(T('out_all_d'), T('out_all')))) return; await flushAllWait(); NT.stop(); E2E.clearAll(); writeSess({}); await sb.auth.signOut({ scope: 'global' }); };
   $('#lkForm').onsubmit = async e => {
     e.preventDefault(); const f = new FormData(e.target), msg = $('#lkMsg'); msg.className = 'msg inline'; msg.textContent = T('lk_busy');
@@ -8104,10 +8191,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.27-r40';
+const APP_VERSION = '2026.12.27-r41';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.27-r41', ['cl41a', 'cl41b', 'cl41c']],
     ['2026.12.27-r40', ['cl40a', 'cl40b', 'cl40c']],
     ['2026.12.27-r39', ['cl39a', 'cl39b', 'cl39c']],
     ['2026.12.27-r38', ['cl38a', 'cl38b', 'cl38c']],
@@ -8292,6 +8380,7 @@ function renderSettings() {
         <span class="row small"><span>${TE('ad_from')}</span><input type="time" id="adFrom" value="${prefs.autoDark.from}"><span>${TE('ad_to')}</span><input type="time" id="adTo" value="${prefs.autoDark.to}"></span></div>
       <p class="muted small hint">${TE('pref_autodark_d')}</p>
       <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefHaptic" ${prefs.haptic ? 'checked' : ''}>${TE('pref_haptic')} ${devBadge()}</label>
+      <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefAutoToday" ${prefs.autoToday ? 'checked' : ''}>${TE('at_pref')}</label>
       <p class="muted small hint">${TE('pref_haptic_d')}</p>
       <div class="setrow"><span>${TE('pref_font')}</span>
         <select id="prefFont">${FONTS.map(k => `<option value="${k}" ${k === prefs.fontsize ? 'selected' : ''}>${TE('font_' + k)}</option>`).join('')}</select></div>
@@ -8368,6 +8457,7 @@ function renderSettings() {
   $('#prefFamily').onchange = e => { prefs.family = e.target.value; change(); };
   { const dg = $('#prefDiag'); if (dg) dg.onclick = () => diagModal(); }
   $('#prefLowfx').onchange = e => { prefs.lowfx = e.target.checked; change(); };
+  $('#prefAutoToday').onchange = e => { prefs.autoToday = e.target.checked; change(); };
   $('#prefHaptic').onchange = e => { prefs.haptic = e.target.checked; if (e.target.checked && navigator.vibrate) navigator.vibrate(20); change(); };
   const adSave = () => { prefs.autoDark = { on: $('#prefAutoDark').checked, from: $('#adFrom').value || '19:00', to: $('#adTo').value || '07:00' }; change(); };
   $('#prefAutoDark').onchange = adSave; $('#adFrom').onchange = adSave; $('#adTo').onchange = adSave;
@@ -8448,7 +8538,7 @@ const NT = {
     const gone = this.dueGone(); this.due.forEach(x => { gone[x.id] = 1; }); const ids = Object.keys(gone).slice(-300); prefs.ntDueGone = {}; ids.forEach(k => { prefs.ntDueGone[k] = 1; });
     const mx = this.items.reduce((m, x) => Math.max(m, Date.parse(x.created_at) || 0), 0); if (mx) prefs.ntClearedAt = Math.max(prefs.ntClearedAt || 0, mx);
     savePrefs();
-    this.due = []; const kinds = ['shared', 'assigned', 'done', 'mention'].filter(k => ntPref(k)); this.items = this.items.filter(x => !kinds.includes(x.kind)); this.paint(); this.drawPanel();
+    this.due = []; const kinds = ['shared', 'assigned', 'done', 'mention', 'reply', 'request'].filter(k => ntPref(k)); this.items = this.items.filter(x => !kinds.includes(x.kind)); this.paint(); this.drawPanel();
     if (kinds.length && state.user) { const r = await sb.from('notifications').delete().eq('user_id', state.user.id).in('kind', kinds); if (r.error) toast(errText(r.error), true); }
     this.load();
   },
@@ -8460,7 +8550,7 @@ const NT = {
   close() { if (this.panelEl) this.panelEl.remove(); this.panelEl = null; document.removeEventListener('mousedown', this._off); document.removeEventListener('keydown', this._esc); },
   drawPanel() {
     const el = this.panelEl; if (!el) return; const b = $('#bell'); if (b) { const r = b.getBoundingClientRect(); el.style.top = (r.bottom + 6) + 'px'; el.style.right = Math.max(8, innerWidth - r.right) + 'px'; }
-    const v = this.vis(), ic = { shared: '🤝', assigned: '👤', done: '✅', due: '⏰', mention: '💬', team_invite: '✉' };
+    const v = this.vis(), ic = { shared: '🤝', assigned: '👤', done: '✅', due: '⏰', mention: '💬', reply: '💬', request: '🤝', team_invite: '✉' };
     el.innerHTML = `<div class="np-head"><b>🔔 ${TE('nt_title')}</b><span class="spacer"></span><button class="btn small" data-a="read" ${this.unread() ? '' : 'disabled'}>${TE('nt_readall')}</button><button class="btn small" data-a="clear" ${v.length ? '' : 'disabled'}>${TE('nt_clear')}</button></div>
       <div class="np-list">${v.length ? v.map(x => `<button class="np-item ${x.read_at ? '' : 'unread'}" data-id="${x.id}" data-k="${x.kind}" data-l="${x.list_id || ''}"><span class="np-ic">${ic[x.kind] || '🔔'}</span><span class="np-tx">${esc(this.text(x))}<small>${esc(x.kind === 'due' ? x.due : this.ago(x.created_at))}</small></span></button>`).join('') : `<p class="muted small" style="padding:14px">${TE('nt_empty')}</p>`}</div>`;
     el.querySelector('[data-a=read]').onclick = () => this.markRead(this.vis().filter(x => !x.read_at).map(x => x.id)).then(() => this.drawPanel());
@@ -8471,7 +8561,7 @@ const NT = {
 function ntPanel() {
   const n = prefs.notif || {}, perm = 'Notification' in window ? Notification.permission : 'denied';
   return `<section class="panel" id="ntPanel"><h3>🔔 ${TE('nt_title')}</h3>
-    ${['shared', 'assigned', 'done', 'due', 'mention'].map(k => `<label class="check"><input type="checkbox" data-nt="${k}" ${n[k] === false ? '' : 'checked'}>${TE('nt_set_' + k)}</label>`).join('')}
+    ${['shared', 'assigned', 'done', 'due', 'mention', 'reply', 'request'].map(k => `<label class="check"><input type="checkbox" data-nt="${k}" ${n[k] === false ? '' : 'checked'}>${TE('nt_set_' + k)}</label>`).join('')}
     <label class="check"><input type="checkbox" data-nt="browser" ${n.browser && perm === 'granted' ? 'checked' : ''} ${'Notification' in window ? '' : 'disabled'}>${TE('nt_browser')} ${devBadge()}</label>
     <p class="muted small" id="ntMsg"></p></section>`;
 }

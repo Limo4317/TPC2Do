@@ -920,7 +920,7 @@ end $$;
 -- ---------- Erwähnungen (@name) --------------------------------------
 alter table public.notifications drop constraint if exists notifications_kind_check;
 alter table public.notifications add constraint notifications_kind_check
-  check (kind in ('shared','assigned','done','mention'));
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request'));
 
 create or replace function public.notify_mention(lid uuid, tid uuid, uid uuid) returns void
 language plpgsql security definer set search_path = public as $$
@@ -1138,7 +1138,7 @@ end $$;
 -- ---------- Team verwalten (alles über Funktionen) --------------------
 alter table public.notifications drop constraint if exists notifications_kind_check;
 alter table public.notifications add constraint notifications_kind_check
-  check (kind in ('shared','assigned','done','mention','team_invite'));
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request'));
 
 create or replace function public.team_invite(uname text) returns void
 language plpgsql security definer set search_path = public as $$
@@ -2002,3 +2002,188 @@ do $$ begin
 exception when others then
   raise notice 'pg_cron nicht verfügbar: %', sqlerrm;
 end $$;
+
+-- Runde 41: befristeter Zugriff, Zugriffsanfragen, Meldung bei Antworten (mehrfach ausführbar)
+alter table public.list_members add column if not exists expires_at timestamptz;
+grant select (expires_at) on public.list_members to authenticated;
+
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request'));
+
+-- ---------- abgelaufener Zugriff zählt nicht mehr ----------------------
+create or replace function public.is_list_member(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()));
+$$;
+
+create or replace function public.can_view_list(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_list_owner(lid)
+      or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()));
+$$;
+
+create or replace function public.can_edit_list(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_list_owner(lid)
+      or exists (select 1 from public.list_members m
+                 where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()) and m.role in ('edit','admin'));
+$$;
+
+create or replace function public.can_manage_list(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_list_owner(lid)
+      or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()) and m.role = 'admin');
+$$;
+
+create or replace function public.join_list_by_token(tok uuid) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare l public.lists%rowtype;
+begin
+  if auth.uid() is null then
+    raise exception 'Nicht angemeldet.';
+  end if;
+  select * into l from public.lists where share_token = tok and link_role <> 'none';
+  if not found then
+    raise exception 'Link ungültig oder Freigabe deaktiviert.';
+  end if;
+  if l.owner_id <> auth.uid() then
+    if exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = auth.uid() and m.expires_at <= now()) then
+      raise exception 'Zugriff abgelaufen.';
+    end if;
+    if l.link_expires is not null and l.link_expires < now()
+       and not exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = auth.uid()) then
+      raise exception 'Link ungültig oder Freigabe deaktiviert.';
+    end if;
+    if l.link_expires is not null and l.link_expires < now() then
+      return l.id;                  -- schon Mitglied: öffnen, aber keine neuen Rechte
+    end if;
+    insert into public.list_members (list_id, user_id, role) values (l.id, auth.uid(), l.link_role)
+    on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role);
+    if l.link_subs then          -- verknüpfte Unterlisten des Besitzers ebenfalls (mit derselben Berechtigung)
+      insert into public.list_members (list_id, user_id, role)
+        select s.id, auth.uid(), l.link_role
+        from (with recursive s(id) as (
+                select t.sub_list_id from public.tasks t where t.list_id = l.id and t.sub_list_id is not null
+                union
+                select t.sub_list_id from public.tasks t join s on t.list_id = s.id where t.sub_list_id is not null)
+              select x.id from s join public.lists x on x.id = s.id where x.owner_id = l.owner_id and x.id <> l.id) s
+      on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role);
+    end if;
+  end if;
+  return l.id;
+end $$;
+
+create or replace function public.share_with_username(lid uuid, uname text, r text, subs boolean default false) returns void
+language plpgsql security definer set search_path = public as $$
+declare target uuid; sid uuid;
+begin
+  if not public.can_manage_list(lid) then
+    raise exception 'Nur Besitzer oder Admins können diese Liste teilen.';
+  end if;
+  if r not in ('view','edit','admin') then
+    raise exception 'Ungültige Berechtigung.';
+  end if;
+  select id into target from public.profiles where lower(username) = lower(trim(uname));
+  if target is null then
+    raise exception 'Konto "%" wurde nicht gefunden.', trim(uname);
+  end if;
+  if target = auth.uid() then
+    raise exception 'Das ist dein eigenes Konto.';
+  end if;
+  if exists (select 1 from public.lists where id = lid and owner_id = target) then
+    raise exception 'Das ist der Besitzer der Liste.';
+  end if;
+  insert into public.list_members (list_id, user_id, role) values (lid, target, r)
+  on conflict (list_id, user_id) do update set role = excluded.role, expires_at = null;
+  if subs then
+    for sid in select public.owned_sublists(lid) loop
+      insert into public.list_members (list_id, user_id, role) values (sid, target, r)
+      on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role), expires_at = null;
+    end loop;
+  end if;
+end $$;
+
+create or replace function public.member_set_expiry(lid uuid, uid uuid, days integer) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.can_manage_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  if uid = auth.uid() then raise exception 'Den eigenen Zugriff kann man nicht ändern.'; end if;
+  if days is not null and (days < 1 or days > 365) then raise exception 'Ungültige Dauer.'; end if;
+  update public.list_members m set expires_at = case when days is null then null else now() + make_interval(days => days) end
+   where m.list_id = lid and m.user_id = uid;
+end $$;
+revoke all on function public.member_set_expiry(uuid, uuid, integer) from public, anon;
+grant execute on function public.member_set_expiry(uuid, uuid, integer) to authenticated;
+
+-- ---------- Zugriffsanfragen -------------------------------------------
+create table if not exists public.access_requests (
+  list_id    uuid not null references public.lists(id) on delete cascade,
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  declined   boolean not null default false,
+  created_at timestamptz not null default now(),
+  primary key (list_id, user_id)
+);
+alter table public.access_requests enable row level security;
+revoke all on public.access_requests from anon, authenticated;       -- nur über die Funktionen
+
+create or replace function public.access_request(tok uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); l public.lists%rowtype; expired boolean; n integer;
+begin
+  if me is null then raise exception 'Nicht angemeldet.'; end if;
+  select * into l from public.lists where share_token = tok;
+  if not found then raise exception 'Link ungültig oder Freigabe deaktiviert.'; end if;
+  select exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = me and m.expires_at <= now()) into expired;
+  if l.owner_id = me or (not expired and exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = me)) then return; end if;
+  if l.link_role = 'none' and not expired then raise exception 'Link ungültig oder Freigabe deaktiviert.'; end if;
+  insert into public.access_requests (list_id, user_id) values (l.id, me) on conflict do nothing;
+  get diagnostics n = row_count;
+  if n > 0 then
+    insert into public.notifications (user_id, kind, list_id, actor_id) values (l.owner_id, 'request', l.id, me);
+  end if;
+end $$;
+
+create or replace function public.access_requests_of(lid uuid) returns table (user_id uuid, username text, created_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select r.user_id, p.username, r.created_at from public.access_requests r join public.profiles p on p.id = r.user_id
+   where r.list_id = lid and not r.declined and public.can_manage_list(lid) order by r.created_at;
+$$;
+
+create or replace function public.access_request_answer(lid uuid, uid uuid, ok boolean, r text default 'view') returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.can_manage_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  if not exists (select 1 from public.access_requests a where a.list_id = lid and a.user_id = uid and not a.declined) then return; end if;
+  if ok then
+    if r not in ('view','edit') then raise exception 'Ungültige Berechtigung.'; end if;
+    insert into public.list_members (list_id, user_id, role) values (lid, uid, r)
+      on conflict (list_id, user_id) do update set role = excluded.role, expires_at = null;
+    delete from public.access_requests a where a.list_id = lid and a.user_id = uid;
+  else
+    update public.access_requests a set declined = true where a.list_id = lid and a.user_id = uid;
+  end if;
+end $$;
+revoke all on function public.access_request(uuid), public.access_requests_of(uuid), public.access_request_answer(uuid, uuid, boolean, text) from public, anon;
+grant execute on function public.access_request(uuid), public.access_requests_of(uuid), public.access_request_answer(uuid, uuid, boolean, text) to authenticated;
+
+-- ---------- Meldung, wenn jemand auf deinen Kommentar antwortet --------
+create or replace function public.task_comments_reply_notify() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare who uuid;
+begin
+  if new.parent_id is null then return new; end if;
+  select author_id into who from public.task_comments where id = new.parent_id;
+  if who is null or who = new.author_id then return new; end if;
+  if not (exists (select 1 from public.lists l where l.id = new.list_id and l.owner_id = who)
+          or exists (select 1 from public.list_members m where m.list_id = new.list_id and m.user_id = who
+                     and (m.expires_at is null or m.expires_at > now()))) then return new; end if;
+  if not exists (select 1 from public.notifications n where n.user_id = who and n.kind = 'reply' and n.task_id = new.task_id
+                 and n.actor_id = new.author_id and n.read_at is null) then
+    insert into public.notifications (user_id, kind, list_id, task_id, actor_id) values (who, 'reply', new.list_id, new.task_id, new.author_id);
+  end if;
+  return new;
+end $$;
+revoke all on function public.task_comments_reply_notify() from public, anon, authenticated;
+drop trigger if exists task_comments_reply on public.task_comments;
+create trigger task_comments_reply after insert on public.task_comments for each row execute function public.task_comments_reply_notify();
