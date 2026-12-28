@@ -585,6 +585,9 @@ input[type=range].rng{-webkit-appearance:none;appearance:none;background:transpa
 .permaddr{width:100%;box-sizing:border-box;max-width:100%;font:12px/1.4 ui-monospace,monospace;padding:4px 8px;margin:2px 0}.pm-ok{color:#1a7f37;border-color:#1a7f37}.pm-blocked{color:#b42318;border-color:#b42318}.pm-ask{color:#a15c00;border-color:#a15c00}
 .vcprev{min-height:28px;margin:6px 0}#vcMic.rec{background:#d33;color:#fff}
 .lfbar{margin:4px 0}
+html.haslbg body{background-image:var(--lbg);background-attachment:fixed}
+.lbgpick{display:flex;flex-wrap:wrap;gap:6px}.lbgpick button{width:30px;height:30px;border-radius:8px;border:2px solid var(--border,#ccc);cursor:pointer;background:transparent;color:inherit}.lbgpick button.sel{border-color:var(--accent);outline:2px solid var(--accent)}
+.peek{position:fixed;z-index:60;max-width:300px;padding:8px 12px;border:1px solid var(--border,#ccc);border-radius:8px;background:var(--surface,#fff);color:var(--text,#111);box-shadow:0 6px 20px #0003;font-size:.9em;pointer-events:none}.peek div+div{margin-top:4px}
 html.embedded .top,html.embedded .tip{display:none}html.embedded main.wrap{padding:8px;max-width:none}.embby{text-align:right;margin:6px 0 0}
 @media (max-width:640px){.cday{min-height:64px}.ctask{font-size:11px;padding:1px 4px}}@media (hover:none){.cadd{opacity:1}}
 .sfbadge{display:inline-block;min-width:16px;padding:0 5px;border-radius:99px;background:var(--accent,#2563eb);color:#fff;font-size:11px;line-height:16px;text-align:center}
@@ -761,6 +764,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  z42_muted:"Notifications for this list are muted", z42_unmuted:"Notifications for this list are on again", z42_mute:"Mute notifications", z42_unmute:"Unmute notifications", z42_bg:"Background", z42_none:"none", z42_tab:"Tab turns a row into a subtask, Shift+Tab turns it back", z42_tab_data:"A row with filled columns or a linked list stays a row.", z42_find:"Search settings", z42_nohit:"Nothing found", z42_t1:"Lists", z42_t1d:"Create a list with “New list”. Each row is one task; ticked rows move to the bottom.", z42_t2:"Right click or long press", z42_t2d:"Lists and rows have a menu with everything else: subtasks, sharing, colours and more.", z42_t3:"Share", z42_t3d:"Invite people by link or account name. Your lists stay encrypted unless you make them public.", z42_t4:"Find it again", z42_t4d:"The settings have a search box. This introduction is there too.", z42_back:"Back", z42_skip:"Skip", z42_next:"Next", z42_tour:"Show the introduction", z42_peek:"Preview the first rows when the mouse rests on a list", z42_rc:"Remind me every 30 days to check my recovery code", z42_rc_ask:"Do you still have your recovery code?", z42_look:"Look", z42_look_auto:"like the visitor’s device", z42_height:"To avoid a scrollbar inside the frame, add this to your page:", z42_db:"Database (beta)", z42_db_t:"{n} entries in the trash, oldest from {d}", cl42a:"Mute a list, list backgrounds and a preview on hover", cl42b:"Search in the settings, introduction, Tab for subtasks", cl42c:"Embed: light or dark, accent colour and automatic height",
   ax_label:"Access", ax_forever:"unlimited", ax_until:"until {d}", ax_over:"expired", rq_title:"No access", rq_text:"The link no longer works for you. You can ask the owner of the list for access.", rq_send:"Ask for access", rq_sent:"Request sent. You get the list once the owner agrees.", rq_open:"Access requests", rq_no:"Decline", nt_reply:"{a} replied to your comment in “{l}”.", nt_request:"{a} asks for access to “{l}”.", nt_set_reply:"When someone replies to my comment", nt_set_request:"When someone asks for access to my list", at_pref:"Move overdue rows to today when I open a list", gd_title:"My data", gd_info:"Account, settings, lists with rows and your comments as one readable file. Encrypted content is decrypted on this device, so keep the file safe.", gd_btn:"Download my data", cl41a:"Give members access for a limited time.", cl41b:"Ask for access; notifications for replies.", cl41c:"Download all your data; move overdue rows to today.",
   ad_title:"Delete account", ad_info:"Your account is deleted after 14 days. Until then you can change your mind. All lists you own are then removed, also for people you share them with. Hand over lists you want to keep.", ad_go:"Delete account", ad_type:"Type your account name ({n}) to confirm", ad_pending:"Your account will be deleted on {d}.", ad_cancel:"Keep my account", ad_kept:"Deletion cancelled.", tf_btn:"Hand over", tf_q:"Make {name} the owner of this list? You stay as admin. Only the new owner can give it back.", tf_done:"{name} now owns the list.", rx_add:"React", rx_reply:"Reply", rx_to:"Reply to {n}", rx_up:"Agree", rx_heart:"Love", rx_check:"Done", rx_eyes:"Looking", rx_star:"Great", cl40a:"React to comments and reply to them.", cl40b:"Hand a list to another person; delete your account with 14 days to change your mind.", cl40c:"Embed: finished rows are folded away.",
   rw_title:"Row colours", rw_hint:"Rules apply only for you. The first matching rule wins.", rw_add:"+ Add rule", rw_del:"Remove rule", rw_is:"is", rw_has:"contains", rw_empty:"is empty", rw_over:"date is past", st_title:"Statistics", st_today:"Today", st_week:"This week", st_streak:"Days in a row", st_total:"Done in total", st_per_week:"Completed per week", st_note:"Counts rows that are ticked off now. Deleted rows and reopened repeats are not included.", af_title:"Activity", af_hint:"Latest changes to existing rows. Changes within five minutes by one person are grouped.", af_empty:"No changes recorded yet.", af_done:"ticked off", af_reopen:"reopened", af_name:"renamed", af_notes:"changed notes", af_fields:"changed fields", le_label:"Link expires", le_never:"never", le_days:"in {n} days (1 = one day)", le_until:"valid until {d}", le_past:"expired on {d}", cal_week:"Week", cal_month:"Month", out_all:"Sign out everywhere", out_all_d:"Sign out on all devices where this account is signed in?", cl39a:"Flag buttons for the language, row colours and statistics.", cl39b:"Activity feed, week view and expiring invite links.", cl39c:"Sign out on all devices.",
@@ -863,6 +867,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  z42_muted:"Benachrichtigungen für diese Liste sind stumm", z42_unmuted:"Benachrichtigungen für diese Liste sind wieder an", z42_mute:"Stummschalten", z42_unmute:"Stummschaltung aufheben", z42_bg:"Hintergrund", z42_none:"keiner", z42_tab:"Tab macht aus einer Zeile eine Unteraufgabe, Shift+Tab macht sie wieder zur Zeile", z42_tab_data:"Eine Zeile mit ausgefüllten Spalten oder verknüpfter Liste bleibt eine Zeile.", z42_find:"Einstellungen durchsuchen", z42_nohit:"Nichts gefunden", z42_t1:"Listen", z42_t1d:"Leg mit „Neue Liste“ eine Liste an. Jede Zeile ist eine Aufgabe, Abgehaktes rutscht nach unten.", z42_t2:"Rechtsklick oder lang drücken", z42_t2d:"Listen und Zeilen haben ein Menü mit allem Weiteren: Unteraufgaben, Teilen, Farben und mehr.", z42_t3:"Teilen", z42_t3d:"Lade Leute per Link oder Kontoname ein. Deine Listen bleiben verschlüsselt, solange du sie nicht öffentlich machst.", z42_t4:"Wiederfinden", z42_t4d:"Die Einstellungen haben ein Suchfeld. Dort findest du auch diese Einführung.", z42_back:"Zurück", z42_skip:"Überspringen", z42_next:"Weiter", z42_tour:"Einführung zeigen", z42_peek:"Erste Zeilen zeigen, wenn die Maus auf einer Liste ruht", z42_rc:"Alle 30 Tage an den Wiederherstellungscode erinnern", z42_rc_ask:"Hast du deinen Wiederherstellungscode noch?", z42_look:"Aussehen", z42_look_auto:"wie beim Besucher", z42_height:"Damit im Rahmen kein Scrollbalken entsteht, füge das auf deiner Seite ein:", z42_db:"Datenbank (Beta)", z42_db_t:"{n} Einträge im Papierkorb, ältester vom {d}", cl42a:"Listen stummschalten, Listen-Hintergründe und Vorschau beim Darüberfahren", cl42b:"Suche in den Einstellungen, Einführung, Tab für Unteraufgaben", cl42c:"Embed: hell oder dunkel, Akzentfarbe und automatische Höhe",
   ax_label:"Zugriff", ax_forever:"unbegrenzt", ax_until:"bis {d}", ax_over:"abgelaufen", rq_title:"Kein Zugriff", rq_text:"Der Link funktioniert für dich nicht mehr. Du kannst beim Besitzer der Liste um Zugriff bitten.", rq_send:"Zugriff anfragen", rq_sent:"Anfrage gesendet. Du bekommst die Liste, sobald der Besitzer zustimmt.", rq_open:"Zugriffsanfragen", rq_no:"Ablehnen", nt_reply:"{a} hat in „{l}“ auf deinen Kommentar geantwortet.", nt_request:"{a} bittet um Zugriff auf „{l}“.", nt_set_reply:"Wenn jemand auf meinen Kommentar antwortet", nt_set_request:"Wenn jemand Zugriff auf meine Liste anfragt", at_pref:"Überfällige Zeilen beim Öffnen einer Liste auf heute verschieben", gd_title:"Meine Daten", gd_info:"Konto, Einstellungen, Listen mit Zeilen und deine Kommentare als eine lesbare Datei. Verschlüsselte Inhalte werden auf diesem Gerät entschlüsselt, bewahre die Datei also sicher auf.", gd_btn:"Meine Daten herunterladen", cl41a:"Mitgliedern Zugriff auf Zeit geben.", cl41b:"Zugriff anfragen; Benachrichtigung bei Antworten.", cl41c:"Alle eigenen Daten herunterladen; Überfälliges auf heute verschieben.",
   ad_title:"Konto löschen", ad_info:"Dein Konto wird nach 14 Tagen gelöscht. Bis dahin kannst du es dir anders überlegen. Dann werden alle Listen entfernt, die dir gehören, auch bei den Leuten, mit denen du sie teilst. Übergib Listen, die bleiben sollen.", ad_go:"Konto löschen", ad_type:"Zur Bestätigung deinen Kontonamen eingeben ({n})", ad_pending:"Dein Konto wird am {d} gelöscht.", ad_cancel:"Konto behalten", ad_kept:"Löschung abgebrochen.", tf_btn:"Übergeben", tf_q:"{name} zum Besitzer dieser Liste machen? Du bleibst Admin. Nur der neue Besitzer kann sie zurückgeben.", tf_done:"{name} gehört jetzt die Liste.", rx_add:"Reagieren", rx_reply:"Antworten", rx_to:"Antwort an {n}", rx_up:"Zustimmung", rx_heart:"Gefällt mir", rx_check:"Erledigt", rx_eyes:"Ich schaue", rx_star:"Super", cl40a:"Auf Kommentare reagieren und antworten.", cl40b:"Liste an eine andere Person übergeben; Konto löschen mit 14 Tagen Bedenkzeit.", cl40c:"Embed: Erledigtes ist eingeklappt.",
   rw_title:"Zeilenfarben", rw_hint:"Die Regeln gelten nur für dich. Die erste passende Regel gewinnt.", rw_add:"+ Regel hinzufügen", rw_del:"Regel entfernen", rw_is:"ist", rw_has:"enthält", rw_empty:"ist leer", rw_over:"Datum ist vorbei", st_title:"Statistik", st_today:"Heute", st_week:"Diese Woche", st_streak:"Tage in Folge", st_total:"Insgesamt erledigt", st_per_week:"Erledigt pro Woche", st_note:"Gezählt werden Zeilen, die jetzt abgehakt sind. Gelöschte Zeilen und wieder geöffnete Wiederholungen fehlen.", af_title:"Aktivität", af_hint:"Letzte Änderungen an vorhandenen Zeilen. Änderungen einer Person innerhalb von fünf Minuten sind zusammengefasst.", af_empty:"Noch keine Änderungen aufgezeichnet.", af_done:"hat abgehakt", af_reopen:"hat wieder geöffnet", af_name:"hat umbenannt", af_notes:"hat Notizen geändert", af_fields:"hat Felder geändert", le_label:"Link läuft ab", le_never:"nie", le_days:"in {n} Tagen (1 = ein Tag)", le_until:"gültig bis {d}", le_past:"abgelaufen am {d}", cal_week:"Woche", cal_month:"Monat", out_all:"Überall abmelden", out_all_d:"Auf allen Geräten abmelden, auf denen dieses Konto angemeldet ist?", cl39a:"Sprachwahl mit Flaggen, Zeilenfarben und Statistik.", cl39b:"Aktivitätsfeed, Wochenansicht und ablaufende Einladungslinks.", cl39c:"Auf allen Geräten abmelden.",
@@ -965,6 +970,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  z42_muted:"Notificaciones de esta lista silenciadas", z42_unmuted:"Notificaciones de esta lista activadas", z42_mute:"Silenciar notificaciones", z42_unmute:"Activar notificaciones", z42_bg:"Fondo", z42_none:"ninguno", z42_tab:"Tab convierte una fila en subtarea, Mayús+Tab la devuelve", z42_tab_data:"Una fila con columnas rellenas o lista enlazada sigue siendo una fila.", z42_find:"Buscar en ajustes", z42_nohit:"Sin resultados", z42_t1:"Listas", z42_t1d:"Crea una lista con «Nueva lista». Cada fila es una tarea; las marcadas bajan al final.", z42_t2:"Clic derecho o pulsación larga", z42_t2d:"Las listas y filas tienen un menú con todo lo demás: subtareas, compartir, colores y más.", z42_t3:"Compartir", z42_t3d:"Invita por enlace o nombre de cuenta. Tus listas siguen cifradas salvo que las hagas públicas.", z42_t4:"Volver a encontrarlo", z42_t4d:"Los ajustes tienen un buscador. Allí está también esta introducción.", z42_back:"Atrás", z42_skip:"Omitir", z42_next:"Siguiente", z42_tour:"Mostrar la introducción", z42_peek:"Mostrar las primeras filas al pasar el ratón sobre una lista", z42_rc:"Recordarme cada 30 días revisar mi código de recuperación", z42_rc_ask:"¿Todavía tienes tu código de recuperación?", z42_look:"Aspecto", z42_look_auto:"como el del visitante", z42_height:"Para evitar una barra de desplazamiento en el marco, añade esto a tu página:", z42_db:"Base de datos (beta)", z42_db_t:"{n} elementos en la papelera, el más antiguo del {d}", cl42a:"Silenciar listas, fondos de lista y vista previa al pasar el ratón", cl42b:"Búsqueda en ajustes, introducción, Tab para subtareas", cl42c:"Incrustación: claro u oscuro, color de acento y altura automática",
   ax_label:"Acceso", ax_forever:"sin límite", ax_until:"hasta {d}", ax_over:"caducado", rq_title:"Sin acceso", rq_text:"El enlace ya no funciona para ti. Puedes pedir acceso al propietario de la lista.", rq_send:"Pedir acceso", rq_sent:"Solicitud enviada. Tendrás la lista cuando el propietario acepte.", rq_open:"Solicitudes de acceso", rq_no:"Rechazar", nt_reply:"{a} respondió a tu comentario en «{l}».", nt_request:"{a} pide acceso a «{l}».", nt_set_reply:"Cuando alguien responde a mi comentario", nt_set_request:"Cuando alguien pide acceso a mi lista", at_pref:"Mover las filas atrasadas a hoy al abrir una lista", gd_title:"Mis datos", gd_info:"Cuenta, ajustes, listas con filas y tus comentarios en un archivo legible. El contenido cifrado se descifra en este dispositivo, guarda bien el archivo.", gd_btn:"Descargar mis datos", cl41a:"Da acceso temporal a los miembros.", cl41b:"Solicitar acceso; avisos de respuestas.", cl41c:"Descarga tus datos; mueve lo atrasado a hoy.",
   ad_title:"Eliminar cuenta", ad_info:"Tu cuenta se elimina a los 14 días. Hasta entonces puedes cambiar de idea. Después se borran todas tus listas, también para quienes las compartes. Transfiere las que quieras conservar.", ad_go:"Eliminar cuenta", ad_type:"Escribe tu nombre de cuenta ({n}) para confirmar", ad_pending:"Tu cuenta se eliminará el {d}.", ad_cancel:"Conservar mi cuenta", ad_kept:"Eliminación cancelada.", tf_btn:"Transferir", tf_q:"¿Hacer a {name} propietario de esta lista? Seguirás como administrador. Solo el nuevo propietario puede devolverla.", tf_done:"{name} es ahora el propietario.", rx_add:"Reaccionar", rx_reply:"Responder", rx_to:"Respuesta a {n}", rx_up:"De acuerdo", rx_heart:"Me gusta", rx_check:"Hecho", rx_eyes:"Lo miro", rx_star:"Genial", cl40a:"Reacciona a los comentarios y respóndelos.", cl40b:"Transfiere una lista; elimina tu cuenta con 14 días para arrepentirte.", cl40c:"Incrustado: las completadas van plegadas.",
   rw_title:"Colores de filas", rw_hint:"Las reglas solo se aplican para ti. Gana la primera que coincida.", rw_add:"+ Añadir regla", rw_del:"Quitar regla", rw_is:"es", rw_has:"contiene", rw_empty:"está vacío", rw_over:"la fecha ha pasado", st_title:"Estadísticas", st_today:"Hoy", st_week:"Esta semana", st_streak:"Días seguidos", st_total:"Completadas en total", st_per_week:"Completadas por semana", st_note:"Cuenta las filas marcadas ahora. No incluye filas borradas ni repeticiones reabiertas.", af_title:"Actividad", af_hint:"Últimos cambios en filas existentes. Los cambios de una persona en cinco minutos se agrupan.", af_empty:"Aún no hay cambios.", af_done:"marcó", af_reopen:"reabrió", af_name:"renombró", af_notes:"cambió las notas", af_fields:"cambió campos", le_label:"El enlace caduca", le_never:"nunca", le_days:"en {n} días (1 = un día)", le_until:"válido hasta {d}", le_past:"caducó el {d}", cal_week:"Semana", cal_month:"Mes", out_all:"Cerrar sesión en todas partes", out_all_d:"¿Cerrar sesión en todos los dispositivos de esta cuenta?", cl39a:"Botones con banderas para el idioma, colores de filas y estadísticas.", cl39b:"Actividad, vista semanal y enlaces de invitación con caducidad.", cl39c:"Cerrar sesión en todos los dispositivos.",
@@ -1441,6 +1447,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  z42_muted:"Notifiche di questa lista silenziate", z42_unmuted:"Notifiche di questa lista riattivate", z42_mute:"Silenzia notifiche", z42_unmute:"Riattiva notifiche", z42_bg:"Sfondo", z42_none:"nessuno", z42_tab:"Tab trasforma una riga in sottoattività, Maiusc+Tab la ripristina", z42_tab_data:"Una riga con colonne compilate o lista collegata resta una riga.", z42_find:"Cerca nelle impostazioni", z42_nohit:"Nessun risultato", z42_t1:"Liste", z42_t1d:"Crea una lista con «Nuova lista». Ogni riga è un’attività; quelle spuntate scendono in fondo.", z42_t2:"Clic destro o pressione lunga", z42_t2d:"Liste e righe hanno un menu con tutto il resto: sottoattività, condivisione, colori e altro.", z42_t3:"Condividi", z42_t3d:"Invita con un link o il nome account. Le tue liste restano cifrate finché non le rendi pubbliche.", z42_t4:"Ritrovarlo", z42_t4d:"Le impostazioni hanno una casella di ricerca. Lì trovi anche questa introduzione.", z42_back:"Indietro", z42_skip:"Salta", z42_next:"Avanti", z42_tour:"Mostra l’introduzione", z42_peek:"Mostra le prime righe quando il mouse sosta su una lista", z42_rc:"Ricordami ogni 30 giorni di controllare il codice di recupero", z42_rc_ask:"Hai ancora il tuo codice di recupero?", z42_look:"Aspetto", z42_look_auto:"come quello del visitatore", z42_height:"Per evitare una barra di scorrimento nel riquadro, aggiungi questo alla tua pagina:", z42_db:"Database (beta)", z42_db_t:"{n} voci nel cestino, la più vecchia del {d}", cl42a:"Silenziare liste, sfondi e anteprima al passaggio del mouse", cl42b:"Ricerca nelle impostazioni, introduzione, Tab per sottoattività", cl42c:"Incorporamento: chiaro o scuro, colore d’accento e altezza automatica",
   ax_label:"Accesso", ax_forever:"illimitato", ax_until:"fino al {d}", ax_over:"scaduto", rq_title:"Nessun accesso", rq_text:"Il link non funziona più per te. Puoi chiedere l’accesso al proprietario della lista.", rq_send:"Chiedi accesso", rq_sent:"Richiesta inviata. Avrai la lista quando il proprietario accetta.", rq_open:"Richieste di accesso", rq_no:"Rifiuta", nt_reply:"{a} ha risposto al tuo commento in «{l}».", nt_request:"{a} chiede l’accesso a «{l}».", nt_set_reply:"Quando qualcuno risponde al mio commento", nt_set_request:"Quando qualcuno chiede accesso alla mia lista", at_pref:"Sposta a oggi le righe scadute quando apro una lista", gd_title:"I miei dati", gd_info:"Account, impostazioni, liste con righe e i tuoi commenti in un file leggibile. I contenuti cifrati vengono decifrati su questo dispositivo, conserva bene il file.", gd_btn:"Scarica i miei dati", cl41a:"Accesso a tempo per i membri.", cl41b:"Richiesta di accesso; notifiche per le risposte.", cl41c:"Scarica i tuoi dati; sposta a oggi le righe scadute.",
   ad_title:"Elimina account", ad_info:"L’account viene eliminato dopo 14 giorni. Fino ad allora puoi ripensarci. Poi vengono rimosse tutte le tue liste, anche per chi le condivide con te. Trasferisci quelle da conservare.", ad_go:"Elimina account", ad_type:"Scrivi il nome dell’account ({n}) per confermare", ad_pending:"Il tuo account sarà eliminato il {d}.", ad_cancel:"Mantieni l’account", ad_kept:"Eliminazione annullata.", tf_btn:"Trasferisci", tf_q:"Rendere {name} proprietario di questa lista? Resti amministratore. Solo il nuovo proprietario può restituirla.", tf_done:"Ora la lista è di {name}.", rx_add:"Reagisci", rx_reply:"Rispondi", rx_to:"Risposta a {n}", rx_up:"D’accordo", rx_heart:"Mi piace", rx_check:"Fatto", rx_eyes:"Guardo", rx_star:"Ottimo", cl40a:"Reagisci ai commenti e rispondi.", cl40b:"Trasferisci una lista; elimina l’account con 14 giorni per ripensarci.", cl40c:"Incorporato: le completate sono chiuse.",
   rw_title:"Colori delle righe", rw_hint:"Le regole valgono solo per te. Vince la prima che corrisponde.", rw_add:"+ Aggiungi regola", rw_del:"Rimuovi regola", rw_is:"è", rw_has:"contiene", rw_empty:"è vuoto", rw_over:"la data è passata", st_title:"Statistiche", st_today:"Oggi", st_week:"Questa settimana", st_streak:"Giorni di fila", st_total:"Completate in totale", st_per_week:"Completate a settimana", st_note:"Conta le righe spuntate ora. Non include righe eliminate e ripetizioni riaperte.", af_title:"Attività", af_hint:"Ultime modifiche alle righe esistenti. Le modifiche di una persona entro cinque minuti sono raggruppate.", af_empty:"Nessuna modifica registrata.", af_done:"ha spuntato", af_reopen:"ha riaperto", af_name:"ha rinominato", af_notes:"ha modificato le note", af_fields:"ha modificato campi", le_label:"Scadenza del link", le_never:"mai", le_days:"tra {n} giorni (1 = un giorno)", le_until:"valido fino al {d}", le_past:"scaduto il {d}", cal_week:"Settimana", cal_month:"Mese", out_all:"Esci ovunque", out_all_d:"Uscire da tutti i dispositivi con questo account?", cl39a:"Pulsanti con bandiere per la lingua, colori delle righe e statistiche.", cl39b:"Attività, vista settimanale e link d’invito a scadenza.", cl39c:"Esci da tutti i dispositivi.",
@@ -1917,6 +1924,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  z42_muted:"Notifications de cette liste en sourdine", z42_unmuted:"Notifications de cette liste réactivées", z42_mute:"Mettre en sourdine", z42_unmute:"Réactiver les notifications", z42_bg:"Arrière-plan", z42_none:"aucun", z42_tab:"Tab transforme une ligne en sous-tâche, Maj+Tab la rétablit", z42_tab_data:"Une ligne avec des colonnes remplies ou une liste liée reste une ligne.", z42_find:"Rechercher dans les réglages", z42_nohit:"Aucun résultat", z42_t1:"Listes", z42_t1d:"Crée une liste avec « Nouvelle liste ». Chaque ligne est une tâche ; les lignes cochées descendent.", z42_t2:"Clic droit ou appui long", z42_t2d:"Les listes et les lignes ont un menu avec tout le reste : sous-tâches, partage, couleurs et plus.", z42_t3:"Partager", z42_t3d:"Invite par lien ou nom de compte. Tes listes restent chiffrées tant que tu ne les rends pas publiques.", z42_t4:"Retrouver", z42_t4d:"Les réglages ont un champ de recherche. Cette introduction s’y trouve aussi.", z42_back:"Retour", z42_skip:"Passer", z42_next:"Suivant", z42_tour:"Afficher l’introduction", z42_peek:"Afficher les premières lignes quand la souris reste sur une liste", z42_rc:"Me rappeler tous les 30 jours de vérifier mon code de récupération", z42_rc_ask:"As-tu toujours ton code de récupération ?", z42_look:"Apparence", z42_look_auto:"comme chez le visiteur", z42_height:"Pour éviter une barre de défilement dans le cadre, ajoute ceci à ta page :", z42_db:"Base de données (bêta)", z42_db_t:"{n} éléments dans la corbeille, le plus ancien du {d}", cl42a:"Sourdine par liste, arrière-plans et aperçu au survol", cl42b:"Recherche dans les réglages, introduction, Tab pour les sous-tâches", cl42c:"Intégration : clair ou sombre, couleur d’accent et hauteur automatique",
   ax_label:"Accès", ax_forever:"illimité", ax_until:"jusqu’au {d}", ax_over:"expiré", rq_title:"Pas d’accès", rq_text:"Le lien ne fonctionne plus pour toi. Tu peux demander l’accès au propriétaire de la liste.", rq_send:"Demander l’accès", rq_sent:"Demande envoyée. Tu auras la liste dès que le propriétaire accepte.", rq_open:"Demandes d’accès", rq_no:"Refuser", nt_reply:"{a} a répondu à ton commentaire dans « {l} ».", nt_request:"{a} demande l’accès à « {l} ».", nt_set_reply:"Quand quelqu’un répond à mon commentaire", nt_set_request:"Quand quelqu’un demande l’accès à ma liste", at_pref:"Déplacer les lignes en retard à aujourd’hui à l’ouverture d’une liste", gd_title:"Mes données", gd_info:"Compte, réglages, listes avec leurs lignes et tes commentaires dans un fichier lisible. Le contenu chiffré est déchiffré sur cet appareil, garde bien le fichier.", gd_btn:"Télécharger mes données", cl41a:"Accès temporaire pour les membres.", cl41b:"Demande d’accès ; notifications de réponses.", cl41c:"Télécharge tes données ; les retards passent à aujourd’hui.",
   ad_title:"Supprimer le compte", ad_info:"Le compte est supprimé au bout de 14 jours. D’ici là tu peux changer d’avis. Toutes tes listes sont alors supprimées, aussi pour les personnes avec qui tu les partages. Transfère celles à garder.", ad_go:"Supprimer le compte", ad_type:"Saisis le nom du compte ({n}) pour confirmer", ad_pending:"Ton compte sera supprimé le {d}.", ad_cancel:"Garder mon compte", ad_kept:"Suppression annulée.", tf_btn:"Transférer", tf_q:"Faire de {name} le propriétaire de cette liste ? Tu restes administrateur. Seul le nouveau propriétaire peut la rendre.", tf_done:"La liste appartient maintenant à {name}.", rx_add:"Réagir", rx_reply:"Répondre", rx_to:"Réponse à {n}", rx_up:"D’accord", rx_heart:"J’aime", rx_check:"Fait", rx_eyes:"Je regarde", rx_star:"Super", cl40a:"Réagis aux commentaires et réponds-y.", cl40b:"Transfère une liste ; supprime ton compte avec 14 jours pour changer d’avis.", cl40c:"Intégré : les tâches terminées sont repliées.",
   rw_title:"Couleurs des lignes", rw_hint:"Les règles ne s’appliquent que pour toi. La première qui correspond l’emporte.", rw_add:"+ Ajouter une règle", rw_del:"Supprimer la règle", rw_is:"est", rw_has:"contient", rw_empty:"est vide", rw_over:"la date est passée", st_title:"Statistiques", st_today:"Aujourd’hui", st_week:"Cette semaine", st_streak:"Jours d’affilée", st_total:"Terminées au total", st_per_week:"Terminées par semaine", st_note:"Compte les lignes cochées actuellement. Les lignes supprimées et les répétitions rouvertes manquent.", af_title:"Activité", af_hint:"Dernières modifications des lignes existantes. Les changements d’une personne en cinq minutes sont regroupés.", af_empty:"Aucune modification enregistrée.", af_done:"a coché", af_reopen:"a rouvert", af_name:"a renommé", af_notes:"a modifié les notes", af_fields:"a modifié des champs", le_label:"Expiration du lien", le_never:"jamais", le_days:"dans {n} jours (1 = un jour)", le_until:"valable jusqu’au {d}", le_past:"expiré le {d}", cal_week:"Semaine", cal_month:"Mois", out_all:"Se déconnecter partout", out_all_d:"Se déconnecter de tous les appareils de ce compte ?", cl39a:"Boutons avec drapeaux pour la langue, couleurs des lignes et statistiques.", cl39b:"Fil d’activité, vue semaine et liens d’invitation à durée limitée.", cl39c:"Déconnexion sur tous les appareils.",
@@ -2397,6 +2405,7 @@ fr: {
 const PREF_KEY = 'tpc2do_prefs';
 const prefs = { autoToday: false, rowRules: {}, ghRepo: {}, holState: '', rowNo: {}, rules: {}, lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
   contrast: false, betaMulti: false, betaTrans: false, deepl: true, trEngine: 'auto', labels: {}, labelDefs: [], vcOn: true, expWhisper: false, whModel: 'base', ntClearedAt: 0, ntDueGone: {}, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, mention: true, reply: true, request: true, browser: false } };
+prefs.muted = []; prefs.listBg = {}; prefs.tabSub = false; prefs.peek = true; prefs.rcRemind = false;
 prefs.haptic = true; prefs.autoDark = { on: false, from: '19:00', to: '07:00' }; prefs.opened = {}; prefs.pins = []; prefs.listAccent = {};
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
 const firstEmoji = x => { x = String(x || '').trim(); if (!x) return ''; let g = ''; try { for (const y of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(x)) { g = y.segment; break; } } catch (e) { g = Array.from(x)[0] || ''; } return /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(g) ? g.slice(0, 16) : ''; };
@@ -2416,6 +2425,9 @@ function adoptPrefs(src, remote) {
   if (Number.isFinite(Number(src.ntClearedAt)) && Number(src.ntClearedAt) > (prefs.ntClearedAt || 0)) prefs.ntClearedAt = Number(src.ntClearedAt);
   if (src.ntDueGone && typeof src.ntDueGone === 'object') { prefs.ntDueGone = prefs.ntDueGone || {}; Object.keys(src.ntDueGone).slice(0, 300).forEach(k => { if (/^due:[\w-]{1,64}:\d{4}-\d{2}-\d{2}$/.test(k)) prefs.ntDueGone[k] = 1; }); }
   if (typeof src.expWhisper === 'boolean') prefs.expWhisper = src.expWhisper;
+  if (Array.isArray(src.muted)) prefs.muted = src.muted.filter(x => /^[\w-]{1,64}$/.test(x)).slice(-200);
+  if (src.listBg && typeof src.listBg === 'object') { prefs.listBg = {}; Object.keys(src.listBg).slice(0, 500).forEach(id => { if (/^[\w-]{1,64}$/.test(id) && /^[a-z]{1,12}$/.test(src.listBg[id])) prefs.listBg[id] = src.listBg[id]; }); }
+  ['tabSub', 'peek', 'rcRemind'].forEach(k => { if (typeof src[k] === 'boolean') prefs[k] = src[k]; });
   if (['tiny', 'base', 'small'].includes(src.whModel)) prefs.whModel = src.whModel;
   if (src.labels && typeof src.labels === 'object') { prefs.labels = {}; Object.keys(src.labels).slice(0, 500).forEach(id => { if (!/^[\w-]{8,64}$/.test(id)) return; const a = cleanLabels(src.labels[id]); if (a.length) prefs.labels[id] = a; }); }
   if (Array.isArray(src.labelDefs)) prefs.labelDefs = cleanDefs(src.labelDefs);
@@ -2494,6 +2506,8 @@ function applyAppearance() {
   } else { r.style.removeProperty('--accent'); r.style.removeProperty('--accent-text'); }
 }
 applyAppearance();
+setTimeout(() => paintListBg(), 0);
+window.addEventListener('hashchange', () => paintListBg());
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (prefs.contrast) applyAppearance(); }); } catch (e) {}
 
 /* ---------- Basics ---------- */
@@ -3509,6 +3523,7 @@ async function renderPublic(arg0, seq, embed) {
   document.title = 'TPC2Do';
   const me = state.user ? (state.profile || { username: state.user.email }) : null;
   document.documentElement.classList.toggle('embedded', !!embed);
+  if (embed) { EMB.look(q); EMB.report(); }
   const head = () => embed ? '' : `<header class="top"><a class="brand" href="#/" aria-label="TPC2Do"><span class="tile">${birdSVG('')}</span><span>TPC2DO</span></a><span class="spacer"></span>` + (me
     ? `<span class="muted small pubas">${TE('pub_signed_as', { name: esc(me.username) })}</span><a class="me" href="#/account" title="${TE('account')}">${avatarHTML(state.profile, 30)}</a><a class="btn primary" href="#/">${TE('pub_open_app')}</a>`
     : `${langSelectHTML()}<a class="btn primary" href="#/">${TE('pub_login')}</a>`) + `</header>`;
@@ -3841,6 +3856,7 @@ function cardMenu(card, x, y) {
     { av: ico('external', 16), k: 'lc_open_new', fn: () => window.open(pageUrl() + '#/list/' + l.id, '_blank', 'noopener') },
     { av: ico('tag', 16), k: 'lc_labels', fn: () => labelModal(l) },
     { av: ico('pin', 16), k: (prefs.pins || []).includes(l.id) ? 'pin_del' : 'pin_add', fn: () => togglePin(l.id) },
+    !LDB.isList(l.id) ? { av: ico('mute', 16), k: isListMuted(l.id) ? 'z42_unmute' : 'z42_mute', fn: () => toggleMute(l.id) } : null,
     own ? '-' : null,
     own ? { av: ico('pencil', 16), k: 'lc_rename', fn: () => renameListModal(l) } : null,
     own ? { av: ico('share', 16), k: 'lc_share', fn: () => shareModal(l) } : null,
@@ -5968,6 +5984,11 @@ async function statusModal() {
     box.innerHTML = `<p>${TE('stat_server')}: <b>${esc(server)}</b><br>${esc(lb)}<br>${esc(T('stat_total', { l: state.lists.length, c: cloud.length, n: sizes.reduce((a, s) => a + s.n, 0), s: kb(sizes.reduce((a, s) => a + s.b, 0)) }))}</p>
       <p class="muted small">${TE('stat_hint')}</p>${sizes.slice(0, 15).map(s => `<div class="row gap"><a href="#/list/${s.l.id}" data-go>${esc(s.l.title)}</a>${LDB.isList(s.l.id) ? ` <small class="muted">${TE('loc_badge')}</small>` : ''}<span class="spacer"></span><small>${s.n} · ${kb(s.b)}</small></div>`).join('')}`;
     box.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', close));
+    if (hasBetaList() && !LOCAL.on && !(state.user && state.user.local)) {
+      const tr = await sb.rpc('trash_list'), bin = tr.error ? [] : (tr.data || []);
+      const old = bin.reduce((a, x) => (x.deleted_at && (!a || x.deleted_at < a) ? x.deleted_at : a), '');
+      if (m.isConnected) box.insertAdjacentHTML('beforeend', `<p class="small" id="dbHealth"><b>${TE('z42_db')}</b><br>${esc(T('z42_db_t', { n: bin.length, d: old ? new Date(old).toLocaleDateString(prefs.lang) : '–' }))}</p>`);
+    }
   });
 }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#statBtn')) statusModal(); });
@@ -5988,7 +6009,8 @@ const PUB = {
   select: (ml, lang) => `<select id="pubLang" class="publang" aria-label="${TE('language')}">${[ml.src, ...ml.langs].map(c => `<option value="${esc(c)}" ${c === lang ? 'selected' : ''}>${esc(PUB.name(c))}</option>`).join('')}</select>`,
   embedOpts(box, l) {                                             // choices for the embed code in the share dialog
     const inp = $('#embCode', box), ml = mlCfg(l); if (!inp) return;
-    const base = inp.value, langs = ml && ml.langs.length ? [ml.src, ...ml.langs] : [];
+    EMB.options(box);
+    const langs = ml && ml.langs.length ? [ml.src, ...ml.langs] : [];
     if (!langs.length) return;
     inp.closest('.linkrow').insertAdjacentHTML('beforebegin', `<div class="row gap wrapx"><label class="small">${TE('emb_lang')}<select id="embLang"><option value="">${TE('emb_auto')}</option>${langs.map(c => `<option value="${esc(c)}">${esc(this.name(c))}</option>`).join('')}</select></label><label class="check small"><input type="checkbox" id="embPick" checked>${TE('emb_picker')}</label><label class="check small"><input type="checkbox" id="embTitle" ${ml.trTitle ? 'checked' : ''}>${TE('ml_title_tr')}</label></div>`);
     $('#embTitle', box).onchange = async e => {
@@ -5998,7 +6020,7 @@ const PUB = {
         if (on && langs.slice(1).some(c => !((mlCfg(l).names || {})[c] || {})._title)) toast(T('ml_title_run'));
       } catch (x) { el.checked = !on; toast(errText(x), true); }
     };
-    const upd = () => { const q = [$('#embLang', box).value && 'lang=' + $('#embLang', box).value, !$('#embPick', box).checked && 'picker=0'].filter(Boolean).join('&'); inp.value = base.replace(/(#\/embed\/[^"?]+)/, (m, u) => u + (q ? '?' + q : '')); };
+    const upd = () => { const q = [$('#embLang', box).value && 'lang=' + $('#embLang', box).value, !$('#embPick', box).checked && 'picker=0'].filter(Boolean).join('&'); inp.value = inp.value.replace(/(#\/embed\/[^"]+)/, u => { const [path, old] = u.split('?'), keep = new URLSearchParams(old || ''); keep.delete('lang'); keep.delete('picker'); const all = [q, String(keep)].filter(Boolean).join('&'); return path + (all ? '?' + all : ''); }); };
     $('#embLang', box).onchange = upd; $('#embPick', box).onchange = upd;
     inp.closest('.linkrow').insertAdjacentHTML('afterend', `<p class="muted small">${TE('emb_js')}<br><code>iframe.contentWindow.postMessage({ type: 'tpc2do:lang', lang: 'de' }, '*')</code></p>`);
   }
@@ -6446,6 +6468,148 @@ function autoToday() {
   });
   if (n) { drawTable(); toast(T('od_done', { n })); }
 }
+
+/* ---------- Round 42: mute lists, peek, list backgrounds, Tab for subtasks, settings search, tour, code reminder, embed look ---------- */
+const isListMuted = id => Array.isArray(prefs.muted) && prefs.muted.includes(id);
+function toggleMute(id) {
+  const on = !isListMuted(id); prefs.muted = on ? (prefs.muted || []).concat(id).slice(-200) : prefs.muted.filter(x => x !== id);
+  savePrefs(); NT.paint(); if (NT.panelEl) NT.drawPanel(); toast(T(on ? 'z42_muted' : 'z42_unmuted'));
+}
+
+/* first three open rows when the mouse rests on a list card */
+const PEEK = {
+  el: null, t: null, card: null,
+  hide() { clearTimeout(this.t); this.card = null; if (this.el) { this.el.remove(); this.el = null; } },
+  async show(card) {
+    const l = state.lists.find(x => x.id === card.dataset.id); if (!l || l.locked) return;
+    let rows = [];
+    try { rows = await allTaskRows(l.id, 'id,title,done,position,data'); if (l.enc) rows = await E2E.decRows(l.id, rows); } catch (e) { return; }
+    if (this.card !== card || !card.isConnected || document.querySelector('.overlay,.ctx')) return;
+    const open = rows.filter(r => !r.done && r.title).sort((a, b) => a.position - b.position).slice(0, 3); if (!open.length) return;
+    const d = document.createElement('div'); d.className = 'peek'; d.setAttribute('role', 'tooltip');
+    d.innerHTML = open.map(r => `<div>${esc(rtStrip(r.title).slice(0, 70))}</div>`).join('');
+    document.body.appendChild(d); this.el = d;
+    const c = card.getBoundingClientRect(), h = d.offsetHeight;
+    d.style.left = Math.max(6, Math.min(c.left, innerWidth - d.offsetWidth - 6)) + 'px';
+    d.style.top = (c.bottom + h + 8 > innerHeight ? c.top - h - 4 : c.bottom + 4) + 'px';
+  }
+};
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse' || prefs.peek === false) return;
+  const c = e.target.closest && e.target.closest('#homeBody .card');
+  if (c === PEEK.card) return; PEEK.hide(); if (!c || state.ovEdit) return;
+  PEEK.card = c; PEEK.t = setTimeout(() => PEEK.show(c), 500);
+});
+['pointerdown', 'hashchange', 'scroll'].forEach(n => window.addEventListener(n, () => PEEK.hide(), true));
+
+/* list backgrounds: colours and gradients only, no pictures */
+const LBG = { blue: ['#2563eb', '#2563eb'], green: ['#16a34a', '#16a34a'], amber: ['#d97706', '#d97706'], rose: ['#e11d48', '#e11d48'], violet: ['#7c3aed', '#7c3aed'], sunset: ['#f59e0b', '#db2777'], ocean: ['#0ea5e9', '#14b8a6'], dusk: ['#6366f1', '#ec4899'] };
+const lbgCss = k => `linear-gradient(150deg, ${LBG[k][0]}30, ${LBG[k][1]}30)`;
+function paintListBg() {
+  const lid = (location.hash.match(/^#\/list\/([\w-]+)/) || [])[1], k = lid && prefs.listBg && prefs.listBg[lid];
+  document.documentElement.classList.toggle('haslbg', !!LBG[k] && !prefs.contrast);
+  if (LBG[k]) document.documentElement.style.setProperty('--lbg', lbgCss(k)); else document.documentElement.style.removeProperty('--lbg');
+}
+const lbgPicker = id => `<p class="small muted" style="margin:14px 0 6px">${TE('z42_bg')}</p><div class="lbgpick">${['', ...Object.keys(LBG)].map(k => `<button type="button" data-lbg="${k}" class="${((prefs.listBg || {})[id] || '') === k ? 'sel' : ''}" style="${k ? 'background:linear-gradient(150deg,' + LBG[k][0] + ',' + LBG[k][1] + ')' : ''}" aria-label="${k || TE('z42_none')}" title="${k || TE('z42_none')}">${k ? '' : '×'}</button>`).join('')}</div>`;
+function lbgBind(m, id) {
+  m.querySelectorAll('[data-lbg]').forEach(b => b.onclick = () => {
+    prefs.listBg = Object.assign({}, prefs.listBg); if (b.dataset.lbg) prefs.listBg[id] = b.dataset.lbg; else delete prefs.listBg[id];
+    savePrefs(); paintListBg(); m.querySelectorAll('[data-lbg]').forEach(x => x.classList.toggle('sel', x === b));
+  });
+}
+
+/* Tab: row -> subtask of the row above; Shift+Tab in a subtask: back to a row (off by default) */
+function tabToSub(t, aboveId) {
+  const up = taskById(aboveId); if (!up || up === t) return false;
+  const extra = Object.keys(t.data || {}).some(k => t.data[k] !== '' && t.data[k] != null && t.data[k] !== false);
+  if (extra || t.sub_list_id) { toast(T('z42_tab_data'), true); return false; }
+  if (rowLocked(t) || rowLocked(up) || permNoEdit(t) || permNoEdit(up)) return false;
+  const sub = { id: uuid(), t: rtStrip(t.title || '').trim(), d: !!t.done }; if (!sub.t) return false;
+  if (t.notes) sub.n = rtStrip(t.notes).trim();
+  up.data = Object.assign({}, up.data, { _st: stOf(up).concat(sub) }); queueSave(up.id, { data: up.data }, 0);
+  deleteTask(t); return true;
+}
+async function subToRow(t, sid) {
+  const x = stOf(t).find(s => s.id === sid); if (!x || rowLocked(t) || permNoEdit(t)) return;
+  t.data = Object.assign({}, t.data, { _st: stOf(t).filter(s => s.id !== sid) }); queueSave(t.id, { data: t.data }, 0);
+  await addTask(t.id, 'below', { title: x.t || '', notes: x.n || '', done: !!x.d, done_at: x.d ? new Date().toISOString() : null });
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !prefs.tabSub || e.ctrlKey || e.altKey || e.metaKey || state.role === 'view' || !state.cur) return;
+  const el = e.target, tr = el.closest && el.closest('#sheetWrap tr[data-id]'); if (!tr) return;
+  const t = taskById(tr.dataset.id); if (!t) return;
+  if (e.shiftKey && el.dataset.stt) { e.preventDefault(); el.blur(); subToRow(t, el.dataset.stt); return; }
+  if (!e.shiftKey && !el.closest('.stbox') && el.closest('[data-f="title"], td:has(> textarea[data-f="title"])')) {
+    const above = tr.previousElementSibling; if (!above || !above.dataset.id) return;
+    e.preventDefault(); el.blur(); tabToSub(t, above.dataset.id);
+  }
+}, true);
+
+/* search box above the settings menu */
+function setSearch() {
+  const nav = $('main.wrap .setmenu'); if (!nav || $('#setQ')) return;
+  nav.insertAdjacentHTML('beforebegin', `<input type="search" id="setQ" class="search" placeholder="${TE('z42_find')}" aria-label="${TE('z42_find')}" autocomplete="off"><p class="muted small" id="setNone" hidden>${TE('z42_nohit')}</p>`);
+  const items = [...nav.querySelectorAll('a.setitem')].map(a => { const key = decodeURIComponent(a.getAttribute('href').split('/')[2]); return { a, sec: [...document.querySelectorAll('main.wrap section.panel')].find(s => s.dataset.sk === key) }; });
+  $('#setQ').oninput = e => {
+    const q = e.target.value.trim().toLocaleLowerCase(); let n = 0;
+    items.forEach(it => { const hit = !q || (it.a.textContent + ' ' + (it.sec ? it.sec.textContent : '')).toLocaleLowerCase().includes(q); it.a.style.display = hit ? '' : 'none'; if (hit) n++; });
+    $('#setNone').hidden = n > 0;
+  };
+}
+
+/* short introduction, shown once to people without any list and any time from the settings */
+function tourModal() {
+  let i = 0; const n = 4;
+  modal('<div id="tourB"></div>', (m, close) => {
+    const draw = () => {
+      $('#tourB', m).innerHTML = `<h3>${TE('z42_t' + (i + 1))}</h3><p>${TE('z42_t' + (i + 1) + 'd')}</p><div class="actions"><span class="muted small">${i + 1}/${n}</span><span class="spacer"></span>${i ? `<button class="btn" data-b>${TE('z42_back')}</button>` : `<button class="btn" data-x>${TE('z42_skip')}</button>`}<button class="btn primary" data-n>${TE(i === n - 1 ? 'close' : 'z42_next')}</button></div>`;
+      const x = $('[data-x]', m), b = $('[data-b]', m); if (x) x.onclick = close; if (b) b.onclick = () => { i--; draw(); };
+      $('[data-n]', m).onclick = () => { if (i === n - 1) close(); else { i++; draw(); } };
+    };
+    draw();
+  });
+}
+function firstRunHints() {
+  if (EMBED || !state.user || !state.ready || document.querySelector('.overlay')) return;
+  try {
+    if (!localStorage.getItem('tpc2do_tour')) { localStorage.setItem('tpc2do_tour', '1'); if (!state.lists.length) return tourModal(); }
+    if (prefs.rcRemind && KEYS.ok) {
+      const last = +localStorage.getItem('tpc2do_rc_seen') || 0;
+      if (!last) localStorage.setItem('tpc2do_rc_seen', String(Date.now()));
+      else if (Date.now() - last > 30 * 864e5) { localStorage.setItem('tpc2do_rc_seen', String(Date.now())); toast(T('z42_rc_ask'), false, { label: T('set_title'), fn: () => { location.hash = '#/settings/secPanel'; } }); }
+    }
+  } catch (e) {}
+}
+setTimeout(firstRunHints, 7000);
+
+/* embed: look chosen in the address, and the height reported to the surrounding page */
+const EMB = {
+  look(q) {
+    const r = document.documentElement, th = q.get('theme'), ac = q.get('accent');
+    if (th === 'light' || th === 'dark') r.dataset.theme = th;
+    if (/^[0-9a-f]{6}$/i.test(ac || '')) { r.style.setProperty('--accent', '#' + ac); r.style.setProperty('--accent-text', '#ffffff'); }
+  },
+  ro: null, last: 0,
+  report() {
+    if (this.ro || window.parent === window || !window.ResizeObserver) return;
+    const send = () => { const m = $('#app'); if (!m) return; const h = Math.ceil(m.getBoundingClientRect().height); if (h && h !== this.last) { this.last = h; window.parent.postMessage({ type: 'tpc2do:height', height: h }, '*'); } };
+    this.ro = new ResizeObserver(send); this.ro.observe($('#app')); send();
+  },
+  options(box) {
+    const inp = $('#embCode', box); if (!inp) return;
+    inp.closest('.linkrow').insertAdjacentHTML('beforebegin', `<div class="row gap wrapx"><label class="small">${TE('z42_look')}<select id="embTheme"><option value="">${TE('z42_look_auto')}</option><option value="light">${TE('theme_light')}</option><option value="dark">${TE('theme_dark')}</option></select></label><label class="check small"><input type="checkbox" id="embAccOn">${TE('pref_accent')}</label><input type="color" id="embAcc" value="${prefs.accent || '#2563eb'}"></div>`);
+    const upd = () => {
+      inp.value = inp.value.replace(/(#\/embed\/[^"]+)/, u => {
+        const [path, qs] = u.split('?'), q = new URLSearchParams(qs || ''); q.delete('theme'); q.delete('accent');
+        if ($('#embTheme', box).value) q.set('theme', $('#embTheme', box).value);
+        if ($('#embAccOn', box).checked) q.set('accent', $('#embAcc', box).value.slice(1));
+        return path + (String(q) ? '?' + q : '');
+      });
+    };
+    ['#embTheme', '#embAccOn', '#embAcc'].forEach(s => $(s, box).addEventListener('change', upd));
+    inp.closest('.linkrow').insertAdjacentHTML('afterend', `<p class="muted small">${TE('z42_height')}<br><code>addEventListener('message', e =&gt; { if (e.data?.type === 'tpc2do:height') iframe.style.height = e.data.height + 'px'; })</code></p>`);
+  }
+};
 
 /* ---------- Custom columns ---------- */
 const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', birthday: 'ty_bday', goal: 'ty_goal' };
@@ -8191,10 +8355,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.27-r41';
+const APP_VERSION = '2026.12.28-r42';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.28-r42', ['cl42a', 'cl42b', 'cl42c']],
     ['2026.12.27-r41', ['cl41a', 'cl41b', 'cl41c']],
     ['2026.12.27-r40', ['cl40a', 'cl40b', 'cl40c']],
     ['2026.12.27-r39', ['cl39a', 'cl39b', 'cl39c']],
@@ -8261,11 +8426,12 @@ function togglePin(id) { prefs.pins = (prefs.pins || []).includes(id) ? prefs.pi
 window.addEventListener('hashchange', () => applyAppearance());
 function listAccentModal() {
   const id = state.cur.id;
-  modal(`<h3>🎨 ${TE('la_title')}</h3><input type="color" id="laC" value="${prefs.listAccent[id] || prefs.accent || '#2563eb'}">
+  modal(`<h3>🎨 ${TE('la_title')}</h3><input type="color" id="laC" value="${prefs.listAccent[id] || prefs.accent || '#2563eb'}">${lbgPicker(id)}
     <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="laR">${TE('la_reset')}</button><button class="btn primary" id="laOk">${TE('la_ok')}</button></div>`, (m, close) => {
     const done = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {} applyAppearance(); close(); };
     $('#laOk', m).onclick = () => { prefs.listAccent[id] = $('#laC', m).value; done(); };
     $('#laR', m).onclick = () => { delete prefs.listAccent[id]; done(); };
+    lbgBind(m, id);
   });
 }
 function confetti() {
@@ -8380,6 +8546,7 @@ function renderSettings() {
         <span class="row small"><span>${TE('ad_from')}</span><input type="time" id="adFrom" value="${prefs.autoDark.from}"><span>${TE('ad_to')}</span><input type="time" id="adTo" value="${prefs.autoDark.to}"></span></div>
       <p class="muted small hint">${TE('pref_autodark_d')}</p>
       <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefHaptic" ${prefs.haptic ? 'checked' : ''}>${TE('pref_haptic')} ${devBadge()}</label>
+      <label class="check"><input type="checkbox" id="prefPeek" ${prefs.peek !== false ? 'checked' : ''}>${TE('z42_peek')}</label>
       <label class="check" style="margin-bottom:4px"><input type="checkbox" id="prefAutoToday" ${prefs.autoToday ? 'checked' : ''}>${TE('at_pref')}</label>
       <p class="muted small hint">${TE('pref_haptic_d')}</p>
       <div class="setrow"><span>${TE('pref_font')}</span>
@@ -8405,6 +8572,9 @@ function renderSettings() {
       <label>${TE('an_title')}<select id="prefArrow"><option value="text" ${prefs.arrowNav !== 'cells' ? 'selected' : ''}>${TE('an_text')}</option><option value="cells" ${prefs.arrowNav === 'cells' ? 'selected' : ''}>${TE('an_cells')}</option></select></label>
       <p class="muted small hint">${TE('an_hint')}</p>
       <label class="check"><input type="checkbox" id="prefCollapse" ${prefs.collapseDone ? 'checked' : ''}>${TE('pref_collapse_done')}</label>
+      <label class="check"><input type="checkbox" id="prefTabSub" ${prefs.tabSub ? 'checked' : ''}>${TE('z42_tab')}</label>
+      <label class="check"><input type="checkbox" id="prefRc" ${prefs.rcRemind ? 'checked' : ''}>${TE('z42_rc')}</label>
+      <p><button type="button" class="btn small" id="tourBtn">${TE('z42_tour')}</button></p>
       <label class="check"><input type="checkbox" id="prefSkip" ${prefs.skipIntro ? 'checked' : ''}>${TE('pref_skipintro')} ${devBadge()}</label>
       <div class="row wrapx"><label class="check" style="margin:0"><input type="checkbox" id="prefSound" ${prefs.sound ? 'checked' : ''}>${TE('pref_sound')} ${devBadge()}</label>
         <button class="btn" id="soundTest">🔊 ${TE('pref_sound_test')}</button></div>
@@ -8465,6 +8635,8 @@ function renderSettings() {
   $('#prefContrast').onchange = e => { prefs.contrast = e.target.checked; change(); };
   bindPills(app, () => route());
   $('#statsBtn').onclick = statsModal;
+  $('#tourBtn').onclick = tourModal;
+  [['#prefPeek', 'peek'], ['#prefTabSub', 'tabSub'], ['#prefRc', 'rcRemind']].forEach(([sel, k]) => { $(sel).onchange = e => { prefs[k] = e.target.checked; savePrefs(); }; });
   $('#prefFmt').onchange = e => { prefs.fmtMode = e.target.value; savePrefs(); };
   $('#prefArrow').onchange = e => { prefs.arrowNav = e.target.value; savePrefs(); };
   { const br = $('#prefBetaRv'); if (br) br.onchange = e => { prefs.betaReview = e.target.checked; savePrefs(); }; const bk = $('#prefBetaKb'); if (bk) bk.onchange = e => { prefs.betaKanban = e.target.checked; savePrefs(); }; }
@@ -8484,7 +8656,7 @@ function renderSettings() {
     catch (e) { st.textContent = T('vc_wh_fail', { e: errText(e) }); }
     wg.disabled = false;
   };
-  setMenu();
+  setMenu(); setSearch();
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
   const ec = $('#prefExpCmd'); if (ec) ec.onchange = () => { prefs.vcOn = ec.checked; savePrefs(); renderSettings(); };
 }
@@ -8509,14 +8681,14 @@ const NT = {
     const need = [...new Set(this.items.map(x => x.actor_id).filter(x => x && !this.names[x]))];
     if (need.length) { const p = await sb.from('profiles').select('id,username').in('id', need); (p.data || []).forEach(x => { this.names[x.id] = x.username; }); }
     this.paint(); if (this.panelEl) this.drawPanel();
-    if (notify && !first) { const nw = this.items.filter(x => !old.has(x.id) && !x.read_at && ntPref(x.kind)); if (nw.length) blip('notif'); nw.forEach(x => this.browserNotice(x)); }
+    if (notify && !first) { const nw = this.items.filter(x => !old.has(x.id) && !x.read_at && ntPref(x.kind) && (x.kind === 'request' || !isListMuted(x.list_id))); if (nw.length) blip('notif'); nw.forEach(x => this.browserNotice(x)); }
   },
   due: [],
   dueRead() { try { return JSON.parse(localStorage.getItem('tpc2do_due_read') || '{}'); } catch (e) { return {}; } },
   dueGone() { let o = {}; try { o = JSON.parse(localStorage.getItem('tpc2do_due_gone') || '{}'); } catch (e) {} return Object.assign(o, prefs.ntDueGone || {}); },
   isCleared(x) { return prefs.ntClearedAt && Date.parse(x.created_at) <= prefs.ntClearedAt; },
   setDue(a) { const rd = this.dueRead(), gone = this.dueGone(), keep = {}; a = a.filter(x => !gone[x.id]); this.due = a.slice(0, 50).map(x => { x.read_at = rd[x.id] ? 1 : null; if (rd[x.id]) keep[x.id] = 1; return x; }); try { localStorage.setItem('tpc2do_due_read', JSON.stringify(keep)); } catch (e) {} this.paint(); if (this.panelEl) this.drawPanel(); },
-  vis() { return this.due.filter(x => ntPref('due')).concat(this.items.filter(x => ntPref(x.kind))); },
+  vis() { return this.due.filter(x => ntPref('due')).concat(this.items.filter(x => ntPref(x.kind))).filter(x => x.kind === 'request' || !isListMuted(x.list_id)); },
   unread() { return this.vis().filter(x => !x.read_at).length; },
   paint() { const b = $('#bellN'); if (!b) return; const n = this.unread(); b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; },
   text(x) {
