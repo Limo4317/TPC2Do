@@ -920,7 +920,7 @@ end $$;
 -- ---------- Erwähnungen (@name) --------------------------------------
 alter table public.notifications drop constraint if exists notifications_kind_check;
 alter table public.notifications add constraint notifications_kind_check
-  check (kind in ('shared','assigned','done','mention','team_invite','reply','request'));
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request','login'));
 
 create or replace function public.notify_mention(lid uuid, tid uuid, uid uuid) returns void
 language plpgsql security definer set search_path = public as $$
@@ -1138,7 +1138,7 @@ end $$;
 -- ---------- Team verwalten (alles über Funktionen) --------------------
 alter table public.notifications drop constraint if exists notifications_kind_check;
 alter table public.notifications add constraint notifications_kind_check
-  check (kind in ('shared','assigned','done','mention','team_invite','reply','request'));
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request','login'));
 
 create or replace function public.team_invite(uname text) returns void
 language plpgsql security definer set search_path = public as $$
@@ -2009,7 +2009,7 @@ grant select (expires_at) on public.list_members to authenticated;
 
 alter table public.notifications drop constraint if exists notifications_kind_check;
 alter table public.notifications add constraint notifications_kind_check
-  check (kind in ('shared','assigned','done','mention','team_invite','reply','request'));
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request','login'));
 
 -- ---------- abgelaufener Zugriff zählt nicht mehr ----------------------
 create or replace function public.is_list_member(lid uuid) returns boolean
@@ -2187,3 +2187,109 @@ end $$;
 revoke all on function public.task_comments_reply_notify() from public, anon, authenticated;
 drop trigger if exists task_comments_reply on public.task_comments;
 create trigger task_comments_reply after insert on public.task_comments for each row execute function public.task_comments_reply_notify();
+
+-- Runde 44: Geraeteliste, Anmelde-Hinweis, Zugriffsprotokoll, Webhook. Mehrfach ausfuehrbar.
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request','login'));
+
+create table if not exists public.user_devices (
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  device_id  text not null check (length(device_id) between 8 and 64),
+  label      text not null default '' check (length(label) <= 80),
+  created_at timestamptz not null default now(),
+  last_seen  timestamptz not null default now(),
+  primary key (user_id, device_id)
+);
+alter table public.user_devices enable row level security;
+drop policy if exists dev_select on public.user_devices;
+drop policy if exists dev_delete on public.user_devices;
+create policy dev_select on public.user_devices for select to authenticated using (user_id = auth.uid());
+create policy dev_delete on public.user_devices for delete to authenticated using (user_id = auth.uid());
+revoke all on public.user_devices from anon, authenticated;
+grant select, delete on public.user_devices to authenticated;
+
+create or replace function public.register_device(did text, label text) returns void
+language plpgsql security definer set search_path = public as $$
+declare known boolean; others boolean;
+begin
+  if auth.uid() is null or length(coalesce(did,'')) not between 8 and 64 then return; end if;
+  select exists(select 1 from user_devices d where d.user_id = auth.uid() and d.device_id = did) into known;
+  select exists(select 1 from user_devices d where d.user_id = auth.uid() and d.device_id <> did) into others;
+  insert into user_devices (user_id, device_id, label) values (auth.uid(), did, left(coalesce(register_device.label,''), 80))
+    on conflict (user_id, device_id) do update set last_seen = now(), label = excluded.label;
+  delete from user_devices d where d.user_id = auth.uid() and d.device_id not in
+    (select x.device_id from user_devices x where x.user_id = auth.uid() order by x.last_seen desc limit 30);
+  if others and not known and not exists(select 1 from notifications n where n.user_id = auth.uid() and n.kind = 'login' and n.created_at > now() - interval '10 minutes') then
+    insert into notifications (user_id, kind, actor_id) values (auth.uid(), 'login', auth.uid());
+  end if;
+end $$;
+revoke all on function public.register_device(text, text) from public, anon;
+grant execute on function public.register_device(text, text) to authenticated;
+
+create table if not exists public.list_access_log (
+  list_id uuid not null references public.lists(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  day     date not null default current_date,
+  last_at timestamptz not null default now(),
+  hits    int not null default 1,
+  primary key (list_id, user_id, day)
+);
+alter table public.list_access_log enable row level security;
+revoke all on public.list_access_log from anon, authenticated;
+
+create or replace function public.log_access(lid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or not public.can_view_list(lid) then return; end if;
+  insert into list_access_log (list_id, user_id) values (lid, auth.uid())
+    on conflict (list_id, user_id, day) do update set last_at = now(), hits = list_access_log.hits + 1;
+  delete from list_access_log a where a.list_id = lid and a.day < current_date - 90;
+end $$;
+revoke all on function public.log_access(uuid) from public, anon;
+grant execute on function public.log_access(uuid) to authenticated;
+
+create or replace function public.get_access_log(lid uuid) returns table (username text, last_at timestamptz, hits bigint)
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or not public.can_manage_list(lid) then raise exception 'not allowed'; end if;
+  return query select p.username::text, max(a.last_at), sum(a.hits)::bigint from list_access_log a
+    left join profiles p on p.id = a.user_id where a.list_id = lid group by a.user_id, p.username order by 2 desc limit 100;
+end $$;
+revoke all on function public.get_access_log(uuid) from public, anon;
+grant execute on function public.get_access_log(uuid) to authenticated;
+
+create table if not exists public.list_webhooks (
+  list_id    uuid primary key references public.lists(id) on delete cascade,
+  url        text not null check (length(url) <= 500 and url ~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:443)?/'),
+  created_by uuid references auth.users(id) on delete set null,
+  last_fired timestamptz
+);
+alter table public.list_webhooks enable row level security;
+drop policy if exists hook_all on public.list_webhooks;
+create policy hook_all on public.list_webhooks for all to authenticated
+  using (public.can_manage_list(list_id)) with check (public.can_manage_list(list_id));
+revoke all on public.list_webhooks from anon, authenticated;
+grant select, insert, update, delete on public.list_webhooks to authenticated;
+
+do $$ begin create extension if not exists pg_net; exception when others then raise notice 'pg_net not available: webhooks stay off'; end $$;
+
+create or replace function public.fire_list_webhook() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare lid uuid; target text;
+begin
+  if tg_op = 'DELETE' then lid := old.list_id; else lid := new.list_id; end if;
+  begin
+    update list_webhooks set last_fired = now() where list_id = lid and (last_fired is null or last_fired < now() - interval '30 seconds') returning url into target;
+    if target is not null then
+      perform net.http_post(url := target, body := case
+        when target ~ '^https://(ptb\.|canary\.)?discord(app)?\.com/api/webhooks/' then jsonb_build_object('content', 'TPC2Do: a list has changed')
+        else jsonb_build_object('source', 'TPC2Do', 'list_id', lid, 'event', lower(tg_op), 'at', now()) end);
+    end if;
+  exception when others then null;          -- a webhook must never block saving a task
+  end;
+  return null;
+end $$;
+revoke all on function public.fire_list_webhook() from public, anon, authenticated;
+drop trigger if exists tasks_webhook on public.tasks;
+create trigger tasks_webhook after insert or update or delete on public.tasks for each row execute function public.fire_list_webhook();

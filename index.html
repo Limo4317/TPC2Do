@@ -589,6 +589,11 @@ tr.bxgrp td{font-weight:600;padding:4px 8px}tr.bxnew td.c-chk{box-shadow:inset 4
 .bxtime{display:inline-block;font-size:.8em;opacity:.8;margin-top:2px}.bxtime.over{color:#dc2626;opacity:1}
 .bxquick{margin:0 0 8px}.bxsug{pointer-events:auto;padding:4px}.bxsug button{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;padding:6px 8px;cursor:pointer}
 .bxfolder{margin:12px 0}.bxfolder summary{cursor:pointer;font-weight:600;margin-bottom:8px}.bxset{margin:10px 0}.pickitem.sel{outline:2px solid var(--accent)}
+.y44chip{display:inline-block;font-size:.78em;opacity:.8;margin:2px 6px 0 0;border:1px solid currentColor;border-radius:8px;padding:0 6px}
+tr.y44busy td{box-shadow:inset 0 0 0 1px var(--accent)}
+html.y44moves .card{transition:transform .18s}html.y44moves .card:hover{transform:translateY(-3px)}html.y44moves .modal{animation:y44in .2s ease-out}
+html.y44moves td.c-chk input:checked{animation:y44pop .3s}@keyframes y44in{from{opacity:0;transform:translateY(10px)}}@keyframes y44pop{50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){html.y44moves *{animation:none!important;transition:none!important}}
 html.haslbg body{background-image:var(--lbg);background-attachment:fixed}
 .lbgpick{display:flex;flex-wrap:wrap;gap:6px}.lbgpick button{width:30px;height:30px;border-radius:8px;border:2px solid var(--border,#ccc);cursor:pointer;background:transparent;color:inherit}.lbgpick button.sel{border-color:var(--accent);outline:2px solid var(--accent)}
 .peek{position:fixed;z-index:60;max-width:300px;padding:8px 12px;border:1px solid var(--border,#ccc);border-radius:8px;background:var(--surface,#fff);color:var(--text,#111);box-shadow:0 6px 20px #0003;font-size:.9em;pointer-events:none}.peek div+div{margin-top:4px}
@@ -768,6 +773,75 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  y44_pin_set: "Lock with PIN",
+  y44_pin_remove: "Remove PIN lock",
+  y44_pin_hint: "A screen lock for this device only, at least 4 characters. It does not add encryption.",
+  y44_pin_again: "Repeat PIN",
+  y44_pin_bad: "At least 4 characters, both fields equal.",
+  y44_pin_off: "PIN lock removed",
+  y44_pin_wrong: "Wrong PIN",
+  y44_pin_forgot: "Forgot PIN?",
+  y44_pin_reset: "Remove all PINs on this device and sign out?",
+  y44_pin_reset_local: "Remove all PINs on this device?",
+  y44_unlock: "Unlock",
+  y44_saved: "Saved",
+  y44_need_sql: "The database is missing this. Run Migration44.sql.",
+  y44_devices: "My devices",
+  y44_dev_hint: "Removing an entry does not sign that device out. Use “Sign out on all devices” for that.",
+  y44_this: "this device",
+  y44_log: "Who opened this list",
+  y44_log_hint: "Signed-in users of the last 90 days. Visitors of public links are not recorded.",
+  y44_none: "Nothing yet",
+  y44_hook: "Webhook / Discord",
+  y44_hook_hint: "Calls this address when rows change, at most every 30 seconds. No titles or contents are sent. Empty field turns it off.",
+  y44_hook_bad: "Use an https address with a domain name.",
+  y44_appr: "Require sign-off by …",
+  y44_appr_off: "Remove sign-off",
+  y44_appr_none: "No one else is in this list.",
+  y44_appr_by: "Sign-off: {n}",
+  y44_appr_ok: "Signed off: {n}",
+  y44_appr_wait: "Only {n} can tick this row off.",
+  y44_est: "Estimate duration",
+  y44_est_min: "Minutes (0 removes it)",
+  y44_sum: "Estimated for today: {t}",
+  y44_team: "Open per person",
+  y44_team_row: "{n} open, {o} overdue",
+  y44_team_none: "No assigned open rows.",
+  ty_rel: "Link to row",
+  y44_rel_set: "Choose",
+  y44_rel_list: "Which list?",
+  y44_rel_row: "Which row?",
+  y44_rel_clear: "Remove link",
+  y44_rel_gone: "(row no longer exists)",
+  y44_more: "More features",
+  y44_sum_every: "Summary",
+  y44_sum_off: "Off",
+  y44_sum_day: "Daily",
+  y44_sum_week: "Weekly",
+  y44_sum_title: "Your summary",
+  y44_sum_text: "{open} open, {due} due today, {over} overdue, {done} completed recently.",
+  y44_school: "School holidays in the calendar (uses the state chosen there)",
+  y44_school_fail: "School holidays could not be loaded.",
+  y44_presence: "Show who is on which row in shared lists",
+  y44_confetti: "Confetti when a list is finished",
+  y44_moves: "More animations",
+  y44_md: "Export all lists as Markdown",
+  y44_md_done: "{n} lists exported, {s} skipped",
+  y44_check: "Check database",
+  y44_check_ok: "All tables are there.",
+  y44_check_bad: "Something is missing. Run the latest schema.sql.",
+  y44_missing: "missing",
+  y44_tpl_what: "What should the template contain?",
+  y44_tpl_rows: "Rows",
+  y44_tpl_notes: "Notes",
+  y44_tpl_subs: "Subtasks",
+  y44_a_task: "Task",
+  y44_a_notes: "Notes",
+  nt_login: "New sign-in to your account on another device.",
+  nt_set_login: "New sign-in on another device",
+  cl44a: "PIN lock, device list with sign-in notice, access log and webhook per list",
+  cl44b: "Live presence, sign-off, links to rows of other lists, open rows per person",
+  cl44c: "School holidays, summaries, Markdown export, database check, template choices",
   x43_title:"Workshop (round 43)", x43_all:"All on / off", x43_f_palette:"Command palette (Ctrl+K)", x43_f_quick:"Quick entry field with !high and tomorrow", x43_f_undo:"Undo and redo (Ctrl+Z / Ctrl+Y)", x43_f_auto:"Suggestions in text columns", x43_f_tpl:"Row templates", x43_f_group:"Grouped table", x43_f_views:"Saved views", x43_f_folders:"Folders for lists", x43_f_icons:"Symbol per list", x43_f_scale:"Colour scale for numbers", x43_f_snooze:"Snooze rows", x43_f_seen:"Mark rows changed since the last visit", x43_f_time:"Time tracking, estimate and 25 minute timer", x43_f_week:"Weekly review", x43_f_ics:"Import a calendar file (.ics)", x43_f_place:"Location column type", ty_place:"Location", x43_map:"Map", x43_nothing:"Nothing to undo", x43_changed:"The row has changed since then", x43_pal_ph:"List or action …", x43_quick_ph:"New row, Enter – e.g. “Call Kim tomorrow !high”", x43_saved:"Saved", x43_tpl_save:"Save as row template", x43_tpl_use:"Insert row template", x43_tpl_del:"Delete a template", x43_tpl_none:"No templates yet: save one from a row menu", x43_start:"Start timer", x43_stop:"Stop timer", x43_pomo:"25 minute timer", x43_pomo_done:"25 minutes are over, take a break", x43_est:"Estimated time", x43_minutes:"Minutes", x43_snooze:"Snooze until …", x43_until:"Until", x43_snz_show:"Show {n} snoozed", x43_snz_hide:"Hide {n} snoozed", x43_group:"Group by …", x43_none:"None", x43_views:"Views …", x43_view_save:"Save this view", x43_view_del:"Delete a view", x43_view_reset:"Show everything", x43_cols:"Visible columns", x43_scale:"Colour scale …", x43_no_number:"This list has no number column", x43_week:"Weekly review", x43_week_n:"{n} rows done in the last 7 days", x43_ics:"Import calendar file", x43_ics_big:"The file is too large", x43_ics_none:"No entries found in the file", x43_ics_q:"Add {n} entries as rows?", x43_ics_done:"{n} rows added", x43_folder:"Folder …", x43_folder_name:"Folder name (empty = none)", x43_icon:"List symbol …", cl43a:"Beta: command palette, quick entry, undo, suggestions, row templates", cl43b:"Beta: grouping, saved views, folders, symbols, colour scale", cl43c:"Beta: snooze, time tracking, weekly review, calendar import, location column",
   z42_muted:"Notifications for this list are muted", z42_unmuted:"Notifications for this list are on again", z42_mute:"Mute notifications", z42_unmute:"Unmute notifications", z42_bg:"Background", z42_none:"none", z42_tab:"Tab turns a row into a subtask, Shift+Tab turns it back", z42_tab_data:"A row with filled columns or a linked list stays a row.", z42_find:"Search settings", z42_nohit:"Nothing found", z42_t1:"Lists", z42_t1d:"Create a list with “New list”. Each row is one task; ticked rows move to the bottom.", z42_t2:"Right click or long press", z42_t2d:"Lists and rows have a menu with everything else: subtasks, sharing, colours and more.", z42_t3:"Share", z42_t3d:"Invite people by link or account name. Your lists stay encrypted unless you make them public.", z42_t4:"Find it again", z42_t4d:"The settings have a search box. This introduction is there too.", z42_back:"Back", z42_skip:"Skip", z42_next:"Next", z42_tour:"Show the introduction", z42_peek:"Preview the first rows when the mouse rests on a list", z42_rc:"Remind me every 30 days to check my recovery code", z42_rc_ask:"Do you still have your recovery code?", z42_look:"Look", z42_look_auto:"like the visitor’s device", z42_height:"To avoid a scrollbar inside the frame, add this to your page:", z42_db:"Database (beta)", z42_db_t:"{n} entries in the trash, oldest from {d}", cl42a:"Mute a list, list backgrounds and a preview on hover", cl42b:"Search in the settings, introduction, Tab for subtasks", cl42c:"Embed: light or dark, accent colour and automatic height",
   ax_label:"Access", ax_forever:"unlimited", ax_until:"until {d}", ax_over:"expired", rq_title:"No access", rq_text:"The link no longer works for you. You can ask the owner of the list for access.", rq_send:"Ask for access", rq_sent:"Request sent. You get the list once the owner agrees.", rq_open:"Access requests", rq_no:"Decline", nt_reply:"{a} replied to your comment in “{l}”.", nt_request:"{a} asks for access to “{l}”.", nt_set_reply:"When someone replies to my comment", nt_set_request:"When someone asks for access to my list", at_pref:"Move overdue rows to today when I open a list", gd_title:"My data", gd_info:"Account, settings, lists with rows and your comments as one readable file. Encrypted content is decrypted on this device, so keep the file safe.", gd_btn:"Download my data", cl41a:"Give members access for a limited time.", cl41b:"Ask for access; notifications for replies.", cl41c:"Download all your data; move overdue rows to today.",
@@ -872,6 +946,75 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  y44_pin_set: "Mit PIN sperren",
+  y44_pin_remove: "PIN-Sperre entfernen",
+  y44_pin_hint: "Eine Bildschirmsperre nur für dieses Gerät, mindestens 4 Zeichen. Sie verschlüsselt nichts zusätzlich.",
+  y44_pin_again: "PIN wiederholen",
+  y44_pin_bad: "Mindestens 4 Zeichen, beide Felder gleich.",
+  y44_pin_off: "PIN-Sperre entfernt",
+  y44_pin_wrong: "Falsche PIN",
+  y44_pin_forgot: "PIN vergessen?",
+  y44_pin_reset: "Alle PINs auf diesem Gerät entfernen und abmelden?",
+  y44_pin_reset_local: "Alle PINs auf diesem Gerät entfernen?",
+  y44_unlock: "Entsperren",
+  y44_saved: "Gespeichert",
+  y44_need_sql: "Der Datenbank fehlt das noch. Führe Migration44.sql aus.",
+  y44_devices: "Meine Geräte",
+  y44_dev_hint: "Entfernen meldet das Gerät nicht ab. Dafür gibt es „Überall abmelden“.",
+  y44_this: "dieses Gerät",
+  y44_log: "Wer hat die Liste geöffnet",
+  y44_log_hint: "Angemeldete Konten der letzten 90 Tage. Besucher öffentlicher Links werden nicht erfasst.",
+  y44_none: "Noch nichts",
+  y44_hook: "Webhook / Discord",
+  y44_hook_hint: "Ruft diese Adresse auf, wenn sich Zeilen ändern, höchstens alle 30 Sekunden. Titel und Inhalte werden nicht gesendet. Leeres Feld schaltet ab.",
+  y44_hook_bad: "Bitte eine https-Adresse mit Domainnamen.",
+  y44_appr: "Abnahme verlangen von …",
+  y44_appr_off: "Abnahme entfernen",
+  y44_appr_none: "Niemand sonst ist in dieser Liste.",
+  y44_appr_by: "Abnahme: {n}",
+  y44_appr_ok: "Abgenommen: {n}",
+  y44_appr_wait: "Diese Zeile kann nur {n} abhaken.",
+  y44_est: "Dauer schätzen",
+  y44_est_min: "Minuten (0 entfernt)",
+  y44_sum: "Geschätzt für heute: {t}",
+  y44_team: "Offen pro Person",
+  y44_team_row: "{n} offen, {o} überfällig",
+  y44_team_none: "Keine zugewiesenen offenen Zeilen.",
+  ty_rel: "Verknüpfung",
+  y44_rel_set: "Auswählen",
+  y44_rel_list: "Welche Liste?",
+  y44_rel_row: "Welche Zeile?",
+  y44_rel_clear: "Verknüpfung entfernen",
+  y44_rel_gone: "(Zeile gibt es nicht mehr)",
+  y44_more: "Weitere Funktionen",
+  y44_sum_every: "Zusammenfassung",
+  y44_sum_off: "Aus",
+  y44_sum_day: "Täglich",
+  y44_sum_week: "Wöchentlich",
+  y44_sum_title: "Deine Zusammenfassung",
+  y44_sum_text: "{open} offen, {due} heute fällig, {over} überfällig, {done} zuletzt erledigt.",
+  y44_school: "Schulferien im Kalender (nach dem dort gewählten Bundesland)",
+  y44_school_fail: "Schulferien konnten nicht geladen werden.",
+  y44_presence: "In geteilten Listen zeigen, wer an welcher Zeile ist",
+  y44_confetti: "Konfetti bei fertiger Liste",
+  y44_moves: "Mehr Animationen",
+  y44_md: "Alle Listen als Markdown exportieren",
+  y44_md_done: "{n} Listen exportiert, {s} übersprungen",
+  y44_check: "Datenbank prüfen",
+  y44_check_ok: "Alle Tabellen sind vorhanden.",
+  y44_check_bad: "Etwas fehlt. Führe die aktuelle schema.sql aus.",
+  y44_missing: "fehlt",
+  y44_tpl_what: "Was soll in die Vorlage?",
+  y44_tpl_rows: "Zeilen",
+  y44_tpl_notes: "Notizen",
+  y44_tpl_subs: "Unteraufgaben",
+  y44_a_task: "Aufgabe",
+  y44_a_notes: "Notizen",
+  nt_login: "Neue Anmeldung mit deinem Konto auf einem anderen Gerät.",
+  nt_set_login: "Neue Anmeldung auf einem anderen Gerät",
+  cl44a: "PIN-Sperre, Geräteliste mit Anmelde-Hinweis, Zugriffsprotokoll und Webhook je Liste",
+  cl44b: "Live-Anzeige, Abnahme, Verknüpfungen zu anderen Listen, Offenes pro Person",
+  cl44c: "Schulferien, Zusammenfassungen, Markdown-Export, Datenbank-Prüfung, Auswahl für Vorlagen",
   x43_title:"Werkstatt (Runde 43)", x43_all:"Alle an / aus", x43_f_palette:"Befehlspalette (Strg+K)", x43_f_quick:"Schnellerfassung mit !hoch und morgen", x43_f_undo:"Rückgängig und Wiederholen (Strg+Z / Strg+Y)", x43_f_auto:"Vorschläge in Textspalten", x43_f_tpl:"Zeilen-Vorlagen", x43_f_group:"Gruppierte Tabelle", x43_f_views:"Gespeicherte Ansichten", x43_f_folders:"Ordner für Listen", x43_f_icons:"Symbol pro Liste", x43_f_scale:"Farbskala für Zahlen", x43_f_snooze:"Zeilen schlummern lassen", x43_f_seen:"Seit dem letzten Besuch Geändertes markieren", x43_f_time:"Zeiterfassung, Schätzung und 25-Minuten-Timer", x43_f_week:"Wochenrückblick", x43_f_ics:"Kalenderdatei importieren (.ics)", x43_f_place:"Spaltentyp Standort", ty_place:"Standort", x43_map:"Karte", x43_nothing:"Nichts zum Rückgängigmachen", x43_changed:"Die Zeile wurde inzwischen geändert", x43_pal_ph:"Liste oder Aktion …", x43_quick_ph:"Neue Zeile, Enter – z. B. „Kim anrufen morgen !hoch“", x43_saved:"Gespeichert", x43_tpl_save:"Als Zeilen-Vorlage speichern", x43_tpl_use:"Zeilen-Vorlage einfügen", x43_tpl_del:"Vorlage löschen", x43_tpl_none:"Noch keine Vorlagen: speichere eine über das Zeilenmenü", x43_start:"Zeit starten", x43_stop:"Zeit stoppen", x43_pomo:"25-Minuten-Timer", x43_pomo_done:"25 Minuten sind um, mach eine Pause", x43_est:"Geschätzte Zeit", x43_minutes:"Minuten", x43_snooze:"Schlummern bis …", x43_until:"Bis", x43_snz_show:"{n} schlummernde zeigen", x43_snz_hide:"{n} schlummernde ausblenden", x43_group:"Gruppieren nach …", x43_none:"Ohne", x43_views:"Ansichten …", x43_view_save:"Diese Ansicht speichern", x43_view_del:"Ansicht löschen", x43_view_reset:"Alles anzeigen", x43_cols:"Sichtbare Spalten", x43_scale:"Farbskala …", x43_no_number:"Diese Liste hat keine Zahlenspalte", x43_week:"Wochenrückblick", x43_week_n:"{n} Zeilen in den letzten 7 Tagen erledigt", x43_ics:"Kalenderdatei importieren", x43_ics_big:"Die Datei ist zu groß", x43_ics_none:"Keine Termine in der Datei gefunden", x43_ics_q:"{n} Einträge als Zeilen hinzufügen?", x43_ics_done:"{n} Zeilen hinzugefügt", x43_folder:"Ordner …", x43_folder_name:"Ordnername (leer = keiner)", x43_icon:"Listensymbol …", cl43a:"Beta: Befehlspalette, Schnellerfassung, Rückgängig, Vorschläge, Zeilen-Vorlagen", cl43b:"Beta: Gruppieren, Ansichten, Ordner, Symbole, Farbskala", cl43c:"Beta: Schlummern, Zeiterfassung, Wochenrückblick, Kalender-Import, Standortspalte",
   z42_muted:"Benachrichtigungen für diese Liste sind stumm", z42_unmuted:"Benachrichtigungen für diese Liste sind wieder an", z42_mute:"Stummschalten", z42_unmute:"Stummschaltung aufheben", z42_bg:"Hintergrund", z42_none:"keiner", z42_tab:"Tab macht aus einer Zeile eine Unteraufgabe, Shift+Tab macht sie wieder zur Zeile", z42_tab_data:"Eine Zeile mit ausgefüllten Spalten oder verknüpfter Liste bleibt eine Zeile.", z42_find:"Einstellungen durchsuchen", z42_nohit:"Nichts gefunden", z42_t1:"Listen", z42_t1d:"Leg mit „Neue Liste“ eine Liste an. Jede Zeile ist eine Aufgabe, Abgehaktes rutscht nach unten.", z42_t2:"Rechtsklick oder lang drücken", z42_t2d:"Listen und Zeilen haben ein Menü mit allem Weiteren: Unteraufgaben, Teilen, Farben und mehr.", z42_t3:"Teilen", z42_t3d:"Lade Leute per Link oder Kontoname ein. Deine Listen bleiben verschlüsselt, solange du sie nicht öffentlich machst.", z42_t4:"Wiederfinden", z42_t4d:"Die Einstellungen haben ein Suchfeld. Dort findest du auch diese Einführung.", z42_back:"Zurück", z42_skip:"Überspringen", z42_next:"Weiter", z42_tour:"Einführung zeigen", z42_peek:"Erste Zeilen zeigen, wenn die Maus auf einer Liste ruht", z42_rc:"Alle 30 Tage an den Wiederherstellungscode erinnern", z42_rc_ask:"Hast du deinen Wiederherstellungscode noch?", z42_look:"Aussehen", z42_look_auto:"wie beim Besucher", z42_height:"Damit im Rahmen kein Scrollbalken entsteht, füge das auf deiner Seite ein:", z42_db:"Datenbank (Beta)", z42_db_t:"{n} Einträge im Papierkorb, ältester vom {d}", cl42a:"Listen stummschalten, Listen-Hintergründe und Vorschau beim Darüberfahren", cl42b:"Suche in den Einstellungen, Einführung, Tab für Unteraufgaben", cl42c:"Embed: hell oder dunkel, Akzentfarbe und automatische Höhe",
   ax_label:"Zugriff", ax_forever:"unbegrenzt", ax_until:"bis {d}", ax_over:"abgelaufen", rq_title:"Kein Zugriff", rq_text:"Der Link funktioniert für dich nicht mehr. Du kannst beim Besitzer der Liste um Zugriff bitten.", rq_send:"Zugriff anfragen", rq_sent:"Anfrage gesendet. Du bekommst die Liste, sobald der Besitzer zustimmt.", rq_open:"Zugriffsanfragen", rq_no:"Ablehnen", nt_reply:"{a} hat in „{l}“ auf deinen Kommentar geantwortet.", nt_request:"{a} bittet um Zugriff auf „{l}“.", nt_set_reply:"Wenn jemand auf meinen Kommentar antwortet", nt_set_request:"Wenn jemand Zugriff auf meine Liste anfragt", at_pref:"Überfällige Zeilen beim Öffnen einer Liste auf heute verschieben", gd_title:"Meine Daten", gd_info:"Konto, Einstellungen, Listen mit Zeilen und deine Kommentare als eine lesbare Datei. Verschlüsselte Inhalte werden auf diesem Gerät entschlüsselt, bewahre die Datei also sicher auf.", gd_btn:"Meine Daten herunterladen", cl41a:"Mitgliedern Zugriff auf Zeit geben.", cl41b:"Zugriff anfragen; Benachrichtigung bei Antworten.", cl41c:"Alle eigenen Daten herunterladen; Überfälliges auf heute verschieben.",
@@ -976,6 +1119,75 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  y44_pin_set: "Bloquear con PIN",
+  y44_pin_remove: "Quitar bloqueo PIN",
+  y44_pin_hint: "Bloqueo de pantalla solo para este dispositivo, mínimo 4 caracteres. No añade cifrado.",
+  y44_pin_again: "Repite el PIN",
+  y44_pin_bad: "Mínimo 4 caracteres, ambos iguales.",
+  y44_pin_off: "Bloqueo PIN quitado",
+  y44_pin_wrong: "PIN incorrecto",
+  y44_pin_forgot: "¿PIN olvidado?",
+  y44_pin_reset: "¿Quitar todos los PIN y cerrar sesión?",
+  y44_pin_reset_local: "¿Quitar todos los PIN de este dispositivo?",
+  y44_unlock: "Desbloquear",
+  y44_saved: "Guardado",
+  y44_need_sql: "Falta en la base de datos. Ejecuta Migration44.sql.",
+  y44_devices: "Mis dispositivos",
+  y44_dev_hint: "Quitar una entrada no cierra la sesión. Usa “Cerrar sesión en todos”.",
+  y44_this: "este dispositivo",
+  y44_log: "Quién abrió la lista",
+  y44_log_hint: "Usuarios con sesión de los últimos 90 días. No se registran visitantes públicos.",
+  y44_none: "Nada todavía",
+  y44_hook: "Webhook / Discord",
+  y44_hook_hint: "Llama a esta dirección al cambiar filas, como máximo cada 30 s. No se envían contenidos. Campo vacío lo desactiva.",
+  y44_hook_bad: "Usa una dirección https con dominio.",
+  y44_appr: "Pedir aprobación de …",
+  y44_appr_off: "Quitar aprobación",
+  y44_appr_none: "No hay nadie más en la lista.",
+  y44_appr_by: "Aprobación: {n}",
+  y44_appr_ok: "Aprobado: {n}",
+  y44_appr_wait: "Solo {n} puede marcar esta fila.",
+  y44_est: "Estimar duración",
+  y44_est_min: "Minutos (0 quita)",
+  y44_sum: "Estimado para hoy: {t}",
+  y44_team: "Pendiente por persona",
+  y44_team_row: "{n} pendientes, {o} atrasadas",
+  y44_team_none: "No hay filas asignadas.",
+  ty_rel: "Enlace a fila",
+  y44_rel_set: "Elegir",
+  y44_rel_list: "¿Qué lista?",
+  y44_rel_row: "¿Qué fila?",
+  y44_rel_clear: "Quitar enlace",
+  y44_rel_gone: "(la fila ya no existe)",
+  y44_more: "Más funciones",
+  y44_sum_every: "Resumen",
+  y44_sum_off: "No",
+  y44_sum_day: "Diario",
+  y44_sum_week: "Semanal",
+  y44_sum_title: "Tu resumen",
+  y44_sum_text: "{open} pendientes, {due} para hoy, {over} atrasadas, {done} completadas.",
+  y44_school: "Vacaciones escolares en el calendario (según el estado elegido)",
+  y44_school_fail: "No se pudieron cargar las vacaciones.",
+  y44_presence: "Mostrar quién está en cada fila",
+  y44_confetti: "Confeti al terminar una lista",
+  y44_moves: "Más animaciones",
+  y44_md: "Exportar todas en Markdown",
+  y44_md_done: "{n} listas exportadas, {s} omitidas",
+  y44_check: "Comprobar base de datos",
+  y44_check_ok: "Están todas las tablas.",
+  y44_check_bad: "Falta algo. Ejecuta el schema.sql actual.",
+  y44_missing: "falta",
+  y44_tpl_what: "¿Qué debe incluir la plantilla?",
+  y44_tpl_rows: "Filas",
+  y44_tpl_notes: "Notas",
+  y44_tpl_subs: "Subtareas",
+  y44_a_task: "Tarea",
+  y44_a_notes: "Notas",
+  nt_login: "Nuevo inicio de sesión en otro dispositivo.",
+  nt_set_login: "Inicio de sesión en otro dispositivo",
+  cl44a: "Bloqueo PIN, dispositivos, registro de accesos y webhook",
+  cl44b: "Presencia en vivo, aprobación, enlaces entre listas, pendientes por persona",
+  cl44c: "Vacaciones, resúmenes, exportación Markdown, comprobación, plantillas",
   x43_title:"Taller (ronda 43)", x43_all:"Activar / desactivar todo", x43_f_palette:"Paleta de comandos (Ctrl+K)", x43_f_quick:"Entrada rápida con !alta y mañana", x43_f_undo:"Deshacer y rehacer (Ctrl+Z / Ctrl+Y)", x43_f_auto:"Sugerencias en columnas de texto", x43_f_tpl:"Plantillas de filas", x43_f_group:"Tabla agrupada", x43_f_views:"Vistas guardadas", x43_f_folders:"Carpetas de listas", x43_f_icons:"Icono por lista", x43_f_scale:"Escala de color para números", x43_f_snooze:"Posponer filas", x43_f_seen:"Marcar filas cambiadas desde la última visita", x43_f_time:"Control de tiempo, estimación y temporizador de 25 min", x43_f_week:"Resumen semanal", x43_f_ics:"Importar archivo de calendario (.ics)", x43_f_place:"Tipo de columna Ubicación", ty_place:"Ubicación", x43_map:"Mapa", x43_nothing:"Nada que deshacer", x43_changed:"La fila ha cambiado desde entonces", x43_pal_ph:"Lista o acción …", x43_quick_ph:"Nueva fila, Intro – p. ej. «Llamar a Kim mañana !alta»", x43_saved:"Guardado", x43_tpl_save:"Guardar como plantilla de fila", x43_tpl_use:"Insertar plantilla de fila", x43_tpl_del:"Eliminar una plantilla", x43_tpl_none:"Aún no hay plantillas: guarda una desde el menú de fila", x43_start:"Iniciar tiempo", x43_stop:"Parar tiempo", x43_pomo:"Temporizador de 25 min", x43_pomo_done:"Han pasado 25 minutos, haz una pausa", x43_est:"Tiempo estimado", x43_minutes:"Minutos", x43_snooze:"Posponer hasta …", x43_until:"Hasta", x43_snz_show:"Mostrar {n} pospuestas", x43_snz_hide:"Ocultar {n} pospuestas", x43_group:"Agrupar por …", x43_none:"Ninguno", x43_views:"Vistas …", x43_view_save:"Guardar esta vista", x43_view_del:"Eliminar una vista", x43_view_reset:"Mostrar todo", x43_cols:"Columnas visibles", x43_scale:"Escala de color …", x43_no_number:"Esta lista no tiene columna numérica", x43_week:"Resumen semanal", x43_week_n:"{n} filas hechas en los últimos 7 días", x43_ics:"Importar calendario", x43_ics_big:"El archivo es demasiado grande", x43_ics_none:"No se encontraron entradas", x43_ics_q:"¿Añadir {n} entradas como filas?", x43_ics_done:"{n} filas añadidas", x43_folder:"Carpeta …", x43_folder_name:"Nombre de carpeta (vacío = ninguna)", x43_icon:"Icono de lista …", cl43a:"Beta: paleta de comandos, entrada rápida, deshacer, sugerencias, plantillas", cl43b:"Beta: agrupación, vistas, carpetas, iconos, escala de color", cl43c:"Beta: posponer, tiempo, resumen semanal, importar calendario, ubicación",
   z42_muted:"Notificaciones de esta lista silenciadas", z42_unmuted:"Notificaciones de esta lista activadas", z42_mute:"Silenciar notificaciones", z42_unmute:"Activar notificaciones", z42_bg:"Fondo", z42_none:"ninguno", z42_tab:"Tab convierte una fila en subtarea, Mayús+Tab la devuelve", z42_tab_data:"Una fila con columnas rellenas o lista enlazada sigue siendo una fila.", z42_find:"Buscar en ajustes", z42_nohit:"Sin resultados", z42_t1:"Listas", z42_t1d:"Crea una lista con «Nueva lista». Cada fila es una tarea; las marcadas bajan al final.", z42_t2:"Clic derecho o pulsación larga", z42_t2d:"Las listas y filas tienen un menú con todo lo demás: subtareas, compartir, colores y más.", z42_t3:"Compartir", z42_t3d:"Invita por enlace o nombre de cuenta. Tus listas siguen cifradas salvo que las hagas públicas.", z42_t4:"Volver a encontrarlo", z42_t4d:"Los ajustes tienen un buscador. Allí está también esta introducción.", z42_back:"Atrás", z42_skip:"Omitir", z42_next:"Siguiente", z42_tour:"Mostrar la introducción", z42_peek:"Mostrar las primeras filas al pasar el ratón sobre una lista", z42_rc:"Recordarme cada 30 días revisar mi código de recuperación", z42_rc_ask:"¿Todavía tienes tu código de recuperación?", z42_look:"Aspecto", z42_look_auto:"como el del visitante", z42_height:"Para evitar una barra de desplazamiento en el marco, añade esto a tu página:", z42_db:"Base de datos (beta)", z42_db_t:"{n} elementos en la papelera, el más antiguo del {d}", cl42a:"Silenciar listas, fondos de lista y vista previa al pasar el ratón", cl42b:"Búsqueda en ajustes, introducción, Tab para subtareas", cl42c:"Incrustación: claro u oscuro, color de acento y altura automática",
   ax_label:"Acceso", ax_forever:"sin límite", ax_until:"hasta {d}", ax_over:"caducado", rq_title:"Sin acceso", rq_text:"El enlace ya no funciona para ti. Puedes pedir acceso al propietario de la lista.", rq_send:"Pedir acceso", rq_sent:"Solicitud enviada. Tendrás la lista cuando el propietario acepte.", rq_open:"Solicitudes de acceso", rq_no:"Rechazar", nt_reply:"{a} respondió a tu comentario en «{l}».", nt_request:"{a} pide acceso a «{l}».", nt_set_reply:"Cuando alguien responde a mi comentario", nt_set_request:"Cuando alguien pide acceso a mi lista", at_pref:"Mover las filas atrasadas a hoy al abrir una lista", gd_title:"Mis datos", gd_info:"Cuenta, ajustes, listas con filas y tus comentarios en un archivo legible. El contenido cifrado se descifra en este dispositivo, guarda bien el archivo.", gd_btn:"Descargar mis datos", cl41a:"Da acceso temporal a los miembros.", cl41b:"Solicitar acceso; avisos de respuestas.", cl41c:"Descarga tus datos; mueve lo atrasado a hoy.",
@@ -1454,6 +1666,75 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  y44_pin_set: "Blocca con PIN",
+  y44_pin_remove: "Rimuovi blocco PIN",
+  y44_pin_hint: "Blocco schermo solo per questo dispositivo, almeno 4 caratteri. Non aggiunge cifratura.",
+  y44_pin_again: "Ripeti il PIN",
+  y44_pin_bad: "Almeno 4 caratteri, campi uguali.",
+  y44_pin_off: "Blocco PIN rimosso",
+  y44_pin_wrong: "PIN errato",
+  y44_pin_forgot: "PIN dimenticato?",
+  y44_pin_reset: "Rimuovere tutti i PIN e uscire?",
+  y44_pin_reset_local: "Rimuovere tutti i PIN di questo dispositivo?",
+  y44_unlock: "Sblocca",
+  y44_saved: "Salvato",
+  y44_need_sql: "Manca nel database. Esegui Migration44.sql.",
+  y44_devices: "I miei dispositivi",
+  y44_dev_hint: "Rimuovere una voce non disconnette. Usa “Esci ovunque”.",
+  y44_this: "questo dispositivo",
+  y44_log: "Chi ha aperto la lista",
+  y44_log_hint: "Utenti connessi degli ultimi 90 giorni. I visitatori pubblici non sono registrati.",
+  y44_none: "Ancora niente",
+  y44_hook: "Webhook / Discord",
+  y44_hook_hint: "Chiama questo indirizzo quando cambiano le righe, al massimo ogni 30 s. Nessun contenuto inviato. Campo vuoto disattiva.",
+  y44_hook_bad: "Usa un indirizzo https con dominio.",
+  y44_appr: "Richiedi approvazione di …",
+  y44_appr_off: "Rimuovi approvazione",
+  y44_appr_none: "Nessun altro nella lista.",
+  y44_appr_by: "Approvazione: {n}",
+  y44_appr_ok: "Approvato: {n}",
+  y44_appr_wait: "Solo {n} può spuntare questa riga.",
+  y44_est: "Stima durata",
+  y44_est_min: "Minuti (0 rimuove)",
+  y44_sum: "Stimato per oggi: {t}",
+  y44_team: "Aperte per persona",
+  y44_team_row: "{n} aperte, {o} scadute",
+  y44_team_none: "Nessuna riga assegnata.",
+  ty_rel: "Collegamento a riga",
+  y44_rel_set: "Scegli",
+  y44_rel_list: "Quale lista?",
+  y44_rel_row: "Quale riga?",
+  y44_rel_clear: "Rimuovi collegamento",
+  y44_rel_gone: "(riga non più esistente)",
+  y44_more: "Altre funzioni",
+  y44_sum_every: "Riepilogo",
+  y44_sum_off: "No",
+  y44_sum_day: "Giornaliero",
+  y44_sum_week: "Settimanale",
+  y44_sum_title: "Il tuo riepilogo",
+  y44_sum_text: "{open} aperte, {due} per oggi, {over} scadute, {done} completate.",
+  y44_school: "Vacanze scolastiche nel calendario (secondo il Land scelto)",
+  y44_school_fail: "Impossibile caricare le vacanze.",
+  y44_presence: "Mostra chi è su quale riga",
+  y44_confetti: "Coriandoli a lista finita",
+  y44_moves: "Più animazioni",
+  y44_md: "Esporta tutte in Markdown",
+  y44_md_done: "{n} liste esportate, {s} saltate",
+  y44_check: "Controlla database",
+  y44_check_ok: "Ci sono tutte le tabelle.",
+  y44_check_bad: "Manca qualcosa. Esegui l’ultimo schema.sql.",
+  y44_missing: "manca",
+  y44_tpl_what: "Cosa deve contenere il modello?",
+  y44_tpl_rows: "Righe",
+  y44_tpl_notes: "Note",
+  y44_tpl_subs: "Sottoattività",
+  y44_a_task: "Attività",
+  y44_a_notes: "Note",
+  nt_login: "Nuovo accesso da un altro dispositivo.",
+  nt_set_login: "Accesso da un altro dispositivo",
+  cl44a: "Blocco PIN, dispositivi, registro accessi e webhook",
+  cl44b: "Presenza live, approvazione, collegamenti tra liste, aperte per persona",
+  cl44c: "Vacanze, riepiloghi, esportazione Markdown, controllo, modelli",
   x43_title:"Officina (round 43)", x43_all:"Tutti sì / no", x43_f_palette:"Tavolozza comandi (Ctrl+K)", x43_f_quick:"Inserimento rapido con !alta e domani", x43_f_undo:"Annulla e ripeti (Ctrl+Z / Ctrl+Y)", x43_f_auto:"Suggerimenti nelle colonne di testo", x43_f_tpl:"Modelli di riga", x43_f_group:"Tabella raggruppata", x43_f_views:"Viste salvate", x43_f_folders:"Cartelle per le liste", x43_f_icons:"Icona per lista", x43_f_scale:"Scala di colori per numeri", x43_f_snooze:"Posticipa righe", x43_f_seen:"Segna le righe cambiate dall’ultima visita", x43_f_time:"Tempo, stima e timer di 25 minuti", x43_f_week:"Riepilogo settimanale", x43_f_ics:"Importa file calendario (.ics)", x43_f_place:"Tipo di colonna Luogo", ty_place:"Luogo", x43_map:"Mappa", x43_nothing:"Niente da annullare", x43_changed:"La riga è cambiata nel frattempo", x43_pal_ph:"Lista o azione …", x43_quick_ph:"Nuova riga, Invio – es. «Chiamare Kim domani !alta»", x43_saved:"Salvato", x43_tpl_save:"Salva come modello di riga", x43_tpl_use:"Inserisci modello di riga", x43_tpl_del:"Elimina un modello", x43_tpl_none:"Nessun modello: salvane uno dal menu della riga", x43_start:"Avvia tempo", x43_stop:"Ferma tempo", x43_pomo:"Timer di 25 minuti", x43_pomo_done:"25 minuti trascorsi, fai una pausa", x43_est:"Tempo stimato", x43_minutes:"Minuti", x43_snooze:"Posticipa fino a …", x43_until:"Fino al", x43_snz_show:"Mostra {n} posticipate", x43_snz_hide:"Nascondi {n} posticipate", x43_group:"Raggruppa per …", x43_none:"Nessuno", x43_views:"Viste …", x43_view_save:"Salva questa vista", x43_view_del:"Elimina una vista", x43_view_reset:"Mostra tutto", x43_cols:"Colonne visibili", x43_scale:"Scala di colori …", x43_no_number:"Questa lista non ha colonne numeriche", x43_week:"Riepilogo settimanale", x43_week_n:"{n} righe completate negli ultimi 7 giorni", x43_ics:"Importa calendario", x43_ics_big:"Il file è troppo grande", x43_ics_none:"Nessuna voce trovata", x43_ics_q:"Aggiungere {n} voci come righe?", x43_ics_done:"{n} righe aggiunte", x43_folder:"Cartella …", x43_folder_name:"Nome cartella (vuoto = nessuna)", x43_icon:"Icona lista …", cl43a:"Beta: tavolozza comandi, inserimento rapido, annulla, suggerimenti, modelli", cl43b:"Beta: raggruppamento, viste, cartelle, icone, scala di colori", cl43c:"Beta: posticipo, tempo, riepilogo, importazione calendario, luogo",
   z42_muted:"Notifiche di questa lista silenziate", z42_unmuted:"Notifiche di questa lista riattivate", z42_mute:"Silenzia notifiche", z42_unmute:"Riattiva notifiche", z42_bg:"Sfondo", z42_none:"nessuno", z42_tab:"Tab trasforma una riga in sottoattività, Maiusc+Tab la ripristina", z42_tab_data:"Una riga con colonne compilate o lista collegata resta una riga.", z42_find:"Cerca nelle impostazioni", z42_nohit:"Nessun risultato", z42_t1:"Liste", z42_t1d:"Crea una lista con «Nuova lista». Ogni riga è un’attività; quelle spuntate scendono in fondo.", z42_t2:"Clic destro o pressione lunga", z42_t2d:"Liste e righe hanno un menu con tutto il resto: sottoattività, condivisione, colori e altro.", z42_t3:"Condividi", z42_t3d:"Invita con un link o il nome account. Le tue liste restano cifrate finché non le rendi pubbliche.", z42_t4:"Ritrovarlo", z42_t4d:"Le impostazioni hanno una casella di ricerca. Lì trovi anche questa introduzione.", z42_back:"Indietro", z42_skip:"Salta", z42_next:"Avanti", z42_tour:"Mostra l’introduzione", z42_peek:"Mostra le prime righe quando il mouse sosta su una lista", z42_rc:"Ricordami ogni 30 giorni di controllare il codice di recupero", z42_rc_ask:"Hai ancora il tuo codice di recupero?", z42_look:"Aspetto", z42_look_auto:"come quello del visitatore", z42_height:"Per evitare una barra di scorrimento nel riquadro, aggiungi questo alla tua pagina:", z42_db:"Database (beta)", z42_db_t:"{n} voci nel cestino, la più vecchia del {d}", cl42a:"Silenziare liste, sfondi e anteprima al passaggio del mouse", cl42b:"Ricerca nelle impostazioni, introduzione, Tab per sottoattività", cl42c:"Incorporamento: chiaro o scuro, colore d’accento e altezza automatica",
   ax_label:"Accesso", ax_forever:"illimitato", ax_until:"fino al {d}", ax_over:"scaduto", rq_title:"Nessun accesso", rq_text:"Il link non funziona più per te. Puoi chiedere l’accesso al proprietario della lista.", rq_send:"Chiedi accesso", rq_sent:"Richiesta inviata. Avrai la lista quando il proprietario accetta.", rq_open:"Richieste di accesso", rq_no:"Rifiuta", nt_reply:"{a} ha risposto al tuo commento in «{l}».", nt_request:"{a} chiede l’accesso a «{l}».", nt_set_reply:"Quando qualcuno risponde al mio commento", nt_set_request:"Quando qualcuno chiede accesso alla mia lista", at_pref:"Sposta a oggi le righe scadute quando apro una lista", gd_title:"I miei dati", gd_info:"Account, impostazioni, liste con righe e i tuoi commenti in un file leggibile. I contenuti cifrati vengono decifrati su questo dispositivo, conserva bene il file.", gd_btn:"Scarica i miei dati", cl41a:"Accesso a tempo per i membri.", cl41b:"Richiesta di accesso; notifiche per le risposte.", cl41c:"Scarica i tuoi dati; sposta a oggi le righe scadute.",
@@ -1932,6 +2213,75 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  y44_pin_set: "Verrouiller par PIN",
+  y44_pin_remove: "Retirer le PIN",
+  y44_pin_hint: "Verrou d’écran pour cet appareil, 4 caractères minimum. N’ajoute aucun chiffrement.",
+  y44_pin_again: "Répétez le PIN",
+  y44_pin_bad: "4 caractères minimum, champs identiques.",
+  y44_pin_off: "PIN retiré",
+  y44_pin_wrong: "PIN incorrect",
+  y44_pin_forgot: "PIN oublié ?",
+  y44_pin_reset: "Retirer tous les PIN et se déconnecter ?",
+  y44_pin_reset_local: "Retirer tous les PIN de cet appareil ?",
+  y44_unlock: "Déverrouiller",
+  y44_saved: "Enregistré",
+  y44_need_sql: "Absent de la base. Exécutez Migration44.sql.",
+  y44_devices: "Mes appareils",
+  y44_dev_hint: "Retirer une entrée ne déconnecte pas. Utilisez « Déconnecter partout ».",
+  y44_this: "cet appareil",
+  y44_log: "Qui a ouvert la liste",
+  y44_log_hint: "Utilisateurs connectés des 90 derniers jours. Les visiteurs publics ne sont pas enregistrés.",
+  y44_none: "Rien pour l’instant",
+  y44_hook: "Webhook / Discord",
+  y44_hook_hint: "Appelle cette adresse quand des lignes changent, au plus toutes les 30 s. Aucun contenu envoyé. Champ vide pour désactiver.",
+  y44_hook_bad: "Utilisez une adresse https avec un domaine.",
+  y44_appr: "Demander la validation de …",
+  y44_appr_off: "Retirer la validation",
+  y44_appr_none: "Personne d’autre dans la liste.",
+  y44_appr_by: "Validation : {n}",
+  y44_appr_ok: "Validé : {n}",
+  y44_appr_wait: "Seul {n} peut cocher cette ligne.",
+  y44_est: "Estimer la durée",
+  y44_est_min: "Minutes (0 retire)",
+  y44_sum: "Estimé pour aujourd’hui : {t}",
+  y44_team: "À faire par personne",
+  y44_team_row: "{n} à faire, {o} en retard",
+  y44_team_none: "Aucune ligne attribuée.",
+  ty_rel: "Lien vers une ligne",
+  y44_rel_set: "Choisir",
+  y44_rel_list: "Quelle liste ?",
+  y44_rel_row: "Quelle ligne ?",
+  y44_rel_clear: "Retirer le lien",
+  y44_rel_gone: "(ligne disparue)",
+  y44_more: "Autres fonctions",
+  y44_sum_every: "Résumé",
+  y44_sum_off: "Non",
+  y44_sum_day: "Quotidien",
+  y44_sum_week: "Hebdomadaire",
+  y44_sum_title: "Votre résumé",
+  y44_sum_text: "{open} à faire, {due} pour aujourd’hui, {over} en retard, {done} terminées.",
+  y44_school: "Vacances scolaires au calendrier (selon le Land choisi)",
+  y44_school_fail: "Impossible de charger les vacances.",
+  y44_presence: "Montrer qui est sur quelle ligne",
+  y44_confetti: "Confettis quand la liste est finie",
+  y44_moves: "Plus d’animations",
+  y44_md: "Exporter tout en Markdown",
+  y44_md_done: "{n} listes exportées, {s} ignorées",
+  y44_check: "Vérifier la base",
+  y44_check_ok: "Toutes les tables sont là.",
+  y44_check_bad: "Il manque quelque chose. Exécutez le dernier schema.sql.",
+  y44_missing: "absent",
+  y44_tpl_what: "Que doit contenir le modèle ?",
+  y44_tpl_rows: "Lignes",
+  y44_tpl_notes: "Notes",
+  y44_tpl_subs: "Sous-tâches",
+  y44_a_task: "Tâche",
+  y44_a_notes: "Notes",
+  nt_login: "Nouvelle connexion depuis un autre appareil.",
+  nt_set_login: "Connexion depuis un autre appareil",
+  cl44a: "Verrou PIN, appareils, journal d’accès et webhook",
+  cl44b: "Présence en direct, validation, liens entre listes, à faire par personne",
+  cl44c: "Vacances, résumés, export Markdown, vérification, modèles",
   x43_title:"Atelier (tour 43)", x43_all:"Tout activer / désactiver", x43_f_palette:"Palette de commandes (Ctrl+K)", x43_f_quick:"Saisie rapide avec !haut et demain", x43_f_undo:"Annuler et rétablir (Ctrl+Z / Ctrl+Y)", x43_f_auto:"Suggestions dans les colonnes de texte", x43_f_tpl:"Modèles de lignes", x43_f_group:"Tableau groupé", x43_f_views:"Vues enregistrées", x43_f_folders:"Dossiers de listes", x43_f_icons:"Icône par liste", x43_f_scale:"Échelle de couleurs pour les nombres", x43_f_snooze:"Mettre des lignes en attente", x43_f_seen:"Marquer les lignes modifiées depuis la dernière visite", x43_f_time:"Suivi du temps, estimation et minuteur de 25 min", x43_f_week:"Bilan de la semaine", x43_f_ics:"Importer un fichier calendrier (.ics)", x43_f_place:"Type de colonne Lieu", ty_place:"Lieu", x43_map:"Carte", x43_nothing:"Rien à annuler", x43_changed:"La ligne a changé depuis", x43_pal_ph:"Liste ou action …", x43_quick_ph:"Nouvelle ligne, Entrée – p. ex. « Appeler Kim demain !haut »", x43_saved:"Enregistré", x43_tpl_save:"Enregistrer comme modèle de ligne", x43_tpl_use:"Insérer un modèle de ligne", x43_tpl_del:"Supprimer un modèle", x43_tpl_none:"Pas encore de modèle : enregistre-en un depuis le menu d’une ligne", x43_start:"Démarrer le chrono", x43_stop:"Arrêter le chrono", x43_pomo:"Minuteur de 25 min", x43_pomo_done:"25 minutes écoulées, fais une pause", x43_est:"Temps estimé", x43_minutes:"Minutes", x43_snooze:"Mettre en attente jusqu’au …", x43_until:"Jusqu’au", x43_snz_show:"Afficher {n} en attente", x43_snz_hide:"Masquer {n} en attente", x43_group:"Grouper par …", x43_none:"Aucun", x43_views:"Vues …", x43_view_save:"Enregistrer cette vue", x43_view_del:"Supprimer une vue", x43_view_reset:"Tout afficher", x43_cols:"Colonnes visibles", x43_scale:"Échelle de couleurs …", x43_no_number:"Cette liste n’a pas de colonne numérique", x43_week:"Bilan de la semaine", x43_week_n:"{n} lignes faites ces 7 derniers jours", x43_ics:"Importer un calendrier", x43_ics_big:"Le fichier est trop volumineux", x43_ics_none:"Aucune entrée trouvée", x43_ics_q:"Ajouter {n} entrées comme lignes ?", x43_ics_done:"{n} lignes ajoutées", x43_folder:"Dossier …", x43_folder_name:"Nom du dossier (vide = aucun)", x43_icon:"Icône de liste …", cl43a:"Bêta : palette de commandes, saisie rapide, annulation, suggestions, modèles", cl43b:"Bêta : regroupement, vues, dossiers, icônes, échelle de couleurs", cl43c:"Bêta : mise en attente, temps, bilan, import de calendrier, lieu",
   z42_muted:"Notifications de cette liste en sourdine", z42_unmuted:"Notifications de cette liste réactivées", z42_mute:"Mettre en sourdine", z42_unmute:"Réactiver les notifications", z42_bg:"Arrière-plan", z42_none:"aucun", z42_tab:"Tab transforme une ligne en sous-tâche, Maj+Tab la rétablit", z42_tab_data:"Une ligne avec des colonnes remplies ou une liste liée reste une ligne.", z42_find:"Rechercher dans les réglages", z42_nohit:"Aucun résultat", z42_t1:"Listes", z42_t1d:"Crée une liste avec « Nouvelle liste ». Chaque ligne est une tâche ; les lignes cochées descendent.", z42_t2:"Clic droit ou appui long", z42_t2d:"Les listes et les lignes ont un menu avec tout le reste : sous-tâches, partage, couleurs et plus.", z42_t3:"Partager", z42_t3d:"Invite par lien ou nom de compte. Tes listes restent chiffrées tant que tu ne les rends pas publiques.", z42_t4:"Retrouver", z42_t4d:"Les réglages ont un champ de recherche. Cette introduction s’y trouve aussi.", z42_back:"Retour", z42_skip:"Passer", z42_next:"Suivant", z42_tour:"Afficher l’introduction", z42_peek:"Afficher les premières lignes quand la souris reste sur une liste", z42_rc:"Me rappeler tous les 30 jours de vérifier mon code de récupération", z42_rc_ask:"As-tu toujours ton code de récupération ?", z42_look:"Apparence", z42_look_auto:"comme chez le visiteur", z42_height:"Pour éviter une barre de défilement dans le cadre, ajoute ceci à ta page :", z42_db:"Base de données (bêta)", z42_db_t:"{n} éléments dans la corbeille, le plus ancien du {d}", cl42a:"Sourdine par liste, arrière-plans et aperçu au survol", cl42b:"Recherche dans les réglages, introduction, Tab pour les sous-tâches", cl42c:"Intégration : clair ou sombre, couleur d’accent et hauteur automatique",
   ax_label:"Accès", ax_forever:"illimité", ax_until:"jusqu’au {d}", ax_over:"expiré", rq_title:"Pas d’accès", rq_text:"Le lien ne fonctionne plus pour toi. Tu peux demander l’accès au propriétaire de la liste.", rq_send:"Demander l’accès", rq_sent:"Demande envoyée. Tu auras la liste dès que le propriétaire accepte.", rq_open:"Demandes d’accès", rq_no:"Refuser", nt_reply:"{a} a répondu à ton commentaire dans « {l} ».", nt_request:"{a} demande l’accès à « {l} ».", nt_set_reply:"Quand quelqu’un répond à mon commentaire", nt_set_request:"Quand quelqu’un demande l’accès à ma liste", at_pref:"Déplacer les lignes en retard à aujourd’hui à l’ouverture d’une liste", gd_title:"Mes données", gd_info:"Compte, réglages, listes avec leurs lignes et tes commentaires dans un fichier lisible. Le contenu chiffré est déchiffré sur cet appareil, garde bien le fichier.", gd_btn:"Télécharger mes données", cl41a:"Accès temporaire pour les membres.", cl41b:"Demande d’accès ; notifications de réponses.", cl41c:"Télécharge tes données ; les retards passent à aujourd’hui.",
@@ -2414,7 +2764,7 @@ fr: {
 const PREF_KEY = 'tpc2do_prefs';
 const prefs = { autoToday: false, rowRules: {}, ghRepo: {}, holState: '', rowNo: {}, rules: {}, lang: 'en', confirmDelete: true, sound: true, theme: 'default', accent: '', density: 'normal', fontsize: 'm', family: 'std', lowfx: false, skipIntro: false, collapseDone: false, arrowNav: 'text',
   contrast: false, betaMulti: false, betaTrans: false, deepl: true, trEngine: 'auto', labels: {}, labelDefs: [], vcOn: true, expWhisper: false, whModel: 'base', ntClearedAt: 0, ntDueGone: {}, mlExt: {}, mmEmail: '', fmtMode: 'wys', volume: 100, vols: { intro: 100, tick: 0, notif: 70 }, recent: [], mobile: 'auto', ovSort: 'alpha', ovDir: 'asc', listOrder: [], hotkeys: { mod: 'ctrl', custom: {} }, notif: { shared: true, assigned: true, done: true, due: true, mention: true, reply: true, request: true, browser: false } };
-prefs.bx = {}; prefs.rowTpl = []; prefs.folders = {}; prefs.listIcon = {}; prefs.views = {};
+prefs.bx = {}; prefs.rowTpl = []; prefs.folders = {}; prefs.listIcon = {}; prefs.views = {}; prefs.x44 = {};
 prefs.muted = []; prefs.listBg = {}; prefs.tabSub = false; prefs.peek = true; prefs.rcRemind = false;
 prefs.haptic = true; prefs.autoDark = { on: false, from: '19:00', to: '07:00' }; prefs.opened = {}; prefs.pins = []; prefs.listAccent = {};
 const THEMES = ['default', 'light', 'dark', 'modern', 'glass', 'darkglass'], DENSITIES = ['compact', 'normal', 'comfy'], FONTS = ['s', 'm', 'l'];
@@ -2437,7 +2787,7 @@ function adoptPrefs(src, remote) {
   if (typeof src.expWhisper === 'boolean') prefs.expWhisper = src.expWhisper;
   if (Array.isArray(src.muted)) prefs.muted = src.muted.filter(x => /^[\w-]{1,64}$/.test(x)).slice(-200);
   if (src.listBg && typeof src.listBg === 'object') { prefs.listBg = {}; Object.keys(src.listBg).slice(0, 500).forEach(id => { if (/^[\w-]{1,64}$/.test(id) && /^[a-z]{1,12}$/.test(src.listBg[id])) prefs.listBg[id] = src.listBg[id]; }); }
-  ['bx', 'folders', 'listIcon', 'views'].forEach(k => { if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) prefs[k] = Object.assign({}, src[k]); });
+  ['bx', 'folders', 'listIcon', 'views', 'x44'].forEach(k => { if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) prefs[k] = Object.assign({}, src[k]); });
   if (Array.isArray(src.rowTpl)) prefs.rowTpl = src.rowTpl.filter(x => x && typeof x.n === 'string' && typeof x.t === 'string' && Array.isArray(x.st)).slice(-20);
   ['tabSub', 'peek', 'rcRemind'].forEach(k => { if (typeof src[k] === 'boolean') prefs[k] = src[k]; });
   if (['tiny', 'base', 'small'].includes(src.whModel)) prefs.whModel = src.whModel;
@@ -2851,6 +3201,7 @@ const BIRD_VB = '0 0 759 533';
 const birdSVG = cls => `<svg class="${cls}" viewBox="${BIRD_VB}" aria-hidden="true"><use href="#birdp"/></svg>`;
 /* one consistent icon set (outline + soft fill + accent dot, follows the theme colours) */
 const ICONS = {
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.500 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
   grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>',
   folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
   external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>',
@@ -3558,7 +3909,7 @@ async function renderPublic(arg0, seq, embed) {
   const ml = (d.columns || []).find(c => c && c.id === '_ml') || null, lang = PUB.pick(ml, tok, asked), names = (lang && ml.names && ml.names[lang]) || {};
   const tr = t => (lang && lang !== ml.src && t.data && t.data._tr && t.data._tr[lang]) || null;
   const copyBtn = me ? `<button class="btn" id="pubCopy" style="margin:6px 0 12px">${TE('pub_copy')}</button>` : '';
-  const cols = (d.columns || []).filter(c => c && !c.hidden && c.pub !== false && c.type !== 'formula' && c.type !== 'sub' && c.type !== 'person');
+  const cols = (d.columns || []).filter(c => c && !c.hidden && c.pub !== false && c.type !== 'formula' && c.type !== 'sub' && c.type !== 'person' && c.type !== 'rel');
   const val = (t, c) => c.type === 'task' ? ((tr(t) || {}).t ?? t.title) : c.type === 'notes' ? ((tr(t) || {}).n ?? t.notes) : (t.data || {})[c.id];
   const nm = c => names[c.id] || c.name || T(c.type === 'task' ? 'c_task' : c.type === 'notes' ? 'c_notes' : 'c_task');
   const showCols = cols.some(c => c.type === 'task') ? cols : [{ id: 'task', type: 'task' }, ...cols];
@@ -3869,6 +4220,7 @@ function cardMenu(card, x, y) {
     { av: ico('tag', 16), k: 'lc_labels', fn: () => labelModal(l) },
     { av: ico('pin', 16), k: (prefs.pins || []).includes(l.id) ? 'pin_del' : 'pin_add', fn: () => togglePin(l.id) },
     ...BX.cardItems(l),
+    ...X44.cardItems(l),
     !LDB.isList(l.id) ? { av: ico('mute', 16), k: isListMuted(l.id) ? 'z42_unmute' : 'z42_mute', fn: () => toggleMute(l.id) } : null,
     own ? '-' : null,
     own ? { av: ico('pencil', 16), k: 'lc_rename', fn: () => renameListModal(l) } : null,
@@ -4023,7 +4375,7 @@ async function searchIndex() {                                    // all readabl
   _sidxBusy = (async () => {
     const out = [];
     for (const l of state.lists) {
-      if (l.locked) continue;
+      if (l.locked || X44.locked(l.id)) continue;
       let rows; try { rows = await allTaskRows(l.id, 'id,list_id,title,notes,done,data'); } catch (e) { continue; }
       out.push(...(l.enc ? await E2E.decRows(l.id, rows) : rows));
     }
@@ -4098,13 +4450,24 @@ function askName(label, def) {
     () => { if (!done) res(''); });
   });
 }
+function tplChoice() {
+  return new Promise(res => {
+    let done = false; const end = v => { if (!done) { done = true; res(v); } };
+    const box = (attr, label) => `<label class="check"><input type="checkbox" ${attr} checked>${label}</label>`;
+    const cols = cloneCols().filter(c => !['task', 'notes', 'sub'].includes(c.type));
+    modal(`<h3>${TE('y44_tpl_what')}</h3>${box('id="tplR"', TE('y44_tpl_rows'))}${box('id="tplN"', TE('y44_tpl_notes'))}${box('id="tplS"', TE('y44_tpl_subs'))}${cols.map(c => box(`data-col="${c.id}"`, esc(colName(c)))).join('')}<div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" data-ok>${TE('save')}</button></div>`, (m, close) => {
+      $('[data-x]', m).onclick = () => { end(null); close(); };
+      $('[data-ok]', m).onclick = () => { end({ rows: $('#tplR', m).checked, notes: $('#tplN', m).checked, subs: $('#tplS', m).checked, drop: [...m.querySelectorAll('[data-col]')].filter(x => !x.checked).map(x => x.dataset.col) }); close(); };
+    }, () => end(null));
+  });
+}
 async function saveAsTemplate() {
   if (!state.cur) return;
-  if (!(await confirmBox(T('tpl_save_q')))) return;
+  const pick = await tplChoice(); if (!pick) return;
   const name = (await askName(T('tpl_name'), state.cur.title)); if (!name) return;
-  const tasks = state.tasks.slice().sort((a, b) => a.position - b.position).slice(0, 151).map(t => { const d = Object.assign({}, t.data); ['_rec', '_show', '_tr', '_e', '_subs'].forEach(k => delete d[k]); const rd = {}; cloneCols().forEach(c => { if (c.type === 'due' && typeof d[c.id] === 'string') { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d[c.id]); if (m) { const now = new Date(); rd[c.id] = { o: Math.round((Date.UTC(+m[1], m[2] - 1, +m[3]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5), r: d[c.id].slice(10) }; delete d[c.id]; } } });
-    return { t: t.title, n: t.notes, data: d, rd }; });
-  const cols = cloneCols().map(c => { const { pub, ...r } = c; return r; });
+  const tasks = state.tasks.slice().sort((a, b) => a.position - b.position).slice(0, pick.rows ? 151 : 0).map(t => { const d = Object.assign({}, t.data); if (!pick.subs) delete d._st; delete d._appr; Object.keys(d).forEach(k => { if (pick.drop.includes(k.replace(/_t$/, ''))) delete d[k]; }); ['_rec', '_show', '_tr', '_e', '_subs'].forEach(k => delete d[k]); const rd = {}; cloneCols().forEach(c => { if (c.type === 'due' && typeof d[c.id] === 'string') { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d[c.id]); if (m) { const now = new Date(); rd[c.id] = { o: Math.round((Date.UTC(+m[1], m[2] - 1, +m[3]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5), r: d[c.id].slice(10) }; delete d[c.id]; } } });
+    return { t: t.title, n: pick.notes ? t.notes : '', data: d, rd }; });
+  const cols = cloneCols().filter(c => !pick.drop.includes(c.id)).map(c => { const { pub, ...r } = c; return r; });
   const list = userTpls().concat([{ id: 'u' + Math.random().toString(36).slice(2, 8), name: String(name).slice(0, 60), cols, tasks }]);
   if (list.length > 12 || tasks.length > 150 || JSON.stringify(list).length > 60000) return toast(T('tpl_full'), true);
   prefs.tpls = list; savePrefs(); toast(T('tpl_saved'));
@@ -4252,6 +4615,9 @@ async function renderList(id, seq) {
       <p class="muted">${TE('nf_text')}</p><a class="btn" href="#/">${TE('nf_back')}</a></main>`;
     bindTop(); return;
   }
+  if (!(await X44.gate(list))) { if (seq === state.routeSeq) location.hash = '#/'; return; }
+  if (seq !== state.routeSeq) return;
+  X44.logAccess(list);
   if (list.enc && !E2E.has(list.id) && list.enc.v === 2) {
     try { await KEYS.loadListKeys(); await E2E.meta(list); } catch (e) {}
     if (!E2E.has(list.id)) { toast(T('enc_wait_long'), true); location.hash = '#/'; return; }
@@ -4560,7 +4926,7 @@ const RV = {
   async load() {
     const items = []; let openDue = 0; const today = todayStr();
     for (const l of state.lists) {
-      if (l.locked) continue;
+      if (l.locked || X44.locked(l.id)) continue;
       let rows; try { rows = await allTaskRows(l.id, 'id,list_id,title,done,done_at,data'); } catch (e) { continue; }
       if (l.enc) rows = await E2E.decRows(l.id, rows);
       const dc = (l.columns || []).find(c => c.type === 'due');
@@ -5018,6 +5384,7 @@ function customCell(t, c, ro) {
   if (c.type === 'stars') { const n = Math.max(0, Math.min(5, Number(v) || 0)); return `<td class="c-stars">${[1, 2, 3, 4, 5].map(k => `<button type="button" class="star ${k <= n ? 'on' : ''}" data-star="${k}" data-sc="${c.id}" ${ro ? 'disabled' : ''} aria-label="${k}">★</button>`).join('')}</td>`; }
   if (c.type === 'link') { const u = linkOf(v); return `<td class="c-link"><input type="text" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''} placeholder="https://">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="lnk" title="${esc(u)}">↗</a>` : ''}</td>`; }
   if (c.type === 'place') return `<td class="c-link"><input type="text" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}>${v ? `<a href="https://www.openstreetmap.org/search?query=${encodeURIComponent(v)}" target="_blank" rel="noopener noreferrer" class="linkbtn small">${TE('x43_map')}</a>` : ''}</td>`;
+  if (c.type === 'rel') { const has = v && v.l; return `<td class="c-link">${has ? `<button type="button" class="linkbtn" data-relc="${c.id}" data-go="1">${esc(X44.relName(v))}</button> ` : ''}${ro ? '' : `<button type="button" class="linkbtn small" data-relc="${c.id}">${has ? ico('pencil', 13) : TE('y44_rel_set')}</button>`}</td>`; }
   if (c.type === 'checkbox') return `<td class="c-bool"><input type="checkbox" data-cf="${c.id}" ${v ? 'checked' : ''} ${ro ? 'disabled' : ''}></td>`;
   if (c.type === 'number') return `<td><input type="number" step="any" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}></td>`;
   if (c.type === 'expire') return `<td class="c-exp ${v && v < todayStr() ? 'over' : ''}" title="${TE('exp_tip')}"><input type="date" data-cf="${c.id}" value="${esc(v ?? '')}" ${ro ? 'readonly' : ''}></td>`;
@@ -5056,6 +5423,7 @@ function drawTable() {
     else if (sl) { sl.remove(); state.showSched = false; }
   }
   BX.after(wrap);
+  X44.after(wrap);
   if (state.afterDraw) state.afterDraw();
 }
 { const _dt = drawTable; drawTable = function () { _dt.apply(this, arguments); applySel(); }; }
@@ -5191,6 +5559,7 @@ function openCtx(x, y, task) {
   if (!ro) {
     items.push({ ic: '☰', av: ico('tree', 16), k: 'st_sub_menu', fn: () => stModal(task) });
     items.push(...BX.rowItems(task));
+    items.push(...X44.rowItems(task));
     if (noteBullets(task).length) items.push({ ic: '☰', av: ico('tree', 16), k: 'n2s_item', fn: () => noteToSubs(task) });
     items.push({ ic: '🔗', av: ico('link', 16), k: 'dep_item', fn: () => DEP.modal(task) });
     items.push({ ic: '', av: ico('mic', 16), k: 'vn_title', fn: () => VNOTE.modal(task) });
@@ -5519,6 +5888,8 @@ function setSubs(t, ids) {
 }
 function unlinkSub(t, id) { setSubs(t, id ? subIds(t).filter(x => x !== id) : []); }
 function setDone(t, val) {
+  if (val) { const who = X44.waiting(t); if (who) { toast(T('y44_appr_wait', { n: personName(who) }), true); drawTable(); return; } }
+  if (t.data && t.data._appr) { t.data = Object.assign({}, t.data, { _appr: { by: t.data._appr.by, ok: !!val } }); queueSave(t.id, { data: t.data }, 0); }
   if (val) { const w = DEP.of(t); if (w) { toast(T('dep_wait', { t: DEP.name(w) }), true); drawTable(); return; } }
   const rec = val && t.data && t.data._rec;
   t.done = val; t.done_at = val ? new Date().toISOString() : null; doneNotice(t); if (val) { blip('tick'); if (prefs.haptic && navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} } }
@@ -5954,6 +6325,7 @@ function printDoc() {
     if (c.type === 'person') return v ? personName(v) : '';
     if (c.type === 'checkbox') return v ? '☑' : '☐';
     if (c.type === 'priority') return v ? T('prio_' + v) : '';
+    if (c.type === 'rel') return v ? X44.relName(v) : '';
     if (c.type === 'stars') return v ? '★'.repeat(Number(v) || 0) : '';
     return v == null ? '' : v + (c.type === 'due' && c.time && t.data[c.id + '_t'] ? ' ' + t.data[c.id + '_t'] : '');
   };
@@ -6124,7 +6496,7 @@ const HOL = {
     if (s === 'SN') { const d = new Date(y, 10, 22); while (d.getDay() !== 3) d.setDate(d.getDate() - 1); o[ymdOf(y, 10, d.getDate())] = 'Buß- und Bettag'; }
     return (this.cache[key] = o);
   },
-  of: ymd => prefs.holState ? HOL.year(+ymd.slice(0, 4), prefs.holState)[ymd] || '' : '',
+  of: ymd => prefs.holState ? HOL.year(+ymd.slice(0, 4), prefs.holState)[ymd] || X44.holiday(ymd) : '',
   select: () => `<label class="small holsel">${TE('hol_title')} <select id="calHol"><option value="">${TE('hol_none')}</option>${HOL.states.map(s => `<option value="${s}" ${prefs.holState === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>`
 };
 document.addEventListener('change', e => { if (e.target.id !== 'calHol') return; prefs.holState = e.target.value; savePrefs(); drawCalendar(); });
@@ -6498,7 +6870,7 @@ const PEEK = {
   el: null, t: null, card: null,
   hide() { clearTimeout(this.t); this.card = null; if (this.el) { this.el.remove(); this.el = null; } },
   async show(card) {
-    const l = state.lists.find(x => x.id === card.dataset.id); if (!l || l.locked) return;
+    const l = state.lists.find(x => x.id === card.dataset.id); if (!l || l.locked || X44.locked(l.id)) return;
     let rows = [];
     try { rows = await allTaskRows(l.id, 'id,title,done,position,data'); if (l.enc) rows = await E2E.decRows(l.id, rows); } catch (e) { return; }
     if (this.card !== card || !card.isConnected || document.querySelector('.overlay,.ctx')) return;
@@ -6809,7 +7181,7 @@ const BX = {
   async week() {
     const since = Date.now() - 7 * 864e5; let html = '', n = 0;
     for (const l of state.lists) {
-      if (l.locked) continue;
+      if (l.locked || X44.locked(l.id)) continue;
       let rows = []; try { rows = await allTaskRows(l.id, 'id,title,done,done_at,data'); if (l.enc) rows = await E2E.decRows(l.id, rows); } catch (e) { continue; }
       const d = rows.filter(r => r.done && r.done_at && Date.parse(r.done_at) >= since); if (!d.length) continue; n += d.length;
       html += `<h4 style="margin:12px 0 4px">${esc(l.title)} (${d.length})</h4><ul style="margin:0 0 0 18px;padding:0">${d.slice(0, 20).map(r => `<li>${esc(rtStrip(r.title).slice(0, 100))}</li>`).join('')}</ul>`;
@@ -6985,8 +7357,296 @@ document.addEventListener('keydown', e => {
   else if ((k === 'z' || k === 'y') && BX.on('undo') && state.cur && !hkEditable(e.target) && !document.querySelector('.overlay')) { e.preventDefault(); e.stopImmediatePropagation(); BX.step(k === 'z' && !e.shiftKey); }
 }, true);
 
+/* ---------- Round 44: screen lock, devices, access log, webhook, presence, approval, relations and more ---------- */
+const X44 = {
+  p: k => prefs.x44 && prefs.x44[k],
+  set(k, v) { prefs.x44 = Object.assign({}, prefs.x44, { [k]: v }); savePrefs(); },
+  ls(k, d) { try { return JSON.parse(localStorage.getItem('tpc2do_44_' + k)) ?? d; } catch (e) { return d; } },
+  put(k, v) { try { localStorage.setItem('tpc2do_44_' + k, JSON.stringify(v)); } catch (e) {} },
+  cloud: l => !!l && !LDB.isList(l.id) && !!state.user && !state.user.local && !LOCAL.on && !EMBED,
+  box(title, body, mount, buttons = '') {
+    modal(`<h3>${esc(title)}</h3>${body}<div class="actions">${buttons}<span class="spacer"></span><button class="btn" data-x>${TE('close')}</button></div>`, (m, close) => { $('[data-x]', m).onclick = close; if (mount) mount(m, close); });
+  },
+
+  /* screen lock per list, this device only */
+  open: new Set(),
+  locked(id) { return !!this.ls('pins', {})[id] && !this.open.has(id); },
+  async hash(pin, salt) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); },
+  setPin(l) {
+    const pins = this.ls('pins', {});
+    if (pins[l.id]) return this.askPin(l).then(ok => { if (!ok) return; delete pins[l.id]; this.put('pins', pins); _sidxAt = 0; toast(T('y44_pin_off')); });
+    this.box(T('y44_pin_set'), `<p class="muted small">${TE('y44_pin_hint')}</p><input type="password" inputmode="numeric" id="pinA" maxlength="32" autocomplete="off" aria-label="PIN"><input type="password" inputmode="numeric" id="pinB" maxlength="32" autocomplete="off" aria-label="PIN 2" placeholder="${TE('y44_pin_again')}">`, (m, close) => {
+      $('[data-ok]', m).onclick = async () => {
+        const a = $('#pinA', m).value, b = $('#pinB', m).value;
+        if (a.length < 4 || a !== b) return toast(T('y44_pin_bad'), true);
+        const salt = uuid(); pins[l.id] = { s: salt, h: await this.hash(a, salt) }; this.put('pins', pins); this.open.delete(l.id); _sidxAt = 0; close(); toast(T('y44_saved'));
+      };
+    }, `<button class="btn primary" data-ok>${TE('save')}</button>`);
+  },
+  askPin(l) {
+    const p = this.ls('pins', {})[l.id]; if (!p) return Promise.resolve(true);
+    return new Promise(res => {
+      let done = false; const end = v => { if (!done) { done = true; res(v); } };
+      modal(`<h3>${esc(l.title)}</h3><input type="password" inputmode="numeric" id="pinQ" maxlength="32" autocomplete="off" aria-label="PIN" placeholder="PIN"><div class="actions"><button class="btn small" data-forgot>${TE('y44_pin_forgot')}</button><span class="spacer"></span><button class="btn" data-x>${TE('cancel')}</button><button class="btn primary" data-ok>${TE('y44_unlock')}</button></div>`, (m, close) => {
+        const go = async () => { if (await this.hash($('#pinQ', m).value, p.s) === p.h) { end(true); close(); } else { toast(T('y44_pin_wrong'), true); $('#pinQ', m).value = ''; } };
+        $('[data-ok]', m).onclick = go; $('#pinQ', m).onkeydown = e => { if (e.key === 'Enter') go(); };
+        $('[data-x]', m).onclick = () => { end(false); close(); };
+        $('[data-forgot]', m).onclick = async () => {
+          end(false); close();
+          const local = LOCAL.on || !state.user || state.user.local;
+          if (!(await confirmBox(T(local ? 'y44_pin_reset_local' : 'y44_pin_reset'), T('delete')))) return;
+          this.put('pins', {}); if (!local) { await sb.auth.signOut(); location.reload(); } else { location.hash = '#/'; }
+        };
+        setTimeout(() => $('#pinQ', m).focus(), 40);
+      }, () => end(false));
+    });
+  },
+  async gate(l) { if (!this.locked(l.id)) return true; const ok = await this.askPin(l); if (ok) this.open.add(l.id); return ok; },
+
+  /* devices and the notice about a new sign-in */
+  did() { let d = this.ls('did', ''); if (!d) { d = uuid(); this.put('did', d); } return d; },
+  label() { const u = navigator.userAgent; const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : 'Linux'; const br = /Electron/.test(u) ? 'App' : /Edg\//.test(u) ? 'Edge' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : 'Browser'; return os + ' · ' + br; },
+  regFor: null,
+  async register() {
+    if (!state.user || state.user.local || LOCAL.on || EMBED || this.regFor === state.user.id) return;
+    this.regFor = state.user.id;
+    try { await sb.rpc('register_device', { did: this.did(), label: this.label() }); } catch (e) {}
+  },
+  async devices() {
+    const r = await sb.from('user_devices').select('device_id,label,created_at,last_seen').order('last_seen', { ascending: false });
+    if (r.error) return toast(T('y44_need_sql'), true);
+    this.box(T('y44_devices'), `<p class="muted small">${TE('y44_dev_hint')}</p>${(r.data || []).map(d => `<div class="row"><div class="grow">${esc(d.label)} ${d.device_id === this.did() ? `<b>(${TE('y44_this')})</b>` : ''}<div class="muted small">${esc(new Date(d.last_seen).toLocaleString(prefs.lang))}</div></div>${d.device_id === this.did() ? '' : `<button class="btn small" data-rm="${esc(d.device_id)}">${TE('delete')}</button>`}</div>`).join('')}`, (m, close) => {
+      m.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { const x = await sb.from('user_devices').delete().eq('device_id', b.dataset.rm); if (x.error) return toast(errText(x.error), true); b.closest('.row').remove(); });
+    });
+  },
+
+  /* who opened a shared list */
+  logged: new Map(),
+  logAccess(l) { if (!this.cloud(l) || Date.now() - (this.logged.get(l.id) || 0) < 600000) return; this.logged.set(l.id, Date.now()); Promise.resolve(sb.rpc('log_access', { lid: l.id })).catch(() => {}); },
+  async accessLog(l) {
+    const r = await sb.rpc('get_access_log', { lid: l.id }); if (r.error) return toast(T('y44_need_sql'), true);
+    this.box(T('y44_log'), `<p class="muted small">${TE('y44_log_hint')}</p><div style="max-height:55vh;overflow:auto">${(r.data || []).map(x => `<div class="row"><div class="grow">${esc(x.username || '?')}</div><div class="muted small">${esc(new Date(x.last_at).toLocaleString(prefs.lang))} · ${+x.hits}×</div></div>`).join('') || `<p class="muted">${TE('y44_none')}</p>`}</div>`);
+  },
+
+  /* webhook */
+  async hook(l) {
+    const r = await sb.from('list_webhooks').select('url').eq('list_id', l.id).maybeSingle(); if (r.error) return toast(T('y44_need_sql'), true);
+    this.box(T('y44_hook'), `<p class="muted small">${TE('y44_hook_hint')}</p><input type="url" id="whU" value="${esc(r.data ? r.data.url : '')}" placeholder="https://discord.com/api/webhooks/…" aria-label="URL" autocomplete="off">`, (m, close) => {
+      $('[data-ok]', m).onclick = async () => {
+        const url = $('#whU', m).value.trim();
+        if (url && !/^https:\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:443)?\//.test(url)) return toast(T('y44_hook_bad'), true);
+        const x = url ? await sb.from('list_webhooks').upsert({ list_id: l.id, url, created_by: state.user.id }) : await sb.from('list_webhooks').delete().eq('list_id', l.id);
+        if (x.error) return toast(errText(x.error), true); close(); toast(T('y44_saved'));
+      };
+    }, `<button class="btn primary" data-ok>${TE('save')}</button>`);
+  },
+
+  /* live presence: only user id and row id travel over the channel, never any text */
+  ch: null, chList: null, at: null, others: [],
+  presence(l) {
+    if (!this.cloud(l) || this.p('noPresence')) return this.leave();
+    if (this.chList === l.id) return this.paintPresence();
+    this.leave(); this.chList = l.id;
+    try {
+      const ch = sb.channel('pres-' + l.id, { config: { presence: { key: state.user.id } } });
+      this.ch = ch;
+      ch.on('presence', { event: 'sync' }, () => { this.others = Object.entries(ch.presenceState()).filter(([k]) => k !== state.user.id).map(([u, a]) => ({ u, t: a[a.length - 1] && a[a.length - 1].t })); this.paintPresence(); })
+        .subscribe(s => { if (s === 'SUBSCRIBED') ch.track({ t: this.at }); });
+    } catch (e) { this.ch = null; }
+  },
+  leave() { if (this.ch) { try { sb.removeChannel(this.ch); } catch (e) {} } this.ch = null; this.chList = null; this.others = []; this.at = null; },
+  focus(id) { if (this.ch && id !== this.at) { this.at = id; try { this.ch.track({ t: id }); } catch (e) {} } },
+  paintPresence() {
+    document.querySelectorAll('.y44who').forEach(e => e.remove()); document.querySelectorAll('tr.y44busy').forEach(e => e.classList.remove('y44busy'));
+    this.others.forEach(o => {
+      const tr = o.t && document.querySelector(`#sheetWrap tr[data-id="${CSS.escape(o.t)}"]`); if (!tr) return;
+      tr.classList.add('y44busy');
+      const td = tr.querySelector('textarea[data-f="title"]')?.closest('td') || tr.cells[1]; if (td) td.insertAdjacentHTML('beforeend', `<span class="y44who y44chip">${esc(personName(o.u))}</span>`);
+    });
+  },
+
+  /* sign-off: a row may only be ticked by the chosen person (guidance in the app, not a server rule) */
+  waiting(t) { const a = t.data && t.data._appr; return a && !a.ok && state.user && a.by !== state.user.id ? a.by : null; },
+  approval(t) {
+    if (t.data && t.data._appr) return this.setData(t, '_appr', null);
+    const ppl = (state.people || []).filter(p => !state.user || p.id !== state.user.id);
+    if (!ppl.length) return toast(T('y44_appr_none'), true);
+    BX.pick(T('y44_appr'), ppl.map(p => [p.id, p.username]), id => this.setData(t, '_appr', { by: id }));
+  },
+  setData(t, key, v) { t.data = Object.assign({}, t.data || {}); if (v == null) delete t.data[key]; else t.data[key] = v; queueSave(t.id, { data: t.data }, 0); drawTable(); },
+  estimate(t) {
+    BX.ask(T('y44_est'), [['m', T('y44_est_min'), 'number', (t.data && t.data._est) || '']], o => { const n = Math.round(+o.m); this.setData(t, '_est', n > 0 ? Math.min(n, 10000) : null); });
+  },
+  mins: n => n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60 ? (n % 60) + ' min' : '') : n + ' min',
+
+  /* who has how much open, across all lists */
+  async team() {
+    let idx; try { idx = await searchIndex(); } catch (e) { return toast(errText(e), true); }
+    const col = {}; state.lists.forEach(l => { const c = (l.columns || []).find(x => x.type === 'person'); if (c) col[l.id] = c.id; });
+    const by = {}; const today = todayStr();
+    idx.forEach(t => {
+      const u = !t.done && col[t.list_id] && t.data && t.data[col[t.list_id]]; if (!u) return;
+      const o = by[u] || (by[u] = { n: 0, over: 0, est: 0 }); o.n++; o.est += Number(t.data._est) || 0;
+      const l = state.lists.find(x => x.id === t.list_id), dc = (l.columns || []).find(x => x.type === 'due'), d = dc && t.data[dc.id]; if (d && String(d).slice(0, 10) < today) o.over++;
+    });
+    const ids = Object.keys(by); let names = {};
+    if (ids.length) { const p = await sb.from('profiles').select('id,username').in('id', ids); (p.data || []).forEach(x => { names[x.id] = x.username; }); }
+    this.box(T('y44_team'), ids.sort((a, b) => by[b].n - by[a].n).map(u => `<div class="row"><div class="grow">${esc(names[u] || (state.user.id === u && state.profile && state.profile.username) || '?')}</div><div>${esc(T('y44_team_row', { n: by[u].n, o: by[u].over }))}${by[u].est ? ' · ' + this.mins(by[u].est) : ''}</div></div>`).join('') || `<p class="muted">${TE('y44_team_none')}</p>`);
+  },
+  todayExtra(box, ids) {
+    const sum = (_sidx || []).filter(t => ids.has(t.id)).reduce((s, t) => s + (Number(t.data && t.data._est) || 0), 0);
+    box.insertAdjacentHTML('afterbegin', `<p class="row">${sum ? `<span>${esc(T('y44_sum', { t: this.mins(sum) }))}</span>` : ''}<span class="spacer"></span><button type="button" class="btn small" id="y44team">${TE('y44_team')}</button></p>`);
+    $('#y44team').onclick = e => { e.stopPropagation(); this.team(); };
+  },
+
+  /* link to a row in another list: only the two ids are stored, so no title of an encrypted list ever leaves it */
+  rel: new Map(), relBusy: new Set(),
+  async rows(lid) {
+    const l = state.lists.find(x => x.id === lid); if (!l || l.locked || this.locked(lid)) return [];
+    let r = await allTaskRows(lid, 'id,list_id,title,done,position,data'); if (l.enc) r = await E2E.decRows(lid, r);
+    this.rel.set(lid, new Map(r.map(x => [x.id, x]))); return r.sort((a, b) => a.position - b.position);
+  },
+  relName(v) {
+    if (!v || !v.l) return '';
+    const m = this.rel.get(v.l);
+    if (!m) { if (!this.relBusy.has(v.l)) { this.relBusy.add(v.l); this.rows(v.l).then(() => { this.relBusy.delete(v.l); if (this.rel.has(v.l) && $('#sheetWrap') && !typing()) drawTable(); }).catch(() => {}); } return '…'; }
+    const x = m.get(v.i); return x ? (x.done ? '✓ ' : '') + rtStrip(x.title || '—').slice(0, 60) : T('y44_rel_gone');
+  },
+  relPick(t, cid) {
+    const set = v => this.setData(t, cid, v), cur = t.data && t.data[cid];
+    BX.pick(T('y44_rel_list'), [...(cur ? [['', T('y44_rel_clear')]] : []), ...state.lists.filter(l => !l.locked && !this.locked(l.id) && l.id !== t.list_id).map(l => [l.id, l.title])], async lid => {
+      if (!lid) return set(null);
+      let r; try { r = await this.rows(lid); } catch (e) { return toast(errText(e), true); }
+      if (!r.length) return toast(T('y44_none'), true);
+      BX.pick(T('y44_rel_row'), r.filter(x => x.title).slice(0, 200).map(x => [x.id, rtStrip(x.title).slice(0, 70)]), id => { this.relBusy.delete(lid); set({ l: lid, i: id }); });
+    });
+  },
+
+  /* school holidays from openholidaysapi.org */
+  school: {}, schoolBusy: new Set(),
+  holiday(ymd) {
+    if (!this.p('school') || !prefs.holState) return '';
+    const key = ymd.slice(0, 4) + prefs.holState;
+    if (!this.school[key]) this.school[key] = this.ls('sch_' + key, null);
+    const a = this.school[key];
+    if (!a) {
+      if (!this.schoolBusy.has(key)) {
+        this.schoolBusy.add(key); const y = ymd.slice(0, 4);
+        fetch(`https://openholidaysapi.org/SchoolHolidays?countryIsoCode=DE&subdivisionCode=DE-${prefs.holState}&languageIsoCode=DE&validFrom=${y}-01-01&validTo=${y}-12-31`)
+          .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(j => { const v = j.map(x => [String(x.startDate), String(x.endDate), String((x.name && x.name[0] && x.name[0].text) || 'Ferien')]); this.school[key] = v; this.put('sch_' + key, v); if ($('#calHol')) drawCalendar(); })
+          .catch(() => toast(T('y44_school_fail'), true));
+      }
+      return '';
+    }
+    const h = a.find(x => ymd >= x[0] && ymd <= x[1]); return h ? h[2] : '';
+  },
+
+  /* all readable lists as Markdown, into a folder or as one file */
+  async exportMd() {
+    let dir = null;
+    if (window.showDirectoryPicker) { try { dir = await window.showDirectoryPicker({ mode: 'readwrite' }); } catch (e) { if (e && e.name === 'AbortError') return; } }
+    const out = [], used = new Set(); let skipped = 0;
+    for (const l of state.lists) {
+      if (l.locked || this.locked(l.id)) { skipped++; continue; }
+      let r; try { r = await this.rows(l.id); const full = await allTaskRows(l.id, 'id,list_id,title,notes,done,position,data'); r = (l.enc ? await E2E.decRows(l.id, full) : full).sort((a, b) => a.position - b.position); } catch (e) { skipped++; continue; }
+      const md = `# ${l.title}\n\n` + r.map(t => `- [${t.done ? 'x' : ' '}] ${rtStrip(t.title || '')}` + (t.notes ? '\n' + rtStrip(t.notes).split('\n').map(x => '      ' + x).join('\n') : '') + stOf(t).map(s => `\n    - [${s.d ? 'x' : ' '}] ${s.t}`).join('')).join('\n') + '\n';
+      let name = String(l.title).replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'list', n = name, i = 2;
+      while (used.has(n.toLowerCase())) n = name + ' ' + i++; used.add(n.toLowerCase());
+      if (dir) { try { const f = await dir.getFileHandle(n + '.md', { create: true }), w = await f.createWritable(); await w.write(md); await w.close(); } catch (e) { skipped++; continue; } }
+      out.push(md);
+    }
+    if (!dir) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.join('\n')], { type: 'text/markdown;charset=utf-8' })); a.download = 'tpc2do-lists.md'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+    toast(T('y44_md_done', { n: out.length, s: skipped }));
+  },
+
+  /* does the database have everything this version needs? */
+  async check() {
+    const tables = ['profiles', 'lists', 'list_members', 'tasks', 'notifications', 'trash', 'task_history', 'task_comments', 'comment_reactions', 'account_deletions', 'access_requests', 'user_devices', 'list_access_log', 'list_webhooks'];
+    const res = [];
+    for (const t of tables) { const r = await sb.from(t).select('*', { head: true, count: 'exact' }).limit(1); const e = r.error && (r.error.message || r.error.code || ''); res.push([t, !e || /permission denied/i.test(e)]); }
+    this.box(T('y44_check'), `<p>${esc(res.every(x => x[1]) ? T('y44_check_ok') : T('y44_check_bad'))}</p><div style="max-height:45vh;overflow:auto">${res.map(([t, ok]) => `<div class="row"><div class="grow">${t}</div><b>${ok ? 'OK' : TE('y44_missing')}</b></div>`).join('')}</div>`);
+  },
+
+  /* a short overview once a day or once a week */
+  async summary(force) {
+    const every = this.p('sum') || 'off'; if (!force && every === 'off') return;
+    const last = this.ls('sumAt', 0), span = every === 'week' ? 7 : 1, today = todayStr();
+    const stamp = this.ls('sumDay', '');
+    if (!force && (stamp === today || Date.now() - last < (span - 0.5) * 864e5)) return;
+    if (!state.lists.length || document.querySelector('.overlay')) return;
+    this.put('sumDay', today); this.put('sumAt', Date.now());
+    let idx; try { idx = await searchIndex(); } catch (e) { return; }
+    let open = 0, due = 0, over = 0, done = 0; const since = Date.now() - span * 864e5;
+    idx.forEach(t => {
+      if (t.done) return;
+      open++; const l = state.lists.find(x => x.id === t.list_id), dc = l && (l.columns || []).find(x => x.type === 'due'), d = dc && t.data && String(t.data[dc.id] || '').slice(0, 10);
+      if (d === today) due++; else if (d && d < today) over++;
+    });
+    for (const l of state.lists) { if (l.locked || LDB.isList(l.id)) continue; const r = await sb.from('tasks').select('id', { count: 'exact', head: true }).eq('list_id', l.id).eq('done', true).gte('done_at', new Date(since).toISOString()); done += r.count || 0; }
+    this.box(T('y44_sum_title'), `<p>${esc(T('y44_sum_text', { open, due, over, done }))}</p>`);
+  },
+
+  rowItems(t) {
+    const a = [], add = (k, icon, fn) => a.push({ ic: '', av: ico(icon, 16), k, fn });
+    if (this.ro() || rowLocked(t) || permNoEdit(t)) return a;
+    if (!BX.on('time')) add('y44_est', 'history', () => this.estimate(t));
+    if (this.cloud(state.cur) && (t.data && t.data._appr || (state.people || []).length > 1)) add(t.data && t.data._appr ? 'y44_appr_off' : 'y44_appr', 'check', () => this.approval(t));
+    return a;
+  },
+  ro: () => state.role === 'view',
+  listItems() {
+    const a = [], l = state.cur, add = (k, icon, fn) => a.push({ ic: '', av: ico(icon, 16), k, fn });
+    if (this.cloud(l) && canManage(state.role)) { add('y44_log', 'history', () => this.accessLog(l)); add('y44_hook', 'link', () => this.hook(l)); }
+    if (a.length) a.unshift('-');
+    return a;
+  },
+  cardItems(l) { return [{ av: ico('eye', 16), k: this.ls('pins', {})[l.id] ? 'y44_pin_remove' : 'y44_pin_set', fn: () => this.setPin(l) }]; },
+
+  after(wrap) {
+    const l = state.cur; if (!l) return;
+    wrap.querySelectorAll('tbody tr[data-id]').forEach(tr => {
+      const t = taskById(tr.dataset.id); if (!t) return;
+      const ti = tr.querySelector('textarea[data-f="title"]'), name = ti ? ti.value.slice(0, 40) : '';
+      tr.querySelectorAll('input,textarea,select').forEach(el => {          // names for screen readers
+        if (el.getAttribute('aria-label')) return;
+        const c = el.dataset.cf && (state.cur.columns || []).find(x => x.id === el.dataset.cf);
+        el.setAttribute('aria-label', (c ? colName(c) : el.dataset.f === 'title' ? T('y44_a_task') : el.dataset.f === 'notes' ? T('y44_a_notes') : T('done')) + (name && el !== ti ? ': ' + name : ''));
+      });
+      const ap = t.data && t.data._appr, est = !BX.on('time') && t.data && t.data._est, td = ti && ti.closest('td');
+      if (td && ap) td.insertAdjacentHTML('beforeend', `<span class="y44chip">${esc(T(ap.ok ? 'y44_appr_ok' : 'y44_appr_by', { n: personName(ap.by) }))}</span>`);
+      if (td && est) td.insertAdjacentHTML('beforeend', `<span class="y44chip">${esc(this.mins(est))}</span>`);
+    });
+    this.presence(l);
+  },
+
+  panel() {
+    const c = (id, key, on) => `<label class="check"><input type="checkbox" data-y44="${id}" ${on ? 'checked' : ''}>${TE(key)}</label>`;
+    const signed = state.user && !state.user.local && !LOCAL.on;
+    return `<section class="panel" data-sk="more"><h3>${TE('y44_more')}</h3>
+      <label>${TE('y44_sum_every')} <select id="y44sum" style="width:auto">${['off', 'day', 'week'].map(v => `<option value="${v}" ${(this.p('sum') || 'off') === v ? 'selected' : ''}>${TE('y44_sum_' + v)}</option>`).join('')}</select></label>
+      ${c('school', 'y44_school', this.p('school'))}${c('presence', 'y44_presence', !this.p('noPresence'))}${c('confetti', 'y44_confetti', !this.p('noConfetti'))}${c('moves', 'y44_moves', this.p('moves'))}
+      <p class="row wrapx"><button type="button" class="btn small" data-y44b="md">${TE('y44_md')}</button>${signed ? `<button type="button" class="btn small" data-y44b="dev">${TE('y44_devices')}</button><button type="button" class="btn small" data-y44b="check">${TE('y44_check')}</button>` : ''}</p></section>`;
+  },
+  bind() {
+    const w = $('main.wrap'); if (!w) return;
+    w.insertAdjacentHTML('beforeend', this.panel());
+    $('#y44sum').onchange = e => this.set('sum', e.target.value);
+    w.querySelectorAll('[data-y44]').forEach(b => b.onchange = () => {
+      const k = b.dataset.y44;
+      if (k === 'school') this.set('school', b.checked); else if (k === 'presence') this.set('noPresence', !b.checked); else if (k === 'confetti') this.set('noConfetti', !b.checked); else { this.set('moves', b.checked); this.paintMoves(); }
+    });
+    w.querySelectorAll('[data-y44b]').forEach(b => b.onclick = () => ({ md: () => this.exportMd(), dev: () => this.devices(), check: () => this.check() })[b.dataset.y44b]());
+  },
+  paintMoves() { document.documentElement.classList.toggle('y44moves', !!this.p('moves')); }
+};
+document.addEventListener('focusin', e => { const tr = e.target.closest && e.target.closest('#sheetWrap tr[data-id]'); if (tr) X44.focus(tr.dataset.id); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-relc]'); if (!b) return; const tr = b.closest('[data-id]'), t = tr && taskById(tr.dataset.id); if (!t) return; e.preventDefault(); if (b.dataset.go) { const v = t.data[b.dataset.relc]; if (v) location.hash = '#/list/' + v.l; } else X44.relPick(t, b.dataset.relc); });
+window.addEventListener('hashchange', () => { if (!/^#\/?list\//.test(location.hash)) { X44.leave(); X44.open.clear(); } X44.rel.clear(); });
+setInterval(() => { if (!state.ready || !state.user) return; X44.register(); X44.paintMoves(); if (/^#?\/?$/.test(location.hash)) X44.summary(); }, 4000);
+
 /* ---------- Custom columns ---------- */
-const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', place: 'ty_place', birthday: 'ty_bday', goal: 'ty_goal' };
+const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', place: 'ty_place', rel: 'ty_rel', birthday: 'ty_bday', goal: 'ty_goal' };
 const typesFor = cur => Object.keys(COL_TYPES).filter(k => k !== 'place' || BX.on('place'));
 const AGGS = ['sum', 'avg', 'min', 'max', 'count'];
 const newColId = () => 'c' + Math.random().toString(36).slice(2, 8);
@@ -7362,6 +8022,7 @@ function csvItems() {
   if (local && !LOCAL.on && !state.user.local) items.push('-', mk('mv_up', 'arrowup', () => moveToCloud(state.cur)));
   if (!local && state.cur.owner_id === state.user.id) items.push('-', mk('mv_down', 'arrowdown', () => moveToLocal(state.cur)));
   items.push(...BX.listItems());
+  items.push(...X44.listItems());
   return items;
 }
 
@@ -7425,6 +8086,7 @@ function exportMd() {
     if (c.type === 'sub') { const sl = t.sub_list_id ? state.lists.find(l => l.id === t.sub_list_id) : null; return sl ? sl.title : ''; }
     if (c.type === 'formula') { const r = calcDisplay(t, c); return r.err ? '' : String(Math.round(r.v * 1e6) / 1e6); }
     if (c.type === 'person') return v ? personName(v) : '';
+    if (c.type === 'rel') return v ? X44.relName(v) : '';
     if (c.type === 'stars') return v ? '★'.repeat(Number(v) || 0) : '';
     if (c.type === 'due' && c.time && v && t.data[c.id + '_t']) return v + ' ' + t.data[c.id + '_t'];
     return v == null ? '' : String(v);
@@ -7452,6 +8114,7 @@ function exportCsv() {
     if (c.type === 'notes') return csvSafe(t.notes);
     if (c.type === 'sub') { const sl = t.sub_list_id ? state.lists.find(l => l.id === t.sub_list_id) : null; return sl ? csvSafe(sl.title) : ''; }
     if (c.type === 'formula') { const r = calcDisplay(t, c); return r.err ? '' : dec(Math.round(r.v * 1e6) / 1e6); }
+    if (c.type === 'rel') return csvSafe(v ? X44.relName(v) : '');
     if (c.type === 'checkbox') return v ? 'TRUE' : 'FALSE';
     if (c.type === 'number') return v == null || v === '' ? '' : dec(v);
     if (c.type === 'priority') return v == null ? '' : v;
@@ -7489,6 +8152,7 @@ function toIsoDate(v) {
 function coerceCell(c, v) {
   v = v.trim(); if (v === '') return undefined;
   if (c.type === 'number') { const n = Number(v.replace(',', '.')); return isNaN(n) ? undefined : n; }
+  if (c.type === 'rel') return undefined;
   if (c.type === 'checkbox') return TRUTHY.has(norm(v));
   if (c.type === 'date' || c.type === 'due' || c.type === 'expire' || c.type === 'birthday') return toIsoDate(v);
   if (c.type === 'priority') { const n = Number(v); return (Number.isInteger(n) && n >= 1 && n <= 5) ? n : PRIO_ALIAS[norm(v)]; }
@@ -8730,10 +9394,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.28-r43';
+const APP_VERSION = '2026.12.29-r44';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.29-r44', ['cl44a', 'cl44b', 'cl44c']],
     ['2026.12.28-r43', ['cl43a', 'cl43b', 'cl43c']],
     ['2026.12.28-r42', ['cl42a', 'cl42b', 'cl42c']],
     ['2026.12.27-r41', ['cl41a', 'cl41b', 'cl41c']],
@@ -8811,7 +9476,7 @@ function listAccentModal() {
   });
 }
 function confetti() {
-  if (prefs.lowfx || prefs.contrast || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if (X44.p('noConfetti') || prefs.lowfx || prefs.contrast || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
   box.innerHTML = Array.from({ length: 70 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:hsl(${i * 47 % 360} 80% 58%);animation-delay:${Math.random() * .5}s"></i>`).join('');
   document.body.appendChild(box); setTimeout(() => box.remove(), 2800);
@@ -9032,7 +9697,7 @@ function renderSettings() {
     catch (e) { st.textContent = T('vc_wh_fail', { e: errText(e) }); }
     wg.disabled = false;
   };
-  setMenu(); setSearch(); BX.bind();
+  X44.bind(); setMenu(); setSearch(); BX.bind();
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
   const ec = $('#prefExpCmd'); if (ec) ec.onchange = () => { prefs.vcOn = ec.checked; savePrefs(); renderSettings(); };
 }
@@ -9086,7 +9751,7 @@ const NT = {
     const gone = this.dueGone(); this.due.forEach(x => { gone[x.id] = 1; }); const ids = Object.keys(gone).slice(-300); prefs.ntDueGone = {}; ids.forEach(k => { prefs.ntDueGone[k] = 1; });
     const mx = this.items.reduce((m, x) => Math.max(m, Date.parse(x.created_at) || 0), 0); if (mx) prefs.ntClearedAt = Math.max(prefs.ntClearedAt || 0, mx);
     savePrefs();
-    this.due = []; const kinds = ['shared', 'assigned', 'done', 'mention', 'reply', 'request'].filter(k => ntPref(k)); this.items = this.items.filter(x => !kinds.includes(x.kind)); this.paint(); this.drawPanel();
+    this.due = []; const kinds = ['shared', 'assigned', 'done', 'mention', 'reply', 'request', 'login'].filter(k => ntPref(k)); this.items = this.items.filter(x => !kinds.includes(x.kind)); this.paint(); this.drawPanel();
     if (kinds.length && state.user) { const r = await sb.from('notifications').delete().eq('user_id', state.user.id).in('kind', kinds); if (r.error) toast(errText(r.error), true); }
     this.load();
   },
@@ -9098,7 +9763,7 @@ const NT = {
   close() { if (this.panelEl) this.panelEl.remove(); this.panelEl = null; document.removeEventListener('mousedown', this._off); document.removeEventListener('keydown', this._esc); },
   drawPanel() {
     const el = this.panelEl; if (!el) return; const b = $('#bell'); if (b) { const r = b.getBoundingClientRect(); el.style.top = (r.bottom + 6) + 'px'; el.style.right = Math.max(8, innerWidth - r.right) + 'px'; }
-    const v = this.vis(), ic = { shared: '🤝', assigned: '👤', done: '✅', due: '⏰', mention: '💬', reply: '💬', request: '🤝', team_invite: '✉' };
+    const v = this.vis(), ic = { shared: '🤝', assigned: '👤', done: '✅', due: '⏰', mention: '💬', reply: '💬', request: '🤝', login: '🔐', team_invite: '✉' };
     el.innerHTML = `<div class="np-head"><b>🔔 ${TE('nt_title')}</b><span class="spacer"></span><button class="btn small" data-a="read" ${this.unread() ? '' : 'disabled'}>${TE('nt_readall')}</button><button class="btn small" data-a="clear" ${v.length ? '' : 'disabled'}>${TE('nt_clear')}</button></div>
       <div class="np-list">${v.length ? v.map(x => `<button class="np-item ${x.read_at ? '' : 'unread'}" data-id="${x.id}" data-k="${x.kind}" data-l="${x.list_id || ''}"><span class="np-ic">${ic[x.kind] || '🔔'}</span><span class="np-tx">${esc(this.text(x))}<small>${esc(x.kind === 'due' ? x.due : this.ago(x.created_at))}</small></span></button>`).join('') : `<p class="muted small" style="padding:14px">${TE('nt_empty')}</p>`}</div>`;
     el.querySelector('[data-a=read]').onclick = () => this.markRead(this.vis().filter(x => !x.read_at).map(x => x.id)).then(() => this.drawPanel());
@@ -9109,7 +9774,7 @@ const NT = {
 function ntPanel() {
   const n = prefs.notif || {}, perm = 'Notification' in window ? Notification.permission : 'denied';
   return `<section class="panel" id="ntPanel"><h3>🔔 ${TE('nt_title')}</h3>
-    ${['shared', 'assigned', 'done', 'due', 'mention', 'reply', 'request'].map(k => `<label class="check"><input type="checkbox" data-nt="${k}" ${n[k] === false ? '' : 'checked'}>${TE('nt_set_' + k)}</label>`).join('')}
+    ${['shared', 'assigned', 'done', 'due', 'mention', 'reply', 'request', 'login'].map(k => `<label class="check"><input type="checkbox" data-nt="${k}" ${n[k] === false ? '' : 'checked'}>${TE('nt_set_' + k)}</label>`).join('')}
     <label class="check"><input type="checkbox" data-nt="browser" ${n.browser && perm === 'granted' ? 'checked' : ''} ${'Notification' in window ? '' : 'disabled'}>${TE('nt_browser')} ${devBadge()}</label>
     <p class="muted small" id="ntMsg"></p></section>`;
 }
@@ -9877,6 +10542,7 @@ async function drawToday(seq) {
   const part = (k, arr) => arr.length ? `<section class="tdsec"><h3>${TE('td_' + k)} <span class="muted small">${arr.length}</span>${k === 'over' ? ` <button type="button" class="btn small" data-odm>${TE('od_move')}</button>` : ''}</h3>${arr.sort((a, b) => (a.date || '9') .localeCompare(b.date || '9') || (a.tm || '').localeCompare(b.tm || '') || b.prio - a.prio).map(row).join('')}</section>` : '';
   const html = part('over', sec.over) + part('today', sec.today) + part('mine', sec.mine);
   box.innerHTML = html || `<p class="muted">${TE('td_empty')}</p>`;
+  X44.todayExtra(box, new Set([...sec.over, ...sec.today].map(e => e.id)));
   box.onclick = async e => {
     if (e.target.closest('[data-odm]')) {
       if (!(await confirmBox(T('od_q', { n: sec.over.length }), T('od_ok')))) return;
