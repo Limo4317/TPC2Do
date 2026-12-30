@@ -393,7 +393,7 @@ grant execute on function public.make_link_token(), public.link_accounts(uuid), 
 -- Runde 11: Admin-Rolle, volle Rechte für verknüpfte Konten, verschlüsselte Listen
 -- ---------------------------------------------------------------------
 alter table public.list_members drop constraint if exists list_members_role_check;
-alter table public.list_members add constraint list_members_role_check check (role in ('view','edit','admin'));
+alter table public.list_members add constraint list_members_role_check check (role in ('view','comment','edit','admin'));
 alter table public.lists add column if not exists enc jsonb;           -- Ende-zu-Ende-Verschlüsselung: Salt, Prüfwert, verschlüsselter Titel/Spalten (nie der Schlüssel)
 
 -- Besitzer = eigene Liste ODER Liste eines verknüpften Kontos (volle Rechte: teilen, löschen, ...)
@@ -2081,7 +2081,7 @@ begin
   if not public.can_manage_list(lid) then
     raise exception 'Nur Besitzer oder Admins können diese Liste teilen.';
   end if;
-  if r not in ('view','edit','admin') then
+  if r not in ('view','comment','edit','admin') then
     raise exception 'Ungültige Berechtigung.';
   end if;
   select id into target from public.profiles where lower(username) = lower(trim(uname));
@@ -2293,3 +2293,176 @@ end $$;
 revoke all on function public.fire_list_webhook() from public, anon, authenticated;
 drop trigger if exists tasks_webhook on public.tasks;
 create trigger tasks_webhook after insert or update or delete on public.tasks for each row execute function public.fire_list_webhook();
+
+-- Runde 45: Rolle "comment", API-Schluessel, Kalender-Abo, Alter des Backups. Mehrfach ausfuehrbar.
+alter table public.list_members drop constraint if exists list_members_role_check;
+alter table public.list_members add constraint list_members_role_check check (role in ('view','comment','edit','admin'));
+
+create or replace function public.role_max(a text, b text) returns text
+language sql immutable set search_path = public as $$
+  select case when a = 'admin' or b = 'admin' then 'admin' when a = 'edit' or b = 'edit' then 'edit' when a = 'comment' or b = 'comment' then 'comment' else 'view' end;
+$$;
+
+create or replace function public.share_with_username(lid uuid, uname text, r text, subs boolean default false) returns void
+language plpgsql security definer set search_path = public as $$
+declare target uuid; sid uuid;
+begin
+  if not public.can_manage_list(lid) then
+    raise exception 'Nur Besitzer oder Admins können diese Liste teilen.';
+  end if;
+  if r not in ('view','comment','edit','admin') then
+    raise exception 'Ungültige Berechtigung.';
+  end if;
+  select id into target from public.profiles where lower(username) = lower(trim(uname));
+  if target is null then
+    raise exception 'Konto "%" wurde nicht gefunden.', trim(uname);
+  end if;
+  if target = auth.uid() then
+    raise exception 'Das ist dein eigenes Konto.';
+  end if;
+  if exists (select 1 from public.lists where id = lid and owner_id = target) then
+    raise exception 'Das ist der Besitzer der Liste.';
+  end if;
+  insert into public.list_members (list_id, user_id, role) values (lid, target, r)
+  on conflict (list_id, user_id) do update set role = excluded.role, expires_at = null;
+  if subs then
+    for sid in select public.owned_sublists(lid) loop
+      insert into public.list_members (list_id, user_id, role) values (sid, target, r)
+      on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role), expires_at = null;
+    end loop;
+  end if;
+end $$;
+
+create or replace function public.can_comment(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.can_edit_list(lid)
+      or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()) and m.role = 'comment');
+$$;
+revoke all on function public.can_comment(uuid) from public, anon;
+grant execute on function public.can_comment(uuid) to authenticated;
+drop policy if exists tc_insert on public.task_comments;
+create policy tc_insert on public.task_comments for insert to authenticated
+  with check (author_id = auth.uid() and public.can_comment(list_id) and public.has_perm(list_id, 'comment')
+              and exists (select 1 from public.tasks t where t.id = task_id and t.list_id = task_comments.list_id));
+
+-- API-Schluessel: nur eigene, unverschluesselte Listen. Gespeichert wird nur der Hash.
+create table if not exists public.api_keys (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  name       text not null check (length(name) <= 40),
+  hash       text not null unique,
+  created_at timestamptz not null default now(),
+  last_used  timestamptz
+);
+alter table public.api_keys enable row level security;
+drop policy if exists ak_select on public.api_keys;
+drop policy if exists ak_delete on public.api_keys;
+create policy ak_select on public.api_keys for select to authenticated using (user_id = auth.uid());
+create policy ak_delete on public.api_keys for delete to authenticated using (user_id = auth.uid());
+revoke all on public.api_keys from anon, authenticated;
+grant select (id, user_id, name, created_at, last_used), delete on public.api_keys to authenticated;
+
+create or replace function public.api_key_create(name text) returns text
+language plpgsql security definer set search_path = public as $$
+declare k text;
+begin
+  if auth.uid() is null then raise exception 'not allowed'; end if;
+  if (select count(*) from api_keys a where a.user_id = auth.uid()) >= 5 then raise exception 'Maximal 5 Schluessel.'; end if;
+  k := 'tpc_' || replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', '');
+  insert into api_keys (user_id, name, hash) values (auth.uid(), left(coalesce(api_key_create.name, 'Script'), 40), encode(sha256(convert_to(k, 'UTF8')), 'hex'));
+  return k;
+end $$;
+
+create or replace function public.api_user(key text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare u uuid;
+begin
+  update api_keys a set last_used = now() where a.hash = encode(sha256(convert_to(coalesce(key, ''), 'UTF8')), 'hex') returning a.user_id into u;
+  if u is null then raise exception 'invalid key'; end if;
+  return u;
+end $$;
+
+create or replace function public.api_lists(key text) returns table (id uuid, title text)
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.api_user(key);
+begin return query select l.id, l.title::text from lists l where l.owner_id = u and l.enc is null order by 2; end $$;
+
+create or replace function public.api_tasks(key text, lid uuid) returns table (id uuid, title text, done boolean)
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.api_user(key);
+begin
+  if not exists (select 1 from lists l where l.id = lid and l.owner_id = u and l.enc is null) then raise exception 'unknown list'; end if;
+  return query select t.id, t.title::text, t.done from tasks t where t.list_id = lid order by t.position limit 1000;
+end $$;
+
+create or replace function public.api_add(key text, lid uuid, title text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.api_user(key); nid uuid := gen_random_uuid();
+begin
+  if not exists (select 1 from lists l where l.id = lid and l.owner_id = u and l.enc is null) then raise exception 'unknown list'; end if;
+  if length(trim(coalesce(api_add.title, ''))) = 0 then raise exception 'empty title'; end if;
+  if (select count(*) from tasks t where t.list_id = lid) >= 5000 then raise exception 'list is full'; end if;
+  insert into tasks (id, list_id, title, position) values (nid, lid, left(trim(api_add.title), 500), coalesce((select max(t.position) from tasks t where t.list_id = lid), 0) + 1);
+  return nid;
+end $$;
+
+create or replace function public.api_done(key text, tid uuid, value boolean default true) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.api_user(key);
+begin
+  update tasks t set done = value, done_at = case when value then now() end
+   where t.id = tid and exists (select 1 from lists l where l.id = t.list_id and l.owner_id = u and l.enc is null);
+  return found;
+end $$;
+
+revoke all on function public.api_user(text) from public, anon, authenticated;
+revoke all on function public.api_key_create(text) from public, anon;
+grant execute on function public.api_key_create(text) to authenticated;
+revoke all on function public.api_lists(text), public.api_tasks(text, uuid), public.api_add(text, uuid, text), public.api_done(text, uuid, boolean) from public;
+grant execute on function public.api_lists(text), public.api_tasks(text, uuid), public.api_add(text, uuid, text), public.api_done(text, uuid, boolean) to anon, authenticated;
+
+-- Kalender-Abo: geheimer Link, nur fuer unverschluesselte Listen
+create table if not exists public.calendar_feeds (
+  list_id uuid primary key references public.lists(id) on delete cascade,
+  token   uuid not null unique default gen_random_uuid()
+);
+alter table public.calendar_feeds enable row level security;
+drop policy if exists cf_all on public.calendar_feeds;
+create policy cf_all on public.calendar_feeds for all to authenticated using (public.can_manage_list(list_id)) with check (public.can_manage_list(list_id));
+revoke all on public.calendar_feeds from anon, authenticated;
+grant select, delete on public.calendar_feeds to authenticated;
+grant insert (list_id) on public.calendar_feeds to authenticated;
+
+do $$ begin create domain public."text/calendar" as text; exception when duplicate_object then null; end $$;
+
+create or replace function public.calendar_feed(tok uuid) returns public."text/calendar"
+language plpgsql stable security definer set search_path = public as $$
+declare l lists%rowtype; dc text; t record; d text; s text; nl text := chr(13) || chr(10); o text;
+begin
+  select x.* into l from lists x join calendar_feeds f on f.list_id = x.id where f.token = tok and x.enc is null;
+  if not found then raise exception 'unknown calendar'; end if;
+  select c->>'id' into dc from jsonb_array_elements(coalesce(l.columns, '[]'::jsonb)) c where c->>'type' = 'due' limit 1;
+  o := 'BEGIN:VCALENDAR' || nl || 'VERSION:2.0' || nl || 'PRODID:-//TPC2Do//EN' || nl;
+  if dc is not null then
+    for t in select k.id, k.title, k.data from tasks k where k.list_id = l.id and not k.done order by k.position limit 1000 loop
+      d := t.data->>dc;
+      continue when d is null or d !~ '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])';
+      s := regexp_replace(coalesce(t.title, ''), '<[^>]*>', '', 'g');
+      s := replace(replace(replace(replace(replace(s, '\', '\\'), ';', '\;'), ',', '\,'), chr(13), ''), chr(10), '\n');
+      o := o || 'BEGIN:VEVENT' || nl || 'UID:' || t.id || '@tpc2do' || nl || 'DTSTAMP:' || to_char(now() at time zone 'utc', 'YYYYMMDD"T"HH24MISS"Z"') || nl
+             || 'DTSTART;VALUE=DATE:' || replace(left(d, 10), '-', '') || nl || 'SUMMARY:' || left(s, 200) || nl || 'END:VEVENT' || nl;
+    end loop;
+  end if;
+  return o || 'END:VCALENDAR' || nl;
+end $$;
+revoke all on function public.calendar_feed(uuid) from public;
+grant execute on function public.calendar_feed(uuid) to anon, authenticated;
+
+-- Alter des Server-Backups: den Zeitstempel setzt der Backup-Workflow
+create table if not exists public.backup_status (id int primary key default 1 check (id = 1), at timestamptz not null default now());
+alter table public.backup_status enable row level security;
+revoke all on public.backup_status from anon, authenticated;
+create or replace function public.backup_age() returns timestamptz
+language sql stable security definer set search_path = public as $$ select at from backup_status where id = 1 $$;
+revoke all on function public.backup_age() from public, anon;
+grant execute on function public.backup_age() to authenticated;

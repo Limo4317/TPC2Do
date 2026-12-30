@@ -594,6 +594,7 @@ tr.y44busy td{box-shadow:inset 0 0 0 1px var(--accent)}
 html.y44moves .card{transition:transform .18s}html.y44moves .card:hover{transform:translateY(-3px)}html.y44moves .modal{animation:y44in .2s ease-out}
 html.y44moves td.c-chk input:checked{animation:y44pop .3s}@keyframes y44in{from{opacity:0;transform:translateY(10px)}}@keyframes y44pop{50%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){html.y44moves *{animation:none!important;transition:none!important}}
+.y45img{display:block;max-width:120px;max-height:80px;border-radius:6px;margin-top:4px}
 html.haslbg body{background-image:var(--lbg);background-attachment:fixed}
 .lbgpick{display:flex;flex-wrap:wrap;gap:6px}.lbgpick button{width:30px;height:30px;border-radius:8px;border:2px solid var(--border,#ccc);cursor:pointer;background:transparent;color:inherit}.lbgpick button.sel{border-color:var(--accent);outline:2px solid var(--accent)}
 .peek{position:fixed;z-index:60;max-width:300px;padding:8px 12px;border:1px solid var(--border,#ccc);border-radius:8px;background:var(--surface,#fff);color:var(--text,#111);box-shadow:0 6px 20px #0003;font-size:.9em;pointer-events:none}.peek div+div{margin-top:4px}
@@ -773,6 +774,32 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  r_comment: "Comment only",
+  role_comment: "Commenter",
+  y45_need_sql: "The database is missing this. Run Migration45.sql.",
+  y45_for_you: "Assigned to you",
+  y45_accept: "Accept",
+  y45_decline: "Decline",
+  y45_waiting: "Waiting for {n}",
+  y45_declined: "Declined by {n}",
+  y45_appr_other: "This row still needs a sign-off.",
+  y45_order: "Column order on this device",
+  y45_order_hint: "Only changes what you see here. The list stays the same for others.",
+  y45_order_reset: "Use the list order",
+  y45_thumbs: "Preview pictures and YouTube links (loads from those sites)",
+  y45_cal: "Calendar subscription",
+  y45_cal_hint: "Add this address to your calendar app as a subscription. Anyone who has it can read the open rows with a due date.",
+  y45_on: "Turn on",
+  y45_off: "Turn off",
+  y45_copy: "Copy",
+  y45_api: "API keys",
+  y45_api_hint: "For your own scripts. Works only with your own lists that are not encrypted.",
+  y45_api_new: "New key",
+  y45_api_once: "Copy it now, it is shown only once.",
+  y45_backup: "Last server backup: {h} hours ago",
+  cl45a: "Role “comment only”, accept or decline assigned tasks",
+  cl45b: "API keys and calendar subscription for unencrypted lists",
+  cl45c: "Column order per device, link previews, age of the server backup",
   y44_pin_set: "Lock with PIN",
   y44_pin_remove: "Remove PIN lock",
   y44_pin_hint: "A screen lock for this device only, at least 4 characters. It does not add encryption.",
@@ -946,6 +973,32 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  r_comment: "Nur kommentieren",
+  role_comment: "Kommentator",
+  y45_need_sql: "Der Datenbank fehlt das noch. Führe Migration45.sql aus.",
+  y45_for_you: "Dir zugewiesen",
+  y45_accept: "Annehmen",
+  y45_decline: "Ablehnen",
+  y45_waiting: "Wartet auf {n}",
+  y45_declined: "Abgelehnt von {n}",
+  y45_appr_other: "Diese Zeile braucht noch eine Abnahme.",
+  y45_order: "Spaltenreihenfolge auf diesem Gerät",
+  y45_order_hint: "Ändert nur deine Ansicht hier. Für andere bleibt die Liste gleich.",
+  y45_order_reset: "Reihenfolge der Liste nutzen",
+  y45_thumbs: "Vorschau für Bild- und YouTube-Links (lädt von diesen Seiten)",
+  y45_cal: "Kalender-Abo",
+  y45_cal_hint: "Diese Adresse in der Kalender-App als Abo eintragen. Wer sie kennt, kann die offenen Zeilen mit Fälligkeit lesen.",
+  y45_on: "Einschalten",
+  y45_off: "Ausschalten",
+  y45_copy: "Kopieren",
+  y45_api: "API-Schlüssel",
+  y45_api_hint: "Für eigene Skripte. Geht nur mit deinen eigenen, unverschlüsselten Listen.",
+  y45_api_new: "Neuer Schlüssel",
+  y45_api_once: "Jetzt kopieren, er wird nur einmal angezeigt.",
+  y45_backup: "Letztes Server-Backup: vor {h} Stunden",
+  cl45a: "Rolle „Nur kommentieren“, zugewiesene Aufgaben annehmen oder ablehnen",
+  cl45b: "API-Schlüssel und Kalender-Abo für unverschlüsselte Listen",
+  cl45c: "Spaltenreihenfolge pro Gerät, Link-Vorschau, Alter des Server-Backups",
   y44_pin_set: "Mit PIN sperren",
   y44_pin_remove: "PIN-Sperre entfernen",
   y44_pin_hint: "Eine Bildschirmsperre nur für dieses Gerät, mindestens 4 Zeichen. Sie verschlüsselt nichts zusätzlich.",
@@ -1119,6 +1172,32 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  r_comment: "Solo comentar",
+  role_comment: "Comentarista",
+  y45_need_sql: "Falta en la base de datos. Ejecuta Migration45.sql.",
+  y45_for_you: "Asignada a ti",
+  y45_accept: "Aceptar",
+  y45_decline: "Rechazar",
+  y45_waiting: "Esperando a {n}",
+  y45_declined: "Rechazada por {n}",
+  y45_appr_other: "Esta fila aún necesita aprobación.",
+  y45_order: "Orden de columnas en este dispositivo",
+  y45_order_hint: "Solo cambia tu vista. La lista no cambia para otros.",
+  y45_order_reset: "Usar el orden de la lista",
+  y45_thumbs: "Vista previa de imágenes y YouTube (carga desde esos sitios)",
+  y45_cal: "Suscripción de calendario",
+  y45_cal_hint: "Añade esta dirección como suscripción. Quien la tenga puede leer las filas pendientes con fecha.",
+  y45_on: "Activar",
+  y45_off: "Desactivar",
+  y45_copy: "Copiar",
+  y45_api: "Claves API",
+  y45_api_hint: "Para tus scripts. Solo con tus listas sin cifrar.",
+  y45_api_new: "Nueva clave",
+  y45_api_once: "Cópiala ahora, solo se muestra una vez.",
+  y45_backup: "Última copia del servidor: hace {h} horas",
+  cl45a: "Rol “solo comentar”, aceptar o rechazar tareas",
+  cl45b: "Claves API y calendario para listas sin cifrar",
+  cl45c: "Orden de columnas, vistas previas, edad de la copia",
   y44_pin_set: "Bloquear con PIN",
   y44_pin_remove: "Quitar bloqueo PIN",
   y44_pin_hint: "Bloqueo de pantalla solo para este dispositivo, mínimo 4 caracteres. No añade cifrado.",
@@ -1666,6 +1745,32 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  r_comment: "Solo commentare",
+  role_comment: "Commentatore",
+  y45_need_sql: "Manca nel database. Esegui Migration45.sql.",
+  y45_for_you: "Assegnata a te",
+  y45_accept: "Accetta",
+  y45_decline: "Rifiuta",
+  y45_waiting: "In attesa di {n}",
+  y45_declined: "Rifiutata da {n}",
+  y45_appr_other: "Questa riga richiede ancora approvazione.",
+  y45_order: "Ordine colonne su questo dispositivo",
+  y45_order_hint: "Cambia solo la tua vista. Per gli altri resta uguale.",
+  y45_order_reset: "Usa l’ordine della lista",
+  y45_thumbs: "Anteprima di immagini e YouTube (carica da quei siti)",
+  y45_cal: "Abbonamento calendario",
+  y45_cal_hint: "Aggiungi l’indirizzo come abbonamento. Chi lo conosce può leggere le righe aperte con scadenza.",
+  y45_on: "Attiva",
+  y45_off: "Disattiva",
+  y45_copy: "Copia",
+  y45_api: "Chiavi API",
+  y45_api_hint: "Per i tuoi script. Solo con le tue liste non cifrate.",
+  y45_api_new: "Nuova chiave",
+  y45_api_once: "Copiala ora, viene mostrata una sola volta.",
+  y45_backup: "Ultimo backup del server: {h} ore fa",
+  cl45a: "Ruolo “solo commentare”, accettare o rifiutare",
+  cl45b: "Chiavi API e calendario per liste non cifrate",
+  cl45c: "Ordine colonne, anteprime, età del backup",
   y44_pin_set: "Blocca con PIN",
   y44_pin_remove: "Rimuovi blocco PIN",
   y44_pin_hint: "Blocco schermo solo per questo dispositivo, almeno 4 caratteri. Non aggiunge cifratura.",
@@ -2213,6 +2318,32 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  r_comment: "Commenter seulement",
+  role_comment: "Commentateur",
+  y45_need_sql: "Absent de la base. Exécutez Migration45.sql.",
+  y45_for_you: "Pour vous",
+  y45_accept: "Accepter",
+  y45_decline: "Refuser",
+  y45_waiting: "En attente de {n}",
+  y45_declined: "Refusée par {n}",
+  y45_appr_other: "Cette ligne attend encore une validation.",
+  y45_order: "Ordre des colonnes sur cet appareil",
+  y45_order_hint: "Ne change que votre vue. La liste reste identique pour les autres.",
+  y45_order_reset: "Reprendre l’ordre de la liste",
+  y45_thumbs: "Aperçu des images et liens YouTube (chargé depuis ces sites)",
+  y45_cal: "Abonnement calendrier",
+  y45_cal_hint: "Ajoutez cette adresse comme abonnement. Qui la connaît peut lire les lignes ouvertes avec échéance.",
+  y45_on: "Activer",
+  y45_off: "Désactiver",
+  y45_copy: "Copier",
+  y45_api: "Clés API",
+  y45_api_hint: "Pour vos scripts. Uniquement vos listes non chiffrées.",
+  y45_api_new: "Nouvelle clé",
+  y45_api_once: "Copiez-la maintenant, affichée une seule fois.",
+  y45_backup: "Dernière sauvegarde serveur : il y a {h} heures",
+  cl45a: "Rôle « commenter », accepter ou refuser",
+  cl45b: "Clés API et calendrier pour listes non chiffrées",
+  cl45c: "Ordre des colonnes, aperçus, âge de la sauvegarde",
   y44_pin_set: "Verrouiller par PIN",
   y44_pin_remove: "Retirer le PIN",
   y44_pin_hint: "Verrou d’écran pour cet appareil, 4 caractères minimum. N’ajoute aucun chiffrement.",
@@ -3775,7 +3906,7 @@ async function loadLists() {
   }
 }
 const isLinkedOwner = l => (state.links || []).some(x => x.id === l.owner_id);
-const roleOf = l => (l.owner_id === state.user.id || isLinkedOwner(l)) ? 'owner' : (state.memberRoles[l.id] || 'view');
+const roleOf = l => (l.owner_id === state.user.id || isLinkedOwner(l)) ? 'owner' : (state.memberRoles[l.id] === 'comment' ? 'view' : state.memberRoles[l.id] || 'view');
 const canManage = r => r === 'owner' || r === 'admin';
 const ownerName = l => l.owner_id === state.user.id ? T('you') : (state.owners[l.owner_id] || '?');
 const NOLBL = '<none>';              // can never be a real label (cleanLabels strips < and >)
@@ -3843,7 +3974,7 @@ function labelModal(l) {
 const betaListName = x => String(x || '').toLowerCase().replace(/[^a-z]/g, '');
 const hasBetaList = () => !!state.user && state.lists.some(l => l.owner_id === state.user.id && /^beta(te?s?te?r)$/.test(betaListName(l.title)));
 const beta = k => k === 'Trans' ? true : (hasBetaList() && !!prefs['beta' + k]);          // the translator is a normal feature now
-const roleLabel = r => T(r === 'owner' ? 'role_owner' : r === 'admin' ? 'role_admin' : r === 'edit' ? 'role_edit' : 'role_view');
+const roleLabel = r => T(r === 'owner' ? 'role_owner' : r === 'admin' ? 'role_admin' : r === 'edit' ? 'role_edit' : r === 'comment' ? 'role_comment' : 'role_view');
 
 /* ---------- Routing ---------- */
 async function route() {
@@ -4322,7 +4453,7 @@ function cardHTML(l, custom) {
   const r = roleOf(l), pr = state.prog[l.id];
   const total = pr ? pr.open + pr.done : 0, pct = total ? Math.round(pr.done / total * 100) : 0;
   return `<div class="card ${custom ? 'drag' : ''}" data-id="${l.id}">${custom ? `<span class="cgrip" title="${TE('ov_drag_tip')}">⋮⋮</span>` : ''}<h3>${BX.cardIcon(l)} ${esc(l.title)}${LDB.isList(l.id) ? ` <span class="badge locb" title="${TE('loc_badge_d')}">${ico('offline', 13)} ${TE('loc_badge')}</span>` : ''}</h3>${labelsOf(l.id).length ? `<div class="lbls">${lblChips(l.id)}</div>` : ''}
-    ${l.owner_id === state.user.id ? '' : `<div class="muted small">${esc(ownerName(l))}${r === 'owner' ? '' : ' · ' + esc(roleLabel(r))}</div>`}
+    ${l.owner_id === state.user.id ? '' : `<div class="muted small">${esc(ownerName(l))}${r === 'owner' ? '' : ' · ' + esc(roleLabel(X45.commenter(l.id) ? 'comment' : r))}</div>`}
     <div class="muted small prog">${pr ? (total ? TE('prog', { done: pr.done, total }) : TE('prog_none')) : '&nbsp;'}</div>
     <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
     <button class="icon" data-act="${r === 'owner' ? 'delete' : 'leave'}" title="${TE(r === 'owner' ? 'tip_delete_list' : 'tip_leave_list')}">${r === 'owner' ? '🗑' : ico('logout', 18)}</button></div>`;
@@ -4653,7 +4784,7 @@ function effCols() {
   if (cols.some(isBuiltin)) return cols;                       // saved layout
   return [{ id: 'task', type: 'task' }, { id: 'notes', type: 'notes' }, { id: 'sub', type: 'sub' }, ...cols];   // legacy lists
 }
-const visibleCols = () => effCols().filter(c => !c.hidden);
+const visibleCols = () => X45.order(effCols().filter(c => !c.hidden));
 const colName = c => { const m = mlCfg(); const tn = m && m.names && trOn() && m.names[state.viewLang] && m.names[state.viewLang][c.id]; return tn || c.name || T(c.type === 'task' ? 'c_task' : c.type === 'notes' ? 'c_notes' : 'c_sub'); };
 const TYPE_ICON = { text: 'T', number: '#', date: '📅', checkbox: '☑', priority: '❗', due: '⏰', person: '👤', formula: 'ƒ' };
 
@@ -5424,6 +5555,7 @@ function drawTable() {
   }
   BX.after(wrap);
   X44.after(wrap);
+  X45.after(wrap);
   if (state.afterDraw) state.afterDraw();
 }
 { const _dt = drawTable; drawTable = function () { _dt.apply(this, arguments); applySel(); }; }
@@ -7562,7 +7694,7 @@ const X44 = {
 
   /* does the database have everything this version needs? */
   async check() {
-    const tables = ['profiles', 'lists', 'list_members', 'tasks', 'notifications', 'trash', 'task_history', 'task_comments', 'comment_reactions', 'account_deletions', 'access_requests', 'user_devices', 'list_access_log', 'list_webhooks'];
+    const tables = ['profiles', 'lists', 'list_members', 'tasks', 'notifications', 'trash', 'task_history', 'task_comments', 'comment_reactions', 'account_deletions', 'access_requests', 'user_devices', 'list_access_log', 'list_webhooks', 'api_keys', 'calendar_feeds'];
     const res = [];
     for (const t of tables) { const r = await sb.from(t).select('*', { head: true, count: 'exact' }).limit(1); const e = r.error && (r.error.message || r.error.code || ''); res.push([t, !e || /permission denied/i.test(e)]); }
     this.box(T('y44_check'), `<p>${esc(res.every(x => x[1]) ? T('y44_check_ok') : T('y44_check_bad'))}</p><div style="max-height:45vh;overflow:auto">${res.map(([t, ok]) => `<div class="row"><div class="grow">${t}</div><b>${ok ? 'OK' : TE('y44_missing')}</b></div>`).join('')}</div>`);
@@ -7644,6 +7776,124 @@ document.addEventListener('focusin', e => { const tr = e.target.closest && e.tar
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-relc]'); if (!b) return; const tr = b.closest('[data-id]'), t = tr && taskById(tr.dataset.id); if (!t) return; e.preventDefault(); if (b.dataset.go) { const v = t.data[b.dataset.relc]; if (v) location.hash = '#/list/' + v.l; } else X44.relPick(t, b.dataset.relc); });
 window.addEventListener('hashchange', () => { if (!/^#\/?list\//.test(location.hash)) { X44.leave(); X44.open.clear(); } X44.rel.clear(); });
 setInterval(() => { if (!state.ready || !state.user) return; X44.register(); X44.paintMoves(); if (/^#?\/?$/.test(location.hash)) X44.summary(); }, 4000);
+
+/* ---------- Round 45: commenter role, accept/decline, API keys, calendar feed, column order, link previews ---------- */
+const X45 = {
+  commenter: lid => (state.memberRoles || {})[lid] === 'comment',
+  cloud: l => X44.cloud(l),
+  me: () => state.user && state.user.id,
+
+  /* a task handed to someone else waits for a yes or no */
+  assigned(t, v) {
+    const ask = v && v !== this.me() ? v : null;
+    if ((t.data._ask || null) === ask && !t.data._no) return;
+    t.data = Object.assign({}, t.data); delete t.data._no; if (ask) t.data._ask = ask; else delete t.data._ask;
+    queueSave(t.id, { data: t.data }, 0); drawTable();
+  },
+  answer(t, yes) {
+    const col = (state.cur.columns || []).find(c => c.type === 'person' && t.data[c.id] === this.me()) || (state.cur.columns || []).find(c => c.type === 'person');
+    t.data = Object.assign({}, t.data); delete t.data._ask;
+    if (!yes) { if (col) delete t.data[col.id]; t.data._no = this.me(); }
+    queueSave(t.id, { data: t.data }, 0); drawTable();
+  },
+
+  /* column order for this device only */
+  order(cols) {
+    const l = state.cur; if (!l) return cols;
+    const o = X44.ls('ord_' + l.id, null); if (!o) return cols;
+    const at = c => { if (c.type === 'task') return -1; const i = o.indexOf(c.id); return i < 0 ? 999 : i; };
+    return cols.map((c, i) => [c, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).map(x => x[0]);
+  },
+  orderModal() {
+    let list = visibleCols().filter(c => c.type !== 'task');
+    X44.box(T('y45_order'), `<p class="muted small">${TE('y45_order_hint')}</p><div id="ordL"></div>`, (m, close) => {
+      const draw = () => {
+        $('#ordL', m).innerHTML = list.map((c, i) => `<div class="row"><div class="grow">${esc(colName(c))}</div><button type="button" class="icon" data-mv="${i}" data-by="-1" aria-label="${TE('cm_up')}">${ico('chevup', 15)}</button><button type="button" class="icon" data-mv="${i}" data-by="1" aria-label="${TE('cm_down')}">${ico('chevdown', 15)}</button></div>`).join('');
+      };
+      $('#ordL', m).onclick = e => {
+        const b = e.target.closest('[data-mv]'); if (!b) return; const i = +b.dataset.mv, j = i + +b.dataset.by; if (j < 0 || j >= list.length) return;
+        [list[i], list[j]] = [list[j], list[i]]; X44.put('ord_' + state.cur.id, list.map(c => c.id)); draw(); drawTable();
+      };
+      $('[data-reset]', m).onclick = () => { try { localStorage.removeItem('tpc2do_44_ord_' + state.cur.id); } catch (e) {} close(); drawTable(); };
+      draw();
+    }, `<button class="btn small" data-reset>${TE('y45_order_reset')}</button>`);
+  },
+
+  /* pictures and YouTube thumbnails under link cells (opt-in: loads from the linked site) */
+  thumb(u) {
+    let x; try { x = new URL(u); } catch (e) { return ''; }
+    if (x.protocol !== 'https:') return '';
+    if (/\.(png|jpe?g|gif|webp|avif)$/i.test(x.pathname)) return x.href;
+    const h = x.hostname.replace(/^www\.|^m\./, '');
+    const id = h === 'youtu.be' ? x.pathname.slice(1) : h === 'youtube.com' ? (x.searchParams.get('v') || (/^\/(?:shorts|embed)\/([^/]+)/.exec(x.pathname) || [])[1]) : '';
+    return id && /^[\w-]{11}$/.test(id) ? 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' : '';
+  },
+
+  /* calendar subscription for lists that are not encrypted */
+  async feed(l) {
+    let r = await sb.from('calendar_feeds').select('token').eq('list_id', l.id).maybeSingle(); if (r.error) return toast(T('y45_need_sql'), true);
+    const url = tok => `${SUPABASE_URL}/rest/v1/rpc/calendar_feed?tok=${tok}&apikey=${SUPABASE_ANON_KEY}`;
+    X44.box(T('y45_cal'), `<p class="muted small">${TE('y45_cal_hint')}</p><input type="text" id="calU" readonly aria-label="URL">`, (m) => {
+      let tok = r.data && r.data.token;
+      const show = () => { $('#calU', m).value = tok ? url(tok) : ''; $('[data-on]', m).hidden = !!tok; $('[data-off]', m).hidden = !tok; $('[data-cp]', m).hidden = !tok; };
+      $('[data-on]', m).onclick = async () => { const x = await sb.from('calendar_feeds').insert({ list_id: l.id }).select('token').maybeSingle(); if (x.error) return toast(errText(x.error), true); tok = x.data && x.data.token; show(); };
+      $('[data-off]', m).onclick = async () => { const x = await sb.from('calendar_feeds').delete().eq('list_id', l.id); if (x.error) return toast(errText(x.error), true); tok = null; show(); };
+      $('[data-cp]', m).onclick = () => { try { navigator.clipboard.writeText(url(tok)); toast('✓'); } catch (e) {} };
+      show();
+    }, `<button class="btn primary" data-on>${TE('y45_on')}</button><button class="btn danger" data-off>${TE('y45_off')}</button><button class="btn" data-cp>${TE('y45_copy')}</button>`);
+  },
+
+  /* API keys for own scripts */
+  async keys() {
+    const r = await sb.from('api_keys').select('id,name,created_at,last_used').order('created_at'); if (r.error) return toast(T('y45_need_sql'), true);
+    const example = `curl "${SUPABASE_URL}/rest/v1/rpc/api_add" -H "apikey: ${SUPABASE_ANON_KEY}" -H "Content-Type: application/json" -d "{\\"key\\":\\"KEY\\",\\"lid\\":\\"LIST_ID\\",\\"title\\":\\"Hello\\"}"`;
+    X44.box(T('y45_api'), `<p class="muted small">${TE('y45_api_hint')}</p>${(r.data || []).map(k => `<div class="row"><div class="grow">${esc(k.name)}<div class="muted small">${esc(k.last_used ? new Date(k.last_used).toLocaleString(prefs.lang) : '—')}</div></div><button class="btn small" data-rm="${esc(k.id)}">${TE('delete')}</button></div>`).join('')}
+      <label>${TE('name')}<input type="text" id="apiN" maxlength="40"></label><div id="apiNew"></div><details><summary>curl</summary><textarea readonly rows="5" style="width:100%">${esc(example)}</textarea></details>`, (m) => {
+      m.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { const x = await sb.from('api_keys').delete().eq('id', b.dataset.rm); if (x.error) return toast(errText(x.error), true); b.closest('.row').remove(); });
+      $('[data-new]', m).onclick = async () => {
+        const x = await sb.rpc('api_key_create', { name: $('#apiN', m).value.trim() || 'Script' }); if (x.error) return toast(errText(x.error), true);
+        $('#apiNew', m).innerHTML = `<p><b>${TE('y45_api_once')}</b></p><input type="text" readonly value="${esc(x.data)}" aria-label="API key">`;
+      };
+    }, `<button class="btn primary" data-new>${TE('y45_api_new')}</button>`);
+  },
+
+  async backupAge(el) {
+    try {
+      const r = await sb.rpc('backup_age'); if (r.error || !r.data) return;
+      const h = Math.max(0, Math.round((Date.now() - Date.parse(r.data)) / 3600000));
+      el.textContent = T('y45_backup', { h }); el.hidden = false;
+    } catch (e) {}
+  },
+
+  listItems() {
+    const a = [], l = state.cur, add = (k, icon, fn) => a.push({ ic: '', av: ico(icon, 16), k, fn });
+    if (visibleCols().length > 2) add('y45_order', 'filter', () => this.orderModal());
+    if (this.cloud(l) && !l.enc && canManage(state.role)) add('y45_cal', 'calendar', () => this.feed(l));
+    return a;
+  },
+  after(wrap) {
+    const links = X44.p('thumbs') ? (state.cur.columns || []).filter(c => c.type === 'link' && !c.hidden) : [];
+    wrap.querySelectorAll('tbody tr[data-id]').forEach(tr => {
+      const t = taskById(tr.dataset.id); if (!t || !t.data) return;
+      links.forEach(c => {
+        const src = this.thumb(linkOf(t.data[c.id])), inp = src && tr.querySelector(`input[data-cf="${c.id}"]`); if (!inp) return;
+        inp.closest('td').insertAdjacentHTML('beforeend', `<img class="y45img" loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(src)}">`);
+      });
+      if (!this.cloud(state.cur) || !(t.data._ask || t.data._no)) return;
+      const td = tr.querySelector('textarea[data-f="title"]')?.closest('td'); if (!td) return;
+      if (t.data._ask && t.data._ask === this.me() && !t.done) td.insertAdjacentHTML('beforeend', `<span class="y44chip">${esc(T('y45_for_you'))}</span><button type="button" class="btn small" data-ans="1">${TE('y45_accept')}</button> <button type="button" class="btn small" data-ans="0">${TE('y45_decline')}</button>`);
+      else if (t.data._ask && !t.done) td.insertAdjacentHTML('beforeend', `<span class="y44chip">${esc(T('y45_waiting', { n: personName(t.data._ask) }))}</span>`);
+      else if (t.data._no) td.insertAdjacentHTML('beforeend', `<span class="y44chip">${esc(T('y45_declined', { n: personName(t.data._no) }))}</span>`);
+    });
+  },
+  panel() {
+    const signed = state.user && !state.user.local && !LOCAL.on, sec = $('section[data-sk="more"]'); if (!sec) return;
+    sec.insertAdjacentHTML('beforeend', `<label class="check"><input type="checkbox" id="y45thumbs" ${X44.p('thumbs') ? 'checked' : ''}>${TE('y45_thumbs')}</label>${signed ? `<p><button type="button" class="btn small" id="y45api">${TE('y45_api')}</button></p><p class="muted small" id="y45bk" hidden></p>` : ''}`);
+    $('#y45thumbs').onchange = e => X44.set('thumbs', e.target.checked);
+    if (signed) { $('#y45api').onclick = () => this.keys(); this.backupAge($('#y45bk')); }
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ans]'); if (!b) return; const tr = b.closest('[data-id]'), t = tr && taskById(tr.dataset.id); if (t) X45.answer(t, b.dataset.ans === '1'); });
 
 /* ---------- Custom columns ---------- */
 const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', place: 'ty_place', rel: 'ty_rel', birthday: 'ty_bday', goal: 'ty_goal' };
@@ -8023,6 +8273,7 @@ function csvItems() {
   if (!local && state.cur.owner_id === state.user.id) items.push('-', mk('mv_down', 'arrowdown', () => moveToLocal(state.cur)));
   items.push(...BX.listItems());
   items.push(...X44.listItems());
+  items.push(...X45.listItems());
   return items;
 }
 
@@ -8316,7 +8567,7 @@ async function shareModal(l = state.cur) {
     <h4 id="shTeamH" hidden>${TE('sh_team')}</h4><div id="shTeam" class="shteam"></div>
     <h4>${TE('by_user')}</h4>
     <div class="row"><input id="shUser" placeholder="${TE('user_ph')}" style="flex:1;min-width:0" autocomplete="off">
-      <select id="shRole"><option value="edit">${TE('r_edit')}</option><option value="view">${TE('r_view')}</option><option value="admin">${TE('r_admin')}</option></select>
+      <select id="shRole"><option value="edit">${TE('r_edit')}</option><option value="view">${TE('r_view')}</option><option value="comment">${TE('r_comment')}</option><option value="admin">${TE('r_admin')}</option></select>
       <button class="btn primary" id="shAdd">${TE('add')}</button></div>
     <label class="check small" style="margin:12px 0 6px"><input type="checkbox" id="shSubs">${TE('share_subs')}</label>
     <div id="recentBox" class="recent"></div>
@@ -8407,7 +8658,7 @@ async function shareModal(l = state.cur) {
     const drawMembers = () => {
       const box = $('#memberList', m);
       box.innerHTML = members.length ? members.map(x => `<div class="member" data-uid="${x.user_id}">${avatarHTML(x, 24)}<span class="nm">${esc(x.username)}</span>
-        <select data-mrole><option value="edit" ${x.role === 'edit' ? 'selected' : ''}>${TE('r_edit')}</option><option value="view" ${x.role === 'view' ? 'selected' : ''}>${TE('r_view')}</option><option value="admin" ${x.role === 'admin' ? 'selected' : ''}>${TE('r_admin')}</option></select>
+        <select data-mrole><option value="edit" ${x.role === 'edit' ? 'selected' : ''}>${TE('r_edit')}</option><option value="view" ${x.role === 'view' ? 'selected' : ''}>${TE('r_view')}</option><option value="comment" ${x.role === 'comment' ? 'selected' : ''}>${TE('r_comment')}</option><option value="admin" ${x.role === 'admin' ? 'selected' : ''}>${TE('r_admin')}</option></select>
         ${'expires_at' in x && x.user_id !== state.user.id ? accessSelect(x) : ''}${l.owner_id === state.user.id ? `<button class="linkbtn small" data-mtf>${TE('tf_btn')}</button>` : ''}<button class="icon" data-mrm title="${TE('remove')}">✕</button></div>`).join('')
         : `<p class="muted small">${TE('nobody')}</p>`;
       box.querySelectorAll('.member').forEach(row => {
@@ -9394,10 +9645,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.29-r44';
+const APP_VERSION = '2026.12.29-r45';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.29-r45', ['cl45a', 'cl45b', 'cl45c']],
     ['2026.12.29-r44', ['cl44a', 'cl44b', 'cl44c']],
     ['2026.12.28-r43', ['cl43a', 'cl43b', 'cl43c']],
     ['2026.12.28-r42', ['cl42a', 'cl42b', 'cl42c']],
@@ -9697,7 +9949,7 @@ function renderSettings() {
     catch (e) { st.textContent = T('vc_wh_fail', { e: errText(e) }); }
     wg.disabled = false;
   };
-  X44.bind(); setMenu(); setSearch(); BX.bind();
+  X44.bind(); X45.panel(); setMenu(); setSearch(); BX.bind();
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
   const ec = $('#prefExpCmd'); if (ec) ec.onchange = () => { prefs.vcOn = ec.checked; savePrefs(); renderSettings(); };
 }
@@ -9799,6 +10051,7 @@ const personCols = () => (state.cur && state.cur.columns || []).filter(c => c.ty
 const isMine = t => !!state.user && personCols().some(c => t.data && t.data[c.id] === state.user.id);
 const personName = id => { const p = (state.people || []).find(x => x.id === id); return p ? p.username : (id === (state.user && state.user.id) ? state.profile && state.profile.username : '?'); };
 function personChanged(t, v) {
+  if (X45.cloud(state.cur)) X45.assigned(t, v);
   if (v && state.user && v !== state.user.id) sb.rpc('notify_assign', { lid: t.list_id, tid: t.id, uid: v }).then(() => {});
 }
 function doneNotice(t) {
@@ -10557,6 +10810,7 @@ async function drawToday(seq) {
     const ok = e.target.closest('[data-ok]');
     if (ok) {
       e.stopPropagation(); ok.disabled = true;
+      const row = (_sidx || []).find(x => x.id === ok.dataset.ok); if (row && X44.waiting(row)) { ok.disabled = false; toast(T('y45_appr_other'), true); return; }
       try { const r = await sb.from('tasks').update({ done: true, done_at: new Date().toISOString() }).eq('id', ok.dataset.ok).select('id'); if (r.error) throw r.error; if (!(r.data || []).length) throw new Error(T('td_done_fail')); blip('tick'); if (prefs.haptic && navigator.vibrate) { try { navigator.vibrate(12); } catch (er) {} } _sidxAt = 0; drawToday(); }
       catch (er) { ok.disabled = false; toast(errText(er), true); }
       return;
@@ -10669,7 +10923,7 @@ const CM = {
     () => { if (off) off(); CM.counts(); });
   },
   mount(box, t) {                                               // renders the thread into any element; returns a cleanup function
-    const lid = t.list_id, enc = listEnc(lid), uid = state.user.id, names = {}, canWrite = state.role !== 'view' && !state.ov && pOK('comment');
+    const lid = t.list_id, enc = listEnc(lid), uid = state.user.id, names = {}, canWrite = (state.role !== 'view' || X45.commenter(lid)) && !state.ov && pOK('comment');
     const myName = ((state.profile && state.profile.username) || '').toLowerCase();
     let alive = true, ch = null, items = [], reacts = null, canReply = false, replyTo = null, pickFor = null;
     const people = () => pOK('mention') ? (state.people || []).filter(p => p.id !== uid) : [];
