@@ -727,6 +727,25 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none!important
 #vcWords{max-height:30vh;overflow-y:auto}.vxg{margin:6px 0}.vxg>div{display:flex;flex-wrap:wrap;gap:4px}
 .vxw{cursor:pointer;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px;border-radius:99px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stfold{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--muted);cursor:pointer;padding:2px 6px 2px 0;font-size:12px;min-height:24px}
+.x46week{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;max-height:58vh;overflow:auto}
+.x46day{border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:6px;min-height:90px}.x46day.now{border-color:#2563eb}
+.x46card{display:block;width:100%;text-align:left;margin-top:4px;padding:5px 7px;border-radius:6px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:13px;cursor:grab}.x46card.sel{outline:2px solid #2563eb}
+.x46nav{display:flex;gap:6px;margin-bottom:6px}
+.x46hab{border-collapse:collapse;font-size:13px}.x46hab th{padding:2px 4px;text-align:left;font-weight:600;white-space:nowrap}
+.x46dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(128,128,128,.5);background:none;cursor:pointer;padding:0}.x46dot.on{background:#16a34a;border-color:#16a34a}
+.x46pad{width:100%;touch-action:none;border:1px dashed rgba(128,128,128,.6);border-radius:8px}
+.x46ink{display:block}.x46ink path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#sheetWrap td.x46cell{box-shadow:inset 0 0 0 2px #f59e0b}
+#x46pane{position:fixed;top:0;right:0;bottom:0;width:300px;z-index:30;overflow:auto;padding:14px;background:#fff;color:#111;border-left:1px solid rgba(128,128,128,.4)}
+#x46pane textarea{width:100%;box-sizing:border-box}
+body.x46split{padding-right:300px}
+#x46side{position:fixed;top:0;left:0;bottom:0;width:200px;z-index:25;overflow:auto;padding:12px 8px;background:#fff;color:#111;border-right:1px solid rgba(128,128,128,.4)}
+#x46side a{display:block;padding:6px 8px;border-radius:6px;color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#x46side a.on{background:rgba(37,99,235,.15);font-weight:600}
+body.x46bar{padding-left:216px}
+html[data-theme*="dark"] #x46pane,html[data-theme*="dark"] #x46side{background:#161a20;color:#eee}
+html.x46big{zoom:1.2}
+html.x46calm_list #sheetWrap *,html.x46calm_win .overlay,html.x46calm_win .overlay *,html.x46calm_msg .toast{animation:none!important;transition:none!important}
+@media (max-width:700px){html.x46hand .toolrow{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:8px;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.18);flex-wrap:wrap}html.x46hand[data-theme*="dark"] .toolrow{background:#161a20}html.x46hand body{padding-bottom:120px}}
 </style>
 </head>
 <body>
@@ -774,6 +793,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  cl46a: "Beta: week and day planner, habit view, split view, list sidebar, pen notes, one-hand mode", cl46b: "Hide rows from people, log out single devices, team labels and templates", cl46c: "Sound sets, larger display, Markdown sync, live cell, more statistics", x43_f_rollup: "Progress of linked lists", x43_f_attach: "Attachments (files on this device, links)", x43_f_planner: "Week planner", x43_f_dayplan: "Day plan with time blocks", x43_f_habit: "Habit view", x43_f_split: "Split view: details on the right", x43_f_sidebar: "Sidebar with all lists", x43_f_ink: "Pen notes", x43_f_onehand: "One-hand mode: buttons at the bottom", x46_att: "Attachments", x46_att_hint: "Files stay only on this device and are not part of any backup. Links are saved with the row.", x46_att_file: "Add a file (max. 10 MB)", x46_att_link: "Add a link, then Enter", x46_att_big: "The file is larger than 10 MB", x46_att_bad: "Only http and https links", x46_need_due: "This list needs a due date column", x46_week: "Week planner", x46_week_hint: "Drag a task onto a day, or tap the task and then the day.", x46_unplanned: "Other", x46_day: "Day plan", x46_add: "Add", x46_habit: "Habits", x46_habit_hint: "Every open row is a habit. Tap a day to tick it.", x46_chain: "In a row", x46_details: "Details", x46_ink: "Pen note", x46_ink_big: "The drawing is too large", x46_vis: "Visible for …", x46_vis_hint: "Only ticked people see this row. You, owners and admins always see it. The database enforces this.", x46_vis_alone: "Nobody else is in this list", x46_vis_some: "restricted", x46_need_sql: "Please run Migration46.sql in Supabase first", x46_team: "Team labels and templates", x46_team_hint: "Visible to everyone in the team and not end-to-end encrypted.", x46_no_team: "You are not in a team yet", x46_take: "Take", x46_new: "New list", x46_share_list: "Share this list as template", x46_share_labels: "Share my labels", x46_here: "here: {t}", x46_sort: "Sort by …", x46_best: "Most rows are done around {h}:00", x46_logout: "Log out", x46_out: "Signed out. The device loses access within an hour at most", x46_out_no: "Removed from the list only: it has to open the app once after the update", x46_db: "Database {mb} MB · your lists: {l} · rows: {r}", x46_sound: "Sounds", x46_s_classic: "Classic", x46_s_soft: "Soft", x46_s_wood: "Wood", x46_s_arcade: "Arcade", x46_s_bell: "Bell", x46_o_big: "Larger display", x46_o_calm_list: "No animations in lists", x46_o_calm_win: "No animations for windows", x46_o_calm_msg: "No animations for notices", x46_o_mdsync: "Live backup also writes Markdown files (only unencrypted backup)",
   r_comment: "Comment only",
   role_comment: "Commenter",
   y45_need_sql: "The database is missing this. Run Migration45.sql.",
@@ -973,6 +993,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  cl46a: "Beta: Wochen- und Tagesplaner, Gewohnheitsansicht, geteilte Ansicht, Listen-Seitenleiste, Stiftnotizen, Einhand-Modus", cl46b: "Zeilen für Personen verbergen, einzelne Geräte abmelden, Team-Labels und -Vorlagen", cl46c: "Tonsets, größere Darstellung, Markdown-Sync, Live-Zelle, mehr Statistik", x43_f_rollup: "Fortschritt verknüpfter Listen", x43_f_attach: "Anhänge (Dateien auf diesem Gerät, Links)", x43_f_planner: "Wochenplaner", x43_f_dayplan: "Tagesplan mit Zeitblöcken", x43_f_habit: "Gewohnheitsansicht", x43_f_split: "Geteilte Ansicht: Details rechts", x43_f_sidebar: "Seitenleiste mit allen Listen", x43_f_ink: "Stiftnotizen", x43_f_onehand: "Einhand-Modus: Buttons unten", x46_att: "Anhänge", x46_att_hint: "Dateien bleiben nur auf diesem Gerät und sind in keinem Backup. Links werden mit der Zeile gespeichert.", x46_att_file: "Datei hinzufügen (max. 10 MB)", x46_att_link: "Link hinzufügen, dann Enter", x46_att_big: "Die Datei ist größer als 10 MB", x46_att_bad: "Nur http- und https-Links", x46_need_due: "Diese Liste braucht eine Fälligkeits-Spalte", x46_week: "Wochenplaner", x46_week_hint: "Ziehe eine Aufgabe auf einen Tag, oder tippe erst die Aufgabe und dann den Tag an.", x46_unplanned: "Sonstige", x46_day: "Tagesplan", x46_add: "Hinzufügen", x46_habit: "Gewohnheiten", x46_habit_hint: "Jede offene Zeile ist eine Gewohnheit. Tippe einen Tag an, um ihn abzuhaken.", x46_chain: "In Folge", x46_details: "Details", x46_ink: "Stiftnotiz", x46_ink_big: "Die Zeichnung ist zu groß", x46_vis: "Sichtbar für …", x46_vis_hint: "Nur angehakte Personen sehen diese Zeile. Du, Besitzer und Admins sehen sie immer. Die Datenbank erzwingt das.", x46_vis_alone: "In dieser Liste ist sonst niemand", x46_vis_some: "eingeschränkt", x46_need_sql: "Bitte zuerst Migration46.sql in Supabase ausführen", x46_team: "Team-Labels und -Vorlagen", x46_team_hint: "Für alle im Team sichtbar und nicht Ende-zu-Ende-verschlüsselt.", x46_no_team: "Du bist noch in keinem Team", x46_take: "Übernehmen", x46_new: "Neue Liste", x46_share_list: "Diese Liste als Vorlage teilen", x46_share_labels: "Meine Labels teilen", x46_here: "hier: {t}", x46_sort: "Sortieren nach …", x46_best: "Die meisten Zeilen erledigst du gegen {h} Uhr", x46_logout: "Abmelden", x46_out: "Abgemeldet. Das Gerät verliert den Zugriff spätestens nach einer Stunde", x46_out_no: "Nur aus der Liste entfernt: Es muss die App nach dem Update einmal geöffnet haben", x46_db: "Datenbank {mb} MB · deine Listen: {l} · Zeilen: {r}", x46_sound: "Töne", x46_s_classic: "Klassisch", x46_s_soft: "Sanft", x46_s_wood: "Holz", x46_s_arcade: "Arcade", x46_s_bell: "Glocke", x46_o_big: "Größere Darstellung", x46_o_calm_list: "Keine Animationen in Listen", x46_o_calm_win: "Keine Animationen bei Fenstern", x46_o_calm_msg: "Keine Animationen bei Hinweisen", x46_o_mdsync: "Live-Backup schreibt auch Markdown-Dateien (nur unverschlüsseltes Backup)",
   r_comment: "Nur kommentieren",
   role_comment: "Kommentator",
   y45_need_sql: "Der Datenbank fehlt das noch. Führe Migration45.sql aus.",
@@ -1172,6 +1193,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  cl46a: "Beta: plan semanal y diario, hábitos, vista dividida, barra de listas, notas a lápiz, modo una mano", cl46b: "Ocultar filas a personas, cerrar sesión por dispositivo, etiquetas y plantillas de equipo", cl46c: "Sonidos, vista más grande, sincronización Markdown, celda en vivo, más datos", x43_f_rollup: "Progreso de listas vinculadas", x43_f_attach: "Adjuntos (archivos en este dispositivo, enlaces)", x43_f_planner: "Planificador semanal", x43_f_dayplan: "Plan del día con bloques", x43_f_habit: "Vista de hábitos", x43_f_split: "Vista dividida: detalles a la derecha", x43_f_sidebar: "Barra lateral con todas las listas", x43_f_ink: "Notas a lápiz", x43_f_onehand: "Modo una mano: botones abajo", x46_att: "Adjuntos", x46_att_hint: "Los archivos quedan solo en este dispositivo y no entran en ninguna copia. Los enlaces se guardan con la fila.", x46_att_file: "Añadir archivo (máx. 10 MB)", x46_att_link: "Añadir enlace y pulsar Intro", x46_att_big: "El archivo supera 10 MB", x46_att_bad: "Solo enlaces http y https", x46_need_due: "Esta lista necesita una columna de vencimiento", x46_week: "Planificador semanal", x46_week_hint: "Arrastra una tarea a un día, o toca la tarea y luego el día.", x46_unplanned: "Otras", x46_day: "Plan del día", x46_add: "Añadir", x46_habit: "Hábitos", x46_habit_hint: "Cada fila abierta es un hábito. Toca un día para marcarlo.", x46_chain: "Seguidos", x46_details: "Detalles", x46_ink: "Nota a lápiz", x46_ink_big: "El dibujo es demasiado grande", x46_vis: "Visible para …", x46_vis_hint: "Solo las personas marcadas ven esta fila. Tú, propietarios y admins siempre. Lo impone la base de datos.", x46_vis_alone: "No hay nadie más en esta lista", x46_vis_some: "restringida", x46_need_sql: "Ejecuta primero Migration46.sql en Supabase", x46_team: "Etiquetas y plantillas de equipo", x46_team_hint: "Visibles para todo el equipo y sin cifrado de extremo a extremo.", x46_no_team: "Aún no estás en ningún equipo", x46_take: "Usar", x46_new: "Lista nueva", x46_share_list: "Compartir lista como plantilla", x46_share_labels: "Compartir mis etiquetas", x46_here: "aquí: {t}", x46_sort: "Ordenar por …", x46_best: "La mayoría se completa hacia las {h}:00", x46_logout: "Cerrar sesión", x46_out: "Sesión cerrada. El dispositivo pierde el acceso en una hora como máximo", x46_out_no: "Solo quitado de la lista: debe abrir la app una vez tras la actualización", x46_db: "Base de datos {mb} MB · tus listas: {l} · filas: {r}", x46_sound: "Sonidos", x46_s_classic: "Clásico", x46_s_soft: "Suave", x46_s_wood: "Madera", x46_s_arcade: "Arcade", x46_s_bell: "Campana", x46_o_big: "Vista más grande", x46_o_calm_list: "Sin animaciones en listas", x46_o_calm_win: "Sin animaciones en ventanas", x46_o_calm_msg: "Sin animaciones en avisos", x46_o_mdsync: "La copia en vivo también escribe Markdown (solo sin cifrar)",
   r_comment: "Solo comentar",
   role_comment: "Comentarista",
   y45_need_sql: "Falta en la base de datos. Ejecuta Migration45.sql.",
@@ -1745,6 +1767,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  cl46a: "Beta: piano settimanale e giornaliero, abitudini, vista divisa, barra delle liste, note a penna, una mano", cl46b: "Nascondi righe a persone, disconnetti singoli dispositivi, etichette e modelli di team", cl46c: "Suoni, visualizzazione ingrandita, sincronizzazione Markdown, cella live, più statistiche", x43_f_rollup: "Avanzamento delle liste collegate", x43_f_attach: "Allegati (file su questo dispositivo, link)", x43_f_planner: "Planner settimanale", x43_f_dayplan: "Piano del giorno a blocchi", x43_f_habit: "Vista abitudini", x43_f_split: "Vista divisa: dettagli a destra", x43_f_sidebar: "Barra laterale con tutte le liste", x43_f_ink: "Note a penna", x43_f_onehand: "Modalità una mano: pulsanti in basso", x46_att: "Allegati", x46_att_hint: "I file restano solo su questo dispositivo e non sono in nessun backup. I link vengono salvati con la riga.", x46_att_file: "Aggiungi file (max 10 MB)", x46_att_link: "Aggiungi un link e premi Invio", x46_att_big: "Il file supera 10 MB", x46_att_bad: "Solo link http e https", x46_need_due: "Questa lista ha bisogno di una colonna scadenza", x46_week: "Planner settimanale", x46_week_hint: "Trascina un’attività su un giorno, oppure tocca l’attività e poi il giorno.", x46_unplanned: "Altre", x46_day: "Piano del giorno", x46_add: "Aggiungi", x46_habit: "Abitudini", x46_habit_hint: "Ogni riga aperta è un’abitudine. Tocca un giorno per segnarlo.", x46_chain: "Di fila", x46_details: "Dettagli", x46_ink: "Nota a penna", x46_ink_big: "Il disegno è troppo grande", x46_vis: "Visibile a …", x46_vis_hint: "Solo le persone selezionate vedono la riga. Tu, proprietari e admin sempre. Lo impone il database.", x46_vis_alone: "Non c’è nessun altro in questa lista", x46_vis_some: "limitata", x46_need_sql: "Esegui prima Migration46.sql in Supabase", x46_team: "Etichette e modelli di team", x46_team_hint: "Visibili a tutto il team e non cifrati end-to-end.", x46_no_team: "Non fai ancora parte di un team", x46_take: "Usa", x46_new: "Nuova lista", x46_share_list: "Condividi lista come modello", x46_share_labels: "Condividi le mie etichette", x46_here: "qui: {t}", x46_sort: "Ordina per …", x46_best: "La maggior parte viene completata verso le {h}:00", x46_logout: "Disconnetti", x46_out: "Disconnesso. Il dispositivo perde l’accesso al massimo entro un’ora", x46_out_no: "Solo rimosso dall’elenco: deve aprire l’app una volta dopo l’aggiornamento", x46_db: "Database {mb} MB · tue liste: {l} · righe: {r}", x46_sound: "Suoni", x46_s_classic: "Classico", x46_s_soft: "Morbido", x46_s_wood: "Legno", x46_s_arcade: "Arcade", x46_s_bell: "Campana", x46_o_big: "Visualizzazione ingrandita", x46_o_calm_list: "Nessuna animazione nelle liste", x46_o_calm_win: "Nessuna animazione nelle finestre", x46_o_calm_msg: "Nessuna animazione negli avvisi", x46_o_mdsync: "Il backup live scrive anche Markdown (solo non cifrato)",
   r_comment: "Solo commentare",
   role_comment: "Commentatore",
   y45_need_sql: "Manca nel database. Esegui Migration45.sql.",
@@ -2318,6 +2341,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  cl46a: "Bêta : planning semaine et jour, habitudes, vue scindée, barre des listes, notes au stylet, une main", cl46b: "Masquer des lignes, déconnecter un appareil, étiquettes et modèles d’équipe", cl46c: "Sons, affichage agrandi, synchro Markdown, cellule en direct, plus de statistiques", x43_f_rollup: "Avancement des listes liées", x43_f_attach: "Pièces jointes (fichiers sur cet appareil, liens)", x43_f_planner: "Planning de la semaine", x43_f_dayplan: "Plan du jour en créneaux", x43_f_habit: "Vue habitudes", x43_f_split: "Vue scindée : détails à droite", x43_f_sidebar: "Barre latérale avec toutes les listes", x43_f_ink: "Notes au stylet", x43_f_onehand: "Une main : boutons en bas", x46_att: "Pièces jointes", x46_att_hint: "Les fichiers restent sur cet appareil et ne sont dans aucune sauvegarde. Les liens sont enregistrés avec la ligne.", x46_att_file: "Ajouter un fichier (10 Mo max.)", x46_att_link: "Ajouter un lien puis Entrée", x46_att_big: "Le fichier dépasse 10 Mo", x46_att_bad: "Liens http et https uniquement", x46_need_due: "Cette liste a besoin d’une colonne d’échéance", x46_week: "Planning de la semaine", x46_week_hint: "Glissez une tâche sur un jour, ou touchez la tâche puis le jour.", x46_unplanned: "Autres", x46_day: "Plan du jour", x46_add: "Ajouter", x46_habit: "Habitudes", x46_habit_hint: "Chaque ligne ouverte est une habitude. Touchez un jour pour le cocher.", x46_chain: "D’affilée", x46_details: "Détails", x46_ink: "Note au stylet", x46_ink_big: "Le dessin est trop grand", x46_vis: "Visible pour …", x46_vis_hint: "Seules les personnes cochées voient cette ligne. Vous, propriétaires et admins la voyez toujours. La base de données l’impose.", x46_vis_alone: "Personne d’autre dans cette liste", x46_vis_some: "restreinte", x46_need_sql: "Exécutez d’abord Migration46.sql dans Supabase", x46_team: "Étiquettes et modèles d’équipe", x46_team_hint: "Visibles par toute l’équipe et sans chiffrement de bout en bout.", x46_no_team: "Vous n’êtes dans aucune équipe", x46_take: "Reprendre", x46_new: "Nouvelle liste", x46_share_list: "Partager la liste comme modèle", x46_share_labels: "Partager mes étiquettes", x46_here: "ici : {t}", x46_sort: "Trier par …", x46_best: "La plupart sont faites vers {h} h", x46_logout: "Déconnecter", x46_out: "Déconnecté. L’appareil perd l’accès sous une heure au maximum", x46_out_no: "Retiré de la liste seulement : il doit ouvrir l’app une fois après la mise à jour", x46_db: "Base {mb} Mo · vos listes : {l} · lignes : {r}", x46_sound: "Sons", x46_s_classic: "Classique", x46_s_soft: "Doux", x46_s_wood: "Bois", x46_s_arcade: "Arcade", x46_s_bell: "Cloche", x46_o_big: "Affichage agrandi", x46_o_calm_list: "Pas d’animations dans les listes", x46_o_calm_win: "Pas d’animations des fenêtres", x46_o_calm_msg: "Pas d’animations des messages", x46_o_mdsync: "La sauvegarde en direct écrit aussi du Markdown (non chiffrée uniquement)",
   r_comment: "Commenter seulement",
   role_comment: "Commentateur",
   y45_need_sql: "Absent de la base. Exécutez Migration45.sql.",
@@ -3707,7 +3731,8 @@ function blip(kind) {
   const go = () => {
     if (ctx.state !== 'running') return; const t0 = ctx.currentTime;
     const seq = kind === 'tick' ? [[660, 0, .09], [990, .07, .16]] : [[880, 0, .16], [1318, .13, .3]];
-    seq.forEach(([f, d, e]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.35 * v, t0 + d + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + e); o.connect(g); g.connect(ctx.destination); o.start(t0 + d); o.stop(t0 + d + e + .02); });
+    const set = X46.SOUNDS[X44.p('snd')], use = set ? set[kind === 'tick' ? 1 : 2] : seq;
+    use.forEach(([f, d, e]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = set ? set[0] : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime((o.type === 'square' ? 0.14 : 0.35) * v, t0 + d + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + e); o.connect(g); g.connect(ctx.destination); o.start(t0 + d); o.stop(t0 + d + e + .02); });
   };
   try { const pr = ctx.resume(); if (pr && pr.then) pr.then(go).catch(() => {}); else go(); } catch (e) {}
 }
@@ -5556,6 +5581,7 @@ function drawTable() {
   BX.after(wrap);
   X44.after(wrap);
   X45.after(wrap);
+  X46.after(wrap);
   if (state.afterDraw) state.afterDraw();
 }
 { const _dt = drawTable; drawTable = function () { _dt.apply(this, arguments); applySel(); }; }
@@ -5692,6 +5718,7 @@ function openCtx(x, y, task) {
     items.push({ ic: '☰', av: ico('tree', 16), k: 'st_sub_menu', fn: () => stModal(task) });
     items.push(...BX.rowItems(task));
     items.push(...X44.rowItems(task));
+    items.push(...X46.rowItems(task));
     if (noteBullets(task).length) items.push({ ic: '☰', av: ico('tree', 16), k: 'n2s_item', fn: () => noteToSubs(task) });
     items.push({ ic: '🔗', av: ico('link', 16), k: 'dep_item', fn: () => DEP.modal(task) });
     items.push({ ic: '', av: ico('mic', 16), k: 'vn_title', fn: () => VNOTE.modal(task) });
@@ -6126,6 +6153,7 @@ async function addTask(refId, where = 'below', init = {}) {
   if (isMobile()) openDetail(t.id);
 }
 async function insertTask(t, focus) {
+  BX.logRow('ins', t);
   state.tasks.push(t); drawTable();
   if (focus) { const el = $(`tr[data-id="${t.id}"] textarea[data-f="title"]`); if (el) el.focus(); }
   const payload = { id: t.id, list_id: t.list_id, position: t.position, done: t.done, done_at: t.done_at,
@@ -6154,6 +6182,7 @@ async function askDeleteTask(t) {
   } });
 }
 async function deleteTask(t) {
+  BX.logRow('del', t);
   const p = pending.get(t.id); if (p) { clearTimeout(p.timer); pending.delete(t.id); }
   state.tasks = state.tasks.filter(x => x.id !== t.id); drawTable(); updateStatus();
   if (insertPromises.has(t.id)) await insertPromises.get(t.id);
@@ -7133,7 +7162,7 @@ const EMB = {
 };
 
 /* ---------- Round 43: beta workshop (only with a beta list, each switch separate) ---------- */
-const BX_KEYS = ['palette', 'quick', 'undo', 'auto', 'tpl', 'group', 'views', 'folders', 'icons', 'scale', 'snooze', 'seen', 'time', 'week', 'ics', 'place'];
+const BX_KEYS = ['palette', 'quick', 'undo', 'auto', 'tpl', 'group', 'views', 'folders', 'icons', 'scale', 'snooze', 'seen', 'time', 'week', 'ics', 'place', 'rollup', 'attach', 'planner', 'dayplan', 'habit', 'split', 'sidebar', 'ink', 'onehand'];
 const BX = {
   on: k => hasBetaList() && !!(prefs.bx && prefs.bx[k]),
   lid: () => state.cur && state.cur.id,
@@ -7175,6 +7204,11 @@ const BX = {
     let title = q.title;
     if ((q.prio && !pc) || (q.due && !dc)) title = String(text).trim();      // no column for it: keep the words, nothing gets lost
     else { if (q.prio) data[pc.id] = q.prio; if (q.due) data[dc.id] = q.due; }
+    title = title.split(' ').filter(w => {
+      if (w.length < 2 || w[0] !== '#') return true; const k = w.slice(1).toLowerCase();
+      for (const c of cols.filter(c => c.type === 'select')) { const o = (c.opts || []).find(x => String(x).toLowerCase() === k); if (o) { data[c.id] = o; return false; } }
+      return true;
+    }).join(' ') || title;
     const pos = state.tasks.reduce((m, x) => Math.max(m, x.position), 0) + 1;     // not addTask: on a phone that opens the detail view
     await insertTask({ id: uuid(), list_id: state.cur.id, done: false, title, notes: '', sub_list_id: null, data, position: pos, created_at: new Date().toISOString(), done_at: null, created_by: state.user ? state.user.id : null }, false);
     return true;
@@ -7194,8 +7228,18 @@ const BX = {
     else this.past.push({ id, before, after, at: Date.now() });
     if (this.past.length > 100) this.past.shift(); this.future = [];
   },
+  logRow(op, t) {
+    if (!this.on('undo') || this.replay || !state.cur || t.list_id !== state.cur.id) return;
+    this.past.push({ op, row: JSON.parse(JSON.stringify(t)), at: Date.now() }); if (this.past.length > 100) this.past.shift(); this.future = [];
+  },
   step(back) {
     const from = back ? this.past : this.future, to = back ? this.future : this.past, s = from.pop(); if (!s) return toast(T('x43_nothing'));
+    if (s.op) {
+      const now = taskById(s.row.id), remove = (s.op === 'ins') === back;
+      if (remove ? !now : now) return toast(T('x43_changed'), true);
+      if (remove) s.row = JSON.parse(JSON.stringify(now));
+      this.replay = true; if (remove) deleteTask(now); else insertTask(JSON.parse(JSON.stringify(s.row)), false); this.replay = false; to.push(s); return;
+    }
     const t = taskById(s.id), want = back ? s.before : s.after, have = back ? s.after : s.before;
     if (!t || Object.keys(have).some(k => JSON.stringify(t[k] ?? null) !== JSON.stringify(have[k] ?? null))) return toast(T('x43_changed'), true);   // someone else changed it since
     const patch = JSON.parse(JSON.stringify(want)); Object.assign(t, patch); this.replay = true; queueSave(t.id, patch, 0); this.replay = false; this.remember(t); to.push(s); drawTable();
@@ -7295,12 +7339,19 @@ const BX = {
   views() {
     const all = (prefs.views || {})[this.lid()] || [];
     const put = a => { prefs.views = Object.assign({}, prefs.views, { [this.lid()]: a.slice(-10) }); savePrefs(); };
-    this.pick(T('x43_views'), [...all.map((v, i) => [i, v.n]), ['save', T('x43_view_save')], ['cols', T('x43_cols')], ['reset', T('x43_view_reset')], ...(all.length ? [['del', T('x43_view_del')]] : [])], x => {
+    this.pick(T('x43_views'), [...all.map((v, i) => [i, v.n]), ['save', T('x43_view_save')], ['cols', T('x43_cols')], ['sort', T('x46_sort')], ['reset', T('x43_view_reset')], ...(all.length ? [['del', T('x43_view_del')]] : [])], x => {
       if (x === 'cols') return this.columns();
-      if (x === 'save') return this.ask(T('x43_view_save'), [['name', T('name')]], o => { if (o.name) put(all.filter(v => v.n !== o.name).concat({ n: o.name, hide: this.view().hide, group: this.get('group_' + this.lid(), '') })); });
+      if (x === 'sort') return this.sortPick();
+      if (x === 'save') return this.ask(T('x43_view_save'), [['name', T('name')]], o => { if (o.name) put(all.filter(v => v.n !== o.name).concat({ n: o.name, hide: this.view().hide, group: this.get('group_' + this.lid(), ''), q: state.q || '', sort: this.view().sort || null })); });
       if (x === 'del') return this.pick(T('x43_view_del'), all.map((v, i) => [i, v.n]), i => put(all.filter((_, j) => j !== i)));
       const v = x === 'reset' ? { hide: [], group: '' } : all[x];
-      this.set('view_' + this.lid(), { hide: v.hide || [] }); this.set('group_' + this.lid(), v.group || ''); drawTable();
+      this.set('view_' + this.lid(), { hide: v.hide || [], sort: v.sort || null }); this.set('group_' + this.lid(), v.group || ''); state.q = v.q || ''; const f = $('#tfilter'); if (f) f.value = state.q; drawTable();
+    });
+  },
+  sortPick() {
+    const o = [['', T('x43_none')], ['title', T('c_task')]]; visibleCols().filter(c => c.type !== 'task').forEach(c => o.push([c.id, colName(c)]));
+    this.pick(T('x46_sort'), o.flatMap(([v, n]) => v ? [[v + '|1', n + ' ↑'], [v + '|-1', n + ' ↓']] : [[v, n]]), v => {
+      const [id, dir] = String(v).split('|'); this.set('view_' + this.lid(), Object.assign(this.view(), { sort: id ? { id, dir: +dir } : null })); drawTable();
     });
   },
   scale() {
@@ -7311,14 +7362,14 @@ const BX = {
 
   /* weekly review */
   async week() {
-    const since = Date.now() - 7 * 864e5; let html = '', n = 0;
+    const since = Date.now() - 7 * 864e5; let html = '', n = 0; const hours = Array(24).fill(0);
     for (const l of state.lists) {
       if (l.locked || X44.locked(l.id)) continue;
       let rows = []; try { rows = await allTaskRows(l.id, 'id,title,done,done_at,data'); if (l.enc) rows = await E2E.decRows(l.id, rows); } catch (e) { continue; }
-      const d = rows.filter(r => r.done && r.done_at && Date.parse(r.done_at) >= since); if (!d.length) continue; n += d.length;
+      const d = rows.filter(r => r.done && r.done_at && Date.parse(r.done_at) >= since); if (!d.length) continue; n += d.length; d.forEach(r => hours[new Date(r.done_at).getHours()]++);
       html += `<h4 style="margin:12px 0 4px">${esc(l.title)} (${d.length})</h4><ul style="margin:0 0 0 18px;padding:0">${d.slice(0, 20).map(r => `<li>${esc(rtStrip(r.title).slice(0, 100))}</li>`).join('')}</ul>`;
     }
-    modal(`<h3>${TE('x43_week')}</h3><p>${esc(T('x43_week_n', { n }))}</p><div style="max-height:55vh;overflow:auto">${html}</div><div class="actions"><span class="spacer"></span><button class="btn primary" data-x>${TE('close')}</button></div>`, (m, close) => { $('[data-x]', m).onclick = close; });
+    modal(`<h3>${TE('x43_week')}</h3><p>${esc(T('x43_week_n', { n }))}</p>${n ? `<p class="muted small">${esc(T('x46_best', { h: hours.indexOf(Math.max(...hours)) }))}</p>` : ''}<div style="max-height:55vh;overflow:auto">${html}</div><div class="actions"><span class="spacer"></span><button class="btn primary" data-x>${TE('close')}</button></div>`, (m, close) => { $('[data-x]', m).onclick = close; });
   },
 
   /* calendar file -> rows */
@@ -7427,6 +7478,12 @@ const BX = {
     if (this.on('views')) {
       const hide = new Set(this.view().hide), cols = visibleCols();
       cols.forEach((c, i) => { if (hide.has(c.id)) wrap.querySelectorAll(`table tr > :nth-child(${i + 2})`).forEach(x => { x.style.display = 'none'; }); });
+    }
+    const so = this.on('views') && this.view().sort;
+    if (so && rows.length) {
+      const val = tr => { const t = taskById(tr.dataset.id) || {}, v = so.id === 'title' ? rtStrip(t.title || '') : (t.data || {})[so.id]; return v == null || v === false ? '' : v; };
+      const body = rows[0].parentElement, mark = document.createComment(''), open = rows.filter(tr => !tr.classList.contains('done'));
+      if (open.length) { body.insertBefore(mark, open[0]); open.sort((a, b) => { const x = val(a), y = val(b); return (x === '') - (y === '') || so.dir * String(x).localeCompare(String(y), prefs.lang, { numeric: true }); }).forEach(tr => body.insertBefore(tr, mark)); rows.splice(0, rows.length, ...body.querySelectorAll('tr[data-id]')); mark.remove(); }
     }
     let asleep = 0;
     if (this.on('snooze')) rows.forEach(tr => { const t = taskById(tr.dataset.id), d = t && t.data && t.data._snz; if (d && d > todayStr() && !t.done) { asleep++; if (!this.showAsleep) tr.style.display = 'none'; else tr.classList.add('bxsnz'); } });
@@ -7547,8 +7604,12 @@ const X44 = {
   async devices() {
     const r = await sb.from('user_devices').select('device_id,label,created_at,last_seen').order('last_seen', { ascending: false });
     if (r.error) return toast(T('y44_need_sql'), true);
-    this.box(T('y44_devices'), `<p class="muted small">${TE('y44_dev_hint')}</p>${(r.data || []).map(d => `<div class="row"><div class="grow">${esc(d.label)} ${d.device_id === this.did() ? `<b>(${TE('y44_this')})</b>` : ''}<div class="muted small">${esc(new Date(d.last_seen).toLocaleString(prefs.lang))}</div></div>${d.device_id === this.did() ? '' : `<button class="btn small" data-rm="${esc(d.device_id)}">${TE('delete')}</button>`}</div>`).join('')}`, (m, close) => {
-      m.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { const x = await sb.from('user_devices').delete().eq('device_id', b.dataset.rm); if (x.error) return toast(errText(x.error), true); b.closest('.row').remove(); });
+    this.box(T('y44_devices'), `<p class="muted small">${TE('y44_dev_hint')}</p>${(r.data || []).map(d => `<div class="row"><div class="grow">${esc(d.label)} ${d.device_id === this.did() ? `<b>(${TE('y44_this')})</b>` : ''}<div class="muted small">${esc(new Date(d.last_seen).toLocaleString(prefs.lang))}</div></div>${d.device_id === this.did() ? '' : `<button class="btn small" data-rm="${esc(d.device_id)}">${TE('x46_logout')}</button>`}</div>`).join('')}`, (m, close) => {
+      m.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+        let x = await sb.rpc('device_logout', { did: b.dataset.rm }); const real = !x.error && x.data === true;
+        if (x.error) x = await sb.from('user_devices').delete().eq('device_id', b.dataset.rm);
+        if (x.error) return toast(errText(x.error), true); b.closest('.row').remove(); toast(T(real ? 'x46_out' : 'x46_out_no'));
+      });
     });
   },
 
@@ -7582,17 +7643,18 @@ const X44 = {
     try {
       const ch = sb.channel('pres-' + l.id, { config: { presence: { key: state.user.id } } });
       this.ch = ch;
-      ch.on('presence', { event: 'sync' }, () => { this.others = Object.entries(ch.presenceState()).filter(([k]) => k !== state.user.id).map(([u, a]) => ({ u, t: a[a.length - 1] && a[a.length - 1].t })); this.paintPresence(); })
-        .subscribe(s => { if (s === 'SUBSCRIBED') ch.track({ t: this.at }); });
+      ch.on('presence', { event: 'sync' }, () => { this.others = Object.entries(ch.presenceState()).filter(([k]) => k !== state.user.id).map(([u, a]) => ({ u, t: a[a.length - 1] && a[a.length - 1].t, c: a[a.length - 1] && a[a.length - 1].c })); this.paintPresence(); })
+        .subscribe(s => { if (s === 'SUBSCRIBED') ch.track({ t: this.at, c: this.cell }); });
     } catch (e) { this.ch = null; }
   },
   leave() { if (this.ch) { try { sb.removeChannel(this.ch); } catch (e) {} } this.ch = null; this.chList = null; this.others = []; this.at = null; },
-  focus(id) { if (this.ch && id !== this.at) { this.at = id; try { this.ch.track({ t: id }); } catch (e) {} } },
+  cell: '', focus(id, c = '') { if (this.ch && (id !== this.at || c !== this.cell)) { this.at = id; this.cell = c; try { this.ch.track({ t: id, c }); } catch (e) {} } },
   paintPresence() {
-    document.querySelectorAll('.y44who').forEach(e => e.remove()); document.querySelectorAll('tr.y44busy').forEach(e => e.classList.remove('y44busy'));
+    document.querySelectorAll('.y44who').forEach(e => e.remove()); document.querySelectorAll('tr.y44busy').forEach(e => e.classList.remove('y44busy')); document.querySelectorAll('td.x46cell').forEach(e => e.classList.remove('x46cell'));
     this.others.forEach(o => {
       const tr = o.t && document.querySelector(`#sheetWrap tr[data-id="${CSS.escape(o.t)}"]`); if (!tr) return;
       tr.classList.add('y44busy');
+      if (/^[\w-]+$/.test(o.c || '')) { const el = tr.querySelector(`[data-cf="${o.c}"],[data-f="${o.c}"]`); if (el) el.closest('td').classList.add('x46cell'); }
       const td = tr.querySelector('textarea[data-f="title"]')?.closest('td') || tr.cells[1]; if (td) td.insertAdjacentHTML('beforeend', `<span class="y44who y44chip">${esc(personName(o.u))}</span>`);
     });
   },
@@ -7694,10 +7756,15 @@ const X44 = {
 
   /* does the database have everything this version needs? */
   async check() {
-    const tables = ['profiles', 'lists', 'list_members', 'tasks', 'notifications', 'trash', 'task_history', 'task_comments', 'comment_reactions', 'account_deletions', 'access_requests', 'user_devices', 'list_access_log', 'list_webhooks', 'api_keys', 'calendar_feeds'];
+    const tables = ['profiles', 'lists', 'list_members', 'tasks', 'notifications', 'trash', 'task_history', 'task_comments', 'comment_reactions', 'account_deletions', 'access_requests', 'user_devices', 'list_access_log', 'list_webhooks', 'api_keys', 'calendar_feeds', 'team_shared'];
     const res = [];
     for (const t of tables) { const r = await sb.from(t).select('*', { head: true, count: 'exact' }).limit(1); const e = r.error && (r.error.message || r.error.code || ''); res.push([t, !e || /permission denied/i.test(e)]); }
-    this.box(T('y44_check'), `<p>${esc(res.every(x => x[1]) ? T('y44_check_ok') : T('y44_check_bad'))}</p><div style="max-height:45vh;overflow:auto">${res.map(([t, ok]) => `<div class="row"><div class="grow">${t}</div><b>${ok ? 'OK' : TE('y44_missing')}</b></div>`).join('')}</div>`);
+    const need = ['create_enc_list', 'share_with_username', 'join_list_by_token', 'register_device', 'log_access', 'api_key_create', 'calendar_feed', 'device_logout', 'db_stats'];
+    const f = await sb.rpc('app_functions');
+    if (f.error) res.push(['app_functions()', false]); else { const have = new Set((f.data || []).map(x => typeof x === 'string' ? x : x.app_functions)); need.forEach(n => res.push([n + '()', have.has(n)])); }
+    const st = await sb.rpc('db_stats');
+    const size = st.data ? `<p class="muted small">${esc(T('x46_db', { mb: (st.data.bytes / 1048576).toFixed(1), l: st.data.lists, r: st.data.rows }))}</p>` : '';
+    this.box(T('y44_check'), `${size}<p>${esc(res.every(x => x[1]) ? T('y44_check_ok') : T('y44_check_bad'))}</p><div style="max-height:45vh;overflow:auto">${res.map(([t, ok]) => `<div class="row"><div class="grow">${t}</div><b>${ok ? 'OK' : TE('y44_missing')}</b></div>`).join('')}</div>`);
   },
 
   /* a short overview once a day or once a week */
@@ -7772,7 +7839,7 @@ const X44 = {
   },
   paintMoves() { document.documentElement.classList.toggle('y44moves', !!this.p('moves')); }
 };
-document.addEventListener('focusin', e => { const tr = e.target.closest && e.target.closest('#sheetWrap tr[data-id]'); if (tr) X44.focus(tr.dataset.id); });
+document.addEventListener('focusin', e => { const tr = e.target.closest && e.target.closest('#sheetWrap tr[data-id]'); if (tr) X44.focus(tr.dataset.id, e.target.dataset.cf || e.target.dataset.f || (e.target.closest('td')?.querySelector('textarea[data-f],[data-cf]')?.dataset.cf) || ''); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-relc]'); if (!b) return; const tr = b.closest('[data-id]'), t = tr && taskById(tr.dataset.id); if (!t) return; e.preventDefault(); if (b.dataset.go) { const v = t.data[b.dataset.relc]; if (v) location.hash = '#/list/' + v.l; } else X44.relPick(t, b.dataset.relc); });
 window.addEventListener('hashchange', () => { if (!/^#\/?list\//.test(location.hash)) { X44.leave(); X44.open.clear(); } X44.rel.clear(); });
 setInterval(() => { if (!state.ready || !state.user) return; X44.register(); X44.paintMoves(); if (/^#?\/?$/.test(location.hash)) X44.summary(); }, 4000);
@@ -7894,6 +7961,276 @@ const X45 = {
   }
 };
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ans]'); if (!b) return; const tr = b.closest('[data-id]'), t = tr && taskById(tr.dataset.id); if (t) X45.answer(t, b.dataset.ans === '1'); });
+
+/* ---------- Round 46: rollup, attachments, planners, habits, split view, sidebar, pen notes, one-hand, hidden rows, team sharing ---------- */
+const X46 = {
+  ymd: d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'),
+  day(n) { const d = new Date(); d.setDate(d.getDate() + n); return this.ymd(d); },
+  dayName: k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString(prefs.lang, { weekday: 'short', day: 'numeric', month: 'numeric' }); },
+  plain: t => rtStrip(t.title || '').slice(0, 80) || '…',
+  dueCol: () => (state.cur.columns || []).find(c => c.type === 'due'),
+  canEdit: () => state.role !== 'view',
+
+  /* 24: progress of the list a relation points to */
+  roll: new Map(), rollBusy: new Set(),
+  rollup(lid) {
+    const c = this.roll.get(lid); if (c && Date.now() - c.at < 60000) return c;
+    if (!this.rollBusy.has(lid) && state.lists.some(l => l.id === lid && !l.locked) && !X44.locked(lid)) {
+      this.rollBusy.add(lid);
+      allTaskRows(lid, 'id,done').then(r => { this.roll.set(lid, { at: Date.now(), done: r.filter(x => x.done).length, all: r.length }); this.rollBusy.delete(lid); drawTable(); }).catch(() => this.rollBusy.delete(lid));
+    }
+    return c;
+  },
+
+  /* 25: files stay on this device (IndexedDB), links travel with the row. Nothing is uploaded */
+  db() { return this._db || (this._db = new Promise((res, rej) => { const r = indexedDB.open('tpc2do_att', 1); r.onupgradeneeded = () => r.result.createObjectStore('f', { keyPath: 'id' }).createIndex('task', 'task'); r.onsuccess = () => res(r.result); r.onerror = () => { this._db = null; rej(r.error); }; })); },
+  async store(mode, fn) { const db = await this.db(); return new Promise((res, rej) => { const tx = db.transaction('f', mode), q = fn(tx.objectStore('f')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); }); },
+  has: new Set(), hasRead: false,
+  async readHas() { if (this.hasRead) return; this.hasRead = true; try { const a = await this.store('readonly', s => s.getAll()); a.forEach(x => this.has.add(x.task)); if (a.length) drawTable(); } catch (e) {} },
+  async attach(t) {
+    const files = await this.store('readonly', s => s.index('task').getAll(t.id)).catch(() => []), links = (t.data && t.data._att) || [];
+    X44.box(T('x46_att'), `<p class="muted small">${TE('x46_att_hint')}</p>${files.map(f => `<div class="row"><div class="grow"><a href="#" data-open="${esc(f.id)}">${esc(f.name)}</a> <span class="muted small">${Math.ceil(f.blob.size / 1024)} KB</span></div><button type="button" class="btn small" data-del="${esc(f.id)}">${TE('delete')}</button></div>`).join('')}${links.map((u, i) => `<div class="row"><div class="grow"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.slice(0, 60))}</a></div><button type="button" class="btn small" data-unl="${i}">${TE('delete')}</button></div>`).join('')}
+      <label>${TE('x46_att_file')}<input type="file" id="attF"></label><label>${TE('x46_att_link')}<input type="url" id="attL" placeholder="https://"></label>`, (m, close) => {
+      const again = () => { close(); drawTable(); this.attach(t); };
+      m.querySelectorAll('[data-open]').forEach(a => a.onclick = e => { e.preventDefault(); const f = files.find(x => x.id === a.dataset.open), u = URL.createObjectURL(f.blob), l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); });
+      m.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await this.store('readwrite', s => s.delete(b.dataset.del)); if (files.length === 1) this.has.delete(t.id); again(); });
+      m.querySelectorAll('[data-unl]').forEach(b => b.onclick = () => { BX.setData(t, '_att', links.length > 1 ? links.filter((_, i) => i !== +b.dataset.unl) : null); again(); });
+      $('#attF', m).onchange = async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 10e6) return toast(T('x46_att_big'), true); try { await this.store('readwrite', s => s.put({ id: uuid(), task: t.id, name: f.name, blob: f })); this.has.add(t.id); again(); } catch (er) { toast(errText(er), true); } };
+      $('#attL', m).onkeydown = e => { if (e.key !== 'Enter') return; const u = e.target.value.trim(); if (!/^https?:\/\//i.test(u)) return toast(T('x46_att_bad'), true); BX.setData(t, '_att', links.concat(u.slice(0, 500)).slice(-10)); again(); };
+    });
+  },
+
+  /* 76: put open tasks on the days of the week */
+  week() {
+    const dc = this.dueCol(); if (!dc) return toast(T('x46_need_due'), true);
+    let off = 0, sel = null;
+    X44.box(T('x46_week'), `<p class="muted small">${TE('x46_week_hint')}</p><div class="x46nav"><button type="button" class="btn small" data-w="-1">‹</button><button type="button" class="btn small" data-w="1">›</button></div><div class="x46week" id="wk"></div>`, (m) => {
+      const move = (id, k) => { const t = taskById(id); if (!t) return; sel = null; BX.setData(t, dc.id, k || null); draw(); };
+      const draw = () => {
+        const mon = off * 7 - (new Date().getDay() + 6) % 7, days = [...Array(7)].map((_, i) => this.day(mon + i)), open = state.tasks.filter(t => !t.done);
+        const card = t => `<button type="button" class="x46card ${sel === t.id ? 'sel' : ''}" draggable="true" data-t="${t.id}">${esc(this.plain(t))}</button>`;
+        const col = (k, name, a) => `<div class="x46day ${k === this.day(0) ? 'now' : ''}" data-d="${k}"><b>${esc(name)}</b>${a.map(card).join('')}</div>`;
+        $('#wk', m).innerHTML = col('', T('x46_unplanned'), open.filter(t => !days.includes((t.data || {})[dc.id]))) + days.map(k => col(k, this.dayName(k), open.filter(t => (t.data || {})[dc.id] === k))).join('');
+        m.querySelectorAll('[data-t]').forEach(b => { b.ondragstart = e => e.dataTransfer.setData('text/plain', b.dataset.t); b.onclick = e => { e.stopPropagation(); sel = sel === b.dataset.t ? null : b.dataset.t; draw(); }; });
+        m.querySelectorAll('[data-d]').forEach(d => { d.ondragover = e => e.preventDefault(); d.ondrop = e => { e.preventDefault(); move(e.dataTransfer.getData('text/plain'), d.dataset.d); }; d.onclick = () => { if (sel) move(sel, d.dataset.d); }; });
+      };
+      m.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { off += +b.dataset.w; draw(); });
+      draw();
+    });
+  },
+
+  /* 77: time blocks for one day */
+  dayPlan() {
+    let day = this.day(0);
+    X44.box(T('x46_day'), `<input type="date" id="dpD" value="${day}" aria-label="${TE('x46_day')}"><div id="dpL" style="max-height:55vh;overflow:auto"></div>`, (m) => {
+      const draw = () => {
+        const a = state.tasks.filter(t => t.data && t.data._plan && t.data._plan.d === day).sort((x, y) => x.data._plan.from.localeCompare(y.data._plan.from));
+        const free = state.tasks.filter(t => !t.done && !a.includes(t));
+        $('#dpL', m).innerHTML = a.map(t => `<div class="row"><b style="width:105px">${esc(t.data._plan.from)}–${esc(this.end(t.data._plan))}</b><div class="grow">${t.done ? '✓ ' : ''}${esc(this.plain(t))}</div><button type="button" class="btn small" data-x1="${t.id}">${TE('delete')}</button></div>`).join('')
+          + `<div class="row wrapx"><select id="dpT" class="grow">${free.map(t => `<option value="${t.id}">${esc(this.plain(t))}</option>`).join('')}</select><input type="time" id="dpF" value="09:00" style="width:auto" aria-label="${TE('col_time')}"><input type="number" id="dpM" value="60" min="5" max="720" step="5" style="width:80px" aria-label="${TE('x43_minutes')}"><button type="button" class="btn small primary" id="dpAdd">${TE('x46_add')}</button></div>`;
+        m.querySelectorAll('[data-x1]').forEach(b => b.onclick = () => { const t = taskById(b.dataset.x1); if (t) BX.setData(t, '_plan', null); draw(); });
+        $('#dpAdd', m).onclick = () => { const t = taskById($('#dpT', m).value), from = $('#dpF', m).value; if (!t || !from) return; BX.setData(t, '_plan', { d: day, from, min: Math.min(720, Math.max(5, +$('#dpM', m).value || 60)) }); draw(); };
+      };
+      $('#dpD', m).onchange = e => { day = e.target.value || day; draw(); };
+      draw();
+    });
+  },
+  end(p) { const [h, m] = p.from.split(':').map(Number), x = Math.min(1439, h * 60 + m + p.min); return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); },
+
+  /* 89: habit view, one row per habit, the last 14 days */
+  streak(a) { const s = new Set(a); let n = 0, i = s.has(this.day(0)) ? 0 : -1; while (s.has(this.day(i))) { n++; i--; } return n; },
+  habits() {
+    X44.box(T('x46_habit'), `<p class="muted small">${TE('x46_habit_hint')}</p><div style="overflow:auto;max-height:60vh"><table class="x46hab" id="hab"></table></div>`, (m) => {
+      const draw = () => {
+        const days = [...Array(14)].map((_, i) => this.day(i - 13));
+        $('#hab', m).innerHTML = `<tr><th></th>${days.map(k => `<th>${+k.slice(8)}</th>`).join('')}<th>${TE('x46_chain')}</th></tr>` + state.tasks.filter(t => !t.done).map(t => {
+          const a = (t.data && t.data._hab) || [];
+          return `<tr><th>${esc(this.plain(t))}</th>${days.map(k => `<td><button type="button" class="x46dot ${a.includes(k) ? 'on' : ''}" data-h="${t.id}" data-k="${k}" aria-pressed="${a.includes(k)}" aria-label="${esc(this.plain(t) + ' ' + this.dayName(k))}"></button></td>`).join('')}<td><b>${this.streak(a)}</b></td></tr>`;
+        }).join('');
+        m.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const t = taskById(b.dataset.h); if (!t || !this.canEdit()) return; let a = (t.data && t.data._hab) || []; a = a.includes(b.dataset.k) ? a.filter(x => x !== b.dataset.k) : a.concat(b.dataset.k).sort().slice(-400); BX.setData(t, '_hab', a.length ? a : null); draw(); });
+      };
+      draw();
+    });
+  },
+
+  /* 113: list left, details right (wide screens and unfolded phones) */
+  sel: null,
+  split() {
+    let p = $('#x46pane'); const on = BX.on('split') && window.innerWidth >= 700 && state.cur && /^#\/list\//.test(location.hash), t = on && taskById(this.sel);
+    document.body.classList.toggle('x46split', !!t);
+    if (!t) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement('aside'); p.id = 'x46pane'; document.body.appendChild(p); }
+    if (p.contains(document.activeElement)) return;
+    const ro = !this.canEdit() || rowLocked(t) || permNoEdit(t) ? 'readonly' : '';
+    p.innerHTML = `<div class="row"><b class="grow">${TE('x46_details')}</b><button type="button" class="icon" data-c aria-label="${TE('close')}">✕</button></div><label>${TE('y44_a_task')}<textarea data-p="title" rows="3" ${ro}>${esc(t.title || '')}</textarea></label><label>${TE('y44_a_notes')}<textarea data-p="notes" rows="10" ${ro}>${esc(t.notes || '')}</textarea></label>${stOf(t).map(s => `<div class="small">${s.d ? '✓' : '○'} ${esc(s.t)}</div>`).join('')}`;
+    $('[data-c]', p).onclick = () => { this.sel = null; this.split(); };
+    p.querySelectorAll('[data-p]').forEach(el => el.onchange = () => { const x = taskById(t.id); if (!x) return; x[el.dataset.p] = el.value; queueSave(x.id, { [el.dataset.p]: el.value }, 0); el.blur(); drawTable(); });
+  },
+
+  /* 114: all lists in a bar on the left */
+  sidebar() {
+    let s = $('#x46side'); const on = BX.on('sidebar') && window.innerWidth >= 900 && !!state.user && !EMBED && state.lists.length;
+    document.body.classList.toggle('x46bar', !!on);
+    if (!on) { if (s) s.remove(); return; }
+    if (!s) { s = document.createElement('nav'); s.id = 'x46side'; s.setAttribute('aria-label', T('my_lists')); document.body.appendChild(s); }
+    const html = `<a href="#/">${TE('my_lists')}</a>` + state.lists.map(l => `<a href="#/list/${l.id}" class="${state.cur && location.hash === '#/list/' + l.id ? 'on' : ''}">${esc(l.title)}</a>`).join('');
+    if (s.dataset.sig !== html) { s.innerHTML = html; s.dataset.sig = html; }
+  },
+
+  /* 115: pen notes as short point lists inside the row (encrypted with it) */
+  svg(st, w = 90) { return `<svg class="x46ink" viewBox="0 0 600 300" width="${w}" height="${w / 2}" aria-hidden="true">${st.map(a => { let d = ''; for (let i = 0; i < a.length; i += 2) d += (i ? 'L' : 'M') + (+a[i]) + ' ' + (+a[i + 1]); return `<path d="${d}${a.length === 2 ? 'l1 0' : ''}"/>`; }).join('')}</svg>`; },
+  ink(t) {
+    const st = JSON.parse(JSON.stringify((t.data && t.data._ink) || []));
+    X44.box(T('x46_ink'), `<canvas id="inkC" width="600" height="300" class="x46pad" aria-label="${TE('x46_ink')}"></canvas>`, (m, close) => {
+      const c = $('#inkC', m), g = c.getContext('2d'); let cur = null;
+      const draw = () => { g.clearRect(0, 0, 600, 300); g.lineWidth = 2.5; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = getComputedStyle(m).color; st.forEach(a => { g.beginPath(); g.moveTo(a[0], a[1]); for (let i = 0; i < a.length; i += 2) g.lineTo(a[i] + .1, a[i + 1]); g.stroke(); }); };
+      const at = e => { const r = c.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * 600 / r.width), Math.round((e.clientY - r.top) * 300 / r.height)]; };
+      c.onpointerdown = e => { e.preventDefault(); c.setPointerCapture(e.pointerId); cur = at(e); st.push(cur); draw(); };
+      c.onpointermove = e => { if (!cur) return; const p = at(e); if (Math.hypot(p[0] - cur[cur.length - 2], p[1] - cur[cur.length - 1]) > 3 && cur.length < 2000) { cur.push(...p); draw(); } };
+      c.onpointerup = c.onpointercancel = () => { cur = null; };
+      $('[data-undo]', m).onclick = () => { st.pop(); draw(); };
+      $('[data-ok]', m).onclick = () => { if (JSON.stringify(st).length > 40000) return toast(T('x46_ink_big'), true); close(); BX.setData(t, '_ink', st.length ? st : null); };
+      draw();
+    }, `<button class="btn small" data-undo>${TE('undo')}</button><button class="btn primary" data-ok>${TE('save')}</button>`);
+  },
+
+  /* 94: rows only certain people see (enforced by the database) */
+  async hide(t) {
+    if (state.peopleFor !== state.cur.id) await loadPeople(state.cur);
+    const me = state.user.id, people = (state.people || []).filter(p => p.id !== me), on = new Set(t.visible_to || []);
+    if (!people.length) return toast(T('x46_vis_alone'), true);
+    X44.box(T('x46_vis'), `<p class="muted small">${TE('x46_vis_hint')}</p>${people.map(p => `<label class="check"><input type="checkbox" data-p="${p.id}" ${!t.visible_to || on.has(p.id) ? 'checked' : ''}>${esc(p.username)}</label>`).join('')}`, (m, close) => {
+      $('[data-ok]', m).onclick = async () => {
+        const boxes = [...m.querySelectorAll('[data-p]')], sel = boxes.filter(b => b.checked).map(b => b.dataset.p), v = sel.length === boxes.length ? null : [me, ...sel];
+        const r = await sb.from('tasks').update({ visible_to: v }).eq('id', t.id); if (r.error) return toast(T('x46_need_sql'), true);
+        t.visible_to = v; close(); drawTable();
+      };
+    }, `<button class="btn primary" data-ok>${TE('save')}</button>`);
+  },
+
+  /* 102: labels and list templates for a team */
+  async team() {
+    const r = await sb.from('teams').select('id,name').order('name'); if (r.error || !(r.data || []).length) return toast(T('x46_no_team'), true);
+    let tid = r.data[0].id;
+    X44.box(T('x46_team'), `<p class="muted small">${TE('x46_team_hint')}</p><select id="tsT" aria-label="Team">${r.data.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><div id="tsL" style="max-height:45vh;overflow:auto"></div>`, (m, close) => {
+      const draw = async () => {
+        const q = await sb.from('team_shared').select('id,kind,name,data').eq('team_id', tid).order('name'); if (q.error) return toast(T('x46_need_sql'), true);
+        $('#tsL', m).innerHTML = (q.data || []).map((x, i) => `<div class="row"><div class="grow">${ico(x.kind === 'label' ? 'tag' : 'copy', 15)} ${esc(x.name)}</div><button type="button" class="btn small" data-use="${i}">${TE(x.kind === 'label' ? 'x46_take' : 'x46_new')}</button><button type="button" class="btn small" data-rm="${x.id}">${TE('delete')}</button></div>`).join('') || `<p class="muted">${TE('y44_none')}</p>`;
+        m.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { await sb.from('team_shared').delete().eq('id', b.dataset.rm); draw(); });
+        m.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
+          const x = q.data[+b.dataset.use];
+          if (x.kind === 'label') { const n = cleanLabels([x.name])[0]; if (!n) return; prefs.labelDefs = (prefs.labelDefs || []).filter(d => d.n !== n).concat({ n, e: String(x.data.e || '').slice(0, 8) }); savePrefs(); return toast(T('x43_saved')); }
+          close(); const l = await createList(x.name, {}); if (!l) return;
+          const cols = Array.isArray(x.data.cols) ? x.data.cols : []; if (cols.length) await setColumnsFor(l, cols);
+          await insertRowsFor(l, (x.data.rows || []).slice(0, 300).map((title, i) => ({ id: uuid(), list_id: l.id, position: i + 1, done: false, title: String(title), notes: '', data: {} })));
+          location.hash = '#/list/' + l.id;
+        });
+      };
+      const add = async (kind, name, data) => { const x = await sb.from('team_shared').insert({ team_id: tid, kind, name: name.slice(0, 60), data }); if (x.error) return toast(errText(x.error), true); draw(); };
+      $('#tsT', m).onchange = e => { tid = e.target.value; draw(); };
+      $('[data-tpl]', m).onclick = () => add('template', state.cur.title, { cols: state.cur.columns || [], rows: state.tasks.filter(t => !t.visible_to).sort((a, b) => a.position - b.position).map(t => t.title).slice(0, 300) });
+      $('[data-lab]', m).onclick = async () => { const a = prefs.labelDefs || []; for (const d of a.slice(0, 30)) await sb.from('team_shared').insert({ team_id: tid, kind: 'label', name: d.n, data: { e: d.e || '' } }); draw(); };
+      draw();
+    }, `<button class="btn small" data-tpl>${TE('x46_share_list')}</button><button class="btn small" data-lab>${TE('x46_share_labels')}</button>`);
+  },
+
+  /* 82: a due time remembers the zone it was typed in */
+  zone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+  here(day, time, tz) {
+    try {
+      const want = Date.parse(day + 'T' + time + ':00Z'), f = new Intl.DateTimeFormat('en-CA', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const wall = ms => { const p = Object.fromEntries(f.formatToParts(ms).map(x => [x.type, x.value])); return Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00Z`); };
+      let ms = want - (wall(want) - want); ms += want - wall(ms);
+      return new Date(ms).toLocaleString(prefs.lang, { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  },
+
+  /* 29: titles under video links, via noembed.com (opt-in with the previews) */
+  titles: new Map(),
+  title(u) {
+    if (!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|vimeo\.com|soundcloud\.com)\//i.test(u)) return '';
+    if (this.titles.has(u)) return this.titles.get(u);
+    this.titles.set(u, '');
+    fetch('https://noembed.com/embed?url=' + encodeURIComponent(u), { referrerPolicy: 'no-referrer' }).then(r => r.json()).then(j => { if (j && j.title) { this.titles.set(u, String(j.title).slice(0, 120)); drawTable(); } }).catch(() => {});
+    return '';
+  },
+
+  rowItems(t) {
+    const a = [], add = (k, icon, fn) => a.push({ ic: '', av: ico(icon, 16), k, fn });
+    if (BX.on('attach')) add('x46_att', 'link', () => this.attach(t));
+    if (!this.canEdit() || rowLocked(t) || permNoEdit(t)) return a;
+    if (BX.on('ink')) add('x46_ink', 'pencil', () => this.ink(t));
+    if (X44.cloud(state.cur) && canManage(state.role) && (state.people || []).length > 1) add('x46_vis', 'eye', () => this.hide(t));
+    return a;
+  },
+  listItems() {
+    const a = [], add = (k, icon, fn) => a.push({ ic: '', av: ico(icon, 16), k, fn });
+    if (BX.on('planner') && this.canEdit()) add('x46_week', 'calendar', () => this.week());
+    if (BX.on('dayplan') && this.canEdit()) add('x46_day', 'today', () => this.dayPlan());
+    if (BX.on('habit')) add('x46_habit', 'check', () => this.habits());
+    if (X44.cloud(state.cur) && !state.cur.locked) add('x46_team', 'user', () => this.team());
+    if (a.length) a.unshift('-');
+    return a;
+  },
+
+  after(wrap) {
+    const l = state.cur; if (!l) return;
+    if (BX.on('attach')) this.readHas();
+    const rel = BX.on('rollup') ? (l.columns || []).filter(c => c.type === 'rel' && !c.hidden) : [], dc = this.dueCol(), tz = this.zone();
+    wrap.querySelectorAll('tbody tr[data-id]').forEach(tr => {
+      const t = taskById(tr.dataset.id); if (!t) return; const d = t.data || {};
+      const td = tr.querySelector('textarea[data-f="title"]')?.closest('td');
+      const chip = html => { if (td) td.insertAdjacentHTML('beforeend', `<span class="y44chip">${html}</span>`); };
+      rel.forEach(c => { const v = d[c.id], r = v && v.l && this.rollup(v.l); if (r) chip(esc(T('prog', { done: r.done, total: r.all }))); });
+      if (BX.on('attach') && (this.has.has(t.id) || d._att)) chip(ico('link', 12));
+      if (BX.on('ink') && Array.isArray(d._ink)) chip(this.svg(d._ink));
+      if (t.visible_to) chip(ico('eye', 12) + ' ' + TE('x46_vis_some'));
+      if (dc && dc.time && d[dc.id] && d[dc.id + '_t'] && d[dc.id + '_tz'] && d[dc.id + '_tz'] !== tz) { const h = this.here(d[dc.id], d[dc.id + '_t'], d[dc.id + '_tz']); if (h) chip(esc(T('x46_here', { t: h }))); }
+      if (X44.p('thumbs')) (l.columns || []).filter(c => c.type === 'link' && !c.hidden).forEach(c => { const s = this.title(linkOf(d[c.id])), inp = s && tr.querySelector(`input[data-cf="${c.id}"]`); if (inp) inp.closest('td').insertAdjacentHTML('beforeend', `<div class="muted small">${esc(s)}</div>`); });
+    });
+    this.split();
+  },
+
+  /* 111 + 130 + 132 */
+  paint() {
+    const h = document.documentElement.classList, p = k => !!X44.p(k);
+    h.toggle('x46big', p('big')); h.toggle('x46calm_list', p('calm_list')); h.toggle('x46calm_win', p('calm_win')); h.toggle('x46calm_msg', p('calm_msg'));
+    h.toggle('x46hand', BX.on('onehand'));
+    this.sidebar();
+  },
+  SOUNDS: { classic: null, soft: ['sine', [[392, 0, .14], [523, .09, .24]], [[523, 0, .22], [784, .16, .4]]], wood: ['triangle', [[220, 0, .06], [330, .05, .07]], [[262, 0, .09], [392, .1, .12]]], arcade: ['square', [[523, 0, .05], [1046, .05, .08]], [[659, 0, .08], [988, .08, .08], [1319, .16, .2]]], bell: ['sine', [[1568, 0, .35]], [[1047, 0, .5], [1319, .1, .5], [1568, .2, .7]]] },
+  panel() {
+    const sec = $('section[data-sk="more"]'); if (!sec) return;
+    const c = k => `<label class="check"><input type="checkbox" data-x46="${k}" ${X44.p(k) ? 'checked' : ''}>${TE('x46_o_' + k)}</label>`;
+    sec.insertAdjacentHTML('beforeend', `<label>${TE('x46_sound')} <select id="x46snd" style="width:auto">${Object.keys(this.SOUNDS).map(k => `<option value="${k}" ${(X44.p('snd') || 'classic') === k ? 'selected' : ''}>${TE('x46_s_' + k)}</option>`).join('')}</select></label>${['big', 'calm_list', 'calm_win', 'calm_msg', 'mdsync'].map(c).join('')}`);
+    $('#x46snd').onchange = e => { X44.set('snd', e.target.value); blip('tick'); };
+    sec.querySelectorAll('[data-x46]').forEach(b => b.onchange = () => { X44.set(b.dataset.x46, b.checked); this.paint(); });
+  },
+
+  /* 125: keep .md files next to the live backup up to date */
+  async mdSync(dir, data) {
+    if (!X44.p('mdsync') || !dir.getDirectoryHandle) return;
+    try {
+      const sub = await dir.getDirectoryHandle('markdown', { create: true }), used = new Set();
+      for (const l of state.lists) {
+        if (l.locked || X44.locked(l.id)) continue;
+        let r = await allTaskRows(l.id, 'id,list_id,title,notes,done,position,data'); if (l.enc) r = await E2E.decRows(l.id, r);
+        let n = String(l.title).replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'list', name = n, i = 2; while (used.has(name.toLowerCase())) name = n + ' ' + i++; used.add(name.toLowerCase());
+        const md = `# ${l.title}\n\n` + r.sort((a, b) => a.position - b.position).map(t => `- [${t.done ? 'x' : ' '}] ${rtStrip(t.title || '')}` + (t.notes ? '\n' + rtStrip(t.notes).split('\n').map(x => '      ' + x).join('\n') : '')).join('\n') + '\n';
+        const w = await (await sub.getFileHandle(name + '.md', { create: true })).createWritable(); await w.write(md); await w.close();
+      }
+    } catch (e) {}
+  }
+};
+document.addEventListener('focusin', e => { const tr = e.target.closest && e.target.closest('#sheetWrap tr[data-id]'); if (tr && BX.on('split') && tr.dataset.id !== X46.sel) { X46.sel = tr.dataset.id; X46.split(); } });
+document.addEventListener('change', e => {                          // remember the time zone of a due time
+  const el = e.target; if (!el.matches || !el.matches('#sheetWrap input[type="time"][data-cf]')) return;
+  const t = taskById(el.closest('[data-id]').dataset.id), cid = el.dataset.cf.replace(/_t$/, ''); if (!t) return;
+  setTimeout(() => BX.setData(t, cid + '_tz', el.value ? X46.zone() : null), 50);
+});
+window.addEventListener('hashchange', () => { X46.sel = null; setTimeout(() => { X46.split(); X46.sidebar(); }, 100); });
+window.addEventListener('resize', () => { X46.split(); X46.sidebar(); });
+setInterval(() => { if (state.ready) X46.paint(); }, 2000);
 
 /* ---------- Custom columns ---------- */
 const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', place: 'ty_place', rel: 'ty_rel', birthday: 'ty_bday', goal: 'ty_goal' };
@@ -8274,6 +8611,7 @@ function csvItems() {
   items.push(...BX.listItems());
   items.push(...X44.listItems());
   items.push(...X45.listItems());
+  items.push(...X46.listItems());
   return items;
 }
 
@@ -9326,6 +9664,7 @@ const LB = {
       if (old) { try { old = await this.openOld(old); } catch (e) { if (e.code === 'pw') { return this.nag(T('lb_need_pw'), T('lb_enter'), async () => { const p = await askText(T('lb_title'), T('lb_pw')); if (p) { this.pw = p; this.run(true); } }); } if (e.code === 'wrongpw') { this.pw = null; toast(T('lb_wrong_pw'), true); return; } toast(T('lb_bad_file'), true); return; } }
       const merged = this.merge(old, cur), out = c.enc ? await this.seal(merged, this.pw) : merged;
       const fh = await h.getFileHandle(this.FILE, { create: true }), w = await fh.createWritable(); await w.write(JSON.stringify(out)); await w.close();
+      if (!c.enc) await X46.mdSync(h, out);
       try { localStorage.setItem(this.D, JSON.stringify({ lists: [], tasks: [] })); localStorage.setItem(this.L, new Date().toISOString()); } catch (e) {}
       if (st) st.textContent = this.lastText(); if (manual) toast(T('lb_ok'));
     } catch (e) { if (manual || (e && e.name !== 'NotAllowedError')) toast(T('lb_fail', { msg: errText(e) }), true); }
@@ -9645,10 +9984,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.29-r45';
+const APP_VERSION = '2026.12.30-r46';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.30-r46', ['cl46a', 'cl46b', 'cl46c']],
     ['2026.12.29-r45', ['cl45a', 'cl45b', 'cl45c']],
     ['2026.12.29-r44', ['cl44a', 'cl44b', 'cl44c']],
     ['2026.12.28-r43', ['cl43a', 'cl43b', 'cl43c']],
@@ -9949,7 +10289,7 @@ function renderSettings() {
     catch (e) { st.textContent = T('vc_wh_fail', { e: errText(e) }); }
     wg.disabled = false;
   };
-  X44.bind(); X45.panel(); setMenu(); setSearch(); BX.bind();
+  X44.bind(); X45.panel(), X46.panel(); setMenu(); setSearch(); BX.bind();
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
   const ec = $('#prefExpCmd'); if (ec) ec.onchange = () => { prefs.vcOn = ec.checked; savePrefs(); renderSettings(); };
 }

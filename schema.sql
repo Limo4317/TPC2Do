@@ -2466,3 +2466,132 @@ create or replace function public.backup_age() returns timestamptz
 language sql stable security definer set search_path = public as $$ select at from backup_status where id = 1 $$;
 revoke all on function public.backup_age() from public, anon;
 grant execute on function public.backup_age() to authenticated;
+
+-- ===== Runde 46 =====
+-- Runde 46: Zeilen fuer Personen verbergen, Geraet einzeln abmelden, Team-Labels/-Vorlagen, Datenbankgroesse. Mehrfach ausfuehrbar.
+
+-- Zeilen sichtbar nur fuer bestimmte Personen (zusaetzlich zu den Listenrechten, serverseitig)
+alter table public.tasks add column if not exists visible_to uuid[];
+grant select (visible_to), insert (visible_to), update (visible_to) on public.tasks to authenticated;
+drop policy if exists tasks_visible on public.tasks;
+create policy tasks_visible on public.tasks as restrictive for select to authenticated
+  using (visible_to is null or auth.uid() = any(visible_to) or created_by = auth.uid() or public.can_manage_list(list_id));
+
+create or replace function public.tasks_visible_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is not null and new.visible_to is distinct from (case when tg_op = 'UPDATE' then old.visible_to else null end)
+     and not public.can_manage_list(new.list_id) then
+    raise exception 'Nur Besitzer oder Admins koennen die Sichtbarkeit aendern.';
+  end if;
+  return new;
+end $$;
+drop trigger if exists tasks_visible_guard on public.tasks;
+create trigger tasks_visible_guard before insert or update on public.tasks for each row execute function public.tasks_visible_guard();
+
+create or replace function public.can_see_task(tid uuid, lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select t.visible_to is null or auth.uid() = any(t.visible_to) or t.created_by = auth.uid() from public.tasks t where t.id = tid), true)
+      or public.can_manage_list(lid);
+$$;
+revoke all on function public.can_see_task(uuid, uuid) from public, anon;
+grant execute on function public.can_see_task(uuid, uuid) to authenticated;
+drop policy if exists th_visible on public.task_history;
+create policy th_visible on public.task_history as restrictive for select to authenticated using (public.can_see_task(task_id, list_id));
+drop policy if exists tc_visible on public.task_comments;
+create policy tc_visible on public.task_comments as restrictive for select to authenticated using (public.can_see_task(task_id, list_id));
+
+-- Oeffentliche Ansicht und Kalender-Abo zeigen verborgene Zeilen nicht
+do $do$
+declare r record; src text;
+begin
+  for r in select p.oid from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prokind = 'f' loop
+    src := pg_get_functiondef(r.oid);
+    if src ~ 'from (public\.)?tasks t where t\.list_id = l\.id\)' or src ~ 'where k\.list_id = l\.id and not k\.done order by' then
+      src := regexp_replace(src, '(from (public\.)?tasks t where t\.list_id = l\.id)\)', '\1 and t.visible_to is null)', 'g');
+      src := replace(src, 'where k.list_id = l.id and not k.done order by', 'where k.list_id = l.id and not k.done and k.visible_to is null order by');
+      execute src;
+    end if;
+  end loop;
+end $do$;
+
+-- Ein einzelnes Geraet abmelden
+alter table public.user_devices add column if not exists session_id uuid;
+create or replace function public.register_device(did text, label text) returns void
+language plpgsql security definer set search_path = public as $$
+declare known boolean; others boolean; sid uuid;
+begin
+  if auth.uid() is null or length(coalesce(did,'')) not between 8 and 64 then return; end if;
+  begin sid := (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'session_id')::uuid; exception when others then sid := null; end;
+  select exists(select 1 from user_devices d where d.user_id = auth.uid() and d.device_id = did) into known;
+  select exists(select 1 from user_devices d where d.user_id = auth.uid() and d.device_id <> did) into others;
+  insert into user_devices (user_id, device_id, label, session_id) values (auth.uid(), did, left(coalesce(register_device.label,''), 80), sid)
+    on conflict (user_id, device_id) do update set last_seen = now(), label = excluded.label, session_id = excluded.session_id;
+  delete from user_devices d where d.user_id = auth.uid() and d.device_id not in
+    (select x.device_id from user_devices x where x.user_id = auth.uid() order by x.last_seen desc limit 30);
+  if others and not known and not exists(select 1 from notifications n where n.user_id = auth.uid() and n.kind = 'login' and n.created_at > now() - interval '10 minutes') then
+    insert into notifications (user_id, kind, actor_id) values (auth.uid(), 'login', auth.uid());
+  end if;
+end $$;
+revoke all on function public.register_device(text, text) from public, anon;
+grant execute on function public.register_device(text, text) to authenticated;
+
+create or replace function public.device_logout(did text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare sid uuid;
+begin
+  if auth.uid() is null then raise exception 'not allowed'; end if;
+  select d.session_id into sid from user_devices d where d.user_id = auth.uid() and d.device_id = did;
+  delete from user_devices d where d.user_id = auth.uid() and d.device_id = did;
+  if sid is null then return false; end if;
+  delete from auth.sessions s where s.id = sid and s.user_id = auth.uid();
+  return true;
+end $$;
+revoke all on function public.device_logout(text) from public, anon;
+grant execute on function public.device_logout(text) to authenticated;
+
+-- Teamweite Labels und Vorlagen (Inhalt ist fuer das Team lesbar und NICHT Ende-zu-Ende-verschluesselt)
+create table if not exists public.team_shared (
+  id         uuid primary key default gen_random_uuid(),
+  team_id    uuid not null references public.teams(id) on delete cascade,
+  kind       text not null check (kind in ('label','template')),
+  name       text not null check (char_length(name) between 1 and 60),
+  data       jsonb not null default '{}'::jsonb check (pg_column_size(data) < 60000),
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  unique (team_id, kind, name)
+);
+alter table public.team_shared enable row level security;
+create or replace function public.in_team(tid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from public.teams t where t.id = tid and t.owner_id = auth.uid())
+      or exists(select 1 from public.team_members m where m.team_id = tid and m.member_id = auth.uid());
+$$;
+revoke all on function public.in_team(uuid) from public, anon;
+grant execute on function public.in_team(uuid) to authenticated;
+drop policy if exists ts_select on public.team_shared;
+drop policy if exists ts_insert on public.team_shared;
+drop policy if exists ts_delete on public.team_shared;
+create policy ts_select on public.team_shared for select to authenticated using (public.in_team(team_id));
+create policy ts_insert on public.team_shared for insert to authenticated with check (created_by = auth.uid() and public.in_team(team_id));
+create policy ts_delete on public.team_shared for delete to authenticated
+  using (created_by = auth.uid() or exists(select 1 from public.teams t where t.id = team_id and t.owner_id = auth.uid()));
+revoke all on public.team_shared from anon, authenticated;
+grant select, insert, delete on public.team_shared to authenticated;
+
+-- Datenbankgroesse und vorhandene Funktionen (Statusseite, Selbst-Hosting-Pruefung)
+create or replace function public.db_stats() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select case when auth.uid() is null then null else jsonb_build_object(
+    'bytes', pg_database_size(current_database()),
+    'lists', (select count(*) from lists l where l.owner_id = auth.uid()),
+    'rows', (select count(*) from tasks t join lists l on l.id = t.list_id where l.owner_id = auth.uid())) end;
+$$;
+create or replace function public.app_functions() returns setof text
+language sql stable security definer set search_path = public as $$
+  select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and auth.uid() is not null group by 1;
+$$;
+revoke all on function public.db_stats(), public.app_functions() from public, anon;
+grant execute on function public.db_stats(), public.app_functions() to authenticated;
+
+notify pgrst, 'reload schema';
