@@ -746,6 +746,25 @@ html[data-theme*="dark"] #x46pane,html[data-theme*="dark"] #x46side{background:#
 html.x46big{zoom:1.2}
 html.x46calm_list #sheetWrap *,html.x46calm_win .overlay,html.x46calm_win .overlay *,html.x46calm_msg .toast{animation:none!important;transition:none!important}
 @media (max-width:700px){html.x46hand .toolrow{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:8px;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.18);flex-wrap:wrap}html.x46hand[data-theme*="dark"] .toolrow{background:#161a20}html.x46hand body{padding-bottom:120px}}
+tr.x47sec td{background:rgba(128,128,128,.14)}tr.x47sec textarea,tr.x47sec .rted{font-weight:700;font-size:1.05em}
+#x47lock{position:fixed;inset:0;z-index:2147483000;background:#101318;color:#eee;display:flex;align-items:center;justify-content:center;padding:20px}
+#x47lock form{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;text-align:center}
+#x47plus{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:#2563eb;color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:26;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+body.x46split #x47plus{right:318px}
+@media (max-width:700px){html.x46hand #x47plus{bottom:130px}}
+body:has(.overlay) #x47plus{display:none}
+@media print{#x47plus{display:none}}
+.modal.sharem{max-width:600px}
+.sharem .member{flex-wrap:wrap;justify-content:flex-end}
+.sharem .member span.nm{flex:1 1 140px;min-width:120px;word-break:normal;overflow-wrap:anywhere}
+.sharem .member select{max-width:100%}
+.shpick{display:grid;gap:8px;margin:6px 0 14px}
+.shpick button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
+.shpick button small{display:block;opacity:.7}
+.shpick button[hidden]{display:none}
+.sharem [data-sh][hidden]{display:none}
+@media (max-width:480px){.sharem [data-sh="user"] .row{flex-wrap:wrap}.sharem #shUser{flex-basis:100%!important}}
+.x47dc{display:flex;justify-content:center;margin:24px 0 8px}
 </style>
 </head>
 <body>
@@ -793,6 +812,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  cl47a: "Share dialog in steps, more room for members", cl47b: "Headings in lists, auto-lock, plus button, grouped menu", cl47c: "Look into backup files, Discord server", x47_how: "How do you want to share?", x47_s_user: "With a person", x47_s_user_d: "Enter an account name and choose a role", x47_s_link_d: "Anyone with the link can join", x47_s_pub: "Public or on a website", x47_s_pub_d: "Read only, without an account", x47_s_team_d: "Give a whole team access", x47_s_rights: "Rules for members", x47_s_rights_d: "Own ticks, own rows", x47_back: "Back", x47_who: "Who has access", x47_sec_on: "Make this a heading", x47_sec_off: "Back to a task", x47_sec_new: "Insert heading above", x47_auto: "Auto-lock", x47_auto_hint: "Locks the screen on this device after inactivity. PIN with at least 4 characters. It is not an additional encryption.", x47_after: "Lock after", x47_min: "{n} min", x47_off: "Off", x47_pin_new: "New PIN (at least 4)", x47_pin_old: "Current PIN", x47_locked: "Locked", x47_forgot: "Forgot the PIN? You will be signed out and the lock is removed. Sign in again afterwards.", x47_forgot_local: "Forgot the PIN? The lock is removed; your local lists stay.", x47_plus: "New task", x47_list: "List", x47_plus_on: "Show the round plus button", x47_g_view: "View", x47_g_tools: "Tools", x47_g_team: "Sharing and cloud", x47_view: "Look into a backup file", x47_view_sum: "{l} lists, {r} rows", x47_view_hint: "Nothing is restored or changed.",
   cl46a: "Beta: week and day planner, habit view, split view, list sidebar, pen notes, one-hand mode", cl46b: "Hide rows from people, log out single devices, team labels and templates", cl46c: "Sound sets, larger display, Markdown sync, live cell, more statistics", x43_f_rollup: "Progress of linked lists", x43_f_attach: "Attachments (files on this device, links)", x43_f_planner: "Week planner", x43_f_dayplan: "Day plan with time blocks", x43_f_habit: "Habit view", x43_f_split: "Split view: details on the right", x43_f_sidebar: "Sidebar with all lists", x43_f_ink: "Pen notes", x43_f_onehand: "One-hand mode: buttons at the bottom", x46_att: "Attachments", x46_att_hint: "Files stay only on this device and are not part of any backup. Links are saved with the row.", x46_att_file: "Add a file (max. 10 MB)", x46_att_link: "Add a link, then Enter", x46_att_big: "The file is larger than 10 MB", x46_att_bad: "Only http and https links", x46_need_due: "This list needs a due date column", x46_week: "Week planner", x46_week_hint: "Drag a task onto a day, or tap the task and then the day.", x46_unplanned: "Other", x46_day: "Day plan", x46_add: "Add", x46_habit: "Habits", x46_habit_hint: "Every open row is a habit. Tap a day to tick it.", x46_chain: "In a row", x46_details: "Details", x46_ink: "Pen note", x46_ink_big: "The drawing is too large", x46_vis: "Visible for …", x46_vis_hint: "Only ticked people see this row. You, owners and admins always see it. The database enforces this.", x46_vis_alone: "Nobody else is in this list", x46_vis_some: "restricted", x46_need_sql: "Please run Migration46.sql in Supabase first", x46_team: "Team labels and templates", x46_team_hint: "Visible to everyone in the team and not end-to-end encrypted.", x46_no_team: "You are not in a team yet", x46_take: "Take", x46_new: "New list", x46_share_list: "Share this list as template", x46_share_labels: "Share my labels", x46_here: "here: {t}", x46_sort: "Sort by …", x46_best: "Most rows are done around {h}:00", x46_logout: "Log out", x46_out: "Signed out. The device loses access within an hour at most", x46_out_no: "Removed from the list only: it has to open the app once after the update", x46_db: "Database {mb} MB · your lists: {l} · rows: {r}", x46_sound: "Sounds", x46_s_classic: "Classic", x46_s_soft: "Soft", x46_s_wood: "Wood", x46_s_arcade: "Arcade", x46_s_bell: "Bell", x46_o_big: "Larger display", x46_o_calm_list: "No animations in lists", x46_o_calm_win: "No animations for windows", x46_o_calm_msg: "No animations for notices", x46_o_mdsync: "Live backup also writes Markdown files (only unencrypted backup)",
   r_comment: "Comment only",
   role_comment: "Commenter",
@@ -993,6 +1013,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  cl47a: "Teilen-Dialog in Schritten, mehr Platz für Mitglieder", cl47b: "Überschriften in Listen, Auto-Sperre, Plus-Knopf, gruppiertes Menü", cl47c: "Backup-Dateien ansehen, Discord-Server", x47_how: "Wie willst du teilen?", x47_s_user: "Mit einer Person", x47_s_user_d: "Kontoname eingeben und Rolle wählen", x47_s_link_d: "Wer den Link hat, kann beitreten", x47_s_pub: "Öffentlich oder auf einer Webseite", x47_s_pub_d: "Nur lesen, ohne Konto", x47_s_team_d: "Einem ganzen Team Zugriff geben", x47_s_rights: "Regeln für Mitglieder", x47_s_rights_d: "Eigene Haken, eigene Zeilen", x47_back: "Zurück", x47_who: "Wer Zugriff hat", x47_sec_on: "Als Überschrift", x47_sec_off: "Wieder als Aufgabe", x47_sec_new: "Überschrift darüber einfügen", x47_auto: "Auto-Sperre", x47_auto_hint: "Sperrt den Bildschirm auf diesem Gerät nach Inaktivität. PIN mit mindestens 4 Zeichen. Keine zusätzliche Verschlüsselung.", x47_after: "Sperren nach", x47_min: "{n} Min.", x47_off: "Aus", x47_pin_new: "Neue PIN (mindestens 4)", x47_pin_old: "Aktuelle PIN", x47_locked: "Gesperrt", x47_forgot: "PIN vergessen? Du wirst abgemeldet und die Sperre entfernt. Danach neu anmelden.", x47_forgot_local: "PIN vergessen? Die Sperre wird entfernt, deine lokalen Listen bleiben.", x47_plus: "Neue Aufgabe", x47_list: "Liste", x47_plus_on: "Runden Plus-Knopf anzeigen", x47_g_view: "Ansicht", x47_g_tools: "Werkzeuge", x47_g_team: "Teilen und Cloud", x47_view: "Backup-Datei ansehen", x47_view_sum: "{l} Listen, {r} Zeilen", x47_view_hint: "Es wird nichts wiederhergestellt oder verändert.",
   cl46a: "Beta: Wochen- und Tagesplaner, Gewohnheitsansicht, geteilte Ansicht, Listen-Seitenleiste, Stiftnotizen, Einhand-Modus", cl46b: "Zeilen für Personen verbergen, einzelne Geräte abmelden, Team-Labels und -Vorlagen", cl46c: "Tonsets, größere Darstellung, Markdown-Sync, Live-Zelle, mehr Statistik", x43_f_rollup: "Fortschritt verknüpfter Listen", x43_f_attach: "Anhänge (Dateien auf diesem Gerät, Links)", x43_f_planner: "Wochenplaner", x43_f_dayplan: "Tagesplan mit Zeitblöcken", x43_f_habit: "Gewohnheitsansicht", x43_f_split: "Geteilte Ansicht: Details rechts", x43_f_sidebar: "Seitenleiste mit allen Listen", x43_f_ink: "Stiftnotizen", x43_f_onehand: "Einhand-Modus: Buttons unten", x46_att: "Anhänge", x46_att_hint: "Dateien bleiben nur auf diesem Gerät und sind in keinem Backup. Links werden mit der Zeile gespeichert.", x46_att_file: "Datei hinzufügen (max. 10 MB)", x46_att_link: "Link hinzufügen, dann Enter", x46_att_big: "Die Datei ist größer als 10 MB", x46_att_bad: "Nur http- und https-Links", x46_need_due: "Diese Liste braucht eine Fälligkeits-Spalte", x46_week: "Wochenplaner", x46_week_hint: "Ziehe eine Aufgabe auf einen Tag, oder tippe erst die Aufgabe und dann den Tag an.", x46_unplanned: "Sonstige", x46_day: "Tagesplan", x46_add: "Hinzufügen", x46_habit: "Gewohnheiten", x46_habit_hint: "Jede offene Zeile ist eine Gewohnheit. Tippe einen Tag an, um ihn abzuhaken.", x46_chain: "In Folge", x46_details: "Details", x46_ink: "Stiftnotiz", x46_ink_big: "Die Zeichnung ist zu groß", x46_vis: "Sichtbar für …", x46_vis_hint: "Nur angehakte Personen sehen diese Zeile. Du, Besitzer und Admins sehen sie immer. Die Datenbank erzwingt das.", x46_vis_alone: "In dieser Liste ist sonst niemand", x46_vis_some: "eingeschränkt", x46_need_sql: "Bitte zuerst Migration46.sql in Supabase ausführen", x46_team: "Team-Labels und -Vorlagen", x46_team_hint: "Für alle im Team sichtbar und nicht Ende-zu-Ende-verschlüsselt.", x46_no_team: "Du bist noch in keinem Team", x46_take: "Übernehmen", x46_new: "Neue Liste", x46_share_list: "Diese Liste als Vorlage teilen", x46_share_labels: "Meine Labels teilen", x46_here: "hier: {t}", x46_sort: "Sortieren nach …", x46_best: "Die meisten Zeilen erledigst du gegen {h} Uhr", x46_logout: "Abmelden", x46_out: "Abgemeldet. Das Gerät verliert den Zugriff spätestens nach einer Stunde", x46_out_no: "Nur aus der Liste entfernt: Es muss die App nach dem Update einmal geöffnet haben", x46_db: "Datenbank {mb} MB · deine Listen: {l} · Zeilen: {r}", x46_sound: "Töne", x46_s_classic: "Klassisch", x46_s_soft: "Sanft", x46_s_wood: "Holz", x46_s_arcade: "Arcade", x46_s_bell: "Glocke", x46_o_big: "Größere Darstellung", x46_o_calm_list: "Keine Animationen in Listen", x46_o_calm_win: "Keine Animationen bei Fenstern", x46_o_calm_msg: "Keine Animationen bei Hinweisen", x46_o_mdsync: "Live-Backup schreibt auch Markdown-Dateien (nur unverschlüsseltes Backup)",
   r_comment: "Nur kommentieren",
   role_comment: "Kommentator",
@@ -1096,7 +1117,7 @@ de: {
   rw_title:"Zeilenfarben", rw_hint:"Die Regeln gelten nur für dich. Die erste passende Regel gewinnt.", rw_add:"+ Regel hinzufügen", rw_del:"Regel entfernen", rw_is:"ist", rw_has:"enthält", rw_empty:"ist leer", rw_over:"Datum ist vorbei", st_title:"Statistik", st_today:"Heute", st_week:"Diese Woche", st_streak:"Tage in Folge", st_total:"Insgesamt erledigt", st_per_week:"Erledigt pro Woche", st_note:"Gezählt werden Zeilen, die jetzt abgehakt sind. Gelöschte Zeilen und wieder geöffnete Wiederholungen fehlen.", af_title:"Aktivität", af_hint:"Letzte Änderungen an vorhandenen Zeilen. Änderungen einer Person innerhalb von fünf Minuten sind zusammengefasst.", af_empty:"Noch keine Änderungen aufgezeichnet.", af_done:"hat abgehakt", af_reopen:"hat wieder geöffnet", af_name:"hat umbenannt", af_notes:"hat Notizen geändert", af_fields:"hat Felder geändert", le_label:"Link läuft ab", le_never:"nie", le_days:"in {n} Tagen (1 = ein Tag)", le_until:"gültig bis {d}", le_past:"abgelaufen am {d}", cal_week:"Woche", cal_month:"Monat", out_all:"Überall abmelden", out_all_d:"Auf allen Geräten abmelden, auf denen dieses Konto angemeldet ist?", cl39a:"Sprachwahl mit Flaggen, Zeilenfarben und Statistik.", cl39b:"Aktivitätsfeed, Wochenansicht und ablaufende Einladungslinks.", cl39c:"Auf allen Geräten abmelden.",
   ty_goal:"Wochenziel", goal_set:"Mal pro Woche", tl_title:"Zeitleiste", tl_hint:"Die Balken laufen von der ersten Datumsspalte bis zur Fälligkeit.", tl_empty:"Noch keine Zeile hat ein Datum.", ics_export:"Kalenderdatei (.ics)", ics_none:"Keine offene Zeile hat eine Fälligkeit.", gh_title:"GitHub-Issues importieren …", gh_hint:"Nur öffentliche Repositorys, die neuesten 100 Einträge. Erneut ausführen ergänzt neue Issues und hakt geschlossene ab.", gh_go:"Importieren", gh_bad:"Bitte owner/repo eingeben.", gh_404:"Repository nicht gefunden (oder privat).", gh_done:"{a} hinzugefügt, {c} abgehakt", cl38a:"Zeitleiste und Wochenziele mit Zähler.", cl38b:"Fälligkeiten als Kalenderdatei exportieren; GitHub-Issues importieren.", cl38c:"Embed-Intro: „Powered by“ besser platziert.",
   cl37g:"Das Intro läuft im Embed wieder.",
-  ml_title_tr:"Listentitel mit übersetzen", ml_title_run:"Starte die Übersetzung noch einmal, damit der Titel übersetzt wird.", cl37f:"Der Listentitel bleibt unverändert, außer du lässt ihn mit übersetzen.",
+  ml_title_tr:"Listentitel mitübersetzen", ml_title_run:"Starte die Übersetzung noch einmal, damit der Titel übersetzt wird.", cl37f:"Der Listentitel bleibt unverändert, außer du lässt ihn mitübersetzen.",
   road_btn:"TPC2Do To-do-Liste", road_open:"Im Browser öffnen", cl37e:"Die To-do-Liste des Projekts ist über die Einstellungen erreichbar.",
   cl37d:"Embed: keine App-Popups, „Powered by“ im Intro.",
   emb_lang:"Sprache des Embeds", emb_auto:"Sprache des Besuchers", emb_picker:"Sprachauswahl anzeigen", emb_js:"Die einbindende Seite kann die Sprache auch ohne Neuladen umschalten:", ty_bday:"Geburtstag / Jahrestag", bd_today:"heute", bd_in:"in {n} Tagen", bd_years:"wird {n}", hol_title:"Feiertage", hol_none:"keine", cl37a:"Öffentliche Ansicht und Embed: Sprachauswahl oder Sprache von außen festlegen.", cl37b:"Unteraufgaben mit Datum und Person; Karten direkt im Kanban anlegen.", cl37c:"Geburtstagsspalte und deutsche Feiertage im Kalender.",
@@ -1193,6 +1214,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  cl47a: "Diálogo de compartir por pasos, más espacio", cl47b: "Títulos en listas, bloqueo automático, botón más, menú agrupado", cl47c: "Ver copias de seguridad, servidor de Discord", x47_how: "¿Cómo quieres compartir?", x47_s_user: "Con una persona", x47_s_user_d: "Escribe el nombre de cuenta y elige un rol", x47_s_link_d: "Quien tenga el enlace puede unirse", x47_s_pub: "Pública o en una web", x47_s_pub_d: "Solo lectura, sin cuenta", x47_s_team_d: "Dar acceso a todo un equipo", x47_s_rights: "Reglas para miembros", x47_s_rights_d: "Marcas propias, filas propias", x47_back: "Atrás", x47_who: "Quién tiene acceso", x47_sec_on: "Convertir en título", x47_sec_off: "Volver a tarea", x47_sec_new: "Insertar título encima", x47_auto: "Bloqueo automático", x47_auto_hint: "Bloquea la pantalla en este dispositivo tras inactividad. PIN de al menos 4 caracteres. No es cifrado adicional.", x47_after: "Bloquear tras", x47_min: "{n} min", x47_off: "Desactivado", x47_pin_new: "PIN nuevo (mínimo 4)", x47_pin_old: "PIN actual", x47_locked: "Bloqueado", x47_forgot: "¿PIN olvidado? Se cerrará la sesión y se quitará el bloqueo. Vuelve a entrar después.", x47_forgot_local: "¿PIN olvidado? Se quita el bloqueo; tus listas locales se conservan.", x47_plus: "Nueva tarea", x47_list: "Lista", x47_plus_on: "Mostrar el botón redondo +", x47_g_view: "Vista", x47_g_tools: "Herramientas", x47_g_team: "Compartir y nube", x47_view: "Ver archivo de copia", x47_view_sum: "{l} listas, {r} filas", x47_view_hint: "No se restaura ni cambia nada.",
   cl46a: "Beta: plan semanal y diario, hábitos, vista dividida, barra de listas, notas a lápiz, modo una mano", cl46b: "Ocultar filas a personas, cerrar sesión por dispositivo, etiquetas y plantillas de equipo", cl46c: "Sonidos, vista más grande, sincronización Markdown, celda en vivo, más datos", x43_f_rollup: "Progreso de listas vinculadas", x43_f_attach: "Adjuntos (archivos en este dispositivo, enlaces)", x43_f_planner: "Planificador semanal", x43_f_dayplan: "Plan del día con bloques", x43_f_habit: "Vista de hábitos", x43_f_split: "Vista dividida: detalles a la derecha", x43_f_sidebar: "Barra lateral con todas las listas", x43_f_ink: "Notas a lápiz", x43_f_onehand: "Modo una mano: botones abajo", x46_att: "Adjuntos", x46_att_hint: "Los archivos quedan solo en este dispositivo y no entran en ninguna copia. Los enlaces se guardan con la fila.", x46_att_file: "Añadir archivo (máx. 10 MB)", x46_att_link: "Añadir enlace y pulsar Intro", x46_att_big: "El archivo supera 10 MB", x46_att_bad: "Solo enlaces http y https", x46_need_due: "Esta lista necesita una columna de vencimiento", x46_week: "Planificador semanal", x46_week_hint: "Arrastra una tarea a un día, o toca la tarea y luego el día.", x46_unplanned: "Otras", x46_day: "Plan del día", x46_add: "Añadir", x46_habit: "Hábitos", x46_habit_hint: "Cada fila abierta es un hábito. Toca un día para marcarlo.", x46_chain: "Seguidos", x46_details: "Detalles", x46_ink: "Nota a lápiz", x46_ink_big: "El dibujo es demasiado grande", x46_vis: "Visible para …", x46_vis_hint: "Solo las personas marcadas ven esta fila. Tú, propietarios y admins siempre. Lo impone la base de datos.", x46_vis_alone: "No hay nadie más en esta lista", x46_vis_some: "restringida", x46_need_sql: "Ejecuta primero Migration46.sql en Supabase", x46_team: "Etiquetas y plantillas de equipo", x46_team_hint: "Visibles para todo el equipo y sin cifrado de extremo a extremo.", x46_no_team: "Aún no estás en ningún equipo", x46_take: "Usar", x46_new: "Lista nueva", x46_share_list: "Compartir lista como plantilla", x46_share_labels: "Compartir mis etiquetas", x46_here: "aquí: {t}", x46_sort: "Ordenar por …", x46_best: "La mayoría se completa hacia las {h}:00", x46_logout: "Cerrar sesión", x46_out: "Sesión cerrada. El dispositivo pierde el acceso en una hora como máximo", x46_out_no: "Solo quitado de la lista: debe abrir la app una vez tras la actualización", x46_db: "Base de datos {mb} MB · tus listas: {l} · filas: {r}", x46_sound: "Sonidos", x46_s_classic: "Clásico", x46_s_soft: "Suave", x46_s_wood: "Madera", x46_s_arcade: "Arcade", x46_s_bell: "Campana", x46_o_big: "Vista más grande", x46_o_calm_list: "Sin animaciones en listas", x46_o_calm_win: "Sin animaciones en ventanas", x46_o_calm_msg: "Sin animaciones en avisos", x46_o_mdsync: "La copia en vivo también escribe Markdown (solo sin cifrar)",
   r_comment: "Solo comentar",
   role_comment: "Comentarista",
@@ -1767,6 +1789,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  cl47a: "Condivisione a passi, più spazio", cl47b: "Titoli nelle liste, blocco automatico, pulsante più, menu a gruppi", cl47c: "Guardare i file di backup, server Discord", x47_how: "Come vuoi condividere?", x47_s_user: "Con una persona", x47_s_user_d: "Inserisci il nome account e scegli un ruolo", x47_s_link_d: "Chi ha il link può partecipare", x47_s_pub: "Pubblica o su un sito", x47_s_pub_d: "Sola lettura, senza account", x47_s_team_d: "Dare accesso a un intero team", x47_s_rights: "Regole per i membri", x47_s_rights_d: "Spunte proprie, righe proprie", x47_back: "Indietro", x47_who: "Chi ha accesso", x47_sec_on: "Trasforma in titolo", x47_sec_off: "Torna attività", x47_sec_new: "Inserisci titolo sopra", x47_auto: "Blocco automatico", x47_auto_hint: "Blocca lo schermo su questo dispositivo dopo inattività. PIN di almeno 4 caratteri. Non è cifratura aggiuntiva.", x47_after: "Blocca dopo", x47_min: "{n} min", x47_off: "Disattivato", x47_pin_new: "Nuovo PIN (almeno 4)", x47_pin_old: "PIN attuale", x47_locked: "Bloccato", x47_forgot: "PIN dimenticato? Verrai disconnesso e il blocco rimosso. Poi accedi di nuovo.", x47_forgot_local: "PIN dimenticato? Il blocco viene rimosso; le liste locali restano.", x47_plus: "Nuova attività", x47_list: "Lista", x47_plus_on: "Mostra il pulsante rotondo +", x47_g_view: "Vista", x47_g_tools: "Strumenti", x47_g_team: "Condivisione e cloud", x47_view: "Guarda file di backup", x47_view_sum: "{l} liste, {r} righe", x47_view_hint: "Non viene ripristinato né modificato nulla.",
   cl46a: "Beta: piano settimanale e giornaliero, abitudini, vista divisa, barra delle liste, note a penna, una mano", cl46b: "Nascondi righe a persone, disconnetti singoli dispositivi, etichette e modelli di team", cl46c: "Suoni, visualizzazione ingrandita, sincronizzazione Markdown, cella live, più statistiche", x43_f_rollup: "Avanzamento delle liste collegate", x43_f_attach: "Allegati (file su questo dispositivo, link)", x43_f_planner: "Planner settimanale", x43_f_dayplan: "Piano del giorno a blocchi", x43_f_habit: "Vista abitudini", x43_f_split: "Vista divisa: dettagli a destra", x43_f_sidebar: "Barra laterale con tutte le liste", x43_f_ink: "Note a penna", x43_f_onehand: "Modalità una mano: pulsanti in basso", x46_att: "Allegati", x46_att_hint: "I file restano solo su questo dispositivo e non sono in nessun backup. I link vengono salvati con la riga.", x46_att_file: "Aggiungi file (max 10 MB)", x46_att_link: "Aggiungi un link e premi Invio", x46_att_big: "Il file supera 10 MB", x46_att_bad: "Solo link http e https", x46_need_due: "Questa lista ha bisogno di una colonna scadenza", x46_week: "Planner settimanale", x46_week_hint: "Trascina un’attività su un giorno, oppure tocca l’attività e poi il giorno.", x46_unplanned: "Altre", x46_day: "Piano del giorno", x46_add: "Aggiungi", x46_habit: "Abitudini", x46_habit_hint: "Ogni riga aperta è un’abitudine. Tocca un giorno per segnarlo.", x46_chain: "Di fila", x46_details: "Dettagli", x46_ink: "Nota a penna", x46_ink_big: "Il disegno è troppo grande", x46_vis: "Visibile a …", x46_vis_hint: "Solo le persone selezionate vedono la riga. Tu, proprietari e admin sempre. Lo impone il database.", x46_vis_alone: "Non c’è nessun altro in questa lista", x46_vis_some: "limitata", x46_need_sql: "Esegui prima Migration46.sql in Supabase", x46_team: "Etichette e modelli di team", x46_team_hint: "Visibili a tutto il team e non cifrati end-to-end.", x46_no_team: "Non fai ancora parte di un team", x46_take: "Usa", x46_new: "Nuova lista", x46_share_list: "Condividi lista come modello", x46_share_labels: "Condividi le mie etichette", x46_here: "qui: {t}", x46_sort: "Ordina per …", x46_best: "La maggior parte viene completata verso le {h}:00", x46_logout: "Disconnetti", x46_out: "Disconnesso. Il dispositivo perde l’accesso al massimo entro un’ora", x46_out_no: "Solo rimosso dall’elenco: deve aprire l’app una volta dopo l’aggiornamento", x46_db: "Database {mb} MB · tue liste: {l} · righe: {r}", x46_sound: "Suoni", x46_s_classic: "Classico", x46_s_soft: "Morbido", x46_s_wood: "Legno", x46_s_arcade: "Arcade", x46_s_bell: "Campana", x46_o_big: "Visualizzazione ingrandita", x46_o_calm_list: "Nessuna animazione nelle liste", x46_o_calm_win: "Nessuna animazione nelle finestre", x46_o_calm_msg: "Nessuna animazione negli avvisi", x46_o_mdsync: "Il backup live scrive anche Markdown (solo non cifrato)",
   r_comment: "Solo commentare",
   role_comment: "Commentatore",
@@ -2341,6 +2364,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  cl47a: "Partage en étapes, plus de place", cl47b: "Titres dans les listes, verrouillage auto, bouton plus, menu groupé", cl47c: "Consulter les sauvegardes, serveur Discord", x47_how: "Comment voulez-vous partager ?", x47_s_user: "Avec une personne", x47_s_user_d: "Saisir un nom de compte et choisir un rôle", x47_s_link_d: "Toute personne avec le lien peut rejoindre", x47_s_pub: "Publique ou sur un site", x47_s_pub_d: "Lecture seule, sans compte", x47_s_team_d: "Donner accès à toute une équipe", x47_s_rights: "Règles pour les membres", x47_s_rights_d: "Coches et lignes propres à chacun", x47_back: "Retour", x47_who: "Qui a accès", x47_sec_on: "Transformer en titre", x47_sec_off: "Redevenir une tâche", x47_sec_new: "Insérer un titre au-dessus", x47_auto: "Verrouillage automatique", x47_auto_hint: "Verrouille l’écran de cet appareil après inactivité. PIN d’au moins 4 caractères. Pas un chiffrement supplémentaire.", x47_after: "Verrouiller après", x47_min: "{n} min", x47_off: "Désactivé", x47_pin_new: "Nouveau PIN (4 minimum)", x47_pin_old: "PIN actuel", x47_locked: "Verrouillé", x47_forgot: "PIN oublié ? Vous serez déconnecté et le verrou retiré. Reconnectez-vous ensuite.", x47_forgot_local: "PIN oublié ? Le verrou est retiré, vos listes locales restent.", x47_plus: "Nouvelle tâche", x47_list: "Liste", x47_plus_on: "Afficher le bouton rond +", x47_g_view: "Affichage", x47_g_tools: "Outils", x47_g_team: "Partage et cloud", x47_view: "Consulter une sauvegarde", x47_view_sum: "{l} listes, {r} lignes", x47_view_hint: "Rien n’est restauré ni modifié.",
   cl46a: "Bêta : planning semaine et jour, habitudes, vue scindée, barre des listes, notes au stylet, une main", cl46b: "Masquer des lignes, déconnecter un appareil, étiquettes et modèles d’équipe", cl46c: "Sons, affichage agrandi, synchro Markdown, cellule en direct, plus de statistiques", x43_f_rollup: "Avancement des listes liées", x43_f_attach: "Pièces jointes (fichiers sur cet appareil, liens)", x43_f_planner: "Planning de la semaine", x43_f_dayplan: "Plan du jour en créneaux", x43_f_habit: "Vue habitudes", x43_f_split: "Vue scindée : détails à droite", x43_f_sidebar: "Barre latérale avec toutes les listes", x43_f_ink: "Notes au stylet", x43_f_onehand: "Une main : boutons en bas", x46_att: "Pièces jointes", x46_att_hint: "Les fichiers restent sur cet appareil et ne sont dans aucune sauvegarde. Les liens sont enregistrés avec la ligne.", x46_att_file: "Ajouter un fichier (10 Mo max.)", x46_att_link: "Ajouter un lien puis Entrée", x46_att_big: "Le fichier dépasse 10 Mo", x46_att_bad: "Liens http et https uniquement", x46_need_due: "Cette liste a besoin d’une colonne d’échéance", x46_week: "Planning de la semaine", x46_week_hint: "Glissez une tâche sur un jour, ou touchez la tâche puis le jour.", x46_unplanned: "Autres", x46_day: "Plan du jour", x46_add: "Ajouter", x46_habit: "Habitudes", x46_habit_hint: "Chaque ligne ouverte est une habitude. Touchez un jour pour le cocher.", x46_chain: "D’affilée", x46_details: "Détails", x46_ink: "Note au stylet", x46_ink_big: "Le dessin est trop grand", x46_vis: "Visible pour …", x46_vis_hint: "Seules les personnes cochées voient cette ligne. Vous, propriétaires et admins la voyez toujours. La base de données l’impose.", x46_vis_alone: "Personne d’autre dans cette liste", x46_vis_some: "restreinte", x46_need_sql: "Exécutez d’abord Migration46.sql dans Supabase", x46_team: "Étiquettes et modèles d’équipe", x46_team_hint: "Visibles par toute l’équipe et sans chiffrement de bout en bout.", x46_no_team: "Vous n’êtes dans aucune équipe", x46_take: "Reprendre", x46_new: "Nouvelle liste", x46_share_list: "Partager la liste comme modèle", x46_share_labels: "Partager mes étiquettes", x46_here: "ici : {t}", x46_sort: "Trier par …", x46_best: "La plupart sont faites vers {h} h", x46_logout: "Déconnecter", x46_out: "Déconnecté. L’appareil perd l’accès sous une heure au maximum", x46_out_no: "Retiré de la liste seulement : il doit ouvrir l’app une fois après la mise à jour", x46_db: "Base {mb} Mo · vos listes : {l} · lignes : {r}", x46_sound: "Sons", x46_s_classic: "Classique", x46_s_soft: "Doux", x46_s_wood: "Bois", x46_s_arcade: "Arcade", x46_s_bell: "Cloche", x46_o_big: "Affichage agrandi", x46_o_calm_list: "Pas d’animations dans les listes", x46_o_calm_win: "Pas d’animations des fenêtres", x46_o_calm_msg: "Pas d’animations des messages", x46_o_mdsync: "La sauvegarde en direct écrit aussi du Markdown (non chiffrée uniquement)",
   r_comment: "Commenter seulement",
   role_comment: "Commentateur",
@@ -5044,7 +5068,7 @@ const RND = {
   last: null,
   pick() {
     const cs = (state.cur && state.cur.columns) || [], pc = cs.find(c => c.type === 'priority' && !c.hidden) || cs.find(c => c.type === 'priority'), dc = dueCol();
-    let pool = undoneTasks().filter(t => !isSched(t)); if (!pool.length) return null;
+    let pool = undoneTasks().filter(t => !isSched(t) && !(t.data && t.data._sec)); if (!pool.length) return null;
     if (pool.length > 1 && this.last) pool = pool.filter(t => t.id !== this.last);
     const d3 = new Date(); d3.setDate(d3.getDate() + 3); const lim = ymdOf(d3.getFullYear(), d3.getMonth(), d3.getDate());
     const dueOf = t => (dc && t.data && typeof t.data[dc.id] === 'string') ? t.data[dc.id] : '';
@@ -5572,7 +5596,7 @@ function drawTable() {
   }
   const c = $('#counter');
   if (c) {
-    const nOpen = state.tasks.filter(t => !t.done && !isSched(t)).length, nDone = state.tasks.filter(t => t.done).length, nAll = nOpen + nDone;
+    const real = state.tasks.filter(t => !(t.data && t.data._sec)), nOpen = real.filter(t => !t.done && !isSched(t)).length, nDone = real.filter(t => t.done).length, nAll = nOpen + nDone;
     c.innerHTML = esc(T('counts', { open: nOpen, done: nDone })) + (nAll ? ` · <span class="lprog">${esc(T('prog', { done: nDone, total: nAll }))}</span><span class="lbar" aria-hidden="true"><i style="width:${Math.round(nDone / nAll * 100)}%"></i></span>` : '');
     let sl = $('#schedLink'); const n = state.tasks.filter(isSched).length;
     if (n) { if (!sl) { sl = document.createElement('button'); sl.id = 'schedLink'; sl.className = 'linkbtn small'; sl.style.marginLeft = '10px'; c.after(sl); sl.onclick = () => { state.showSched = !state.showSched; drawTable(); }; } sl.textContent = '🔁 ' + T(state.showSched ? 'sched_hide' : 'sched_show', { n }); }
@@ -5582,6 +5606,7 @@ function drawTable() {
   X44.after(wrap);
   X45.after(wrap);
   X46.after(wrap);
+  X47.after(wrap);
   if (state.afterDraw) state.afterDraw();
 }
 { const _dt = drawTable; drawTable = function () { _dt.apply(this, arguments); applySel(); }; }
@@ -5719,6 +5744,7 @@ function openCtx(x, y, task) {
     items.push(...BX.rowItems(task));
     items.push(...X44.rowItems(task));
     items.push(...X46.rowItems(task));
+    items.push(...X47.rowItems(task));
     if (noteBullets(task).length) items.push({ ic: '☰', av: ico('tree', 16), k: 'n2s_item', fn: () => noteToSubs(task) });
     items.push({ ic: '🔗', av: ico('link', 16), k: 'dep_item', fn: () => DEP.modal(task) });
     items.push({ ic: '', av: ico('mic', 16), k: 'vn_title', fn: () => VNOTE.modal(task) });
@@ -8232,6 +8258,162 @@ window.addEventListener('hashchange', () => { X46.sel = null; setTimeout(() => {
 window.addEventListener('resize', () => { X46.split(); X46.sidebar(); });
 setInterval(() => { if (state.ready) X46.paint(); }, 2000);
 
+/* ---------- Round 47: headings, auto-lock, global plus, grouped menu, backup viewer ---------- */
+const DISCORD = 'https://discord.gg/Kg9BDrRyS2';
+const X47 = {
+  ls(k, d) { try { return JSON.parse(localStorage.getItem('tpc2do_47_' + k)) ?? d; } catch (e) { return d; } },
+  put(k, v) { try { if (v == null) localStorage.removeItem('tpc2do_47_' + k); else localStorage.setItem('tpc2do_47_' + k, JSON.stringify(v)); } catch (e) {} },
+
+  /* 71: headings are rows with data._sec */
+  rowItems(t) {
+    if (state.role === 'view' || rowLocked(t) || permNoEdit(t)) return [];
+    const mk = (k, icon, fn) => ({ ic: '', av: ico(icon, 16), k, fn });
+    const sec = !!(t.data && t.data._sec), a = [mk(sec ? 'x47_sec_off' : 'x47_sec_on', 'tag', () => BX.setData(t, '_sec', sec ? null : 1))];
+    if (!(state.perms && !state.perms.add_rows)) a.push(mk('x47_sec_new', 'tag', () => addTask(t.id, 'above', { data: { _sec: 1 } })));
+    return a;
+  },
+  after(wrap) {
+    wrap.querySelectorAll('tbody tr[data-id]').forEach(tr => {
+      const t = taskById(tr.dataset.id); if (!t || !t.data || !t.data._sec) return;
+      const td = tr.querySelector('textarea[data-f="title"]')?.closest('td'); if (!td) return;
+      tr.classList.add('x47sec');
+      let span = 1;
+      for (let n = td.nextElementSibling; n; n = n.nextElementSibling) { if (n.style.display !== 'none') { n.style.display = 'none'; span++; } }
+      td.colSpan = span;
+      [...tr.children].forEach(c => { if (c !== td) c.querySelectorAll('input[type="checkbox"]').forEach(b => { b.style.visibility = 'hidden'; }); });
+    });
+  },
+
+  /* 109: screen lock after inactivity, this device only. A lock of the screen, not an additional encryption */
+  cfg() { return this.ls('lock', null); },
+  last: Date.now(), locked: false,
+  touch() { if (this.locked) return; if (this.idle()) return this.lock(); this.last = Date.now(); if (this.last - (this.ls('last', 0) || 0) > 5000) this.put('last', this.last); },
+  idle() { const c = this.cfg(); return !!c && Date.now() - this.last > c.min * 60000; },
+  lock() {
+    const c = this.cfg(); if (!c || this.locked || EMBED) return; this.locked = true; this.put('locked', 1);
+    X44.open.clear();
+    const el = document.createElement('div'); el.id = 'x47lock'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = `<form><h3>${TE('x47_locked')}</h3><input type="password" inputmode="numeric" id="x47pin" maxlength="32" autocomplete="off" placeholder="PIN" aria-label="PIN"><div class="msg" id="x47msg"></div><button class="btn primary">${TE('y44_unlock')}</button><button type="button" class="linkbtn small" id="x47forgot">${TE('y44_pin_forgot')}</button></form>`;
+    [...document.body.children].forEach(x => { if (!x.inert) { x.inert = true; x.dataset.x47 = '1'; } });
+    document.body.appendChild(el);
+    const open = () => { document.querySelectorAll('[data-x47]').forEach(x => { x.inert = false; delete x.dataset.x47; }); el.remove(); this.locked = false; this.put('locked', null); this.last = Date.now(); this.put('last', this.last); };
+    el.querySelector('form').onsubmit = async e => {
+      e.preventDefault(); const p = $('#x47pin');
+      if (await X44.hash(p.value, c.s) === c.h) open(); else { $('#x47msg').textContent = T('y44_pin_wrong'); p.value = ''; }
+    };
+    $('#x47forgot').onclick = async () => {
+      const local = LOCAL.on || !state.user || state.user.local;
+      if (!window.confirm(T(local ? 'x47_forgot_local' : 'x47_forgot'))) return;
+      this.put('lock', null); this.put('locked', null);
+      if (!local) { try { await sb.auth.signOut(); } catch (e) {} }
+      location.reload();
+    };
+    setTimeout(() => { const p = $('#x47pin'); if (p) p.focus(); }, 50);
+  },
+  start() {
+    if (EMBED) return;
+    const c = this.cfg(); if (!c) return;
+    const last = this.ls('last', 0);
+    if (this.ls('locked', 0) || (last && Date.now() - last > c.min * 60000)) this.lock();
+  },
+  lockSetup() {
+    const c = this.cfg();
+    X44.box(T('x47_auto'), `<p class="muted small">${TE('x47_auto_hint')}</p><label>${TE('x47_after')}<select id="alMin">${[0, 1, 5, 15, 30, 60].map(m => `<option value="${m}" ${(c ? c.min : 0) === m ? 'selected' : ''}>${m ? esc(T('x47_min', { n: m })) : TE('x47_off')}</option>`).join('')}</select></label><input type="password" inputmode="numeric" id="alA" maxlength="32" autocomplete="off" aria-label="PIN" placeholder="${TE(c ? 'x47_pin_old' : 'x47_pin_new')}"><input type="password" inputmode="numeric" id="alB" maxlength="32" autocomplete="off" aria-label="PIN 2" placeholder="${TE('y44_pin_again')}" ${c ? 'hidden' : ''}>`, (m, close) => {
+      $('[data-ok]', m).onclick = async () => {
+        const min = +$('#alMin', m).value, a = $('#alA', m).value;
+        if (c) {                                                    // every change needs the current PIN
+          if (await X44.hash(a, c.s) !== c.h) return toast(T('y44_pin_wrong'), true);
+          this.put('lock', min ? { min, s: c.s, h: c.h } : null);
+        } else {
+          if (!min) return close();
+          if (a.length < 4 || a !== $('#alB', m).value) return toast(T('y44_pin_bad'), true);
+          const s = uuid(); this.put('lock', { min, s, h: await X44.hash(a, s) });
+        }
+        this.last = Date.now(); this.put('last', this.last); close(); toast(T('y44_saved'));
+      };
+    }, `<button class="btn primary" data-ok>${TE('save')}</button>`);
+  },
+
+  /* 141: add a task to any list from every view */
+  plus() {
+    let b = $('#x47plus');
+    const on = !EMBED && !this.locked && !!state.user && !X44.p('noPlus') && state.lists.length && !/^#\/?(join|view|embed)\//.test(location.hash);
+    if (!on) { if (b) b.remove(); return; }
+    if (b) return;
+    b = document.createElement('button'); b.type = 'button'; b.id = 'x47plus'; b.textContent = '+'; b.title = T('x47_plus'); b.setAttribute('aria-label', T('x47_plus'));
+    b.onclick = () => this.quick(); document.body.appendChild(b);
+  },
+  quick() {
+    if (document.querySelector('.overlay')) return;
+    const lists = state.lists.filter(l => !l.locked && !X44.locked(l.id)); if (!lists.length) return;
+    const cur = state.cur && /^#\/list\//.test(location.hash) ? state.cur.id : this.ls('plusList', '');
+    X44.box(T('x47_plus'), `<label>${TE('x47_list')}<select id="plL">${lists.map(l => `<option value="${l.id}" ${l.id === cur ? 'selected' : ''}>${esc(l.title)}</option>`).join('')}</select></label><label>${TE('y44_a_task')}<input type="text" id="plT" maxlength="500" autocomplete="off"></label>`, (m, close) => {
+      let busy = false;
+      const go = async () => {
+        const title = $('#plT', m).value.trim(), l = lists.find(x => x.id === $('#plL', m).value); if (!title || !l || busy) return;
+        busy = true;
+        try {
+          if (state.cur && state.cur.id === l.id && /^#\/list\//.test(location.hash)) await addTask(null, 'below', { title });
+          else { const r = await allTaskRows(l.id, 'id,position'); await insertRowsFor(l, [{ id: uuid(), list_id: l.id, position: r.reduce((a, x) => Math.max(a, x.position), 0) + 1, done: false, title, notes: '', data: {} }]); }
+          this.put('plusList', l.id); toast(T('y44_saved')); close();
+        } catch (e) { toast(errText(e), true); busy = false; }
+      };
+      $('[data-ok]', m).onclick = go; $('#plT', m).onkeydown = e => { if (e.key === 'Enter') go(); };
+      setTimeout(() => $('#plT', m).focus(), 40);
+    }, `<button class="btn primary" data-ok>${TE('x46_add')}</button>`);
+  },
+
+  /* 144: "More" menu in groups, last used actions on top */
+  GROUPS: {
+    view: ['tl_title', 'rw_title', 'no_on', 'no_off', 'la_item', 'x43_group', 'x43_views', 'x43_scale', 'y45_order', 'x46_week', 'x46_day', 'x46_habit', 'x43_week'],
+    team: ['af_title', 'y44_log', 'y44_hook', 'y45_cal', 'x46_team', 'mv_up', 'mv_down']
+  },
+  menu(items) {
+    const flat = items.filter(x => x !== '-'), groups = { view: [], tools: [], team: [] }, subs = [];
+    flat.forEach(x => {
+      if (x.sub) return subs.push(x);
+      const g = Object.keys(this.GROUPS).find(k => this.GROUPS[k].includes(x.k)) || 'tools', fn = x.fn;
+      groups[g].push(Object.assign({}, x, { fn: (...a) => { this.put('recent', [x.k, ...this.ls('recent', []).filter(k => k !== x.k)].slice(0, 3)); return fn(...a); } }));
+    });
+    const all = [].concat(...Object.values(groups)), recent = this.ls('recent', []).map(k => all.find(x => x.k === k)).filter(Boolean);
+    const out = recent.length ? [...recent, '-'] : [];
+    [['view', 'eye'], ['tools', 'pencil'], ['team', 'user']].forEach(([g, icon]) => { if (groups[g].length) out.push({ ic: '', av: ico(icon, 16), k: 'x47_g_' + g, sub: groups[g] }); });
+    return out.concat('-', subs);
+  },
+
+  /* 145: look into a backup file without restoring anything */
+  viewBackup() {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = async () => {
+      const f = i.files[0]; if (!f) return; let doc;
+      try { doc = await openBackup(JSON.parse(await f.text()), () => askText(T('x47_view'), T('bk_pw'))); } catch (e) { return toast(T('bk_bad_file'), true); }
+      if (!doc) return;
+      const lists = Array.isArray(doc.lists) ? doc.lists : [], n = lists.reduce((a, l) => a + (l.tasks || []).length, 0), when = new Date(doc.created);
+      X44.box(T('x47_view'), `<p><b>${esc(T('x47_view_sum', { l: lists.length, r: n }))}</b><br><span class="muted small">${esc(isNaN(when) ? '' : when.toLocaleString(prefs.lang))}</span></p><p class="muted small">${TE('x47_view_hint')}</p><div style="max-height:52vh;overflow:auto">${lists.map(l => `<details><summary>${esc(l.title)} (${(l.tasks || []).length})</summary><ul>${(l.tasks || []).slice(0, 200).map(t => `<li>${t.done ? '✓ ' : ''}${esc(rtStrip(t.title || '').slice(0, 120))}</li>`).join('')}</ul></details>`).join('')}</div>`);
+    };
+    i.click();
+  },
+
+  footer() {
+    const w = $('main.wrap'); if (!w || EMBED || !/^#?\/?$/.test(location.hash) || !w.querySelector('#newList') || w.querySelector('.x47dc')) return;
+    w.insertAdjacentHTML('beforeend', `<p class="x47dc"><a class="btn small" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${ico('comment', 15)} Discord</a></p>`);
+  },
+  panel() {
+    const sec = $('section[data-sk="more"]'); if (!sec) return;
+    sec.insertAdjacentHTML('beforeend', `<label class="check"><input type="checkbox" id="x47plusOn" ${X44.p('noPlus') ? '' : 'checked'}>${TE('x47_plus_on')}</label><p class="row wrapx"><button type="button" class="btn small" id="x47al">${TE('x47_auto')}</button><a class="btn small" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${ico('comment', 15)} Discord</a></p>`);
+    $('#x47plusOn').onchange = e => { X44.set('noPlus', !e.target.checked); this.plus(); };
+    $('#x47al').onclick = () => this.lockSetup();
+    const down = $('#bkDown');
+    if (down && !$('#x47view')) { down.parentElement.insertAdjacentHTML('beforeend', `<button type="button" class="btn" id="x47view">${TE('x47_view')}</button>`); $('#x47view').onclick = () => this.viewBackup(); }
+  }
+};
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, () => X47.touch(), { capture: true, passive: true }));
+document.addEventListener('keydown', e => { if (X47.locked && !(e.target.closest && e.target.closest('#x47lock'))) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && X47.idle()) X47.lock(); });
+setInterval(() => { if (X47.locked) { [...document.body.children].forEach(x => { if (x.id !== 'x47lock' && !x.inert) { x.inert = true; x.dataset.x47 = '1'; } }); } else if (X47.idle()) X47.lock(); X47.plus(); X47.footer(); }, 2000);
+window.addEventListener('hashchange', () => setTimeout(() => X47.plus(), 100));
+setTimeout(() => X47.start(), 0);
+
 /* ---------- Custom columns ---------- */
 const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', place: 'ty_place', rel: 'ty_rel', birthday: 'ty_bday', goal: 'ty_goal' };
 const typesFor = cur => Object.keys(COL_TYPES).filter(k => k !== 'place' || BX.on('place'));
@@ -8612,7 +8794,7 @@ function csvItems() {
   items.push(...X44.listItems());
   items.push(...X45.listItems());
   items.push(...X46.listItems());
-  return items;
+  return X47.menu(items);
 }
 
 /* ---------- Move lists between this device and the server ---------- */
@@ -8890,7 +9072,12 @@ async function shareModal(l = state.cur) {
   };
   await buildFrag();
   const url = () => pageUrl() + '#/join/' + token + frag;
+  const mineL = l.owner_id === state.user.id;
+  const tile = (k, icon, t, d) => `<button type="button" data-go="${k}">${ico(icon, 20)}<span><b>${TE(t)}</b><small>${TE(d)}</small></span></button>`;
   modal(`<h3>${TE('share_title', { name: l.title })}</h3>
+    <div data-sh="home"><p class="muted small">${TE('x47_how')}</p><div class="shpick">${tile('user', 'user', 'x47_s_user', 'x47_s_user_d')}${tile('link', 'link', 'by_link', 'x47_s_link_d')}${tile('pub', 'eye', 'x47_s_pub', 'x47_s_pub_d')}${mineL ? tile('team', 'share', 'sh_team', 'x47_s_team_d') : ''}${tile('rights', 'pencil', 'x47_s_rights', 'x47_s_rights_d')}</div></div>
+    <button type="button" class="linkbtn small" data-go="home" id="shBack" hidden>‹ ${TE('x47_back')}</button>
+    <div data-sh="link" hidden>
     <h4>${TE('by_link')}</h4>
     <select id="linkRole" style="width:100%">
       <option value="none">${TE('link_off')}</option>
@@ -8898,22 +9085,35 @@ async function shareModal(l = state.cur) {
       <option value="edit">${TE('link_edit')}</option>
     </select>
     <div id="linkBox"></div>
+    </div><div data-sh="pub" hidden>
     ${true ? `<label class="check small" style="margin-top:10px"><input type="checkbox" id="pubView" ${l.public_view ? 'checked' : ''}>${TE('share_public')}</label><div id="pubBox"></div>` : ''}
+    </div><div data-sh="rights" hidden>
     <label class="check small" style="margin-top:10px"><input type="checkbox" id="ltOn" ${l.local_tick ? 'checked' : ''}>${TE('lt_allow')}</label><p class="muted small" style="margin:0 0 4px">${TE('lt_hint')}</p>
     <button class="btn small" id="ltAll" ${l.local_tick ? '' : 'hidden'}>${TE('lt_reset_all')}</button>
     <label class="check small" style="margin-top:10px"><input type="checkbox" id="ownOn" ${l.own_rows ? 'checked' : ''}>${TE('own_rows')}</label><p class="muted small" style="margin:0 0 4px">${TE('own_rows_hint')}</p>
+    </div><div data-sh="team" hidden>
     <h4 id="shTeamH" hidden>${TE('sh_team')}</h4><div id="shTeam" class="shteam"></div>
+    </div><div data-sh="user" hidden>
     <h4>${TE('by_user')}</h4>
     <div class="row"><input id="shUser" placeholder="${TE('user_ph')}" style="flex:1;min-width:0" autocomplete="off">
       <select id="shRole"><option value="edit">${TE('r_edit')}</option><option value="view">${TE('r_view')}</option><option value="comment">${TE('r_comment')}</option><option value="admin">${TE('r_admin')}</option></select>
       <button class="btn primary" id="shAdd">${TE('add')}</button></div>
     <label class="check small" style="margin:12px 0 6px"><input type="checkbox" id="shSubs">${TE('share_subs')}</label>
     <div id="recentBox" class="recent"></div>
+    </div>
+    <h4 data-sh="home">${TE('x47_who')}</h4>
     <div class="members" id="reqBox"></div>
     <div class="members" id="memberList"></div>
     <div class="actions"><span class="spacer"></span><button class="btn" data-x>${TE('done')}</button></div>`,
   (m, close) => {
+    m.classList.add('sharem');
     $('[data-x]', m).onclick = close;
+    const step = k => {
+      m.querySelectorAll('[data-sh]').forEach(x => { x.hidden = x.dataset.sh !== k; });
+      $('#shBack', m).hidden = k === 'home';
+      $('#memberList', m).hidden = $('#reqBox', m).hidden = !(k === 'home' || k === 'user' || k === 'team');
+    };
+    m.querySelectorAll('[data-go]').forEach(b => b.onclick = () => step(b.dataset.go));
     const roleSel = $('#linkRole', m); roleSel.value = l.link_role;
     const drawLink = () => {
       const box = $('#linkBox', m);
@@ -9984,10 +10184,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2026.12.30-r46';
+const APP_VERSION = '2026.12.31-r47';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2026.12.31-r47', ['cl47a', 'cl47b', 'cl47c']],
     ['2026.12.30-r46', ['cl46a', 'cl46b', 'cl46c']],
     ['2026.12.29-r45', ['cl45a', 'cl45b', 'cl45c']],
     ['2026.12.29-r44', ['cl44a', 'cl44b', 'cl44c']],
@@ -10289,7 +10490,7 @@ function renderSettings() {
     catch (e) { st.textContent = T('vc_wh_fail', { e: errText(e) }); }
     wg.disabled = false;
   };
-  X44.bind(); X45.panel(), X46.panel(); setMenu(); setSearch(); BX.bind();
+  X44.bind(); X45.panel(), X46.panel(), X47.panel(); setMenu(); setSearch(); BX.bind();
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
   const ec = $('#prefExpCmd'); if (ec) ec.onchange = () => { prefs.vcOn = ec.checked; savePrefs(); renderSettings(); };
 }
