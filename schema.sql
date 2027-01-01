@@ -1,13 +1,10 @@
 -- =====================================================================
--- TPC2Do – Datenbank-Schema für Supabase (komplett, Stand: alle Funktionen)
--- Supabase-Dashboard → SQL Editor → New query → alles einfügen → Run
+-- TPC2Do – database schema for Supabase (complete, all features)
+-- Supabase dashboard → SQL Editor → New query → paste everything → Run
 --
--- Das ist die EINZIGE Datei, die für eine neue Installation nötig ist.
--- (Du hast schon eine ältere Version laufen? Dann stattdessen die fehlenden migration_round*.sql der Reihe nach ausführen:
--- zuletzt 13d, 14, 18, 18b, 19, 20 und 20b. Diese Datei enthält bereits alles bis einschließlich Runde 21
--- (Runde 21 – lokale Listen, Sprache als Standard – brauchte keine Datenbank-Änderung).)
--- Die SQL-Editor-Einträge ("Snippets") darfst du nach dem Ausführen löschen –
--- die Tabellen/Funktionen bleiben in der Datenbank bestehen.
+-- This is the ONLY file needed for a new installation.
+-- (Already running an older version? Then run the missing migration files in order instead.)
+-- You may delete the SQL editor snippets after running them; tables and functions stay in the database.
 -- =====================================================================
 
 -- ---------- Tabellen -------------------------------------------------
@@ -396,7 +393,7 @@ grant execute on function public.make_link_token(), public.link_accounts(uuid), 
 -- Runde 11: Admin-Rolle, volle Rechte für verknüpfte Konten, verschlüsselte Listen
 -- ---------------------------------------------------------------------
 alter table public.list_members drop constraint if exists list_members_role_check;
-alter table public.list_members add constraint list_members_role_check check (role in ('view','edit','admin'));
+alter table public.list_members add constraint list_members_role_check check (role in ('view','comment','edit','admin'));
 alter table public.lists add column if not exists enc jsonb;           -- Ende-zu-Ende-Verschlüsselung: Salt, Prüfwert, verschlüsselter Titel/Spalten (nie der Schlüssel)
 
 -- Besitzer = eigene Liste ODER Liste eines verknüpften Kontos (volle Rechte: teilen, löschen, ...)
@@ -923,7 +920,7 @@ end $$;
 -- ---------- Erwähnungen (@name) --------------------------------------
 alter table public.notifications drop constraint if exists notifications_kind_check;
 alter table public.notifications add constraint notifications_kind_check
-  check (kind in ('shared','assigned','done','mention'));
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request','login'));
 
 create or replace function public.notify_mention(lid uuid, tid uuid, uid uuid) returns void
 language plpgsql security definer set search_path = public as $$
@@ -1141,7 +1138,7 @@ end $$;
 -- ---------- Team verwalten (alles über Funktionen) --------------------
 alter table public.notifications drop constraint if exists notifications_kind_check;
 alter table public.notifications add constraint notifications_kind_check
-  check (kind in ('shared','assigned','done','mention','team_invite'));
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request','login'));
 
 create or replace function public.team_invite(uname text) returns void
 language plpgsql security definer set search_path = public as $$
@@ -1792,6 +1789,7 @@ create table if not exists public.task_history (
 create index if not exists task_history_task_idx on public.task_history (task_id, changed_at desc);
 create index if not exists task_history_age_idx  on public.task_history (changed_at);
 alter table public.task_history enable row level security;
+grant select on public.task_history to authenticated;   -- Verlauf lesen (RLS filtert auf sichtbare Listen)
 drop policy if exists task_history_select on public.task_history;
 create policy task_history_select on public.task_history for select to authenticated
   using (public.can_view_list(list_id));
@@ -1821,3 +1819,865 @@ create trigger tasks_history after update on public.tasks
 
 revoke all on function public.trash_list(), public.trash_restore(uuid), public.trash_delete(uuid) from public, anon;
 grant execute on function public.trash_list(), public.trash_restore(uuid), public.trash_delete(uuid) to authenticated;
+
+-- Runde 39: Ablaufdatum für den Einladungslink (mehrfach ausführbar)
+alter table public.lists add column if not exists link_expires timestamptz;
+grant select (link_expires) on public.lists to authenticated;
+grant update (link_expires) on public.lists to authenticated;   -- die Update-Policy erlaubt das nur Verwaltern
+
+create or replace function public.join_list_by_token(tok uuid) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare l public.lists%rowtype;
+begin
+  if auth.uid() is null then
+    raise exception 'Nicht angemeldet.';
+  end if;
+  select * into l from public.lists where share_token = tok and link_role <> 'none';
+  if not found then
+    raise exception 'Link ungültig oder Freigabe deaktiviert.';
+  end if;
+  if l.owner_id <> auth.uid() then
+    if l.link_expires is not null and l.link_expires < now()
+       and not exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = auth.uid()) then
+      raise exception 'Link ungültig oder Freigabe deaktiviert.';
+    end if;
+    if l.link_expires is not null and l.link_expires < now() then
+      return l.id;                  -- schon Mitglied: öffnen, aber keine neuen Rechte
+    end if;
+    insert into public.list_members (list_id, user_id, role) values (l.id, auth.uid(), l.link_role)
+    on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role);
+    if l.link_subs then          -- verknüpfte Unterlisten des Besitzers ebenfalls (mit derselben Berechtigung)
+      insert into public.list_members (list_id, user_id, role)
+        select s.id, auth.uid(), l.link_role
+        from (with recursive s(id) as (
+                select t.sub_list_id from public.tasks t where t.list_id = l.id and t.sub_list_id is not null
+                union
+                select t.sub_list_id from public.tasks t join s on t.list_id = s.id where t.sub_list_id is not null)
+              select x.id from s join public.lists x on x.id = s.id where x.owner_id = l.owner_id and x.id <> l.id) s
+      on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role);
+    end if;
+  end if;
+  return l.id;
+end $$;
+
+-- Runde 40: Antworten und Reaktionen, Besitzerwechsel, Konto löschen mit 14 Tagen (mehrfach ausführbar)
+
+-- ---------- Antworten auf Kommentare ----------------------------------
+alter table public.task_comments add column if not exists parent_id uuid references public.task_comments(id) on delete set null;
+grant insert (parent_id) on public.task_comments to authenticated;
+
+create or replace function public.task_comments_parent_check() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.parent_id is not null and not exists (select 1 from public.task_comments c where c.id = new.parent_id and c.task_id = new.task_id) then
+    raise exception 'Antwort passt nicht zu dieser Aufgabe.';
+  end if;
+  return new;
+end $$;
+revoke all on function public.task_comments_parent_check() from public, anon, authenticated;
+drop trigger if exists task_comments_parent on public.task_comments;
+create trigger task_comments_parent before insert on public.task_comments for each row execute function public.task_comments_parent_check();
+
+-- ---------- Reaktionen (nur ein Kürzel, kein Text) ---------------------
+create table if not exists public.comment_reactions (
+  comment_id uuid not null references public.task_comments(id) on delete cascade,
+  list_id    uuid not null references public.lists(id) on delete cascade,
+  user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  kind       text not null check (kind in ('up','heart','check','eyes','star')),
+  primary key (comment_id, user_id, kind)
+);
+create index if not exists comment_reactions_list_idx on public.comment_reactions (list_id);
+alter table public.comment_reactions enable row level security;
+drop policy if exists cr_select on public.comment_reactions;
+drop policy if exists cr_insert on public.comment_reactions;
+drop policy if exists cr_delete on public.comment_reactions;
+create policy cr_select on public.comment_reactions for select to authenticated using (public.can_view_list(list_id));
+create policy cr_insert on public.comment_reactions for insert to authenticated
+  with check (user_id = auth.uid() and public.can_view_list(list_id)
+              and exists (select 1 from public.task_comments c where c.id = comment_id and c.list_id = comment_reactions.list_id));
+create policy cr_delete on public.comment_reactions for delete to authenticated using (user_id = auth.uid());
+revoke all on public.comment_reactions from anon, authenticated;
+grant select, delete on public.comment_reactions to authenticated;
+grant insert (comment_id, list_id, kind) on public.comment_reactions to authenticated;
+do $$ begin
+  alter publication supabase_realtime add table public.comment_reactions;
+exception when duplicate_object then null; when undefined_object then null;
+end $$;
+
+-- ---------- Liste an ein Mitglied übergeben ----------------------------
+create or replace function public.transfer_list(lid uuid, uid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); l public.lists%rowtype; k text;
+begin
+  select * into l from public.lists where id = lid for update;
+  if not found or me is null or l.owner_id <> me then raise exception 'Nur der Besitzer kann die Liste übergeben.'; end if;
+  if not exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = uid) then
+    raise exception 'Die Person muss zuerst Mitglied der Liste sein.';
+  end if;
+  if exists (select 1 from public.team_lists t where t.list_id = lid) then
+    raise exception 'Bitte die Liste zuerst aus dem Team entfernen.';
+  end if;
+  select wrapped into k from public.list_keys where list_id = lid and user_id = uid;
+  if l.enc is not null and k is null then
+    raise exception 'Die Person hat noch keinen Schlüssel für diese Liste. Sie muss sie einmal öffnen.';
+  end if;
+  delete from public.list_members where list_id = lid and user_id = uid;       -- entfernt auch den Schlüssel
+  update public.lists set owner_id = uid where id = lid;
+  if k is not null then
+    insert into public.list_keys (list_id, user_id, wrapped) values (lid, uid, k) on conflict (list_id, user_id) do update set wrapped = excluded.wrapped;
+  end if;
+  insert into public.list_members (list_id, user_id, role) values (lid, me, 'admin')
+    on conflict (list_id, user_id) do update set role = 'admin';
+end $$;
+revoke all on function public.transfer_list(uuid, uuid) from public, anon;
+grant execute on function public.transfer_list(uuid, uuid) to authenticated;
+
+-- ---------- Konto löschen mit 14 Tagen Bedenkzeit ----------------------
+create table if not exists public.account_deletions (
+  user_id      uuid primary key references auth.users(id) on delete cascade,
+  requested_at timestamptz not null default now()
+);
+alter table public.account_deletions enable row level security;
+revoke all on public.account_deletions from anon, authenticated;    -- nur über die Funktionen
+
+create or replace function public.account_deletion_state() returns timestamptz
+language sql stable security definer set search_path = public as $$
+  select requested_at from public.account_deletions where user_id = auth.uid();
+$$;
+
+create or replace function public.account_deletion_request() returns timestamptz
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); t timestamptz;
+begin
+  if me is null then raise exception 'Nicht angemeldet.'; end if;
+  if exists (select 1 from public.team_members m where m.managed and (m.member_id = me or m.manager_id = me)) then
+    raise exception 'Team-Konten: bitte zuerst das Team auflösen bzw. vom Team-Leiter löschen lassen.';
+  end if;
+  insert into public.account_deletions (user_id) values (me) on conflict (user_id) do nothing;
+  select requested_at into t from public.account_deletions where user_id = me;
+  return t;
+end $$;
+
+create or replace function public.account_deletion_cancel() returns void
+language sql security definer set search_path = public as $$
+  delete from public.account_deletions where user_id = auth.uid();
+$$;
+
+-- endgültiges Löschen eines fälligen Kontos (intern)
+create or replace function public.account_purge_one(u uuid) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.account_deletions d where d.user_id = u and d.requested_at < now() - interval '14 days') then
+    return false;
+  end if;
+  delete from auth.users where id = u;                       -- Listen, Schlüssel, Kommentare hängen per Kaskade daran
+  delete from public.trash where owner_id = u;               -- nichts im Papierkorb zurücklassen
+  return true;
+end $$;
+revoke all on function public.account_purge_one(uuid) from public, anon, authenticated;
+
+create or replace function public.account_purge_due() returns integer
+language plpgsql security definer set search_path = public as $$
+declare r record; n integer := 0;
+begin
+  for r in select user_id from public.account_deletions where requested_at < now() - interval '14 days' loop
+    if public.account_purge_one(r.user_id) then n := n + 1; end if;
+  end loop;
+  return n;
+end $$;
+revoke all on function public.account_purge_due() from public, anon, authenticated;
+
+create or replace function public.account_deletion_run_if_due() returns boolean
+language sql security definer set search_path = public as $$
+  select public.account_purge_one(auth.uid());
+$$;
+
+revoke all on function public.account_deletion_state(), public.account_deletion_request(), public.account_deletion_cancel(), public.account_deletion_run_if_due() from public, anon;
+grant execute on function public.account_deletion_state(), public.account_deletion_request(), public.account_deletion_cancel(), public.account_deletion_run_if_due() to authenticated;
+
+-- täglich um 03:17 Uhr (UTC) aufräumen; ohne pg_cron wird beim nächsten Anmelden gelöscht
+do $$ begin
+  create extension if not exists pg_cron;
+  perform cron.schedule('tpc2do-account-purge', '17 3 * * *', 'select public.account_purge_due()');
+exception when others then
+  raise notice 'pg_cron nicht verfügbar: %', sqlerrm;
+end $$;
+
+-- Runde 41: befristeter Zugriff, Zugriffsanfragen, Meldung bei Antworten (mehrfach ausführbar)
+alter table public.list_members add column if not exists expires_at timestamptz;
+grant select (expires_at) on public.list_members to authenticated;
+
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request','login'));
+
+-- ---------- abgelaufener Zugriff zählt nicht mehr ----------------------
+create or replace function public.is_list_member(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()));
+$$;
+
+create or replace function public.can_view_list(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_list_owner(lid)
+      or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()));
+$$;
+
+create or replace function public.can_edit_list(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_list_owner(lid)
+      or exists (select 1 from public.list_members m
+                 where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()) and m.role in ('edit','admin'));
+$$;
+
+create or replace function public.can_manage_list(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_list_owner(lid)
+      or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()) and m.role = 'admin');
+$$;
+
+create or replace function public.join_list_by_token(tok uuid) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare l public.lists%rowtype;
+begin
+  if auth.uid() is null then
+    raise exception 'Nicht angemeldet.';
+  end if;
+  select * into l from public.lists where share_token = tok and link_role <> 'none';
+  if not found then
+    raise exception 'Link ungültig oder Freigabe deaktiviert.';
+  end if;
+  if l.owner_id <> auth.uid() then
+    if exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = auth.uid() and m.expires_at <= now()) then
+      raise exception 'Zugriff abgelaufen.';
+    end if;
+    if l.link_expires is not null and l.link_expires < now()
+       and not exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = auth.uid()) then
+      raise exception 'Link ungültig oder Freigabe deaktiviert.';
+    end if;
+    if l.link_expires is not null and l.link_expires < now() then
+      return l.id;                  -- schon Mitglied: öffnen, aber keine neuen Rechte
+    end if;
+    insert into public.list_members (list_id, user_id, role) values (l.id, auth.uid(), l.link_role)
+    on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role);
+    if l.link_subs then          -- verknüpfte Unterlisten des Besitzers ebenfalls (mit derselben Berechtigung)
+      insert into public.list_members (list_id, user_id, role)
+        select s.id, auth.uid(), l.link_role
+        from (with recursive s(id) as (
+                select t.sub_list_id from public.tasks t where t.list_id = l.id and t.sub_list_id is not null
+                union
+                select t.sub_list_id from public.tasks t join s on t.list_id = s.id where t.sub_list_id is not null)
+              select x.id from s join public.lists x on x.id = s.id where x.owner_id = l.owner_id and x.id <> l.id) s
+      on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role);
+    end if;
+  end if;
+  return l.id;
+end $$;
+
+create or replace function public.share_with_username(lid uuid, uname text, r text, subs boolean default false) returns void
+language plpgsql security definer set search_path = public as $$
+declare target uuid; sid uuid;
+begin
+  if not public.can_manage_list(lid) then
+    raise exception 'Nur Besitzer oder Admins können diese Liste teilen.';
+  end if;
+  if r not in ('view','comment','edit','admin') then
+    raise exception 'Ungültige Berechtigung.';
+  end if;
+  select id into target from public.profiles where lower(username) = lower(trim(uname));
+  if target is null then
+    raise exception 'Konto "%" wurde nicht gefunden.', trim(uname);
+  end if;
+  if target = auth.uid() then
+    raise exception 'Das ist dein eigenes Konto.';
+  end if;
+  if exists (select 1 from public.lists where id = lid and owner_id = target) then
+    raise exception 'Das ist der Besitzer der Liste.';
+  end if;
+  insert into public.list_members (list_id, user_id, role) values (lid, target, r)
+  on conflict (list_id, user_id) do update set role = excluded.role, expires_at = null;
+  if subs then
+    for sid in select public.owned_sublists(lid) loop
+      insert into public.list_members (list_id, user_id, role) values (sid, target, r)
+      on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role), expires_at = null;
+    end loop;
+  end if;
+end $$;
+
+create or replace function public.member_set_expiry(lid uuid, uid uuid, days integer) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.can_manage_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  if uid = auth.uid() then raise exception 'Den eigenen Zugriff kann man nicht ändern.'; end if;
+  if days is not null and (days < 1 or days > 365) then raise exception 'Ungültige Dauer.'; end if;
+  update public.list_members m set expires_at = case when days is null then null else now() + make_interval(days => days) end
+   where m.list_id = lid and m.user_id = uid;
+end $$;
+revoke all on function public.member_set_expiry(uuid, uuid, integer) from public, anon;
+grant execute on function public.member_set_expiry(uuid, uuid, integer) to authenticated;
+
+-- ---------- Zugriffsanfragen -------------------------------------------
+create table if not exists public.access_requests (
+  list_id    uuid not null references public.lists(id) on delete cascade,
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  declined   boolean not null default false,
+  created_at timestamptz not null default now(),
+  primary key (list_id, user_id)
+);
+alter table public.access_requests enable row level security;
+revoke all on public.access_requests from anon, authenticated;       -- nur über die Funktionen
+
+create or replace function public.access_request(tok uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); l public.lists%rowtype; expired boolean; n integer;
+begin
+  if me is null then raise exception 'Nicht angemeldet.'; end if;
+  select * into l from public.lists where share_token = tok;
+  if not found then raise exception 'Link ungültig oder Freigabe deaktiviert.'; end if;
+  select exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = me and m.expires_at <= now()) into expired;
+  if l.owner_id = me or (not expired and exists (select 1 from public.list_members m where m.list_id = l.id and m.user_id = me)) then return; end if;
+  if l.link_role = 'none' and not expired then raise exception 'Link ungültig oder Freigabe deaktiviert.'; end if;
+  insert into public.access_requests (list_id, user_id) values (l.id, me) on conflict do nothing;
+  get diagnostics n = row_count;
+  if n > 0 then
+    insert into public.notifications (user_id, kind, list_id, actor_id) values (l.owner_id, 'request', l.id, me);
+  end if;
+end $$;
+
+create or replace function public.access_requests_of(lid uuid) returns table (user_id uuid, username text, created_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select r.user_id, p.username, r.created_at from public.access_requests r join public.profiles p on p.id = r.user_id
+   where r.list_id = lid and not r.declined and public.can_manage_list(lid) order by r.created_at;
+$$;
+
+create or replace function public.access_request_answer(lid uuid, uid uuid, ok boolean, r text default 'view') returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.can_manage_list(lid) then raise exception 'Keine Berechtigung.'; end if;
+  if not exists (select 1 from public.access_requests a where a.list_id = lid and a.user_id = uid and not a.declined) then return; end if;
+  if ok then
+    if r not in ('view','edit') then raise exception 'Ungültige Berechtigung.'; end if;
+    insert into public.list_members (list_id, user_id, role) values (lid, uid, r)
+      on conflict (list_id, user_id) do update set role = excluded.role, expires_at = null;
+    delete from public.access_requests a where a.list_id = lid and a.user_id = uid;
+  else
+    update public.access_requests a set declined = true where a.list_id = lid and a.user_id = uid;
+  end if;
+end $$;
+revoke all on function public.access_request(uuid), public.access_requests_of(uuid), public.access_request_answer(uuid, uuid, boolean, text) from public, anon;
+grant execute on function public.access_request(uuid), public.access_requests_of(uuid), public.access_request_answer(uuid, uuid, boolean, text) to authenticated;
+
+-- ---------- Meldung, wenn jemand auf deinen Kommentar antwortet --------
+create or replace function public.task_comments_reply_notify() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare who uuid;
+begin
+  if new.parent_id is null then return new; end if;
+  select author_id into who from public.task_comments where id = new.parent_id;
+  if who is null or who = new.author_id then return new; end if;
+  if not (exists (select 1 from public.lists l where l.id = new.list_id and l.owner_id = who)
+          or exists (select 1 from public.list_members m where m.list_id = new.list_id and m.user_id = who
+                     and (m.expires_at is null or m.expires_at > now()))) then return new; end if;
+  if not exists (select 1 from public.notifications n where n.user_id = who and n.kind = 'reply' and n.task_id = new.task_id
+                 and n.actor_id = new.author_id and n.read_at is null) then
+    insert into public.notifications (user_id, kind, list_id, task_id, actor_id) values (who, 'reply', new.list_id, new.task_id, new.author_id);
+  end if;
+  return new;
+end $$;
+revoke all on function public.task_comments_reply_notify() from public, anon, authenticated;
+drop trigger if exists task_comments_reply on public.task_comments;
+create trigger task_comments_reply after insert on public.task_comments for each row execute function public.task_comments_reply_notify();
+
+-- Runde 44: Geraeteliste, Anmelde-Hinweis, Zugriffsprotokoll, Webhook. Mehrfach ausfuehrbar.
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check
+  check (kind in ('shared','assigned','done','mention','team_invite','reply','request','login'));
+
+create table if not exists public.user_devices (
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  device_id  text not null check (length(device_id) between 8 and 64),
+  label      text not null default '' check (length(label) <= 80),
+  created_at timestamptz not null default now(),
+  last_seen  timestamptz not null default now(),
+  primary key (user_id, device_id)
+);
+alter table public.user_devices enable row level security;
+drop policy if exists dev_select on public.user_devices;
+drop policy if exists dev_delete on public.user_devices;
+create policy dev_select on public.user_devices for select to authenticated using (user_id = auth.uid());
+create policy dev_delete on public.user_devices for delete to authenticated using (user_id = auth.uid());
+revoke all on public.user_devices from anon, authenticated;
+grant select, delete on public.user_devices to authenticated;
+
+create or replace function public.register_device(did text, label text) returns void
+language plpgsql security definer set search_path = public as $$
+declare known boolean; others boolean;
+begin
+  if auth.uid() is null or length(coalesce(did,'')) not between 8 and 64 then return; end if;
+  select exists(select 1 from user_devices d where d.user_id = auth.uid() and d.device_id = did) into known;
+  select exists(select 1 from user_devices d where d.user_id = auth.uid() and d.device_id <> did) into others;
+  insert into user_devices (user_id, device_id, label) values (auth.uid(), did, left(coalesce(register_device.label,''), 80))
+    on conflict (user_id, device_id) do update set last_seen = now(), label = excluded.label;
+  delete from user_devices d where d.user_id = auth.uid() and d.device_id not in
+    (select x.device_id from user_devices x where x.user_id = auth.uid() order by x.last_seen desc limit 30);
+  if others and not known and not exists(select 1 from notifications n where n.user_id = auth.uid() and n.kind = 'login' and n.created_at > now() - interval '10 minutes') then
+    insert into notifications (user_id, kind, actor_id) values (auth.uid(), 'login', auth.uid());
+  end if;
+end $$;
+revoke all on function public.register_device(text, text) from public, anon;
+grant execute on function public.register_device(text, text) to authenticated;
+
+create table if not exists public.list_access_log (
+  list_id uuid not null references public.lists(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  day     date not null default current_date,
+  last_at timestamptz not null default now(),
+  hits    int not null default 1,
+  primary key (list_id, user_id, day)
+);
+alter table public.list_access_log enable row level security;
+revoke all on public.list_access_log from anon, authenticated;
+
+create or replace function public.log_access(lid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or not public.can_view_list(lid) then return; end if;
+  insert into list_access_log (list_id, user_id) values (lid, auth.uid())
+    on conflict (list_id, user_id, day) do update set last_at = now(), hits = list_access_log.hits + 1;
+  delete from list_access_log a where a.list_id = lid and a.day < current_date - 90;
+end $$;
+revoke all on function public.log_access(uuid) from public, anon;
+grant execute on function public.log_access(uuid) to authenticated;
+
+create or replace function public.get_access_log(lid uuid) returns table (username text, last_at timestamptz, hits bigint)
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or not public.can_manage_list(lid) then raise exception 'not allowed'; end if;
+  return query select p.username::text, max(a.last_at), sum(a.hits)::bigint from list_access_log a
+    left join profiles p on p.id = a.user_id where a.list_id = lid group by a.user_id, p.username order by 2 desc limit 100;
+end $$;
+revoke all on function public.get_access_log(uuid) from public, anon;
+grant execute on function public.get_access_log(uuid) to authenticated;
+
+create table if not exists public.list_webhooks (
+  list_id    uuid primary key references public.lists(id) on delete cascade,
+  url        text not null check (length(url) <= 500 and url ~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:443)?/'),
+  created_by uuid references auth.users(id) on delete set null,
+  last_fired timestamptz
+);
+alter table public.list_webhooks enable row level security;
+drop policy if exists hook_all on public.list_webhooks;
+create policy hook_all on public.list_webhooks for all to authenticated
+  using (public.can_manage_list(list_id)) with check (public.can_manage_list(list_id));
+revoke all on public.list_webhooks from anon, authenticated;
+grant select, insert, update, delete on public.list_webhooks to authenticated;
+
+do $$ begin create extension if not exists pg_net; exception when others then raise notice 'pg_net not available: webhooks stay off'; end $$;
+
+create or replace function public.fire_list_webhook() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare lid uuid; target text;
+begin
+  if tg_op = 'DELETE' then lid := old.list_id; else lid := new.list_id; end if;
+  begin
+    update list_webhooks set last_fired = now() where list_id = lid and (last_fired is null or last_fired < now() - interval '30 seconds') returning url into target;
+    if target is not null then
+      perform net.http_post(url := target, body := case
+        when target ~ '^https://(ptb\.|canary\.)?discord(app)?\.com/api/webhooks/' then jsonb_build_object('content', 'TPC2Do: a list has changed')
+        else jsonb_build_object('source', 'TPC2Do', 'list_id', lid, 'event', lower(tg_op), 'at', now()) end);
+    end if;
+  exception when others then null;          -- a webhook must never block saving a task
+  end;
+  return null;
+end $$;
+revoke all on function public.fire_list_webhook() from public, anon, authenticated;
+drop trigger if exists tasks_webhook on public.tasks;
+create trigger tasks_webhook after insert or update or delete on public.tasks for each row execute function public.fire_list_webhook();
+
+-- Runde 45: Rolle "comment", API-Schluessel, Kalender-Abo, Alter des Backups. Mehrfach ausfuehrbar.
+alter table public.list_members drop constraint if exists list_members_role_check;
+alter table public.list_members add constraint list_members_role_check check (role in ('view','comment','edit','admin'));
+
+create or replace function public.role_max(a text, b text) returns text
+language sql immutable set search_path = public as $$
+  select case when a = 'admin' or b = 'admin' then 'admin' when a = 'edit' or b = 'edit' then 'edit' when a = 'comment' or b = 'comment' then 'comment' else 'view' end;
+$$;
+
+create or replace function public.share_with_username(lid uuid, uname text, r text, subs boolean default false) returns void
+language plpgsql security definer set search_path = public as $$
+declare target uuid; sid uuid;
+begin
+  if not public.can_manage_list(lid) then
+    raise exception 'Nur Besitzer oder Admins können diese Liste teilen.';
+  end if;
+  if r not in ('view','comment','edit','admin') then
+    raise exception 'Ungültige Berechtigung.';
+  end if;
+  select id into target from public.profiles where lower(username) = lower(trim(uname));
+  if target is null then
+    raise exception 'Konto "%" wurde nicht gefunden.', trim(uname);
+  end if;
+  if target = auth.uid() then
+    raise exception 'Das ist dein eigenes Konto.';
+  end if;
+  if exists (select 1 from public.lists where id = lid and owner_id = target) then
+    raise exception 'Das ist der Besitzer der Liste.';
+  end if;
+  insert into public.list_members (list_id, user_id, role) values (lid, target, r)
+  on conflict (list_id, user_id) do update set role = excluded.role, expires_at = null;
+  if subs then
+    for sid in select public.owned_sublists(lid) loop
+      insert into public.list_members (list_id, user_id, role) values (sid, target, r)
+      on conflict (list_id, user_id) do update set role = public.role_max(public.list_members.role, excluded.role), expires_at = null;
+    end loop;
+  end if;
+end $$;
+
+create or replace function public.can_comment(lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.can_edit_list(lid)
+      or exists (select 1 from public.list_members m where m.list_id = lid and m.user_id = auth.uid() and (m.expires_at is null or m.expires_at > now()) and m.role = 'comment');
+$$;
+revoke all on function public.can_comment(uuid) from public, anon;
+grant execute on function public.can_comment(uuid) to authenticated;
+drop policy if exists tc_insert on public.task_comments;
+create policy tc_insert on public.task_comments for insert to authenticated
+  with check (author_id = auth.uid() and public.can_comment(list_id) and public.has_perm(list_id, 'comment')
+              and exists (select 1 from public.tasks t where t.id = task_id and t.list_id = task_comments.list_id));
+
+-- API-Schluessel: nur eigene, unverschluesselte Listen. Gespeichert wird nur der Hash.
+create table if not exists public.api_keys (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  name       text not null check (length(name) <= 40),
+  hash       text not null unique,
+  created_at timestamptz not null default now(),
+  last_used  timestamptz
+);
+alter table public.api_keys enable row level security;
+drop policy if exists ak_select on public.api_keys;
+drop policy if exists ak_delete on public.api_keys;
+create policy ak_select on public.api_keys for select to authenticated using (user_id = auth.uid());
+create policy ak_delete on public.api_keys for delete to authenticated using (user_id = auth.uid());
+revoke all on public.api_keys from anon, authenticated;
+grant select (id, user_id, name, created_at, last_used), delete on public.api_keys to authenticated;
+
+create or replace function public.api_key_create(name text) returns text
+language plpgsql security definer set search_path = public as $$
+declare k text;
+begin
+  if auth.uid() is null then raise exception 'not allowed'; end if;
+  if (select count(*) from api_keys a where a.user_id = auth.uid()) >= 5 then raise exception 'Maximal 5 Schluessel.'; end if;
+  k := 'tpc_' || replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', '');
+  insert into api_keys (user_id, name, hash) values (auth.uid(), left(coalesce(api_key_create.name, 'Script'), 40), encode(sha256(convert_to(k, 'UTF8')), 'hex'));
+  return k;
+end $$;
+
+create or replace function public.api_user(key text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare u uuid;
+begin
+  update api_keys a set last_used = now() where a.hash = encode(sha256(convert_to(coalesce(key, ''), 'UTF8')), 'hex') returning a.user_id into u;
+  if u is null then raise exception 'invalid key'; end if;
+  return u;
+end $$;
+
+create or replace function public.api_lists(key text) returns table (id uuid, title text)
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.api_user(key);
+begin return query select l.id, l.title::text from lists l where l.owner_id = u and l.enc is null order by 2; end $$;
+
+create or replace function public.api_tasks(key text, lid uuid) returns table (id uuid, title text, done boolean)
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.api_user(key);
+begin
+  if not exists (select 1 from lists l where l.id = lid and l.owner_id = u and l.enc is null) then raise exception 'unknown list'; end if;
+  return query select t.id, t.title::text, t.done from tasks t where t.list_id = lid order by t.position limit 1000;
+end $$;
+
+create or replace function public.api_add(key text, lid uuid, title text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.api_user(key); nid uuid := gen_random_uuid();
+begin
+  if not exists (select 1 from lists l where l.id = lid and l.owner_id = u and l.enc is null) then raise exception 'unknown list'; end if;
+  if length(trim(coalesce(api_add.title, ''))) = 0 then raise exception 'empty title'; end if;
+  if (select count(*) from tasks t where t.list_id = lid) >= 5000 then raise exception 'list is full'; end if;
+  insert into tasks (id, list_id, title, position) values (nid, lid, left(trim(api_add.title), 500), coalesce((select max(t.position) from tasks t where t.list_id = lid), 0) + 1);
+  return nid;
+end $$;
+
+create or replace function public.api_done(key text, tid uuid, value boolean default true) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.api_user(key);
+begin
+  update tasks t set done = value, done_at = case when value then now() end
+   where t.id = tid and exists (select 1 from lists l where l.id = t.list_id and l.owner_id = u and l.enc is null);
+  return found;
+end $$;
+
+revoke all on function public.api_user(text) from public, anon, authenticated;
+revoke all on function public.api_key_create(text) from public, anon;
+grant execute on function public.api_key_create(text) to authenticated;
+revoke all on function public.api_lists(text), public.api_tasks(text, uuid), public.api_add(text, uuid, text), public.api_done(text, uuid, boolean) from public;
+grant execute on function public.api_lists(text), public.api_tasks(text, uuid), public.api_add(text, uuid, text), public.api_done(text, uuid, boolean) to anon, authenticated;
+
+-- Kalender-Abo: geheimer Link, nur fuer unverschluesselte Listen
+create table if not exists public.calendar_feeds (
+  list_id uuid primary key references public.lists(id) on delete cascade,
+  token   uuid not null unique default gen_random_uuid()
+);
+alter table public.calendar_feeds enable row level security;
+drop policy if exists cf_all on public.calendar_feeds;
+create policy cf_all on public.calendar_feeds for all to authenticated using (public.can_manage_list(list_id)) with check (public.can_manage_list(list_id));
+revoke all on public.calendar_feeds from anon, authenticated;
+grant select, delete on public.calendar_feeds to authenticated;
+grant insert (list_id) on public.calendar_feeds to authenticated;
+
+do $$ begin create domain public."text/calendar" as text; exception when duplicate_object then null; end $$;
+
+create or replace function public.calendar_feed(tok uuid) returns public."text/calendar"
+language plpgsql stable security definer set search_path = public as $$
+declare l lists%rowtype; dc text; t record; d text; s text; nl text := chr(13) || chr(10); o text;
+begin
+  select x.* into l from lists x join calendar_feeds f on f.list_id = x.id where f.token = tok and x.enc is null;
+  if not found then raise exception 'unknown calendar'; end if;
+  select c->>'id' into dc from jsonb_array_elements(coalesce(l.columns, '[]'::jsonb)) c where c->>'type' = 'due' limit 1;
+  o := 'BEGIN:VCALENDAR' || nl || 'VERSION:2.0' || nl || 'PRODID:-//TPC2Do//EN' || nl;
+  if dc is not null then
+    for t in select k.id, k.title, k.data from tasks k where k.list_id = l.id and not k.done order by k.position limit 1000 loop
+      d := t.data->>dc;
+      continue when d is null or d !~ '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])';
+      s := regexp_replace(coalesce(t.title, ''), '<[^>]*>', '', 'g');
+      s := replace(replace(replace(replace(replace(s, '\', '\\'), ';', '\;'), ',', '\,'), chr(13), ''), chr(10), '\n');
+      o := o || 'BEGIN:VEVENT' || nl || 'UID:' || t.id || '@tpc2do' || nl || 'DTSTAMP:' || to_char(now() at time zone 'utc', 'YYYYMMDD"T"HH24MISS"Z"') || nl
+             || 'DTSTART;VALUE=DATE:' || replace(left(d, 10), '-', '') || nl || 'SUMMARY:' || left(s, 200) || nl || 'END:VEVENT' || nl;
+    end loop;
+  end if;
+  return o || 'END:VCALENDAR' || nl;
+end $$;
+revoke all on function public.calendar_feed(uuid) from public;
+grant execute on function public.calendar_feed(uuid) to anon, authenticated;
+
+-- Alter des Server-Backups: den Zeitstempel setzt der Backup-Workflow
+create table if not exists public.backup_status (id int primary key default 1 check (id = 1), at timestamptz not null default now());
+alter table public.backup_status enable row level security;
+revoke all on public.backup_status from anon, authenticated;
+create or replace function public.backup_age() returns timestamptz
+language sql stable security definer set search_path = public as $$ select at from backup_status where id = 1 $$;
+revoke all on function public.backup_age() from public, anon;
+grant execute on function public.backup_age() to authenticated;
+
+-- ===== Runde 46 =====
+-- Runde 46: Zeilen fuer Personen verbergen, Geraet einzeln abmelden, Team-Labels/-Vorlagen, Datenbankgroesse. Mehrfach ausfuehrbar.
+
+-- Zeilen sichtbar nur fuer bestimmte Personen (zusaetzlich zu den Listenrechten, serverseitig)
+alter table public.tasks add column if not exists visible_to uuid[];
+grant select (visible_to), insert (visible_to), update (visible_to) on public.tasks to authenticated;
+drop policy if exists tasks_visible on public.tasks;
+create policy tasks_visible on public.tasks as restrictive for select to authenticated
+  using (visible_to is null or auth.uid() = any(visible_to) or created_by = auth.uid() or public.can_manage_list(list_id));
+
+create or replace function public.tasks_visible_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is not null and new.visible_to is distinct from (case when tg_op = 'UPDATE' then old.visible_to else null end)
+     and not public.can_manage_list(new.list_id) then
+    raise exception 'Nur Besitzer oder Admins koennen die Sichtbarkeit aendern.';
+  end if;
+  return new;
+end $$;
+drop trigger if exists tasks_visible_guard on public.tasks;
+create trigger tasks_visible_guard before insert or update on public.tasks for each row execute function public.tasks_visible_guard();
+
+create or replace function public.can_see_task(tid uuid, lid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select t.visible_to is null or auth.uid() = any(t.visible_to) or t.created_by = auth.uid() from public.tasks t where t.id = tid), true)
+      or public.can_manage_list(lid);
+$$;
+revoke all on function public.can_see_task(uuid, uuid) from public, anon;
+grant execute on function public.can_see_task(uuid, uuid) to authenticated;
+drop policy if exists th_visible on public.task_history;
+create policy th_visible on public.task_history as restrictive for select to authenticated using (public.can_see_task(task_id, list_id));
+drop policy if exists tc_visible on public.task_comments;
+create policy tc_visible on public.task_comments as restrictive for select to authenticated using (public.can_see_task(task_id, list_id));
+
+-- Oeffentliche Ansicht und Kalender-Abo zeigen verborgene Zeilen nicht
+do $do$
+declare r record; src text;
+begin
+  for r in select p.oid from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prokind = 'f' loop
+    src := pg_get_functiondef(r.oid);
+    if src ~ 'from (public\.)?tasks t where t\.list_id = l\.id\)' or src ~ 'where k\.list_id = l\.id and not k\.done order by' then
+      src := regexp_replace(src, '(from (public\.)?tasks t where t\.list_id = l\.id)\)', '\1 and t.visible_to is null)', 'g');
+      src := replace(src, 'where k.list_id = l.id and not k.done order by', 'where k.list_id = l.id and not k.done and k.visible_to is null order by');
+      execute src;
+    end if;
+  end loop;
+end $do$;
+
+-- Ein einzelnes Geraet abmelden
+alter table public.user_devices add column if not exists session_id uuid;
+create or replace function public.register_device(did text, label text) returns void
+language plpgsql security definer set search_path = public as $$
+declare known boolean; others boolean; sid uuid;
+begin
+  if auth.uid() is null or length(coalesce(did,'')) not between 8 and 64 then return; end if;
+  begin sid := (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'session_id')::uuid; exception when others then sid := null; end;
+  select exists(select 1 from user_devices d where d.user_id = auth.uid() and d.device_id = did) into known;
+  select exists(select 1 from user_devices d where d.user_id = auth.uid() and d.device_id <> did) into others;
+  insert into user_devices (user_id, device_id, label, session_id) values (auth.uid(), did, left(coalesce(register_device.label,''), 80), sid)
+    on conflict (user_id, device_id) do update set last_seen = now(), label = excluded.label, session_id = excluded.session_id;
+  delete from user_devices d where d.user_id = auth.uid() and d.device_id not in
+    (select x.device_id from user_devices x where x.user_id = auth.uid() order by x.last_seen desc limit 30);
+  if others and not known and not exists(select 1 from notifications n where n.user_id = auth.uid() and n.kind = 'login' and n.created_at > now() - interval '10 minutes') then
+    insert into notifications (user_id, kind, actor_id) values (auth.uid(), 'login', auth.uid());
+  end if;
+end $$;
+revoke all on function public.register_device(text, text) from public, anon;
+grant execute on function public.register_device(text, text) to authenticated;
+
+create or replace function public.device_logout(did text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare sid uuid;
+begin
+  if auth.uid() is null then raise exception 'not allowed'; end if;
+  select d.session_id into sid from user_devices d where d.user_id = auth.uid() and d.device_id = did;
+  delete from user_devices d where d.user_id = auth.uid() and d.device_id = did;
+  if sid is null then return false; end if;
+  delete from auth.sessions s where s.id = sid and s.user_id = auth.uid();
+  return true;
+end $$;
+revoke all on function public.device_logout(text) from public, anon;
+grant execute on function public.device_logout(text) to authenticated;
+
+-- Teamweite Labels und Vorlagen (Inhalt ist fuer das Team lesbar und NICHT Ende-zu-Ende-verschluesselt)
+create table if not exists public.team_shared (
+  id         uuid primary key default gen_random_uuid(),
+  team_id    uuid not null references public.teams(id) on delete cascade,
+  kind       text not null check (kind in ('label','template')),
+  name       text not null check (char_length(name) between 1 and 60),
+  data       jsonb not null default '{}'::jsonb check (pg_column_size(data) < 60000),
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  unique (team_id, kind, name)
+);
+alter table public.team_shared enable row level security;
+create or replace function public.in_team(tid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from public.teams t where t.id = tid and t.owner_id = auth.uid())
+      or exists(select 1 from public.team_members m where m.team_id = tid and m.member_id = auth.uid());
+$$;
+revoke all on function public.in_team(uuid) from public, anon;
+grant execute on function public.in_team(uuid) to authenticated;
+drop policy if exists ts_select on public.team_shared;
+drop policy if exists ts_insert on public.team_shared;
+drop policy if exists ts_delete on public.team_shared;
+create policy ts_select on public.team_shared for select to authenticated using (public.in_team(team_id));
+create policy ts_insert on public.team_shared for insert to authenticated with check (created_by = auth.uid() and public.in_team(team_id));
+create policy ts_delete on public.team_shared for delete to authenticated
+  using (created_by = auth.uid() or exists(select 1 from public.teams t where t.id = team_id and t.owner_id = auth.uid()));
+revoke all on public.team_shared from anon, authenticated;
+grant select, insert, delete on public.team_shared to authenticated;
+
+-- Datenbankgroesse und vorhandene Funktionen (Statusseite, Selbst-Hosting-Pruefung)
+create or replace function public.db_stats() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select case when auth.uid() is null then null else jsonb_build_object(
+    'bytes', pg_database_size(current_database()),
+    'lists', (select count(*) from lists l where l.owner_id = auth.uid()),
+    'rows', (select count(*) from tasks t join lists l on l.id = t.list_id where l.owner_id = auth.uid())) end;
+$$;
+create or replace function public.app_functions() returns setof text
+language sql stable security definer set search_path = public as $$
+  select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and auth.uid() is not null group by 1;
+$$;
+revoke all on function public.db_stats(), public.app_functions() from public, anon;
+grant execute on function public.db_stats(), public.app_functions() to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- ===== Runde 48 =====
+-- Runde 48: Gaeste ohne Konto duerfen in eine oeffentliche Liste schreiben und nur eigene Eintraege aendern. Mehrfach ausfuehrbar.
+
+alter table public.lists add column if not exists guest_write boolean default false;
+grant select (guest_write), update (guest_write) on public.lists to authenticated;   -- die Update-Policy erlaubt das nur Verwaltern
+
+-- Wem eine Gastzeile gehoert: nur ein Hash des Geraete-Schluessels, fuer Clients nicht lesbar
+create table if not exists public.guest_rows (
+  task_id    uuid primary key references public.tasks(id) on delete cascade,
+  list_id    uuid not null references public.lists(id) on delete cascade,
+  key_hash   text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists guest_rows_list_idx on public.guest_rows (list_id, key_hash);
+alter table public.guest_rows enable row level security;
+revoke all on public.guest_rows from anon, authenticated;
+
+-- Liste, in die ueber diesen oeffentlichen Link gerade geschrieben werden darf (sonst null)
+create or replace function public.guest_list(tok uuid) returns uuid
+language sql stable security definer set search_path = public as $$
+  select l.id from public.lists l where l.share_token = tok and l.public_view and l.guest_write and l.enc is null;
+$$;
+revoke all on function public.guest_list(uuid) from public, anon, authenticated;
+
+create or replace function public.guest_save(tok uuid, secret text, tid uuid, p_title text, p_link text, p_name text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare lid uuid := public.guest_list(tok); h text; txt text; lnk text := btrim(coalesce(p_link, '')); who text := btrim(coalesce(p_name, '')); id_ uuid := tid;
+begin
+  if lid is null then raise exception 'g_closed'; end if;
+  txt := btrim(coalesce(p_title, ''));
+  if length(coalesce(secret, '')) < 32 or length(txt) not between 1 and 200 or length(who) > 40
+     or (lnk <> '' and (length(lnk) > 500 or lnk !~* '^https?://[^[:space:]<>"]+$')) then
+    raise exception 'g_input';
+  end if;
+  if lnk <> '' then txt := txt || E'\n' || lnk; end if;
+  h := encode(sha256(convert_to(secret, 'UTF8')), 'hex');
+  perform pg_advisory_xact_lock(hashtext(lid::text));      -- Grenzen auch bei gleichzeitigen Anfragen einhalten
+  if id_ is null then
+    if (select count(*) from guest_rows g where g.list_id = lid and g.key_hash = h) >= 20
+       or (select count(*) from guest_rows g where g.list_id = lid) >= 300 then raise exception 'g_limit'; end if;
+    if (select count(*) from guest_rows g where g.list_id = lid and g.created_at > now() - interval '1 minute') >= 10 then raise exception 'g_rate'; end if;
+    insert into tasks (list_id, title, data, position, created_by)
+      values (lid, txt, case when who = '' then '{}'::jsonb else jsonb_build_object('_guest', who) end,
+              coalesce((select max(position) from tasks where list_id = lid), 0) + 1, null)
+      returning id into id_;
+    insert into guest_rows (task_id, list_id, key_hash) values (id_, lid, h);
+  else
+    update tasks t set title = txt, data = case when who = '' then t.data - '_guest' else t.data || jsonb_build_object('_guest', who) end
+     where t.id = id_ and t.list_id = lid and not t.done and t.visible_to is null
+       and exists (select 1 from guest_rows g where g.task_id = t.id and g.key_hash = h);
+    if not found then raise exception 'g_notyours'; end if;
+  end if;
+  return id_;
+end $$;
+
+create or replace function public.guest_delete(tok uuid, secret text, tid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare lid uuid := public.guest_list(tok);
+begin
+  if lid is null then raise exception 'g_closed'; end if;
+  delete from tasks t where t.id = tid and t.list_id = lid and not t.done and t.visible_to is null
+     and exists (select 1 from guest_rows g where g.task_id = t.id and g.key_hash = encode(sha256(convert_to(coalesce(secret, ''), 'UTF8')), 'hex'));
+  if not found then raise exception 'g_notyours'; end if;
+end $$;
+
+create or replace function public.guest_mine(tok uuid, secret text) returns setof uuid
+language sql stable security definer set search_path = public as $$
+  select g.task_id from guest_rows g
+   where g.list_id = public.guest_list(tok) and g.key_hash = encode(sha256(convert_to(coalesce(secret, ''), 'UTF8')), 'hex');
+$$;
+
+-- Diese drei duerfen bewusst auch ohne Anmeldung aufgerufen werden (Zugriff nur ueber den oeffentlichen Link)
+revoke all on function public.guest_save(uuid, text, uuid, text, text, text), public.guest_delete(uuid, text, uuid), public.guest_mine(uuid, text) from public;
+grant execute on function public.guest_save(uuid, text, uuid, text, text, text), public.guest_delete(uuid, text, uuid), public.guest_mine(uuid, text) to anon, authenticated;
+
+create or replace function public.get_public_list(tok uuid) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('title', l.title, 'columns', l.columns, 'enc', l.enc, 'local_tick', l.local_tick, 'tick_reset', l.tick_reset,
+    'guest_write', coalesce(l.guest_write, false) and l.enc is null,
+    'tasks', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'done', t.done, 'title', t.title, 'notes', t.notes, 'data', t.data)
+                       order by t.done, t.position) from public.tasks t where t.list_id = l.id and t.visible_to is null), '[]'::jsonb))
+  from public.lists l where l.share_token = tok and l.public_view;
+$$;
+revoke all on function public.get_public_list(uuid) from public;
+grant execute on function public.get_public_list(uuid) to anon, authenticated;
