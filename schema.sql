@@ -2681,3 +2681,133 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.get_public_list(uuid) from public;
 grant execute on function public.get_public_list(uuid) to anon, authenticated;
+
+-- ===== Runde 50 =====
+-- Runde 50: Gast-Formular nach den Spalten der Liste, Ereignisse fuer Webhooks. Mehrfach ausfuehrbar. Braucht Migration48.
+
+drop function if exists public.guest_save(uuid, text, uuid, text, text, text);
+
+-- p_values: {spaltenId: "Wert"}; erlaubt sind nur sichtbare Spalten der Liste mit einfachen Typen
+create or replace function public.guest_save(tok uuid, secret text, tid uuid, p_values jsonb, p_name text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare lid uuid := public.guest_list(tok); h text; who text := btrim(coalesce(p_name, '')); id_ uuid := tid;
+  cols jsonb; c jsonb; k text; v text; typ text; ttl text := ''; nts text := null; d jsonb := '{}'::jsonb; used text[] := '{}';
+begin
+  if lid is null then raise exception 'g_closed'; end if;
+  if length(coalesce(secret, '')) < 32 or length(who) > 40 or jsonb_typeof(p_values) is distinct from 'object'
+     or length(p_values::text) > 6000 then raise exception 'g_input'; end if;
+  select coalesce(l.columns, '[]'::jsonb) into cols from lists l where l.id = lid;
+  if not exists (select 1 from jsonb_array_elements(cols) x where x->>'type' = 'task') then
+    cols := '[{"id":"task","type":"task"}]'::jsonb || cols;
+  end if;
+  for c in select * from jsonb_array_elements(cols) loop
+    k := c->>'id'; typ := c->>'type';
+    continue when typ not in ('task', 'notes', 'text', 'link', 'number', 'date', 'due', 'select', 'place');
+    continue when typ <> 'task' and (coalesce(c->>'hidden', 'false') = 'true' or c->>'pub' = 'false');
+    v := btrim(coalesce(p_values->>k, ''));
+    if length(v) > 500 then raise exception 'g_input'; end if;
+    used := used || k;
+    if typ = 'task' then ttl := v;
+    elsif typ = 'notes' then nts := v;
+    elsif v = '' then continue;
+    elsif typ = 'link' then
+      if v !~* '^https?://[^[:space:]<>"]+$' then raise exception 'g_input'; end if;
+      d := d || jsonb_build_object(k, v);
+    elsif typ = 'number' then
+      if v !~ '^-?[0-9]{1,12}([.][0-9]{1,6})?$' then raise exception 'g_input'; end if;
+      d := d || jsonb_build_object(k, v::numeric);
+    elsif typ in ('date', 'due') then
+      if v !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then raise exception 'g_input'; end if;
+      d := d || jsonb_build_object(k, v);
+    elsif typ = 'select' then
+      if not coalesce(c->'opts', '[]'::jsonb) ? v then raise exception 'g_input'; end if;
+      d := d || jsonb_build_object(k, v);
+    else d := d || jsonb_build_object(k, v);
+    end if;
+  end loop;
+  if ttl = '' then raise exception 'g_input'; end if;
+  if who <> '' then d := d || jsonb_build_object('_guest', who); end if;
+  h := encode(sha256(convert_to(secret, 'UTF8')), 'hex');
+  perform pg_advisory_xact_lock(hashtext(lid::text));
+  if id_ is null then
+    if (select count(*) from guest_rows g where g.list_id = lid and g.key_hash = h) >= 20
+       or (select count(*) from guest_rows g where g.list_id = lid) >= 300 then raise exception 'g_limit'; end if;
+    if (select count(*) from guest_rows g where g.list_id = lid and g.created_at > now() - interval '1 minute') >= 10 then raise exception 'g_rate'; end if;
+    insert into tasks (list_id, title, notes, data, position, created_by)
+      values (lid, ttl, coalesce(nts, ''), d, coalesce((select max(position) from tasks where list_id = lid), 0) + 1, null)
+      returning id into id_;
+    insert into guest_rows (task_id, list_id, key_hash) values (id_, lid, h);
+  else
+    -- Werte, die der Gast nicht sehen darf (ausgeblendete Spalten), bleiben erhalten
+    update tasks t set title = ttl, notes = coalesce(nts, t.notes), data = (t.data - used - '_guest') || d
+     where t.id = id_ and t.list_id = lid and not t.done and t.visible_to is null
+       and exists (select 1 from guest_rows g where g.task_id = t.id and g.key_hash = h);
+    if not found then raise exception 'g_notyours'; end if;
+  end if;
+  return id_;
+end $$;
+revoke all on function public.guest_save(uuid, text, uuid, jsonb, text) from public;
+grant execute on function public.guest_save(uuid, text, uuid, jsonb, text) to anon, authenticated;
+
+-- ---------- Webhook: welche Ereignisse gemeldet werden ----------
+alter table public.list_webhooks add column if not exists events text[] not null default '{change}';
+alter table public.list_webhooks add column if not exists due_sent date;
+
+create or replace function public.post_list_webhook(target text, lid uuid, ev text, n int) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  perform net.http_post(url := target, body := case
+    when target ~ '^https://(ptb\.|canary\.)?discord(app)?\.com/api/webhooks/' then jsonb_build_object('content', case ev
+        when 'added' then 'TPC2Do: a new row was added to a list'
+        when 'done' then 'TPC2Do: a row was ticked off'
+        when 'due' then 'TPC2Do: ' || n || ' row(s) due today'
+        else 'TPC2Do: a list has changed' end)
+    else jsonb_build_object('source', 'TPC2Do', 'list_id', lid, 'event', ev, 'count', n, 'at', now()) end);
+end $$;
+revoke all on function public.post_list_webhook(text, uuid, text, int) from public, anon, authenticated;
+
+create or replace function public.fire_list_webhook() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare lid uuid; target text; ev text := 'change';
+begin
+  if tg_op = 'DELETE' then lid := old.list_id; else lid := new.list_id; end if;
+  if tg_op = 'INSERT' then ev := 'added';
+  elsif tg_op = 'UPDATE' then if new.done and not old.done then ev := 'done'; end if;
+  end if;
+  begin
+    update list_webhooks set last_fired = now()
+     where list_id = lid and (ev = any(events) or 'change' = any(events)) and (last_fired is null or last_fired < now() - interval '30 seconds')
+     returning url into target;
+    if target is not null then
+      if not exists (select 1 from list_webhooks w where w.list_id = lid and ev = any(w.events)) then ev := 'change'; end if;
+      perform post_list_webhook(target, lid, ev, 1);
+    end if;
+  exception when others then null;          -- a webhook must never block saving a task
+  end;
+  return null;
+end $$;
+revoke all on function public.fire_list_webhook() from public, anon, authenticated;
+
+-- "heute faellig": nur unverschluesselte Listen, einmal am Tag (pg_cron)
+create or replace function public.fire_due_webhooks() returns void
+language plpgsql security definer set search_path = public as $$
+declare w record; n int; today text := to_char(now() at time zone 'Europe/Berlin', 'YYYY-MM-DD');
+begin
+  for w in select h.list_id, h.url, l.columns from list_webhooks h join lists l on l.id = h.list_id
+            where 'due' = any(h.events) and l.enc is null and h.due_sent is distinct from current_date loop
+    begin
+      select count(*) into n from tasks t where t.list_id = w.list_id and not t.done
+         and exists (select 1 from jsonb_array_elements(coalesce(w.columns, '[]'::jsonb)) c where c->>'type' = 'due' and left(t.data->>(c->>'id'), 10) = today);
+      if n > 0 then perform post_list_webhook(w.url, w.list_id, 'due', n); end if;
+      update list_webhooks set due_sent = current_date where list_id = w.list_id;
+    exception when others then null;
+    end;
+  end loop;
+end $$;
+revoke all on function public.fire_due_webhooks() from public, anon, authenticated;
+
+do $$ begin
+  create extension if not exists pg_cron;
+  perform cron.schedule('tpc2do-due-webhooks', '0 6 * * *', 'select public.fire_due_webhooks()');
+exception when others then raise notice 'pg_cron not available: the "due today" message stays off';
+end $$;

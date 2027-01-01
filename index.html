@@ -749,7 +749,7 @@ html.x46calm_list #sheetWrap *,html.x46calm_win .overlay,html.x46calm_win .overl
 tr.x47sec td{background:rgba(128,128,128,.14)}tr.x47sec textarea,tr.x47sec .rted{font-weight:700;font-size:1.05em}
 #x47lock{position:fixed;inset:0;z-index:2147483000;background:#101318;color:#eee;display:flex;align-items:center;justify-content:center;padding:20px}
 #x47lock form{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;text-align:center}
-#x47plus{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:#2563eb;color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:26;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#x47plus{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent,#2563eb);color:var(--accent-text,#fff);font-size:28px;line-height:1;cursor:pointer;z-index:26;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 body.x46split #x47plus{right:318px}
 @media (max-width:700px){html.x46hand #x47plus{bottom:130px}}
 body:has(.overlay) #x47plus{display:none}
@@ -759,9 +759,17 @@ body:has(.overlay) #x47plus{display:none}
 .sharem .member span.nm{flex:1 1 140px;min-width:120px;word-break:normal;overflow-wrap:anywhere}
 .sharem .member select{max-width:100%}
 .x49fold{border:0;background:none;color:inherit;cursor:pointer;float:left;padding:6px 8px;font-size:14px}tr.x49hid{display:none!important}.x49cd{opacity:.65;padding:0 8px 4px}#x47lock #x49bio{margin-top:6px}
+.ctx.tall{max-height:calc(100vh - 12px);overflow-y:auto;overscroll-behavior:contain}.ctx.tall .ctxsub{position:static!important;box-shadow:none;border:0;padding:0 0 0 18px;background:none;backdrop-filter:none;min-width:0}
+.gfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.gfields label{display:grid;gap:2px;margin:0}.gfields input,.gfields textarea,.gfields select{width:100%}
+.x50compact .sheet td,.x50compact .sheet th{padding:3px 8px!important}.x50nodone tr.done,.x50nodone .pubdone,tr.x50miss{display:none!important}tr.x50pick td{outline:2px solid var(--accent);outline-offset:-2px}.x50bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.x50bar input{flex:1 1 180px}
+.x50opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 10px;margin:6px 0}
+.tmchips,.tmtop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.tmcard{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.tmcard .grow{min-width:140px}.tmav{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:700}
+.tmcard .tmmore[open]{flex-basis:100%;display:flex;flex-direction:column;align-items:flex-end}.tmmore summary{list-style:none;cursor:pointer;width:max-content}.tmmore summary::-webkit-details-marker{display:none}.tmmore[open]>div{display:flex;flex-direction:column;gap:6px;margin-top:6px}.tlcard{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.tlcard.on{border-color:var(--accent)}
+.x50badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.x50badges div{display:grid;justify-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:12px 4px;opacity:.35}.x50badges div.on{opacity:1;border-color:var(--accent);color:var(--accent)}
+.x50load{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.x50load>span:first-child{min-width:90px}.x50load progress{flex:1}
 .x48bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.x48qr{flex-basis:100%}.x48qr svg{max-width:100%;height:auto}
 .x48frame{width:100%;height:60vh;border:1px solid var(--line,#ccc);border-radius:8px}.x48rows .done{text-decoration:line-through;opacity:.6}
-#gform{display:grid;gap:6px;max-width:460px;margin:8px 0 14px}#gform input{width:100%}#gform .row{display:flex;gap:6px}#gform p{margin:0}.gbar{display:flex;gap:10px}.sheet a{overflow-wrap:anywhere}
+#gform{display:grid;gap:6px;max-width:900px;margin:8px 0 14px}#gform input{width:100%}#gform .row{display:flex;gap:6px}#gform p{margin:0}.gbar{display:flex;gap:10px}.sheet a{overflow-wrap:anywhere}
 .shpick{display:grid;gap:8px;margin:6px 0 14px}
 .shpick button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
 .shpick button small{display:block;opacity:.7}
@@ -816,6 +824,7 @@ const RECOVERY_HASH = /type=recovery/.test(location.hash);   // read before supa
 const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', fr: 'Français' };
 const I18N = {
 en: {
+  x50_gph: "Suggestion text in the guest form", x50_g_insert: "Insert & move", x50_g_plan: "Planning", x50_g_more: "More actions", x50_new_task: "Task", x50_new_list: "New list", x50_new_label: "New label", x50_new_col: "New column", x50_new_head: "Heading", x50_new_team: "New team", x50_e_head: "Show title", x50_e_search: "Search box", x50_e_compact: "Compact rows", x50_e_done: "Show completed", x50_e_prog: "Progress bar", x50_e_rand: "Random button", x50_e_form: "Guest form", x50_e_refresh: "Refresh every minute", x50_search: "Search …", x50_random: "Random entry", x50_arch: "Archive list", x50_archive: "Archive ({n})", x50_arch_q: "Archive “{name}”? It is then hidden from the overview.", x50_arch_cloud: "Archive “{name}”? It is moved to THIS DEVICE and deleted from the cloud (cloud trash: 20 days). Sharing, members, comments and history are lost.", x50_arch_restore: "Back to overview", x50_arch_done: "Archived", x50_badges: "Badges", x50_badges_sum: "{n} tasks completed", x50_load: "Workload", x50_load_hint: "Open tasks per person from all lists with a person column.", x50_load_none: "No assigned open tasks.", x50_load_high: "a lot", x50_load_low: "little", x50_load_over: "{n} overdue", x50_hk_added: "New row", x50_hk_done: "Ticked off", x50_hk_due: "Due today (daily, unencrypted lists only)", x50_hk_change: "Any change", x50_hk_what: "Report", x50_teams: "Lists", x50_access: "{n} of {m} team lists", cl50a: "Guest form follows your columns, team page redesigned", cl50b: "Shorter row menu, plus button creates more, new embed options", cl50c: "Archive, badges, workload, webhook events",
   x49_move: "Move or copy to list …", x49_target: "Target list", x49_do_move: "Move", x49_do_copy: "Copy", x49_moved: "{n} rows moved", x49_copied: "{n} rows copied", x49_cols: "Values are kept for columns with the same name and type.", x49_none: "There is no other list to move to.", x49_tomorrow: "Due tomorrow", x49_nextweek: "Due next week (Monday)", x49_openlast: "Open the last used list at start", x49_bio_on: "Unlock with fingerprint / Windows Hello", x49_bio_off: "Turn off fingerprint / Windows Hello", x49_bio_unlock: "Unlock with fingerprint / Windows Hello", x49_bio_fail: "That did not work. Use your PIN.", x49_fold: "Collapse or expand section", cl49a: "Collapse headings, move or copy rows to another list", cl49b: "Due tomorrow / next week, countdown below the date", cl49c: "Open last list at start, unlock with fingerprint or Windows Hello",
   g_edit_btn: "Edit",
   g_add: "Add an entry", g_what: "What? (e.g. song or playlist)", g_link: "Link (optional)", g_name: "Your name (optional)", g_send: "Add", g_save: "Save", g_hint: "You can change your own entries in this browser until they are ticked off. Everyone with the link can see them.", g_closed: "Guests can no longer write in this list.", g_input: "Please enter a text (max. 200 characters); links must start with http:// or https://.", g_limit: "Limit of guest entries reached.", g_rate: "Too many entries at once. Try again in a minute.", g_notyours: "You can no longer change this entry.", g_del_q: "Delete your entry?", g_done: "Saved", g_allow: "Guests may add entries (no account needed)", g_allow_d: "They can change and delete only their own entries. Max. 20 per browser, 300 per list.", g_by: "by {name}", x48_qr: "QR code", x48_preview: "Preview", x48_share: "Share …", x48_role_view: "People joining with this link can only read.", x48_role_edit: "People joining with this link can read and edit.", x48_more: "First {n} rows", cl48a: "Guests can add entries to public lists", cl48b: "QR code, preview and share button in the share dialog", cl48c: "Links are clickable in the public view",
@@ -1020,6 +1029,7 @@ en: {
   off_local:"Offline: showing the lists on this device.",more_btn:"More",grp_export:"Export",grp_import:"Import",mv_up:"Upload to server",mv_down:"Keep on this device only",mv_up_q:"Upload “{name}” to the server ({n} list(s), including sublists)? The local copy is removed only after the upload has been checked.",mv_down_q:"Keep “{name}” only on this device and delete it from the server? Members lose access, comments and history are lost.",mv_up_ok:"List uploaded.",mv_down_ok:"The list now exists only on this device.",mv_down_trash:"Saved locally. A copy may still be in the server trash (Settings → Trash).",mv_fail:"Upload failed. The local list is unchanged.",mv_parent:"Another local list links to this one. Upload the parent list instead.",mv_linked:"This list is linked with sublists. Remove the links first.",mv_locked:"Unlock the list first.",tr_wasm_q:"Translate on this device? The first time, a language model of roughly 100 MB per direction is downloaded. The text stays on the device; it is slower than Chrome’s translator.",tr_wasm_ok:"On this device",lb_inapp:"This app or browser cannot write to a folder. The backup is kept inside the app and updated every few minutes; save or share it as a file from time to time, because uninstalling the app deletes it.",lb_savefile:"Save / share file",
 },
 de: {
+  x50_gph: "Vorschlagstext im Gast-Formular", x50_g_insert: "Einfügen & verschieben", x50_g_plan: "Planen", x50_g_more: "Weitere Aktionen", x50_new_task: "Aufgabe", x50_new_list: "Neue Liste", x50_new_label: "Neues Label", x50_new_col: "Neue Spalte", x50_new_head: "Überschrift", x50_new_team: "Neues Team", x50_e_head: "Titel anzeigen", x50_e_search: "Suchfeld", x50_e_compact: "Kompakte Zeilen", x50_e_done: "Erledigte anzeigen", x50_e_prog: "Fortschrittsbalken", x50_e_rand: "Zufalls-Knopf", x50_e_form: "Gast-Formular", x50_e_refresh: "Jede Minute aktualisieren", x50_search: "Suchen …", x50_random: "Zufälliger Eintrag", x50_arch: "Liste archivieren", x50_archive: "Archiv ({n})", x50_arch_q: "„{name}“ archivieren? Sie verschwindet aus der Übersicht.", x50_arch_cloud: "„{name}“ archivieren? Sie wird auf DIESES GERÄT verschoben und in der Cloud gelöscht (Cloud-Papierkorb: 20 Tage). Freigaben, Mitglieder, Kommentare und Verlauf gehen verloren.", x50_arch_restore: "Zurück in die Übersicht", x50_arch_done: "Archiviert", x50_badges: "Abzeichen", x50_badges_sum: "{n} Aufgaben erledigt", x50_load: "Arbeitslast", x50_load_hint: "Offene Aufgaben pro Person aus allen Listen mit Personen-Spalte.", x50_load_none: "Keine zugewiesenen offenen Aufgaben.", x50_load_high: "viel", x50_load_low: "wenig", x50_load_over: "{n} überfällig", x50_hk_added: "Neue Zeile", x50_hk_done: "Abgehakt", x50_hk_due: "Heute fällig (täglich, nur unverschlüsselte Listen)", x50_hk_change: "Jede Änderung", x50_hk_what: "Melden bei", x50_teams: "Listen", x50_access: "{n} von {m} Team-Listen", cl50a: "Gast-Formular nach deinen Spalten, Team-Seite neu gestaltet", cl50b: "Kürzeres Zeilenmenü, Plus-Knopf kann mehr, neue Embed-Optionen", cl50c: "Archiv, Abzeichen, Arbeitslast, Webhook-Ereignisse",
   x49_move: "In andere Liste verschieben/kopieren …", x49_target: "Ziel-Liste", x49_do_move: "Verschieben", x49_do_copy: "Kopieren", x49_moved: "{n} Zeilen verschoben", x49_copied: "{n} Zeilen kopiert", x49_cols: "Werte bleiben bei Spalten mit gleichem Namen und Typ erhalten.", x49_none: "Es gibt keine andere Liste als Ziel.", x49_tomorrow: "Fällig morgen", x49_nextweek: "Fällig nächste Woche (Montag)", x49_openlast: "Beim Start die zuletzt geöffnete Liste anzeigen", x49_bio_on: "Mit Fingerabdruck / Windows Hello entsperren", x49_bio_off: "Fingerabdruck / Windows Hello ausschalten", x49_bio_unlock: "Mit Fingerabdruck / Windows Hello entsperren", x49_bio_fail: "Das hat nicht geklappt. Nimm deine PIN.", x49_fold: "Abschnitt ein- oder ausklappen", cl49a: "Überschriften einklappen, Zeilen in andere Listen verschieben oder kopieren", cl49b: "Fällig morgen / nächste Woche, Countdown unter dem Datum", cl49c: "Letzte Liste beim Start, Entsperren mit Fingerabdruck oder Windows Hello",
   g_edit_btn: "Ändern",
   g_add: "Eintrag hinzufügen", g_what: "Was? (z. B. Lied oder Playlist)", g_link: "Link (freiwillig)", g_name: "Dein Name (freiwillig)", g_send: "Hinzufügen", g_save: "Speichern", g_hint: "Deine eigenen Einträge kannst du in diesem Browser ändern, bis sie abgehakt sind. Alle mit dem Link sehen sie.", g_closed: "Gäste können in diese Liste nicht mehr schreiben.", g_input: "Bitte einen Text eingeben (max. 200 Zeichen); Links müssen mit http:// oder https:// beginnen.", g_limit: "Grenze für Gast-Einträge erreicht.", g_rate: "Zu viele Einträge auf einmal. Versuch es in einer Minute nochmal.", g_notyours: "Diesen Eintrag kannst du nicht mehr ändern.", g_del_q: "Deinen Eintrag löschen?", g_done: "Gespeichert", g_allow: "Gäste dürfen Einträge hinzufügen (ohne Konto)", g_allow_d: "Sie können nur ihre eigenen Einträge ändern und löschen. Max. 20 pro Browser, 300 pro Liste.", g_by: "von {name}", x48_qr: "QR-Code", x48_preview: "Vorschau", x48_share: "Teilen …", x48_role_view: "Wer mit diesem Link beitritt, kann nur lesen.", x48_role_edit: "Wer mit diesem Link beitritt, kann lesen und bearbeiten.", x48_more: "Die ersten {n} Zeilen", cl48a: "Gäste können in öffentliche Listen schreiben", cl48b: "QR-Code, Vorschau und Teilen-Knopf im Teilen-Dialog", cl48c: "Links sind in der öffentlichen Ansicht anklickbar",
@@ -1224,6 +1234,7 @@ de: {
   off_local:"Offline: Es werden die Listen auf diesem Gerät angezeigt.",more_btn:"Mehr",grp_export:"Exportieren",grp_import:"Importieren",mv_up:"Auf den Server laden",mv_down:"Nur noch lokal behalten",mv_up_q:"„{name}“ auf den Server laden ({n} Liste(n), inkl. Unterlisten)? Die lokale Kopie wird erst entfernt, wenn der Upload geprüft ist.",mv_down_q:"„{name}“ nur noch auf diesem Gerät behalten und vom Server löschen? Mitglieder verlieren den Zugriff, Kommentare und Verlauf gehen verloren.",mv_up_ok:"Liste hochgeladen.",mv_down_ok:"Die Liste liegt jetzt nur noch auf diesem Gerät.",mv_down_trash:"Lokal gespeichert. Eine Kopie liegt evtl. noch im Server-Papierkorb (Einstellungen → Papierkorb).",mv_fail:"Upload fehlgeschlagen. Die lokale Liste ist unverändert.",mv_parent:"Eine andere lokale Liste verweist hierauf. Lade stattdessen die übergeordnete Liste hoch.",mv_linked:"Diese Liste ist mit Unterlisten verknüpft. Löse zuerst die Verknüpfungen.",mv_locked:"Entsperre die Liste zuerst.",tr_wasm_q:"Auf diesem Gerät übersetzen? Beim ersten Mal wird pro Richtung ein Sprachmodell von grob 100 MB geladen. Der Text bleibt auf dem Gerät; es ist langsamer als der Chrome-Übersetzer.",tr_wasm_ok:"Auf dem Gerät",lb_inapp:"Diese App bzw. dieser Browser kann nicht in Ordner schreiben. Die Sicherung wird in der App gehalten und alle paar Minuten aktualisiert; speichere oder teile sie ab und zu als Datei, denn beim Deinstallieren ist sie weg.",lb_savefile:"Datei speichern / teilen",
 },
 es: {
+  x50_gph: "Texto sugerido en el formulario de invitados", x50_g_insert: "Insertar y mover", x50_g_plan: "Planificar", x50_g_more: "Más acciones", x50_new_task: "Tarea", x50_new_list: "Nueva lista", x50_new_label: "Nueva etiqueta", x50_new_col: "Nueva columna", x50_new_head: "Encabezado", x50_new_team: "Nuevo equipo", x50_e_head: "Mostrar título", x50_e_search: "Buscador", x50_e_compact: "Filas compactas", x50_e_done: "Mostrar hechas", x50_e_prog: "Barra de progreso", x50_e_rand: "Botón al azar", x50_e_form: "Formulario de invitados", x50_e_refresh: "Actualizar cada minuto", x50_search: "Buscar …", x50_random: "Entrada al azar", x50_arch: "Archivar lista", x50_archive: "Archivo ({n})", x50_arch_q: "¿Archivar «{name}»? Se oculta del resumen.", x50_arch_cloud: "¿Archivar «{name}»? Se mueve a ESTE DISPOSITIVO y se borra de la nube (papelera: 20 días). Se pierden accesos, miembros, comentarios e historial.", x50_arch_restore: "Volver al resumen", x50_arch_done: "Archivada", x50_badges: "Insignias", x50_badges_sum: "{n} tareas hechas", x50_load: "Carga de trabajo", x50_load_hint: "Tareas abiertas por persona de todas las listas con columna de persona.", x50_load_none: "No hay tareas asignadas abiertas.", x50_load_high: "mucho", x50_load_low: "poco", x50_load_over: "{n} atrasadas", x50_hk_added: "Fila nueva", x50_hk_done: "Marcada", x50_hk_due: "Vence hoy (diario, solo listas sin cifrar)", x50_hk_change: "Cualquier cambio", x50_hk_what: "Avisar de", x50_teams: "Listas", x50_access: "{n} de {m} listas del equipo", cl50a: "Formulario según tus columnas, equipo rediseñado", cl50b: "Menú más corto, botón + ampliado, opciones de embed", cl50c: "Archivo, insignias, carga, eventos de webhook",
   x49_move: "Mover o copiar a otra lista …", x49_target: "Lista de destino", x49_do_move: "Mover", x49_do_copy: "Copiar", x49_moved: "{n} filas movidas", x49_copied: "{n} filas copiadas", x49_cols: "Se conservan los valores de columnas con el mismo nombre y tipo.", x49_none: "No hay otra lista de destino.", x49_tomorrow: "Vence mañana", x49_nextweek: "Vence la próxima semana (lunes)", x49_openlast: "Abrir al inicio la última lista usada", x49_bio_on: "Desbloquear con huella / Windows Hello", x49_bio_off: "Desactivar huella / Windows Hello", x49_bio_unlock: "Desbloquear con huella / Windows Hello", x49_bio_fail: "No ha funcionado. Usa tu PIN.", x49_fold: "Contraer o expandir sección", cl49a: "Contraer encabezados, mover o copiar filas a otra lista", cl49b: "Vence mañana / próxima semana, cuenta atrás bajo la fecha", cl49c: "Última lista al inicio, desbloqueo con huella o Windows Hello",
   g_edit_btn: "Editar",
   g_add: "Añadir una entrada", g_what: "¿Qué? (p. ej. canción o lista)", g_link: "Enlace (opcional)", g_name: "Tu nombre (opcional)", g_send: "Añadir", g_save: "Guardar", g_hint: "Puedes cambiar tus propias entradas en este navegador hasta que se marquen. Todos los que tengan el enlace las ven.", g_closed: "Los invitados ya no pueden escribir en esta lista.", g_input: "Escribe un texto (máx. 200 caracteres); los enlaces deben empezar por http:// o https://.", g_limit: "Se alcanzó el límite de entradas de invitados.", g_rate: "Demasiadas entradas a la vez. Inténtalo en un minuto.", g_notyours: "Ya no puedes cambiar esta entrada.", g_del_q: "¿Borrar tu entrada?", g_done: "Guardado", g_allow: "Los invitados pueden añadir entradas (sin cuenta)", g_allow_d: "Solo pueden cambiar y borrar sus propias entradas. Máx. 20 por navegador, 300 por lista.", g_by: "de {name}", x48_qr: "Código QR", x48_preview: "Vista previa", x48_share: "Compartir …", x48_role_view: "Quien se una con este enlace solo puede leer.", x48_role_edit: "Quien se una con este enlace puede leer y editar.", x48_more: "Las primeras {n} filas", cl48a: "Los invitados pueden escribir en listas públicas", cl48b: "Código QR, vista previa y botón de compartir", cl48c: "Los enlaces se pueden pulsar en la vista pública",
@@ -1802,6 +1813,7 @@ es: {
   off_local:"Sin conexión: se muestran las listas de este dispositivo.",more_btn:"Más",grp_export:"Exportar",grp_import:"Importar",mv_up:"Subir al servidor",mv_down:"Dejar solo en este dispositivo",mv_up_q:"¿Subir «{name}» al servidor ({n} lista(s), incluidas sublistas)? La copia local se elimina solo tras comprobar la subida.",mv_down_q:"¿Dejar «{name}» solo en este dispositivo y borrarla del servidor? Los miembros pierden el acceso; se pierden comentarios e historial.",mv_up_ok:"Lista subida.",mv_down_ok:"La lista ahora solo está en este dispositivo.",mv_down_trash:"Guardada localmente. Puede quedar una copia en la papelera del servidor.",mv_fail:"La subida falló. La lista local no ha cambiado.",mv_parent:"Otra lista local enlaza a esta. Sube la lista principal.",mv_linked:"Esta lista está enlazada con sublistas. Quita primero los enlaces.",mv_locked:"Desbloquea primero la lista.",tr_wasm_q:"¿Traducir en este dispositivo? La primera vez se descarga un modelo de unos 100 MB por dirección. El texto no sale del dispositivo; es más lento que el traductor de Chrome.",tr_wasm_ok:"En el dispositivo",lb_inapp:"Esta app o navegador no puede escribir en carpetas. La copia se guarda dentro de la app; guárdala o compártela como archivo de vez en cuando, porque al desinstalar se borra.",lb_savefile:"Guardar / compartir archivo",
 },
 it: {
+  x50_gph: "Testo suggerito nel modulo ospiti", x50_g_insert: "Inserisci e sposta", x50_g_plan: "Pianifica", x50_g_more: "Altre azioni", x50_new_task: "Attività", x50_new_list: "Nuova lista", x50_new_label: "Nuova etichetta", x50_new_col: "Nuova colonna", x50_new_head: "Titolo", x50_new_team: "Nuovo team", x50_e_head: "Mostra titolo", x50_e_search: "Casella di ricerca", x50_e_compact: "Righe compatte", x50_e_done: "Mostra completate", x50_e_prog: "Barra di avanzamento", x50_e_rand: "Pulsante casuale", x50_e_form: "Modulo ospiti", x50_e_refresh: "Aggiorna ogni minuto", x50_search: "Cerca …", x50_random: "Voce casuale", x50_arch: "Archivia lista", x50_archive: "Archivio ({n})", x50_arch_q: "Archiviare «{name}»? Sparisce dalla panoramica.", x50_arch_cloud: "Archiviare «{name}»? Viene spostata su QUESTO DISPOSITIVO ed eliminata dal cloud (cestino: 20 giorni). Si perdono condivisioni, membri, commenti e cronologia.", x50_arch_restore: "Torna alla panoramica", x50_arch_done: "Archiviata", x50_badges: "Distintivi", x50_badges_sum: "{n} attività completate", x50_load: "Carico di lavoro", x50_load_hint: "Attività aperte per persona da tutte le liste con colonna persona.", x50_load_none: "Nessuna attività assegnata aperta.", x50_load_high: "molto", x50_load_low: "poco", x50_load_over: "{n} in ritardo", x50_hk_added: "Nuova riga", x50_hk_done: "Spuntata", x50_hk_due: "In scadenza oggi (giornaliero, solo liste non cifrate)", x50_hk_change: "Qualsiasi modifica", x50_hk_what: "Segnala", x50_teams: "Liste", x50_access: "{n} di {m} liste del team", cl50a: "Modulo secondo le colonne, pagina team rinnovata", cl50b: "Menu più corto, pulsante + esteso, nuove opzioni embed", cl50c: "Archivio, distintivi, carico, eventi webhook",
   x49_move: "Sposta o copia in un’altra lista …", x49_target: "Lista di destinazione", x49_do_move: "Sposta", x49_do_copy: "Copia", x49_moved: "{n} righe spostate", x49_copied: "{n} righe copiate", x49_cols: "I valori restano per le colonne con lo stesso nome e tipo.", x49_none: "Non ci sono altre liste di destinazione.", x49_tomorrow: "Scadenza domani", x49_nextweek: "Scadenza la prossima settimana (lunedì)", x49_openlast: "All’avvio apri l’ultima lista usata", x49_bio_on: "Sblocca con impronta / Windows Hello", x49_bio_off: "Disattiva impronta / Windows Hello", x49_bio_unlock: "Sblocca con impronta / Windows Hello", x49_bio_fail: "Non ha funzionato. Usa il PIN.", x49_fold: "Comprimi o espandi la sezione", cl49a: "Titoli comprimibili, sposta o copia righe in altre liste", cl49b: "Scadenza domani / prossima settimana, conto alla rovescia sotto la data", cl49c: "Ultima lista all’avvio, sblocco con impronta o Windows Hello",
   g_edit_btn: "Modifica",
   g_add: "Aggiungi una voce", g_what: "Cosa? (es. brano o playlist)", g_link: "Link (facoltativo)", g_name: "Il tuo nome (facoltativo)", g_send: "Aggiungi", g_save: "Salva", g_hint: "Puoi modificare le tue voci in questo browser finché non vengono spuntate. Chiunque abbia il link le vede.", g_closed: "Gli ospiti non possono più scrivere in questa lista.", g_input: "Inserisci un testo (max 200 caratteri); i link devono iniziare con http:// o https://.", g_limit: "Raggiunto il limite di voci degli ospiti.", g_rate: "Troppe voci insieme. Riprova tra un minuto.", g_notyours: "Non puoi più modificare questa voce.", g_del_q: "Eliminare la tua voce?", g_done: "Salvato", g_allow: "Gli ospiti possono aggiungere voci (senza account)", g_allow_d: "Possono modificare ed eliminare solo le proprie voci. Max 20 per browser, 300 per lista.", g_by: "di {name}", x48_qr: "Codice QR", x48_preview: "Anteprima", x48_share: "Condividi …", x48_role_view: "Chi entra con questo link può solo leggere.", x48_role_edit: "Chi entra con questo link può leggere e modificare.", x48_more: "Le prime {n} righe", cl48a: "Gli ospiti possono scrivere nelle liste pubbliche", cl48b: "Codice QR, anteprima e pulsante di condivisione", cl48c: "I link sono cliccabili nella vista pubblica",
@@ -2380,6 +2392,7 @@ it: {
   off_local:"Offline: vengono mostrate le liste di questo dispositivo.",more_btn:"Altro",grp_export:"Esporta",grp_import:"Importa",mv_up:"Carica sul server",mv_down:"Tieni solo su questo dispositivo",mv_up_q:"Caricare “{name}” sul server ({n} lista/e, incluse le sottoliste)? La copia locale viene rimossa solo dopo la verifica.",mv_down_q:"Tenere “{name}” solo su questo dispositivo ed eliminarla dal server? I membri perdono l’accesso; commenti e cronologia vanno persi.",mv_up_ok:"Lista caricata.",mv_down_ok:"La lista ora esiste solo su questo dispositivo.",mv_down_trash:"Salvata in locale. Una copia potrebbe essere ancora nel cestino del server.",mv_fail:"Caricamento non riuscito. La lista locale è invariata.",mv_parent:"Un’altra lista locale rimanda a questa. Carica la lista principale.",mv_linked:"Questa lista è collegata a sottoliste. Rimuovi prima i collegamenti.",mv_locked:"Sblocca prima la lista.",tr_wasm_q:"Tradurre su questo dispositivo? La prima volta si scarica un modello di circa 100 MB per direzione. Il testo resta sul dispositivo; è più lento del traduttore di Chrome.",tr_wasm_ok:"Sul dispositivo",lb_inapp:"Questa app o browser non può scrivere in cartelle. Il backup resta nell’app; salvalo o condividilo ogni tanto come file, perché disinstallando si perde.",lb_savefile:"Salva / condividi file",
 },
 fr: {
+  x50_gph: "Texte suggéré dans le formulaire invité", x50_g_insert: "Insérer et déplacer", x50_g_plan: "Planifier", x50_g_more: "Plus d’actions", x50_new_task: "Tâche", x50_new_list: "Nouvelle liste", x50_new_label: "Nouvelle étiquette", x50_new_col: "Nouvelle colonne", x50_new_head: "Titre", x50_new_team: "Nouvelle équipe", x50_e_head: "Afficher le titre", x50_e_search: "Champ de recherche", x50_e_compact: "Lignes compactes", x50_e_done: "Afficher les terminées", x50_e_prog: "Barre de progression", x50_e_rand: "Bouton au hasard", x50_e_form: "Formulaire invité", x50_e_refresh: "Actualiser chaque minute", x50_search: "Rechercher …", x50_random: "Entrée au hasard", x50_arch: "Archiver la liste", x50_archive: "Archives ({n})", x50_arch_q: "Archiver « {name} » ? Elle disparaît de l’aperçu.", x50_arch_cloud: "Archiver « {name} » ? Elle est déplacée sur CET APPAREIL et supprimée du cloud (corbeille : 20 jours). Partages, membres, commentaires et historique sont perdus.", x50_arch_restore: "Remettre dans l’aperçu", x50_arch_done: "Archivée", x50_badges: "Badges", x50_badges_sum: "{n} tâches terminées", x50_load: "Charge de travail", x50_load_hint: "Tâches ouvertes par personne dans les listes avec colonne personne.", x50_load_none: "Aucune tâche ouverte attribuée.", x50_load_high: "beaucoup", x50_load_low: "peu", x50_load_over: "{n} en retard", x50_hk_added: "Nouvelle ligne", x50_hk_done: "Cochée", x50_hk_due: "Échéance du jour (quotidien, listes non chiffrées)", x50_hk_change: "Toute modification", x50_hk_what: "Signaler", x50_teams: "Listes", x50_access: "{n} sur {m} listes d’équipe", cl50a: "Formulaire selon tes colonnes, page équipe repensée", cl50b: "Menu plus court, bouton + étendu, options d’intégration", cl50c: "Archives, badges, charge, événements webhook",
   x49_move: "Déplacer ou copier vers une liste …", x49_target: "Liste de destination", x49_do_move: "Déplacer", x49_do_copy: "Copier", x49_moved: "{n} lignes déplacées", x49_copied: "{n} lignes copiées", x49_cols: "Les valeurs sont conservées pour les colonnes de même nom et type.", x49_none: "Aucune autre liste de destination.", x49_tomorrow: "Échéance demain", x49_nextweek: "Échéance la semaine prochaine (lundi)", x49_openlast: "Ouvrir la dernière liste au démarrage", x49_bio_on: "Déverrouiller avec empreinte / Windows Hello", x49_bio_off: "Désactiver empreinte / Windows Hello", x49_bio_unlock: "Déverrouiller avec empreinte / Windows Hello", x49_bio_fail: "Cela n’a pas marché. Utilise ton code.", x49_fold: "Replier ou déplier la section", cl49a: "Titres repliables, déplacer ou copier des lignes vers d’autres listes", cl49b: "Échéance demain / semaine prochaine, compte à rebours sous la date", cl49c: "Dernière liste au démarrage, déverrouillage par empreinte ou Windows Hello",
   g_edit_btn: "Modifier",
   g_add: "Ajouter une entrée", g_what: "Quoi ? (p. ex. chanson ou playlist)", g_link: "Lien (facultatif)", g_name: "Ton nom (facultatif)", g_send: "Ajouter", g_save: "Enregistrer", g_hint: "Tu peux modifier tes propres entrées dans ce navigateur tant qu’elles ne sont pas cochées. Toute personne ayant le lien les voit.", g_closed: "Les invités ne peuvent plus écrire dans cette liste.", g_input: "Saisis un texte (200 caractères max.) ; les liens doivent commencer par http:// ou https://.", g_limit: "Limite d’entrées d’invités atteinte.", g_rate: "Trop d’entrées à la fois. Réessaie dans une minute.", g_notyours: "Tu ne peux plus modifier cette entrée.", g_del_q: "Supprimer ton entrée ?", g_done: "Enregistré", g_allow: "Les invités peuvent ajouter des entrées (sans compte)", g_allow_d: "Ils ne modifient et suppriment que leurs propres entrées. 20 max. par navigateur, 300 par liste.", g_by: "de {name}", x48_qr: "Code QR", x48_preview: "Aperçu", x48_share: "Partager …", x48_role_view: "Avec ce lien, on peut seulement lire.", x48_role_edit: "Avec ce lien, on peut lire et modifier.", x48_more: "Les {n} premières lignes", cl48a: "Les invités peuvent écrire dans les listes publiques", cl48b: "Code QR, aperçu et bouton de partage", cl48c: "Les liens sont cliquables dans la vue publique",
@@ -4121,7 +4134,7 @@ async function renderPublic(arg0, seq, embed) {
   const pubRows = embed ? [...(d.tasks || [])].sort((a, b) => !!a.done - !!b.done) : d.tasks || [], firstDone = pubRows.find(t => t.done);
   app.innerHTML = head() + `<main class="wrap wide"><div class="pubhead"><h2>📋 ${esc((ml && ml.trTitle && names._title) || d.title)}</h2>${lang && q.get('picker') !== '0' ? PUB.select(ml, lang) : ''}</div>${embed || d.guest_write ? '' : `<p class="muted small">${TE('pub_title')}</p>`}${embed ? '' : copyBtn}
     <div class="sheetwrap"><table class="sheet" style="width:100%"><thead><tr><th class="c-chk" style="width:46px">✓</th>${showCols.map(c => `<th>${esc(nm(c))}</th>`).join('')}</tr></thead>
-    <tbody>${pubRows.map(t => `${embed && t === firstDone ? `<tr class="pubdone"><td colspan="${showCols.length + 1}"><button type="button" id="pubDone" aria-expanded="${!!PUB.open[tok]}"><span class="car">${PUB.open[tok] ? '▾' : '▸'}</span> ${TE('done_hdr', { n: pubRows.filter(x => x.done).length })}</button></td></tr>` : ''}<tr data-tid="${esc(t.id)}" ${embed && t.done && !PUB.open[tok] ? 'hidden' : ''} class="${t.done ? 'done' : ''}${lt && ptOn(t.id) ? ' ltk' : ''}"><td class="c-chk"><input type="checkbox" ${lt && !t.done ? `data-lt="${t.id}"` : 'disabled'} ${t.done || (lt && ptOn(t.id)) ? 'checked' : ''}></td>${showCols.map(c => `<td style="padding:8px 10px;vertical-align:top;white-space:pre-wrap">${cell(t, c)}${c.type === 'task' && t.data && t.data._guest ? `<div class="muted small">${TE('g_by', { name: esc(t.data._guest) })}</div>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></main>`;
+    <tbody>${pubRows.map(t => `${embed && t === firstDone ? `<tr class="pubdone"><td colspan="${showCols.length + 1}"><button type="button" id="pubDone" aria-expanded="${!!PUB.open[tok]}"><span class="car">${PUB.open[tok] ? '▾' : '▸'}</span> ${TE('done_hdr', { n: pubRows.filter(x => x.done).length })}</button></td></tr>` : ''}<tr data-tid="${esc(t.id)}" ${embed && t.done && !PUB.open[tok] ? 'hidden' : ''} class="${t.done ? 'done' : ''}${lt && ptOn(t.id) ? ' ltk' : ''}"><td class="c-chk"><input type="checkbox" ${lt && !t.done ? `data-lt="${t.id}"` : 'disabled'} ${t.done || (lt && ptOn(t.id)) ? 'checked' : ''}></td>${showCols.map(c => `<td style="padding:8px 10px;vertical-align:top;white-space:pre-wrap">${cell(t, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></main>`;
   if (embed) { const mn = app.querySelector('main'); if (mn) mn.insertAdjacentHTML('beforeend', `<p class="muted small embby"><a href="${esc(pageUrl())}" target="_blank" rel="noopener">${TE('emb_by')}</a></p>`); }
   bindLang();
   if (lang) {
@@ -4129,7 +4142,8 @@ async function renderPublic(arg0, seq, embed) {
     const pl = $('#pubLang'); if (pl) pl.onchange = () => PUB.redraw(pl.value);
     const top = $('.top #langSel'); if (top) top.closest('.langsel').hidden = true;
   }
-  if (d.guest_write && !d.enc) X48.guest(tok, d, () => renderPublic(arg0, state.routeSeq, embed));
+  X50.embed(q, d, () => renderPublic(arg0, state.routeSeq, embed));
+  if (d.guest_write && !d.enc && q.get('form') !== '0') X48.guest(tok, d, () => renderPublic(arg0, state.routeSeq, embed));
   const fold = $('#pubDone');
   if (fold) fold.onclick = () => {
     const open = PUB.open[tok] = !PUB.open[tok]; fold.setAttribute('aria-expanded', open); fold.querySelector('.car').textContent = open ? '▾' : '▸';
@@ -4535,7 +4549,8 @@ function drawGrids() {
   const lkIds = new Set((state.links || []).map(x => x.id));
   const mine = state.lists.filter(l => l.owner_id === state.user.id), linked = state.lists.filter(l => lkIds.has(l.owner_id)), shared = state.lists.filter(l => l.owner_id !== state.user.id && !lkIds.has(l.owner_id) && !isMuted(l.owner_id)), custom = prefs.ovSort === 'custom' && !!state.ovEdit;
   const fill = (el, arr0, emptyKey) => { const arr = arr0.filter(lblMatch); el.className = ''; el.innerHTML = arr.length ? `<div class="grid">${ovSorted(arr).map(l => cardHTML(l, custom)).join('')}</div>` : `<div class="empty">${TE(state.ovLabel != null && arr0.length ? 'lbl_empty' : emptyKey)}</div>`; };
-  fill(gm, mine, 'no_lists'); fill(gs, shared, 'no_shared'); BX.folderize(gm); BX.folderize(gs);
+  fill(gm, mine.filter(l => !X50.archived(l.id)), 'no_lists'); fill(gs, shared.filter(l => !X50.archived(l.id)), 'no_shared'); BX.folderize(gm); BX.folderize(gs);
+  X50.archiveLink();
   const lb = $('#linkedBox');
   if (lb) { if (lkIds.size) { lb.innerHTML = `<h2>${TE('linked_lists')}</h2><div id="gridLinked"></div>`; fill($('#gridLinked'), linked, 'no_shared'); } else lb.innerHTML = ''; }
 }
@@ -5630,7 +5645,6 @@ function drawTable() {
   X45.after(wrap);
   X46.after(wrap);
   X47.after(wrap);
-  X48.after(wrap);
   X49.after(wrap);
   if (state.afterDraw) state.afterDraw();
 }
@@ -5704,6 +5718,7 @@ function showMenu(x, y, items, rowId) {
     bs[(i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length].focus();
   });
   document.body.appendChild(m); ctxEl = m;
+  if (m.scrollHeight > innerHeight - 12) m.classList.add('tall');          // small screen: the menu scrolls, submenus open inside it
   const r = m.getBoundingClientRect();
   m.style.left = Math.max(6, Math.min(x, innerWidth - r.width - 6)) + 'px';
   m.style.top = Math.max(6, Math.min(y, innerHeight - r.height - 6)) + 'px';
@@ -5780,10 +5795,10 @@ function openCtx(x, y, task) {
     if (!permNoDelete(task)) items.push('-', { ic: '🗑', av: ico('trash', 16), k: 'cm_delete', danger: true, fn: () => askDeleteTask(task) });
   }
   if (state.cur && state.cur.own_rows && canManage(state.role)) items.push({ ic: '👤', av: ico('user', 16), k: 'cm_owner', fn: () => ownerModal(task) });
-  return showMenu(x, y, items, task.id);
+  return showMenu(x, y, X50.compact(items, task), task.id);
 }
 document.addEventListener('pointerdown', e => { if (ctxEl && !ctxEl.contains(e.target)) closeCtx(); }, true);
-window.addEventListener('scroll', () => { if (ctxEl) closeCtx(); }, true);
+window.addEventListener('scroll', e => { if (ctxEl && !(e.target instanceof Node && ctxEl.contains(e.target))) closeCtx(); }, true);
 window.addEventListener('resize', () => { if (ctxEl) closeCtx(); });
 
 function fieldInput(el, t, inDetail) {          // shared by the table and the phone detail view
@@ -7209,6 +7224,7 @@ const EMB = {
         return path + (String(q) ? '?' + q : '');
       });
     };
+    X50.embedChoices(box, inp);
     ['#embTheme', '#embAccOn', '#embAcc'].forEach(s => $(s, box).addEventListener('change', upd));
     inp.closest('.linkrow').insertAdjacentHTML('afterend', `<p class="muted small">${TE('z42_height')}<br><code>addEventListener('message', e =&gt; { if (e.data?.type === 'tpc2do:height') iframe.style.height = e.data.height + 'px'; })</code></p>`);
   }
@@ -7676,12 +7692,13 @@ const X44 = {
 
   /* webhook */
   async hook(l) {
-    const r = await sb.from('list_webhooks').select('url').eq('list_id', l.id).maybeSingle(); if (r.error) return toast(T('y44_need_sql'), true);
-    this.box(T('y44_hook'), `<p class="muted small">${TE('y44_hook_hint')}</p><input type="url" id="whU" value="${esc(r.data ? r.data.url : '')}" placeholder="https://discord.com/api/webhooks/…" aria-label="URL" autocomplete="off">`, (m, close) => {
+    const r = await sb.from('list_webhooks').select('url,events').eq('list_id', l.id).maybeSingle(); if (r.error) return toast(T('y44_need_sql'), true);
+    const ev = (r.data && r.data.events) || ['change'];
+    this.box(T('y44_hook'), `<p class="muted small">${TE('y44_hook_hint')}</p><input type="url" id="whU" value="${esc(r.data ? r.data.url : '')}" placeholder="https://discord.com/api/webhooks/…" aria-label="URL" autocomplete="off"><p class="small" style="margin:10px 0 4px"><b>${TE('x50_hk_what')}</b></p>${['change', 'added', 'done', 'due'].map(k => `<label class="check small"><input type="checkbox" data-hk="${k}" ${ev.includes(k) ? 'checked' : ''}>${TE('x50_hk_' + k)}</label>`).join('')}`, (m, close) => {
       $('[data-ok]', m).onclick = async () => {
         const url = $('#whU', m).value.trim();
         if (url && !/^https:\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:443)?\//.test(url)) return toast(T('y44_hook_bad'), true);
-        const x = url ? await sb.from('list_webhooks').upsert({ list_id: l.id, url, created_by: state.user.id }) : await sb.from('list_webhooks').delete().eq('list_id', l.id);
+        const x = url ? await sb.from('list_webhooks').upsert({ list_id: l.id, url, created_by: state.user.id, events: [...m.querySelectorAll('[data-hk]:checked')].map(x => x.dataset.hk) }) : await sb.from('list_webhooks').delete().eq('list_id', l.id);
         if (x.error) return toast(errText(x.error), true); close(); toast(T('y44_saved'));
       };
     }, `<button class="btn primary" data-ok>${TE('save')}</button>`);
@@ -8365,11 +8382,11 @@ const X47 = {
   /* 141: add a task to any list from every view */
   plus() {
     let b = $('#x47plus');
-    const on = !EMBED && !this.locked && !!state.user && !X44.p('noPlus') && state.lists.length && !/^#\/?(join|view|embed)\//.test(location.hash);
+    const on = !EMBED && !this.locked && !!state.user && !X44.p('noPlus') && !/^#\/?(join|view|embed)\//.test(location.hash);
     if (!on) { if (b) b.remove(); return; }
     if (b) return;
-    b = document.createElement('button'); b.type = 'button'; b.id = 'x47plus'; b.textContent = '+'; b.title = T('x47_plus'); b.setAttribute('aria-label', T('x47_plus'));
-    b.onclick = () => this.quick(); document.body.appendChild(b);
+    b = document.createElement('button'); b.type = 'button'; b.id = 'x47plus'; b.textContent = '+'; b.title = T('create'); b.setAttribute('aria-label', T('create'));
+    b.onclick = () => X50.create(b); document.body.appendChild(b);
   },
   quick() {
     if (document.querySelector('.overlay')) return;
@@ -8455,23 +8472,38 @@ const X48 = {
   linkify: h => h.replace(/(^|[\s>])(https?:\/\/[^\s<"]+)/g, '$1<a href="$2" target="_blank" rel="noopener nofollow ugc">$2</a>'),
   split(title) { const m = /^([\s\S]*?)\n(https?:\/\/\S+)$/i.exec(title || ''); return m ? [m[1], m[2]] : [title || '', '']; },
   err(e) { const c = /g_(closed|input|limit|rate|notyours)/.exec((e && e.message) || ''); return c ? T(c[0]) : errText(e); },
+  guestCols(d) {
+    const all = (d.columns || []).filter(c => c && c.id !== '_ml');
+    const cols = all.some(c => c.type === 'task') ? all : [{ id: 'task', type: 'task' }, ...all];
+    return cols.filter(c => c.type === 'task' || (['notes', 'text', 'link', 'number', 'date', 'due', 'select', 'place'].includes(c.type) && !c.hidden && c.pub !== false));
+  },
+  label: c => c.name || T(c.type === 'notes' ? 'c_notes' : 'c_task'),
+  field(c, i) {
+    const a = `id="g_${i}" data-g="${esc(c.id)}"${c.type === 'task' ? ' required' : ''}`, ph = esc(c.gph || '');
+    const input = c.type === 'select' ? `<select ${a}><option value="">${ph || '–'}</option>${(c.opts || []).map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`
+      : c.type === 'task' || c.type === 'notes' ? `<textarea ${a} rows="1" maxlength="500" placeholder="${ph}"></textarea>`
+      : `<input ${a} maxlength="500" type="${c.type === 'link' ? 'url' : c.type === 'number' ? 'number' : c.type === 'date' || c.type === 'due' ? 'date' : 'text'}"${c.type === 'number' ? ' step="any"' : ''} placeholder="${ph}">`;
+    return `<label for="g_${i}"><span>${esc(this.label(c))}</span>${input}</label>`;
+  },
+  value(t, c) { return c.type === 'task' ? t.title : c.type === 'notes' ? t.notes : (t.data || {})[c.id]; },
   async guest(tok, d, redraw) {
     const wrap = app.querySelector('.sheetwrap'); if (!wrap) return;
     const secret = this.secret(tok), r = await sb.rpc('guest_mine', { tok, secret });
     if (!wrap.isConnected) return;
     let name = ''; try { name = localStorage.getItem('tpc2do_guest_name') || ''; } catch (e) {}
-    const f = document.createElement('form'); f.id = 'gform';
-    f.innerHTML = `<b>${TE('g_add')}</b><input id="gTitle" required maxlength="200" placeholder="${TE('g_what')}" aria-label="${TE('g_what')}"><input id="gLink" type="url" maxlength="500" placeholder="${TE('g_link')}" aria-label="${TE('g_link')}"><input id="gName" maxlength="40" placeholder="${TE('g_name')}" aria-label="${TE('g_name')}" value="${esc(name)}"><div class="row"><button class="btn primary" id="gSend">${TE('g_send')}</button><button type="button" class="btn" id="gCancel" hidden>${TE('cancel')}</button></div><p class="muted small">${TE('g_hint')}</p>`;
+    const cols = this.guestCols(d), f = document.createElement('form'); f.id = 'gform';
+    f.innerHTML = `<b>${TE('g_add')}</b><div class="gfields">${cols.map((c, i) => this.field(c, i)).join('')}<label for="gName"><span>${TE('g_name')}</span><input id="gName" maxlength="40" value="${esc(name)}"></label></div><div class="row"><button class="btn primary" id="gSend">${TE('g_send')}</button><button type="button" class="btn" id="gCancel" hidden>${TE('cancel')}</button></div><p class="muted small">${TE('g_hint')}</p>`;
     wrap.before(f);
     let editing = null;
-    const q = s => f.querySelector(s);
-    const reset = () => { editing = null; q('#gTitle').value = q('#gLink').value = ''; q('#gSend').textContent = T('g_send'); q('#gCancel').hidden = true; };
+    const q = s => f.querySelector(s), inputs = [...f.querySelectorAll('[data-g]')];
+    const reset = () => { editing = null; inputs.forEach(x => { x.value = ''; }); q('#gSend').textContent = T('g_send'); q('#gCancel').hidden = true; };
     q('#gCancel').onclick = reset;
     f.onsubmit = async e => {
       e.preventDefault(); const b = q('#gSend'); b.disabled = true;
       const who = q('#gName').value.trim(); try { localStorage.setItem('tpc2do_guest_name', who); } catch (er) {}
-      let link = q('#gLink').value.trim(); if (link) link = linkOf(link) || link;
-      const res = await sb.rpc('guest_save', { tok, secret, tid: editing, p_title: q('#gTitle').value, p_link: link, p_name: who });
+      const values = {};
+      inputs.forEach(x => { let v = x.value.trim(); if (x.type === 'url' && v) v = linkOf(v) || v; values[x.dataset.g] = v; });
+      const res = await sb.rpc('guest_save', { tok, secret, tid: editing, p_values: values, p_name: who });
       b.disabled = false;
       if (res.error) return toast(this.err(res.error), true);
       toast(T('g_done')); redraw();
@@ -8483,21 +8515,16 @@ const X48 = {
       const bar = document.createElement('div'); bar.className = 'gbar';
       bar.innerHTML = `<button type="button" class="linkbtn small" data-ged>${TE('g_edit_btn')}</button><button type="button" class="linkbtn small" data-gdel>${TE('delete')}</button>`;
       td.appendChild(bar);
-      bar.querySelector('[data-ged]').onclick = () => { const [a, l] = this.split(t.title); editing = t.id; q('#gTitle').value = a; q('#gLink').value = l; q('#gName').value = (t.data || {})._guest || ''; q('#gSend').textContent = T('g_save'); q('#gCancel').hidden = false; f.scrollIntoView({ block: 'nearest' }); q('#gTitle').focus(); };
+      bar.querySelector('[data-ged]').onclick = () => {
+        editing = t.id; inputs.forEach((x, i) => { x.value = this.value(t, cols[i]) ?? ''; });
+        q('#gName').value = (t.data || {})._guest || ''; q('#gSend').textContent = T('g_save'); q('#gCancel').hidden = false; f.scrollIntoView({ block: 'nearest' }); inputs[0].focus();
+      };
       bar.querySelector('[data-gdel]').onclick = async () => {
         if (!(await confirmBox(T('g_del_q')))) return;
         const res = await sb.rpc('guest_delete', { tok, secret, tid: t.id });
         if (res.error) return toast(this.err(res.error), true);
         redraw();
       };
-    });
-  },
-  /* owner side: show who added a row */
-  after(wrap) {
-    wrap.querySelectorAll('tbody tr[data-id]').forEach(tr => {
-      const t = taskById(tr.dataset.id), who = t && t.data && t.data._guest; if (!who) return;
-      const td = tr.querySelector('textarea[data-f="title"]')?.closest('td'); if (!td || td.querySelector('.gby')) return;
-      const c = document.createElement('div'); c.className = 'gby muted small'; c.textContent = T('g_by', { name: who }); td.appendChild(c);
     });
   },
   /* QR code, native share and preview below a link */
@@ -8637,6 +8664,159 @@ const X49 = {
   }
 };
 
+/* ---------- Round 50: row menu, create menu, embed options, archive, badges, workload ---------- */
+const X50 = {
+  ls(k, d) { try { return JSON.parse(localStorage.getItem('tpc2do_50_' + k)) ?? d; } catch (e) { return d; } },
+  put(k, v) { try { localStorage.setItem('tpc2do_50_' + k, JSON.stringify(v)); } catch (e) {} },
+
+  /* keep the row menu short: everyday actions stay, the rest goes into three groups */
+  compact(items, task) {
+    const who = task.data && task.data._guest, info = who ? [{ ic: '', av: ico('user', 16), label: T('g_by', { name: who }), fn: () => {} }, '-'] : [];
+    if (items.filter(x => x !== '-').length <= 9) return info.concat(items);
+    const TOP = ['cm_done', 'cm_open', 'cm_below', 'cmt_menu', 'hist_menu', 'cm_goto', 'cm_delete'];
+    const INS = ['cm_above', 'cm_dup', 'cm_up', 'cm_down', 'x49_move'], PLAN = ['cm_repeat', 'x49_tomorrow', 'x49_nextweek', 'dep_item'];
+    const top = [], g = { insert: [], plan: [], more: [] }; let del = null;
+    items.forEach(x => {
+      if (x === '-') return;
+      if (x.k === 'cm_delete') del = x; else if (TOP.includes(x.k) || x.sub) top.push(x);
+      else g[INS.includes(x.k) ? 'insert' : PLAN.includes(x.k) ? 'plan' : 'more'].push(x);
+    });
+    [['insert', 'arrowdown'], ['plan', 'repeat'], ['more', 'pencil']].forEach(([k, i]) => { if (g[k].length) top.push({ ic: '', av: ico(i, 16), k: 'x50_g_' + k, sub: g[k] }); });
+    return info.concat(top, del ? ['-', del] : []);
+  },
+
+  /* the plus button: more than tasks */
+  create(btn) {
+    const r = btn.getBoundingClientRect(), cur = state.cur && /^#\/list\//.test(location.hash) ? state.cur : null;
+    const edit = cur && state.role !== 'view' && state.role !== 'comment' && !state.perms;
+    const mk = (k, icon, fn) => ({ ic: '', av: ico(icon, 16), k, fn }), a = [];
+    if (state.lists.length) a.push(mk('x50_new_task', 'check', () => X47.quick()));
+    a.push(mk('x50_new_list', 'tree', () => newListModal()), mk('x50_new_label', 'tag', () => cur ? labelModal(cur) : this.newLabel()));
+    if (edit) a.push(mk('x50_new_col', 'arrowdown', () => colModal()), mk('x50_new_head', 'pencil', () => addTask(null, 'below', { data: { _sec: 1 } })));
+    if (!cur && !LOCAL.on && state.user && !state.user.local) a.push(mk('x50_new_team', 'user', async () => {
+      const nm = await askName(T('x50_new_team'), T('tm_default_name')); if (!nm) return;
+      const x = await sb.rpc('team_create', { nm }); if (x.error) return toast(errText(x.error), true); toast(T('y44_saved'));
+    }));
+    setTimeout(() => showMenu(r.left, r.top - 8 - a.length * 40, a), 0);
+  },
+  async newLabel() {
+    const v = await askName(T('x50_new_label'), ''), n = v && cleanLabels([v])[0]; if (!n) return;
+    prefs.labelDefs = (prefs.labelDefs || []).filter(d => d.n !== n).concat({ n, e: '' }).slice(-40); savePrefs(); toast(T('y44_saved'));
+  },
+
+  /* embed / public view options from the link: head=0 search=1 compact=1 done=0 progress=1 random=1 form=0 refresh=1 */
+  timer: null,
+  embed(q, d, redraw) {
+    clearInterval(this.timer); this.timer = null;
+    const main = app.querySelector('main'), wrap = main && main.querySelector('.sheetwrap'); if (!wrap) return;
+    const rows = () => [...wrap.querySelectorAll('tbody tr[data-tid]')];
+    if (q.get('head') === '0') main.querySelector('.pubhead h2').hidden = true;
+    if (q.get('compact') === '1') main.classList.add('x50compact');
+    if (q.get('done') === '0') main.classList.add('x50nodone');
+    const bar = document.createElement('div'); bar.className = 'x50bar';
+    if (q.get('progress') === '1' && d.tasks.length) { const n = d.tasks.filter(t => t.done).length; bar.insertAdjacentHTML('beforeend', `<progress max="${d.tasks.length}" value="${n}"></progress><span class="muted small">${TE('prog', { done: n, total: d.tasks.length })}</span>`); }
+    if (q.get('search') === '1') {
+      const i = document.createElement('input'); i.type = 'search'; i.placeholder = T('x50_search'); i.setAttribute('aria-label', T('x50_search'));
+      i.oninput = () => { const v = i.value.trim().toLowerCase(); rows().forEach(tr => tr.classList.toggle('x50miss', !!v && !tr.textContent.toLowerCase().includes(v))); };
+      bar.appendChild(i);
+    }
+    if (q.get('random') === '1') {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.textContent = T('x50_random');
+      b.onclick = () => { const a = rows().filter(tr => !tr.classList.contains('done') && !tr.classList.contains('x50miss')); if (!a.length) return; rows().forEach(tr => tr.classList.remove('x50pick')); const tr = a[Math.floor(Math.random() * a.length)]; tr.classList.add('x50pick'); tr.scrollIntoView({ block: 'nearest' }); };
+      bar.appendChild(b);
+    }
+    if (bar.childNodes.length) wrap.before(bar);
+    if (q.get('refresh') === '1') {
+      const here = location.hash;
+      this.timer = setInterval(() => {
+        if (location.hash !== here) { clearInterval(this.timer); return; }
+        const typing = [...app.querySelectorAll('#gform [data-g], .x50bar input')].some(x => x.value);
+        if (!typing && !document.hidden && !document.querySelector('.overlay')) redraw();
+      }, 60000);
+    }
+  },
+  EMBED: [['head', 'x50_e_head', true, '0'], ['done', 'x50_e_done', true, '0'], ['form', 'x50_e_form', true, '0'], ['search', 'x50_e_search', false, '1'], ['progress', 'x50_e_prog', false, '1'], ['random', 'x50_e_rand', false, '1'], ['compact', 'x50_e_compact', false, '1'], ['refresh', 'x50_e_refresh', false, '1']],
+  embedChoices(box, inp) {
+    inp.closest('.linkrow').insertAdjacentHTML('beforebegin', `<div class="x50opts">${this.EMBED.map(([k, t, def]) => `<label class="check small"><input type="checkbox" data-eo="${k}" ${def ? 'checked' : ''}>${TE(t)}</label>`).join('')}</div>`);
+    box.querySelectorAll('[data-eo]').forEach(c => c.onchange = () => {
+      inp.value = inp.value.replace(/(#\/embed\/[^"]+)/, u => {
+        const [path, qs] = u.split('?'), q = new URLSearchParams(qs || '');
+        this.EMBED.forEach(([k, , def, val]) => { q.delete(k); if (box.querySelector(`[data-eo="${k}"]`).checked !== def) q.set(k, val); });
+        return path + (String(q) ? '?' + q : '');
+      });
+    });
+  },
+
+  /* 157: archive. Only on this device, cloud lists move here to save space */
+  archived(id) { return this.ls('arch', []).includes(id); },
+  listItems() {
+    const l = state.cur; if (!l || (!LDB.isList(l.id) && l.owner_id !== state.user.id)) return [];
+    return [{ ic: '', av: ico('folder', 16), k: 'x50_arch', fn: () => this.archive(l) }];
+  },
+  async archive(l) {
+    const local = LDB.isList(l.id);
+    if (!(await confirmBox(T(local ? 'x50_arch_q' : 'x50_arch_cloud', { name: l.title }), T('x50_arch')))) return;
+    try {
+      let id = l.id;
+      if (!local) {
+        flushAll();
+        const raw = await allTaskRows(l.id, '*'), rows = l.enc ? await E2E.decRows(l.id, raw) : raw;
+        const nl = await createList(l.title, { local: true }); if (!nl) throw new Error('create');
+        if ((l.columns || []).length) await setColumnsFor(nl, l.columns);
+        await insertRowsFor(nl, rows.map(t => ({ id: uuid(), list_id: nl.id, position: t.position, done: !!t.done, done_at: t.done_at || null, title: t.title || '', notes: t.notes || '', data: t.data || {} })));
+        const back = await allTaskRows(nl.id, 'id'); if (back.length !== rows.length) throw new Error('copy incomplete');
+        this.put('arch', [...this.ls('arch', []), nl.id]);
+        const del = await sb.from('lists').delete().eq('id', l.id); if (del.error) throw del.error;
+      } else this.put('arch', [...this.ls('arch', []), id]);
+      await loadLists(); toast(T('x50_arch_done')); location.hash = '#/';
+    } catch (e) { toast(errText(e), true); }
+  },
+  archiveLink() {
+    const old = $('#x50arch'); if (old) old.remove();
+    const list = state.lists.filter(l => this.archived(l.id)), g = $('#gridShared'); if (!g || !list.length) return;
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'x50arch'; b.className = 'btn small'; b.textContent = T('x50_archive', { n: list.length });
+    b.onclick = () => X44.box(T('x50_arch_done'), list.map(l => `<div class="row between" style="margin:6px 0"><a href="#/list/${l.id}" data-go>${esc(l.title)}</a><button class="btn small" data-un="${l.id}">${TE('x50_arch_restore')}</button></div>`).join(''), (m, close) => {
+      m.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', close));
+      m.querySelectorAll('[data-un]').forEach(x => x.onclick = () => { this.put('arch', this.ls('arch', []).filter(i => i !== x.dataset.un)); close(); drawGrids(); });
+    });
+    g.after(b);
+  },
+
+  /* 91: badges */
+  STEPS: [1, 10, 50, 100, 250, 500, 1000, 5000],
+  async badges() {
+    let n = LDB.tasks.filter(t => t.done).length;
+    if (!LOCAL.on && state.user && !state.user.local) { try { const r = await sb.from('tasks').select('id', { count: 'exact', head: true }).eq('done', true); if (!r.error && r.count) n += r.count; } catch (e) {} }
+    n = Math.max(n, Number(X44.p('doneMax')) || 0); X44.set('doneMax', n);          // deleting tasks never takes a badge away
+    X44.box(T('x50_badges'), `<p class="muted small">${TE('x50_badges_sum', { n })}</p><div class="x50badges">${this.STEPS.map(k => `<div class="${n >= k ? 'on' : ''}">${ico('check', 20)}<b>${k}</b></div>`).join('')}</div>`);
+  },
+
+  /* 99: who has too much, who too little */
+  async workload() {
+    const per = {}, today = todayStr();
+    try {
+      for (const l of state.lists.filter(l => !l.locked && !X44.locked(l.id) && !this.archived(l.id))) {
+        const pc = (l.columns || []).filter(c => c.type === 'person'); if (!pc.length) continue;
+        const dc = (l.columns || []).find(c => c.type === 'due'), raw = await allTaskRows(l.id, 'id,list_id,title,notes,data,done');
+        (l.enc ? await E2E.decRows(l.id, raw) : raw).forEach(t => {
+          if (t.done) return;
+          new Set(pc.map(c => (t.data || {})[c.id]).filter(Boolean)).forEach(u => { const x = per[u] || (per[u] = { n: 0, over: 0 }); x.n++; if (dc && t.data[dc.id] && t.data[dc.id] < today) x.over++; });
+        });
+      }
+      const ids = Object.keys(per), pr = ids.length && !LOCAL.on ? await sb.from('profiles').select('id,username').in('id', ids) : { data: [] };
+      const nm = Object.fromEntries((pr.data || []).map(x => [x.id, x.username]));
+      const avg = ids.reduce((a, i) => a + per[i].n, 0) / (ids.length || 1), max = Math.max(1, ...ids.map(i => per[i].n));
+      X44.box(T('x50_load'), `<p class="muted small">${TE('x50_load_hint')}</p>${ids.sort((a, b) => per[b].n - per[a].n).map(i => { const x = per[i], tag = ids.length < 2 ? '' : x.n > avg * 1.5 ? 'x50_load_high' : x.n < avg * .5 ? 'x50_load_low' : ''; return `<div class="x50load"><span>${esc(nm[i] || '?')}</span><progress max="${max}" value="${x.n}"></progress><b>${x.n}</b>${tag ? `<span class="mchip">${TE(tag)}</span>` : ''}${x.over ? `<small class="muted">${TE('x50_load_over', { n: x.over })}</small>` : ''}</div>`; }).join('') || `<p class="muted">${TE('x50_load_none')}</p>`}`);
+    } catch (e) { toast(errText(e), true); }
+  },
+  panel() {
+    const sec = $('section[data-sk="more"]'); if (!sec) return;
+    sec.insertAdjacentHTML('beforeend', `<p class="row wrapx"><button type="button" class="btn small" id="x50bd">${TE('x50_badges')}</button><button type="button" class="btn small" id="x50wl">${TE('x50_load')}</button></p>`);
+    $('#x50bd').onclick = () => this.badges();
+    $('#x50wl').onclick = () => this.workload();
+  }
+};
+
 /* ---------- Custom columns ---------- */
 const COL_TYPES = { text: 'ty_text', number: 'ty_number', date: 'ty_date', checkbox: 'ty_check', priority: 'ty_priority', due: 'ty_due', person: 'ty_person', expire: 'ty_expire', formula: 'ty_formula', select: 'ty_select', stars: 'ty_stars', link: 'ty_link', place: 'ty_place', rel: 'ty_rel', birthday: 'ty_bday', goal: 'ty_goal' };
 const typesFor = cur => Object.keys(COL_TYPES).filter(k => k !== 'place' || BX.on('place'));
@@ -8770,6 +8950,7 @@ function colModal(col, forceType) {
   const curType = forceType || (col ? col.type : 'text');
   modal(`<h3>${TE(col ? 'col_edit' : 'col_new')}</h3>
     <label>${TE('col_name')}<input id="cn" maxlength="40" value="${esc(col ? (col.name || (builtin ? colName(col) : '')) : '')}"></label>
+    ${!col || ['task', 'notes', 'text', 'link', 'number', 'select', 'place'].includes(col.type) ? `<label>${TE('x50_gph')}<input id="cgph" maxlength="80" value="${esc(col && col.gph || '')}"></label>` : ''}
     ${col && col.type === 'task' ? '' : `<label>${TE('grp_label')}<input id="cgrp" maxlength="30" list="cgrpL" autocomplete="off" value="${esc(col && col.group || '')}"><datalist id="cgrpL">${[...new Set(others.map(c => c.group).filter(Boolean))].map(g => `<option value="${esc(g)}">`).join('')}</datalist></label>`}
     ${builtin ? '' : `<label>${TE('col_type')}<select id="ct">${typesFor(curType).map(k =>
       `<option value="${k}" ${curType === k ? 'selected' : ''} ${(k === 'priority' && hasPrio) ? 'disabled' : ''}>${TE(COL_TYPES[k])}</option>`).join('')}</select></label>
@@ -8848,6 +9029,7 @@ function colModal(col, forceType) {
         if (type === 'priority' && !$('#csort', m).checked) c.sort = false;
         cols.push(c);
       }
+      const ph = $('#cgph', m); if (ph) { const c = col ? cols.find(x => x.id === col.id) : cols[cols.length - 1], v = ph.value.trim(); if (v) c.gph = v; else delete c.gph; }
       const gi = $('#cgrp', m); if (gi) { const c = col ? cols.find(x => x.id === col.id) : cols[cols.length - 1], g = gi.value.trim(); if (g) c.group = g; else delete c.group; }
       close(); await saveColumns(cols);
       changes.forEach(ch => { ch.t.data = ch.data; queueSave(ch.t.id, { data: ch.data }, 0); }); if (changes.length) drawTable();
@@ -9017,6 +9199,7 @@ function csvItems() {
   items.push(...X44.listItems());
   items.push(...X45.listItems());
   items.push(...X46.listItems());
+  items.push(...X50.listItems());
   return X47.menu(items);
 }
 
@@ -9564,12 +9747,12 @@ const TM = {
     html += joined.map(x => { const t = D.teams.find(y => y.id === x.team_id); return x.managed ? `<p class="muted small">${TE('tm_managed')}${t ? ' (' + esc(t.name) + ')' : ''}</p>`
       : `<div class="row between lkrow" style="margin:6px 0"><span class="muted small">${TE('tm_member_of', { t: esc(t ? t.name : '?'), n: esc(nmOf(t ? t.owner_id : x.manager_id)) })}</span><button class="btn small danger" data-tl-leave="${x.team_id}">${TE('tm_leave')}</button></div>`; }).join('');
     if (!amManaged) {
-      html += `<div class="row gap wrapx tmhead" style="margin:10px 0 6px"><label class="muted small" style="margin:0">${TE('tm_team')}</label>`
-        + (own.length ? `<select id="tmSel">${own.map(t => `<option value="${t.id}" ${t.id === this.teamId ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>` : '')
-        + `<button class="btn small" id="tmNew">＋ ${TE('tm_new')}</button>${team ? `<button class="btn small" id="tmRen">${TE('tm_rename')}</button><button class="btn small danger" id="tmDel">${TE('tm_delete')}</button>` : ''}</div>`;
+      html += `<div class="tmchips">${own.map(t => `<button type="button" class="btn small ${t.id === this.teamId ? 'primary' : ''}" data-team="${t.id}">${esc(t.name)}</button>`).join('')}<button class="btn small" id="tmNew">＋ ${TE('tm_new')}</button></div>`;
       if (!team) html += `<p class="muted small">${TE('tm_no_team')}</p>`;
       else {
-        html += `<div class="row gap tmtabs" style="margin:6px 0 10px"><button class="btn small ${this.tab === 'members' ? 'primary' : ''}" data-tab="members">${TE('tab_members')}</button><button class="btn small ${this.tab === 'lists' ? 'primary' : ''}" data-tab="lists">${TE('tab_lists')}</button></div>`
+        const nm = this.teamMembers(team).length, nl = D.tlists.filter(x => x.team_id === team.id).length;
+        html += `<div class="tmtop"><div class="row gap tmtabs"><button class="btn small ${this.tab === 'members' ? 'primary' : ''}" data-tab="members">${TE('tab_members')} · ${nm}</button><button class="btn small ${this.tab === 'lists' ? 'primary' : ''}" data-tab="lists">${TE('tab_lists')} · ${nl}</button></div>
+          <span class="spacer"></span><button type="button" class="btn small" id="tmLoad">${TE('x50_load')}</button><details class="tmmore"><summary class="btn small" aria-label="${TE('x50_g_more')}">⋯</summary><div><button class="btn small" id="tmRen">${TE('tm_rename')}</button><button class="btn small danger" id="tmDel">${TE('tm_delete')}</button></div></details></div>`
           + (this.tab === 'lists' ? this.listsHTML(team) : this.membersHTML(team));
       }
     }
@@ -9578,11 +9761,14 @@ const TM = {
   teamMembers(team) { return this.D.members.filter(x => x.team_id === team.id); },
   membersHTML(team) {
     const D = this.D, rows = this.teamMembers(team), myInvs = D.invs.filter(x => x.team_id === team.id);
-    const kind = x => `<span class="mchip">${TE(x.managed ? 'tm_kind_managed' : 'tm_kind_joined')}</span>`;
-    return (rows.length ? rows.map(x => `<div class="row between lkrow" style="margin:6px 0"><span class="row gap"><b>${esc(this.nmOf(x.member_id))}</b> ${kind(x)}</span><span class="row gap wrapx"><button class="btn small" data-tp="${x.member_id}">🔐 ${TE('tm_perm_btn')}</button>${x.managed
-      ? `<button class="btn small" data-tr="${x.member_id}">${TE('tm_reset')}</button><button class="btn small danger" data-td="${x.member_id}">${TE('tm_remove')}</button>`
-      : `<button class="btn small danger" data-tj="${x.member_id}">${TE('tm_removej')}</button>`}</span></div>`).join('') : `<p class="muted small">${TE('tm_none')}</p>`)
-      + myInvs.map(x => `<div class="row between lkrow" style="margin:6px 0"><span class="row gap"><b>${esc(this.nmOf(x.invitee_id))}</b> <span class="mchip">${TE('tm_inv_pending')}</span></span><button class="btn small" data-ic="${x.id}">${TE('tm_inv_cancel')}</button></div>`).join('')
+    const lids = D.tlists.filter(x => x.team_id === team.id).map(x => x.list_id);
+    const card = (name, chip, sub, actions) => `<div class="tmcard"><span class="tmav" aria-hidden="true">${esc((name || '?').slice(0, 1).toUpperCase())}</span><div class="grow"><b>${esc(name)}</b> <span class="mchip">${chip}</span>${sub ? `<div class="muted small">${sub}</div>` : ''}</div>${actions}</div>`;
+    return (rows.length ? rows.map(x => card(this.nmOf(x.member_id), TE(x.managed ? 'tm_kind_managed' : 'tm_kind_joined'),
+      TE('x50_access', { n: lids.filter(id => D.lm.some(y => y.list_id === id && y.user_id === x.member_id)).length, m: lids.length }),
+      `<button class="btn small" data-tp="${x.member_id}">${TE('tm_perm_btn')}</button><details class="tmmore"><summary class="btn small" aria-label="${TE('x50_g_more')}">⋯</summary><div>${x.managed
+        ? `<button class="btn small" data-tr="${x.member_id}">${TE('tm_reset')}</button><button class="btn small danger" data-td="${x.member_id}">${TE('tm_remove')}</button>`
+        : `<button class="btn small danger" data-tj="${x.member_id}">${TE('tm_removej')}</button>`}</div></details>`)).join('') : `<p class="muted small">${TE('tm_none')}</p>`)
+      + myInvs.map(x => card(this.nmOf(x.invitee_id), TE('tm_inv_pending'), '', `<button class="btn small" data-ic="${x.id}">${TE('tm_inv_cancel')}</button>`)).join('')
       + `<div class="row gap wrapx" style="margin-top:10px"><button class="btn primary" id="tmAdd">${TE('tm_add')}</button><button class="btn" id="tmInv">${TE('tm_inv_btn')}</button></div>`;
   },
   listsHTML(team) {
@@ -9604,7 +9790,7 @@ const TM = {
           }).join('') : `<p class="muted small" style="margin-left:24px">${TE('tl_no_members')}</p>`;
         }
       } else if (other) inner = `<p class="muted small" style="margin:2px 0 0 24px">${TE('tl_other_team', { t: esc(ot ? ot.name : '?') })}</p>`;
-      return `<div class="tlcard" style="margin:10px 0;padding:8px 0;border-top:1px solid var(--line)"><label class="check" style="margin:0"><input type="checkbox" data-tl="${l.id}" ${here ? 'checked' : ''} ${other ? 'disabled' : ''}><b>${esc(l.title)}</b></label>${enc ? `<p class="muted small" style="margin:2px 0 0 24px">🔒 ${TE('tl_enc_ok')}</p>` : ''}${inner}</div>`;
+      return `<div class="tlcard${here ? ' on' : ''}"><label class="check" style="margin:0"><input type="checkbox" data-tl="${l.id}" ${here ? 'checked' : ''} ${other ? 'disabled' : ''}><b>${esc(l.title)}</b></label>${enc ? `<p class="muted small" style="margin:2px 0 0 24px">🔒 ${TE('tl_enc_ok')}</p>` : ''}${inner}</div>`;
     }).join('');
   },
   async rpc(name, args, okMsg) {
@@ -9628,7 +9814,8 @@ const TM = {
       if (!(await confirmBox(T('tm_leave_q')))) return;
       if (!(await this.rpc('team_leave', { tid: x.dataset.tlLeave }))) return; await loadLists(); this.reload();
     });
-    const sel = $('#tmSel', b); if (sel) sel.onchange = () => { this.teamId = sel.value; this.draw(); };
+    b.querySelectorAll('[data-team]').forEach(x => x.onclick = () => { this.teamId = x.dataset.team; this.draw(); });
+    const wl = $('#tmLoad', b); if (wl) wl.onclick = () => X50.workload();
     const nw = $('#tmNew', b); if (nw) nw.onclick = async () => {
       const nm = await askName(T('tm_new'), T('tm_default_name')); if (!nm) return;
       const r = await this.rpc('team_create', { nm }); if (!r) return; this.teamId = r.data; this.tab = 'members'; this.reload();
@@ -10408,10 +10595,11 @@ function diagModal() {
 }
 
 /* ---------- Version, what's new, update hint ---------- */
-const APP_VERSION = '2027.01.01-r49';
+const APP_VERSION = '2027.01.01-r50';
 const VER = {
   K: 'tpc2do_seen_ver', warned: false,
   LOG: [                                                           // newest first; the popup shows only LOG[0]
+    ['2027.01.01-r50', ['cl50a', 'cl50b', 'cl50c']],
     ['2027.01.01-r49', ['cl49a', 'cl49b', 'cl49c']],
     ['2026.12.31-r48', ['cl48a', 'cl48b', 'cl48c']],
     ['2026.12.31-r47', ['cl47a', 'cl47b', 'cl47c']],
@@ -10472,6 +10660,7 @@ function setMenu() {
   const cur = secs.find(x => x.dataset.sk === location.hash.split('/')[2]);
   secs.forEach(x => { x.style.display = x === cur ? '' : 'none'; const h = x.querySelector('h3'); if (h && x === cur) h.style.display = 'none'; });
   const h2 = main.querySelector(':scope > h2');
+  const road = main.querySelector(':scope > #roadBtn'); if (road) road.hidden = !!cur;
   if (cur) {
     h2.textContent = title(cur);
     const last = main.querySelector(':scope > nav.crumbs > span:last-child');
@@ -10716,7 +10905,7 @@ function renderSettings() {
     catch (e) { st.textContent = T('vc_wh_fail', { e: errText(e) }); }
     wg.disabled = false;
   };
-  X44.bind(); X45.panel(), X46.panel(), X47.panel(), X49.panel(); setMenu(); setSearch(); BX.bind();
+  X44.bind(); X45.panel(), X46.panel(), X47.panel(), X49.panel(), X50.panel(); setMenu(); setSearch(); BX.bind();
   const ew = $('#prefExpWh'); if (ew) ew.onchange = () => { prefs.expWhisper = ew.checked; savePrefs(); };
   const ec = $('#prefExpCmd'); if (ec) ec.onchange = () => { prefs.vcOn = ec.checked; savePrefs(); renderSettings(); };
 }
