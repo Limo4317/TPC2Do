@@ -1,0 +1,11 @@
+{$TPC_HOST} {
+	tls internal
+	@api path /auth/v1/* /rest/v1/* /realtime/v1/* /storage/v1/* /functions/v1/*
+	handle @api {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+}

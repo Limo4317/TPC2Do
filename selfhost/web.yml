@@ -1,0 +1,13 @@
+services:
+  tpc2do-web:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TPC_HOST: ${TPC_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./www:/srv:ro
+      - caddy_data:/data
+volumes:
+  caddy_data:
